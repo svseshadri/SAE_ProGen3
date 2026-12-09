@@ -1165,3 +1165,749 @@ Before appending, all **159** frozen historical artifacts matched their recorded
 
 Scientific reporting was required and completed by appending this Sprint 2
 section. Historical `project_reports/PROJECT_STATUS.md` remains unchanged.
+
+
+<!-- Sprint3 implementation preflight 20261209 -->
+## Sprint 3 — Optuna Multi-Objective SAE Architecture Optimization
+
+### Sprint 3 Executive Summary
+
+Persistent 100-terminal-attempt Optuna architecture screening is implemented and preflighted. **Production has not been launched: zero production trials, including no WAITING or RUNNING trials.** Twenty-one architecture GPU cases passed; isolated six-attempt study ended 5 COMPLETE / 1 controlled FAIL; actual SIGTERM/dead-writer recovery study ended PRUNED / FAIL / COMPLETE without budget duplication. Final full-budget pilot completed but failed behavioral fidelity. Original <5% target and all historical negative results are preserved.
+
+### Numerical Reproducibility Investigation
+
+Identical model parameter fingerprint (exact full SHA recorded in each case metadata) was checked in run metadata (consult exact metadata hashes as authoritative). Token IDs/tokenizer, masks, eval mode, precision, device and parameter state were recorded across bare, SAE-first, padded and deterministic fresh processes, five repeats each. Every same-process repeat and identity was exact. Cross-process strict NLL tolerance 1e-6 remains FAIL: worst observed |ΔNLL| 0.00109143392, maximum logit difference 1.0, KL 0.0003686973, minimum top-1 agreement 0.9777778. This is a scoped empirical range on the affected reference, not a universal bound. Deterministic flags did not remove it. Upstream attention explicitly forces Flash-only SDPA; FP32 fails with No available kernel. No upstream modifications. The precise fused-kernel cause remains unresolved. Gate G passes for the verified fresh **same-process paired** protocol, not cross-process reproducibility. See `results/20261209/sprint3/reproducibility/`.
+
+### Matched Reconstruction Baselines
+
+Reused the frozen all-CLM training-only linear fit; completed same-process paired evaluation of 39 sequences / 39 clusters / 9,172 residue targets. Sequence-bootstrap CIs (2,000 replicates, seed42) and token/sequence aggregates are saved. Prior failed supplement remains unchanged. Full-rank raw identity is exact; PCA384 is near-identity with tiny behavioral differences, illustrating numerical sensitivity. Capacity and training-domain differences preclude architecture attribution.
+
+| condition | relative_nll_degradation_pct | relative_nll_degradation_pct_ci_low | relative_nll_degradation_pct_ci_high | nmse | kl_base_to_patched |
+| --- | --- | --- | --- | --- | --- |
+| baseline | 0 | 0 | 0 | 0 | 0 |
+| identity | 0 | 0 | 0 | 0 | 0 |
+| frozen_historical_sae | 38.854138 | 26.000371 | 53.713832 | 0.054221369 | 0.47312699 |
+| full_rank_identity | 0 | 0 | 0 | 0 | 0 |
+| pca_32_all_clm_fit | 96.415742 | 72.672884 | 124.2123 | 0.53890905 | 1.3138975 |
+| pca_128_all_clm_fit | 81.692855 | 60.118877 | 105.22254 | 0.42823021 | 1.0936208 |
+| pca_384_all_clm_fit | 0.0035432589 | -0.0016740063 | 0.0098690341 | 3.196792e-16 | 1.7415663e-05 |
+| random_32_all_clm_fit | 134.4017 | 101.19975 | 170.22009 | 2.5732367 | 1.8596511 |
+
+### Frozen Dataset and Evaluation Protocol
+
+Benign housekeeping name whitelist plus class_label=0, not absent biological annotation interpreted as negative. One seeded representative per cluster, no accession/exact-sequence/cluster overlap among train/development/validation/reserved-final. Training-only normalization, all nonpadding CLM activation tokens including specials; behavioral scoring and objective L0 use correctly aligned residue prediction targets. Final activation/outcome data are not accessed.
+
+| partition | n_sequences | n_clusters |
+| --- | --- | --- |
+| train | 184 | 184 |
+| development | 16 | 16 |
+| validation | 39 | 39 |
+| final | 16 | 16 |
+
+Train: 43,458 CLM / 42,722 residue tokens. Development: 3,624 / 3,560. Validation: 9,328 / 9,172. Reserved final: 16 sequences, 3,690 residues. Historical SAE used original validation during model selection; external independence remains unestablished. Original SAE hparams record **batch8192**, correcting the proposed4096 assumption; historical20,000 steps is not the new screening budget.
+
+### Optuna Optimization Objectives
+
+Both minimize: (1) mean_i 100×(NLL_full_reconstruction,i − NLL_fresh_baseline,i)/NLL_fresh_baseline,i; (2) token-weighted mean count(z>0) over validation residue positions. No native residual restoration. KL direction is baseline || reconstruction; top5 overlap is set intersection/5. Additional numerical, agreement, entropy, utilization, absolute ΔNLL, runtime, memory and inference costs are recorded. Sequence bootstrap is descriptive screening uncertainty, not post-selection confirmation.
+
+### Hyperparameter Search Space
+
+TopK / BatchTopK / JumpReLU; widths1024,2048,4096,8192,16384; target k8,16,32,48,64,96,128; lr log1e-5–3e-3; activation-token batches1024,2048,4096,8192; weight decay off or log1e-6–1e-3. JumpReLU bandwidth fraction .05/.1/.2; initial penalty log1e-4–1e-2. Init/data seed42 fixed separately. Reconstruction-only objective; behavior-aware training explicitly excluded because full-backbone gradients/equal-token accumulation are not validated. Common final-checkpoint budget **4,194,304 tokens**, ~96.514 training passes. Not convergence equivalence to historical20,000 steps; do not rank scientific architecture superiority from this pilot.
+
+### Candidate Qualification Criteria
+
+New frozen screening guards, distinct from original <5% behavioral target: finite metrics, meanL0[1,256], density≤.25, full-training utilization≥.2 / dead fraction≤.8, full common budget, correct hook, identity maximum≤1e-6 and frozen backbone. Bounds reject degenerate/dense/mostly-unused dictionaries; they do not establish semantic interpretability or distribution equivalence. A qualified candidate can still fail behavioral fidelity. KL and prediction agreement accompany negative or positive ΔNLL. YAML contains exact rationale.
+
+### Architecture Implementations
+
+Historical implementation/checkpoint unchanged. TopK preserves existing math; BatchTopK allocates k×token_batch positives globally, evaluates on each whole single protein and measures residue L0; JumpReLU has positive learned thresholds, explicit rectangle surrogate gradients for reconstruction/L0 gates, training-only128-token calibration, and fixed adaptive dual penalty (rate .001, exponent clip .1, penalty bounds1e-8–.1). These are documented project screening implementations. All21 GPU cases validated dimensions, finite gradients/loss, checkpoint roundtrip≤1e-6, sparsity, full reconstruction, exact identity and backbone preservation.
+
+### Persistent Study and Directory Organization
+
+`topk_sae/sweeps/optuna_20261209/`; SQLite absolute URL `sqlite:////home/svs25/SAE/topk_sae/sweeps/optuna_20261209/study.db`; study `progen3_112m_layer6_sae_multiobjective_100`; NSGA-II seed42, Optuna4.5.0. Exact budget counts COMPLETE+FAIL+PRUNED. WAITING remains nonterminal. Process flock plus PID/start-time/host ownership guards stale recovery. Heartbeat30s/grace120s. Failed trials and recovery state retained. Five consecutive failures persist across restarts and halt for investigation. Successful final checkpoint retained; redundant new recovery checkpoint removed. No within-trial resume claimed; SIGTERM records PRUNED, verified dead RUNNING becomes FAIL. Sampler state saved after callbacks; abrupt death may alter later suggestion RNG. Data/config/source hashes freeze launch. W&B absent/disabled, offline runtime, no installs/authentication/uploads. Runtime tables/weights/cache/database ignored; no force-adds or commits.
+
+### Smoke-Test Results
+
+Six-attempt miniature study: 5 COMPLETE / 1 injected FAIL, stopped after4 then resumed exactly2. Actual nohup restart study: PRUNED / FAIL / COMPLETE, duplicate writer rejected, PID equals exec Python process, stdin closed, checkpoint saved after465,920 tokens, dead writer recovery and no orphan GPU process. Final protocol study: one isolated TopK1024 k32 B8192 trial at full4,194,304 tokens; 39 reference proteins.
+
+| base_nll | patched_nll | relative_delta_nll_pct | relative_delta_nll_ci_low | relative_delta_nll_ci_high | mean_l0 | nmse | kl_base_to_patched |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1.8828272 | 2.8435847 | 71.74069 | 52.370665 | 93.470105 | 32 | 0.28637648 | 0.95500548 |
+
+Pilot is technically qualified, **does not meet5%**, and is not a production trial or architecture comparison. Eight figure sets generated for completed smoke studies where supported; hyperparameter importance NOT RUN (<20 complete trials). PDFs/SVGs/300DPI PNGs, underlying CSVs and manifests are in each smoke directory. Training dynamics contain actual numerical development measurements; intermediate behavioral curves were not measured and are not fabricated.
+
+### GPU Preflight
+
+Coltrane; user explicitly authorized newly free GPU4. UUID `GPU-b7d60129-3c7c-be12-1d8b-000380b07136`, NVIDIA L40S, mapped to logicalcuda:0. Final check: 44.988 GiB free, 0 MiB used, 0% utilization, no foreign compute processes. No scheduler allocation detected; direct execution uses user authorization. Launcher rechecks host/allocation/occupancy before touching CUDA; no other users’ processes are touched.
+
+### Computational Cost Estimate
+
+Measured21 short cases: 11429–620642 tokens/s; peak 5.725 GiB; largest checkpoint 144.52 MiB. Linear projected training6.76–366.99s/trial and100-trial training+evaluation0.32–10.32GPU-hours; largest100 checkpoints14.11GiB; reserve≥40GiB (currently 935.0GiB free). Actual full-budget small pilot: training 6.460s, validation 4.711s, total objective 11.395s, identity0. Plotting/startup add wall time; 16-step estimates amortize fixed checkpoint/development overhead poorly and do not bound every hyperparameter combination. All measured memory fits comfortably; this is not a guarantee against every future numerical failure. See resource_estimate.json / resource_projection.csv.
+
+### Scientific Validation Gates
+
+| gate | status | evidence |
+| --- | --- | --- |
+| A | PASS | Tuple 6 = block 5 output/block 6 input; startup live/cache/hook checks on frozen cohorts. |
+| B | PASS | Exact same-process identity at startup and for every candidate/protein. |
+| C | FAIL | Frozen historical SAE remains ~38.9%; full-budget pilot 71.74069%; original <5% unchanged. |
+| D | PASS | Inherited signed scoring regression tests retained, within validated scope. |
+| E | PARTIAL | Cluster-disjoint benign partitions; no external independent confirmation. |
+| F | BLOCKED | No causal promotion or functional steering. |
+| G | PASS | Fresh paired same-process protocol verified; original strict cross-process criterion remains FAIL. |
+| H | PASS | All-CLM matched linear controls completed on 39 references; historical/new-candidate training domains differ. |
+| I | PASS | Three implemented architectures, 21 GPU cases, finite gradients, measured sparsity, reload and frozen backbone. |
+| J | PARTIAL | Qualification frozen and tested; pilot qualifies technically but fails fidelity. Production candidates not run. |
+| K | NOT RUN | Reserved-data finalist evaluation and seed replication pending. |
+| L | PASS | SQLite/NSGAII, exact terminal counting, actual stop/resume, dead writer recovery and locking passed. |
+| M | PASS | Actual nohup/closed-stdin launcher, PID ownership, completion and GPU4 checks passed. |
+
+### Production Launch Command
+
+**Prepared for user execution only; not executed by the agent.**
+
+```bash
+cd /home/svs25/SAE
+SWEEP_DIR="$PWD/topk_sae/sweeps/optuna_20261209"
+nohup bash "$SWEEP_DIR/launch_sweep.sh" --gpu GPU-b7d60129-3c7c-be12-1d8b-000380b07136 --total-trials 100 >> "$SWEEP_DIR/sweep.log" 2>&1 < /dev/null &
+echo $! > "$SWEEP_DIR/sweep.pid"
+```
+
+### Monitoring, Stop and Resume Commands
+
+```bash
+tail -f "$SWEEP_DIR/sweep.log"
+ps -p "$(cat "$SWEEP_DIR/sweep.pid")" -o pid,etime,stat,cmd
+nvidia-smi
+cat "$SWEEP_DIR/status.json"
+kill -TERM "$(cat "$SWEEP_DIR/sweep.pid")"
+```
+
+Wait for STOPPED/process exit; resume with identical launch block. Remaining=100−all terminal attempts, never100 additional attempts. Analyze while stopped:
+
+```bash
+/home/svs25/.conda/envs/sae/bin/python -m topk_sae.sweeps.multiobjective --study-dir "$SWEEP_DIR" --analyze-only
+```
+
+### Code Changes
+
+Added `topk_sae/models/screening_sae.py`; sweeps modules `benign_data`, `search_protocol`, `evaluation`, `training`, `study_state`, `hardware`, `exports`, `multiobjective`, `sweep_figures`, `finalization`; production YAML/launcher/README/.gitignore; `tests/test_multiobjective_sweep.py`; analysis utilities for numerical repeat investigation, controls, architecture smoke, historical reference, actual restart smoke, resource estimates and this preflight report. No upstream or historical model/training code modified.
+
+### Tests and Reproducibility
+
+Before:72 passed,2 upstream AMP warnings. After:**89 passed,10 warnings**. Remaining warnings: two upstream FlashAttention AMP API deprecations; Optuna heartbeat/metric-naming ExperimentalWarnings; heartbeat Study.ask warnings in explicit storage-state unit fixtures (production uses optimize). No warning suppressed. No core package upgrade; Optuna4.5.0 plus SQLAlchemy/Alembic and small dependencies installed after resolver check. Preexisting NumPy distribution metadata2.2.6 differs from actual imported conda NumPy2.0.2; recorded, not repaired. Torch2.5.1+cu124, CUDA12.4, FlashAttention2.7.4.post1, transformers4.48.3. Commands/logs, hashes, versions, GPU records, cohort/source manifests, optimizer/RNG state and exact configs retained. `bash -n`, compile checks, analysis CLI and git diff checks passed.
+
+### Remaining Blockers
+
+No engineering launch blocker after preflight. Scientific limitations remain: strict cross-process reproducibility failure, short screening budget not convergence proof, training-domain differences, no independent finalist confirmation/seed replication, no validated behavior-aware trainer, no causal promotion. Full-budget pilot fails behavioral fidelity; do not interpret technical qualification as success. Next research action: user launches screening; inspect qualified Pareto candidates with KL/agreement and uncertainty, replicate across seeds, then prespecified reserved/external confirmation before any architectural superiority claim.
+
+### Historical Artifact Integrity
+
+331 protected historical files verified unchanged before report append; final verification accepts only this dated report’s prefix-preserving append. Frozen SAE/checkpoints/results/figures, previous Sprint1/2 bytes and PROJECT_STATUS.md preserved. PROJECT_STATUS would ordinarily require a scientific-state update, but the explicit Sprint3 instruction prohibits overwriting it; all current state is recorded here instead. No root status file recreated.
+
+### Artifact Manifest
+
+Preflight: `results/20261209/sprint3/{experiment_manifest.csv,artifact_manifest.csv,figure_manifest.csv,scientific_gates.json,resource_estimate.json,historical_integrity_after.json,core_packages_after.json,gpu_final_preflight.json}`. Experiment subdirectories: `reproducibility/`, `matched_baselines/`, `architecture_smoke/`, `mini_study/`, `restart_study/`, `final_protocol_smoke/`. Production input/protocol/readiness/status/manifests and frozen contextual reference live only under `topk_sae/sweeps/optuna_20261209/`. Completion reporting is append-only and idempotent, using the actual New York completion date.
+
+
+<!-- Optuna completion progen3_112m_layer6_sae_multiobjective_100 2945792897d964b7170acf72405f81e985e44a3c9b0ce1be490c57db3f651eda -->
+## Optuna screening completion — 2026-12-09
+
+Study `progen3_112m_layer6_sae_multiobjective_100` completed its terminal-attempt budget. Screening results require independent confirmation. Causal promotion remains BLOCKED.
+
+```json
+{
+  "study_name": "progen3_112m_layer6_sae_multiobjective_100",
+  "process_id": 2518990,
+  "hostname": "coltrane.egr.duke.edu",
+  "last_heartbeat": "2026-12-09T22:02:39.288903+00:00",
+  "process_status": "COMPLETE",
+  "completed_trials": 100,
+  "failed_trials": 0,
+  "pruned_trials": 0,
+  "waiting_trials": 0,
+  "running_trials": 0,
+  "terminal_attempts": 100,
+  "total_terminal_budget": 100,
+  "remaining_trials": 0,
+  "pareto_front_size": 8,
+  "lowest_relative_nll_degradation": 17.73286360827012,
+  "lowest_mean_l0": 2.84212821631051,
+  "qualified_trials_below_5pct": 0,
+  "current_training_progress": {},
+  "current_trial_number": null,
+  "physical_gpu_index": 4,
+  "gpu_uuid": "GPU-b7d60129-3c7c-be12-1d8b-000380b07136",
+  "logical_cuda_device": "cuda:0",
+  "launch_timestamp": "2026-12-09T21:13:28.623683+00:00",
+  "gpu": {
+    "host": "coltrane.egr.duke.edu",
+    "physical_index": 4,
+    "uuid": "GPU-b7d60129-3c7c-be12-1d8b-000380b07136",
+    "model": "NVIDIA L40S",
+    "free_gib": 44.9853515625,
+    "total_mib": 46068.0,
+    "used_mib": 3.0,
+    "utilization_pct": 0.0,
+    "foreign_compute_processes": [],
+    "logical_device": "cuda:0",
+    "authorization": "user explicitly identified GPU 4 as free; direct Coltrane execution; checked scheduler environment"
+  },
+  "confirmation": "NOT RUN; seed replication and independent final evaluation required",
+  "qualified_pareto": {
+    "pareto_trial_numbers": [
+      12,
+      23,
+      47,
+      48,
+      58,
+      67,
+      82,
+      86
+    ],
+    "qualified_pareto_configurations": [
+      {
+        "trial_number": 12,
+        "state": "COMPLETE",
+        "relative_delta_nll_pct": 47.96709113548963,
+        "mean_l0": 6.197775839511557,
+        "started": "2026-12-09 16:18:47.561081",
+        "completed": "2026-12-09 16:19:02.728275",
+        "qualified": true,
+        "below_original_5pct_target": false,
+        "failure_reason": "",
+        "d_in": 384,
+        "architecture": "batchtopk",
+        "d_sae": 2048,
+        "k": 8,
+        "lr": 0.000379307261876681,
+        "batch_size": 2048,
+        "training_objective": "reconstruction",
+        "seed": 42,
+        "weight_decay": 0.0,
+        "expansion_ratio": 5.333333333333333,
+        "weight_decay_enabled": false,
+        "qualification_failures": "[]",
+        "base_nll": 1.8831710326365936,
+        "patched_nll": 2.4909384097808447,
+        "delta_nll": 0.6077673877947606,
+        "mse": 3.3218409434342995,
+        "nmse": 0.13085337288868734,
+        "explained_variance": 0.7922384234575125,
+        "reconstruction_cosine": 0.915640808068789,
+        "kl_base_to_patched": 0.6076465554726429,
+        "top1_agreement": 0.43267476902558255,
+        "topk_set_overlap": 0.6360488426990998,
+        "entropy_difference": 0.6734054002266091,
+        "absolute_delta_nll": 0.6077673877947606,
+        "relative_delta_nll_ci_low": 32.661143499459975,
+        "relative_delta_nll_ci_high": 66.21587501252307,
+        "uncertainty_scope": "sequence bootstrap; one sequence per homology cluster; exploratory selected-screening uncertainty",
+        "baseline_forward_seconds": 1.5222716554999352,
+        "reconstruction_forward_seconds": 1.5437684692442417,
+        "reconstruction_inference_overhead_seconds": 0.021496813744306564,
+        "activation_density": 0.0030262577341365025,
+        "validation_dictionary_utilization": 0.63623046875,
+        "validation_unobserved_feature_fraction": 0.36376953125,
+        "n_sequences": 39,
+        "n_clusters": 39,
+        "n_valid_residue_tokens": 9172,
+        "identity_max_abs_logit_difference": 0.0,
+        "hook_equivalence_pass": true,
+        "validation_wall_seconds": 4.7105941362679005,
+        "backbone_preserved": true,
+        "tokens_processed": 4194304,
+        "effective_batch_size": 2048,
+        "optimizer_steps": 2048,
+        "epoch_equivalents": 96.51396750885912,
+        "training_wall_seconds": 9.887143580242991,
+        "training_tokens_per_second": 424217.9721533809,
+        "training_dictionary_utilization": 1.0,
+        "training_dead_feature_fraction": 0.0,
+        "training_calibration_tokens": 0,
+        "peak_gpu_memory_bytes": 898273792,
+        "total_trial_wall_seconds": 14.827865356579423,
+        "checkpoint_path": "/home/svs25/SAE/topk_sae/sweeps/optuna_20261209/checkpoints/trial_0012.pt",
+        "checkpoint_bytes": 18941914,
+        "checkpoint_sha256": "b15d60f7d86131e3f0db2c451554286a2995ba3c08d8eeeffa82c90a4716db33",
+        "jump_bandwidth_fraction": null,
+        "jump_penalty": null
+      },
+      {
+        "trial_number": 23,
+        "state": "COMPLETE",
+        "relative_delta_nll_pct": 61.43430963999186,
+        "mean_l0": 4.7049716528565195,
+        "started": "2026-12-09 16:23:13.011189",
+        "completed": "2026-12-09 16:23:39.631800",
+        "qualified": true,
+        "below_original_5pct_target": false,
+        "failure_reason": "",
+        "d_in": 384,
+        "architecture": "jumprelu",
+        "d_sae": 8192,
+        "k": 16,
+        "lr": 0.0005547418858562966,
+        "batch_size": 8192,
+        "training_objective": "reconstruction",
+        "seed": 42,
+        "weight_decay": 0.0,
+        "expansion_ratio": 21.333333333333332,
+        "weight_decay_enabled": false,
+        "qualification_failures": "[]",
+        "base_nll": 1.8831710326365936,
+        "patched_nll": 2.660889448263706,
+        "delta_nll": 0.777718416104714,
+        "mse": 2.934429948146527,
+        "nmse": 0.11601600089134315,
+        "explained_variance": 0.8175633473274035,
+        "reconstruction_cosine": 0.8949932486583025,
+        "kl_base_to_patched": 0.7745713151227205,
+        "top1_agreement": 0.32334428567152756,
+        "topk_set_overlap": 0.5720064120414929,
+        "entropy_difference": 0.8136753923713397,
+        "absolute_delta_nll": 0.777718416104714,
+        "relative_delta_nll_ci_low": 42.552506580987036,
+        "relative_delta_nll_ci_high": 83.34758886496225,
+        "uncertainty_scope": "sequence bootstrap; one sequence per homology cluster; exploratory selected-screening uncertainty",
+        "baseline_forward_seconds": 1.515249414369464,
+        "reconstruction_forward_seconds": 1.5226570628583431,
+        "reconstruction_inference_overhead_seconds": 0.007407648488879204,
+        "activation_density": 0.0005743373599678369,
+        "validation_dictionary_utilization": 0.068603515625,
+        "validation_unobserved_feature_fraction": 0.931396484375,
+        "n_sequences": 39,
+        "n_clusters": 39,
+        "n_valid_residue_tokens": 9172,
+        "identity_max_abs_logit_difference": 0.0,
+        "hook_equivalence_pass": true,
+        "validation_wall_seconds": 4.667010460048914,
+        "backbone_preserved": true,
+        "tokens_processed": 4194304,
+        "effective_batch_size": 8192,
+        "optimizer_steps": 512,
+        "epoch_equivalents": 96.51396750885912,
+        "training_wall_seconds": 21.231668213382363,
+        "training_tokens_per_second": 197549.43218999257,
+        "training_dictionary_utilization": 0.4375,
+        "training_dead_feature_fraction": 0.5625,
+        "training_calibration_tokens": 128,
+        "peak_gpu_memory_bytes": 3406045696,
+        "total_trial_wall_seconds": 26.19592572748661,
+        "checkpoint_path": "/home/svs25/SAE/topk_sae/sweeps/optuna_20261209/checkpoints/trial_0023.pt",
+        "checkpoint_bytes": 75787466,
+        "checkpoint_sha256": "d5d3fa84fcd1afdc3c499359bd0cf4fcce289cf53a5c275fa6e0079d1d81c9b1",
+        "jump_bandwidth_fraction": 0.1,
+        "jump_penalty": 0.001066544494739374
+      },
+      {
+        "trial_number": 47,
+        "state": "COMPLETE",
+        "relative_delta_nll_pct": 66.10557227409802,
+        "mean_l0": 2.84212821631051,
+        "started": "2026-12-09 16:34:30.561210",
+        "completed": "2026-12-09 16:34:57.622754",
+        "qualified": true,
+        "below_original_5pct_target": false,
+        "failure_reason": "",
+        "d_in": 384,
+        "architecture": "jumprelu",
+        "d_sae": 8192,
+        "k": 8,
+        "lr": 0.0006194401332950314,
+        "batch_size": 8192,
+        "training_objective": "reconstruction",
+        "seed": 42,
+        "weight_decay": 3.05801478653463e-05,
+        "expansion_ratio": 21.333333333333332,
+        "weight_decay_enabled": true,
+        "qualification_failures": "[]",
+        "base_nll": 1.8831710326365936,
+        "patched_nll": 2.7242696407513742,
+        "delta_nll": 0.8410986270277928,
+        "mse": 3.056834957538507,
+        "nmse": 0.12273444158908649,
+        "explained_variance": 0.8072534188246115,
+        "reconstruction_cosine": 0.8836182997776911,
+        "kl_base_to_patched": 0.8408551339346629,
+        "top1_agreement": 0.27308056140557313,
+        "topk_set_overlap": 0.5401268952932113,
+        "entropy_difference": 0.8728603061575156,
+        "absolute_delta_nll": 0.8410986270277928,
+        "relative_delta_nll_ci_low": 46.34738863802109,
+        "relative_delta_nll_ci_high": 88.81649400656802,
+        "uncertainty_scope": "sequence bootstrap; one sequence per homology cluster; exploratory selected-screening uncertainty",
+        "baseline_forward_seconds": 1.510853674262762,
+        "reconstruction_forward_seconds": 1.5238523483276367,
+        "reconstruction_inference_overhead_seconds": 0.012998674064874649,
+        "activation_density": 0.00034693947953009157,
+        "validation_dictionary_utilization": 0.0247802734375,
+        "validation_unobserved_feature_fraction": 0.9752197265625,
+        "n_sequences": 39,
+        "n_clusters": 39,
+        "n_valid_residue_tokens": 9172,
+        "identity_max_abs_logit_difference": 0.0,
+        "hook_equivalence_pass": true,
+        "validation_wall_seconds": 4.661977645009756,
+        "backbone_preserved": true,
+        "tokens_processed": 4194304,
+        "effective_batch_size": 8192,
+        "optimizer_steps": 512,
+        "epoch_equivalents": 96.51396750885912,
+        "training_wall_seconds": 21.505872996523976,
+        "training_tokens_per_second": 195030.63189659547,
+        "training_dictionary_utilization": 0.2032470703125,
+        "training_dead_feature_fraction": 0.7967529296875,
+        "training_calibration_tokens": 128,
+        "peak_gpu_memory_bytes": 3406045696,
+        "total_trial_wall_seconds": 26.451803533360362,
+        "checkpoint_path": "/home/svs25/SAE/topk_sae/sweeps/optuna_20261209/checkpoints/trial_0047.pt",
+        "checkpoint_bytes": 75787466,
+        "checkpoint_sha256": "d11f2bd5caad83e9642fcc2b95d2fb9a66e11f2e2ad412291acc61786994fcb9",
+        "jump_bandwidth_fraction": 0.2,
+        "jump_penalty": 0.0004961561921251729
+      },
+      {
+        "trial_number": 48,
+        "state": "COMPLETE",
+        "relative_delta_nll_pct": 23.091796295383038,
+        "mean_l0": 15.98877017008286,
+        "started": "2026-12-09 16:35:05.058379",
+        "completed": "2026-12-09 16:35:28.537696",
+        "qualified": true,
+        "below_original_5pct_target": false,
+        "failure_reason": "",
+        "d_in": 384,
+        "architecture": "topk",
+        "d_sae": 1024,
+        "k": 16,
+        "lr": 0.0015206304411286753,
+        "batch_size": 1024,
+        "training_objective": "reconstruction",
+        "seed": 42,
+        "weight_decay": 3.035845656849717e-06,
+        "expansion_ratio": 2.6666666666666665,
+        "weight_decay_enabled": true,
+        "qualification_failures": "[]",
+        "base_nll": 1.8831710326365936,
+        "patched_nll": 2.170951497860444,
+        "delta_nll": 0.2877804726624909,
+        "mse": 1.2596671122771044,
+        "nmse": 0.0511389003159144,
+        "explained_variance": 0.9196949815138792,
+        "reconstruction_cosine": 0.948919395605723,
+        "kl_base_to_patched": 0.30339015900897676,
+        "top1_agreement": 0.6160659109934782,
+        "topk_set_overlap": 0.746050394498385,
+        "entropy_difference": 0.34821012632873577,
+        "absolute_delta_nll": 0.28880308056250215,
+        "relative_delta_nll_ci_low": 14.198632426989766,
+        "relative_delta_nll_ci_high": 33.700783863768734,
+        "uncertainty_scope": "sequence bootstrap; one sequence per homology cluster; exploratory selected-screening uncertainty",
+        "baseline_forward_seconds": 1.513737803325057,
+        "reconstruction_forward_seconds": 1.5416826382279396,
+        "reconstruction_inference_overhead_seconds": 0.027944834902882576,
+        "activation_density": 0.015614033369221543,
+        "validation_dictionary_utilization": 0.99609375,
+        "validation_unobserved_feature_fraction": 0.00390625,
+        "n_sequences": 39,
+        "n_clusters": 39,
+        "n_valid_residue_tokens": 9172,
+        "identity_max_abs_logit_difference": 0.0,
+        "hook_equivalence_pass": true,
+        "validation_wall_seconds": 4.696891596540809,
+        "backbone_preserved": true,
+        "tokens_processed": 4194304,
+        "effective_batch_size": 1024,
+        "optimizer_steps": 4096,
+        "epoch_equivalents": 96.51396750885912,
+        "training_wall_seconds": 18.16761871986091,
+        "training_tokens_per_second": 230867.02031096516,
+        "training_dictionary_utilization": 1.0,
+        "training_dead_feature_fraction": 0.0,
+        "training_calibration_tokens": 0,
+        "peak_gpu_memory_bytes": 768013824,
+        "total_trial_wall_seconds": 23.092349087819457,
+        "checkpoint_path": "/home/svs25/SAE/topk_sae/sweeps/optuna_20261209/checkpoints/trial_0048.pt",
+        "checkpoint_bytes": 9484250,
+        "checkpoint_sha256": "c2c4d75024e06fac86c40d1a67b2ee649be6030dffa66e3d864fa7f47c4b6357",
+        "jump_bandwidth_fraction": null,
+        "jump_penalty": null
+      },
+      {
+        "trial_number": 58,
+        "state": "COMPLETE",
+        "relative_delta_nll_pct": 35.39763828424307,
+        "mean_l0": 7.841801133885739,
+        "started": "2026-12-09 16:39:48.704030",
+        "completed": "2026-12-09 16:40:04.325619",
+        "qualified": true,
+        "below_original_5pct_target": false,
+        "failure_reason": "",
+        "d_in": 384,
+        "architecture": "batchtopk",
+        "d_sae": 1024,
+        "k": 8,
+        "lr": 0.0028330323453272105,
+        "batch_size": 2048,
+        "training_objective": "reconstruction",
+        "seed": 42,
+        "weight_decay": 7.56242298543714e-05,
+        "expansion_ratio": 2.6666666666666665,
+        "weight_decay_enabled": true,
+        "qualification_failures": "[]",
+        "base_nll": 1.8831710326365936,
+        "patched_nll": 2.3304646626496925,
+        "delta_nll": 0.4472936552782089,
+        "mse": 1.8823672196803949,
+        "nmse": 0.07647335147246337,
+        "explained_variance": 0.8807536638700045,
+        "reconstruction_cosine": 0.9285006141051267,
+        "kl_base_to_patched": 0.45360194901243234,
+        "top1_agreement": 0.5182188596480932,
+        "topk_set_overlap": 0.68937565271671,
+        "entropy_difference": 0.4952909367947051,
+        "absolute_delta_nll": 0.4472936552782089,
+        "relative_delta_nll_ci_low": 23.11519012558155,
+        "relative_delta_nll_ci_high": 49.93904145803205,
+        "uncertainty_scope": "sequence bootstrap; one sequence per homology cluster; exploratory selected-screening uncertainty",
+        "baseline_forward_seconds": 1.5047996304929256,
+        "reconstruction_forward_seconds": 1.5351264774799347,
+        "reconstruction_inference_overhead_seconds": 0.03032684698700905,
+        "activation_density": 0.007658008919810292,
+        "validation_dictionary_utilization": 0.9775390625,
+        "validation_unobserved_feature_fraction": 0.0224609375,
+        "n_sequences": 39,
+        "n_clusters": 39,
+        "n_valid_residue_tokens": 9172,
+        "identity_max_abs_logit_difference": 0.0,
+        "hook_equivalence_pass": true,
+        "validation_wall_seconds": 4.661264818161726,
+        "backbone_preserved": true,
+        "tokens_processed": 4194304,
+        "effective_batch_size": 2048,
+        "optimizer_steps": 2048,
+        "epoch_equivalents": 96.51396750885912,
+        "training_wall_seconds": 10.29656227864325,
+        "training_tokens_per_second": 407349.9374349117,
+        "training_dictionary_utilization": 1.0,
+        "training_dead_feature_fraction": 0.0,
+        "training_calibration_tokens": 0,
+        "peak_gpu_memory_bytes": 775315968,
+        "total_trial_wall_seconds": 15.16557844541967,
+        "checkpoint_path": "/home/svs25/SAE/topk_sae/sweeps/optuna_20261209/checkpoints/trial_0058.pt",
+        "checkpoint_bytes": 9484250,
+        "checkpoint_sha256": "85ef4e4896eaf0b298a7e59ecd9d4294a12c449de1e3c039a66448b845a09a0a",
+        "jump_bandwidth_fraction": null,
+        "jump_penalty": null
+      },
+      {
+        "trial_number": 67,
+        "state": "COMPLETE",
+        "relative_delta_nll_pct": 17.73286360827012,
+        "mean_l0": 16.0,
+        "started": "2026-12-09 16:44:22.327150",
+        "completed": "2026-12-09 16:44:48.585716",
+        "qualified": true,
+        "below_original_5pct_target": false,
+        "failure_reason": "",
+        "d_in": 384,
+        "architecture": "topk",
+        "d_sae": 8192,
+        "k": 16,
+        "lr": 0.0010041813901025356,
+        "batch_size": 1024,
+        "training_objective": "reconstruction",
+        "seed": 42,
+        "weight_decay": 0.0,
+        "expansion_ratio": 21.333333333333332,
+        "weight_decay_enabled": false,
+        "qualification_failures": "[]",
+        "base_nll": 1.8831710326365936,
+        "patched_nll": 2.098684060267913,
+        "delta_nll": 0.2155130423593502,
+        "mse": 1.175858974456787,
+        "nmse": 0.04770512644870159,
+        "explained_variance": 0.925289898346632,
+        "reconstruction_cosine": 0.9522525087381021,
+        "kl_base_to_patched": 0.2440317643997379,
+        "top1_agreement": 0.6423061054486495,
+        "topk_set_overlap": 0.7663879608496641,
+        "entropy_difference": 0.24070019563898826,
+        "absolute_delta_nll": 0.2161922464445711,
+        "relative_delta_nll_ci_low": 9.985285914636766,
+        "relative_delta_nll_ci_high": 27.41592902004813,
+        "uncertainty_scope": "sequence bootstrap; one sequence per homology cluster; exploratory selected-screening uncertainty",
+        "baseline_forward_seconds": 1.5228775758296251,
+        "reconstruction_forward_seconds": 1.5491057317703962,
+        "reconstruction_inference_overhead_seconds": 0.026228155940771103,
+        "activation_density": 0.001953125,
+        "validation_dictionary_utilization": 0.6025390625,
+        "validation_unobserved_feature_fraction": 0.3974609375,
+        "n_sequences": 39,
+        "n_clusters": 39,
+        "n_valid_residue_tokens": 9172,
+        "identity_max_abs_logit_difference": 0.0,
+        "hook_equivalence_pass": true,
+        "validation_wall_seconds": 4.712518977001309,
+        "backbone_preserved": true,
+        "tokens_processed": 4194304,
+        "effective_batch_size": 1024,
+        "optimizer_steps": 4096,
+        "epoch_equivalents": 96.51396750885912,
+        "training_wall_seconds": 20.474696204066277,
+        "training_tokens_per_second": 204853.05169836956,
+        "training_dictionary_utilization": 1.0,
+        "training_dead_feature_fraction": 0.0,
+        "training_calibration_tokens": 0,
+        "peak_gpu_memory_bytes": 1562613248,
+        "total_trial_wall_seconds": 25.46742272377014,
+        "checkpoint_path": "/home/svs25/SAE/topk_sae/sweeps/optuna_20261209/checkpoints/trial_0067.pt",
+        "checkpoint_bytes": 75687898,
+        "checkpoint_sha256": "62c502a904274fad218513bc2d0a126d67dff27b37b76515dfac959f011fea17",
+        "jump_bandwidth_fraction": null,
+        "jump_penalty": null
+      },
+      {
+        "trial_number": 82,
+        "state": "COMPLETE",
+        "relative_delta_nll_pct": 27.2487378571278,
+        "mean_l0": 8.0,
+        "started": "2026-12-09 16:52:46.468886",
+        "completed": "2026-12-09 16:53:21.653844",
+        "qualified": true,
+        "below_original_5pct_target": false,
+        "failure_reason": "",
+        "d_in": 384,
+        "architecture": "topk",
+        "d_sae": 16384,
+        "k": 8,
+        "lr": 0.0008380482962434941,
+        "batch_size": 2048,
+        "training_objective": "reconstruction",
+        "seed": 42,
+        "weight_decay": 0.0,
+        "expansion_ratio": 42.666666666666664,
+        "weight_decay_enabled": false,
+        "qualification_failures": "[]",
+        "base_nll": 1.8831710326365936,
+        "patched_nll": 2.219088001128955,
+        "delta_nll": 0.33591697269525284,
+        "mse": 1.734147154367887,
+        "nmse": 0.06998600008396003,
+        "explained_variance": 0.8899148014875559,
+        "reconstruction_cosine": 0.9335260910865588,
+        "kl_base_to_patched": 0.35553084060740775,
+        "top1_agreement": 0.5700012353750376,
+        "topk_set_overlap": 0.716294880096729,
+        "entropy_difference": 0.34898582112360504,
+        "absolute_delta_nll": 0.33591697269525284,
+        "relative_delta_nll_ci_low": 16.771214076399037,
+        "relative_delta_nll_ci_high": 39.57347242289627,
+        "uncertainty_scope": "sequence bootstrap; one sequence per homology cluster; exploratory selected-screening uncertainty",
+        "baseline_forward_seconds": 1.5254362896084785,
+        "reconstruction_forward_seconds": 1.5521973725408316,
+        "reconstruction_inference_overhead_seconds": 0.02676108293235302,
+        "activation_density": 0.00048828125,
+        "validation_dictionary_utilization": 0.16766357421875,
+        "validation_unobserved_feature_fraction": 0.83233642578125,
+        "n_sequences": 39,
+        "n_clusters": 39,
+        "n_valid_residue_tokens": 9172,
+        "identity_max_abs_logit_difference": 0.0,
+        "hook_equivalence_pass": true,
+        "validation_wall_seconds": 4.7238798551261425,
+        "backbone_preserved": true,
+        "tokens_processed": 4194304,
+        "effective_batch_size": 2048,
+        "optimizer_steps": 2048,
+        "epoch_equivalents": 96.51396750885912,
+        "training_wall_seconds": 28.997607650235295,
+        "training_tokens_per_second": 144643.10472060498,
+        "training_dictionary_utilization": 0.9306640625,
+        "training_dead_feature_fraction": 0.0693359375,
+        "training_calibration_tokens": 0,
+        "peak_gpu_memory_bytes": 2606177280,
+        "total_trial_wall_seconds": 34.04972576536238,
+        "checkpoint_path": "/home/svs25/SAE/topk_sae/sweeps/optuna_20261209/checkpoints/trial_0082.pt",
+        "checkpoint_bytes": 151349210,
+        "checkpoint_sha256": "eb927a63f586e031c012da17e0a7b85afe516fc846b81e51909116f5bdcc3743",
+        "jump_bandwidth_fraction": null,
+        "jump_penalty": null
+      },
+      {
+        "trial_number": 86,
+        "state": "COMPLETE",
+        "relative_delta_nll_pct": 43.69654007829153,
+        "mean_l0": 6.247056258177061,
+        "started": "2026-12-09 16:55:14.427175",
+        "completed": "2026-12-09 16:55:35.879326",
+        "qualified": true,
+        "below_original_5pct_target": false,
+        "failure_reason": "",
+        "d_in": 384,
+        "architecture": "batchtopk",
+        "d_sae": 8192,
+        "k": 8,
+        "lr": 0.0006712433822972987,
+        "batch_size": 4096,
+        "training_objective": "reconstruction",
+        "seed": 42,
+        "weight_decay": 1.3326575901149742e-06,
+        "expansion_ratio": 21.333333333333332,
+        "weight_decay_enabled": true,
+        "qualification_failures": "[]",
+        "base_nll": 1.8831710326365936,
+        "patched_nll": 2.4329335689544678,
+        "delta_nll": 0.5497625658813959,
+        "mse": 2.3215620670563135,
+        "nmse": 0.09155322897892731,
+        "explained_variance": 0.8568750283656976,
+        "reconstruction_cosine": 0.9221784900396298,
+        "kl_base_to_patched": 0.5499091041393769,
+        "top1_agreement": 0.4551321852665681,
+        "topk_set_overlap": 0.6503953047287769,
+        "entropy_difference": 0.6108904042018529,
+        "absolute_delta_nll": 0.5497625658813959,
+        "relative_delta_nll_ci_low": 29.60821017657335,
+        "relative_delta_nll_ci_high": 60.664527596934484,
+        "uncertainty_scope": "sequence bootstrap; one sequence per homology cluster; exploratory selected-screening uncertainty",
+        "baseline_forward_seconds": 1.515395825728774,
+        "reconstruction_forward_seconds": 1.5400383919477463,
+        "reconstruction_inference_overhead_seconds": 0.024642566218972206,
+        "activation_density": 0.0007625801096407545,
+        "validation_dictionary_utilization": 0.1844482421875,
+        "validation_unobserved_feature_fraction": 0.8155517578125,
+        "n_sequences": 39,
+        "n_clusters": 39,
+        "n_valid_residue_tokens": 9172,
+        "identity_max_abs_logit_difference": 0.0,
+        "hook_equivalence_pass": true,
+        "validation_wall_seconds": 4.692433284595609,
+        "backbone_preserved": true,
+        "tokens_processed": 4194304,
+        "effective_batch_size": 4096,
+        "optimizer_steps": 1024,
+        "epoch_equivalents": 96.51396750885912,
+        "training_wall_seconds": 15.576862093061209,
+        "training_tokens_per_second": 269265.0146699555,
+        "training_dictionary_utilization": 0.9915771484375,
+        "training_dead_feature_fraction": 0.0084228515625,
+        "training_calibration_tokens": 0,
+        "peak_gpu_memory_bytes": 1811680256,
+        "total_trial_wall_seconds": 20.538786225020885,
+        "checkpoint_path": "/home/svs25/SAE/topk_sae/sweeps/optuna_20261209/checkpoints/trial_0086.pt",
+        "checkpoint_bytes": 75687898,
+        "checkpoint_sha256": "023a85e53ce1ebf7d335c9e7ba19960338dc68af39920cc0a7686bd0801ae2df",
+        "jump_bandwidth_fraction": null,
+        "jump_penalty": null
+      }
+    ],
+    "confirmation": "screening only; no independent final evaluation or seed replication",
+    "sampler_resume": "sampler pickle persisted after terminal callbacks; abrupt death can lose uncommitted suggestion RNG progress; SQLite trial records remain authoritative"
+  },
+  "causal_promotion": "BLOCKED"
+}
+```
+
+Full numerical, sparsity, runtime, checkpoint and architecture tables: `/home/svs25/SAE/topk_sae/sweeps/optuna_20261209/trials.csv`; figures: `/home/svs25/SAE/topk_sae/sweeps/optuna_20261209/figure_manifest.csv`. Replicate qualified Pareto finalists across seeds before reserved-data evaluation.

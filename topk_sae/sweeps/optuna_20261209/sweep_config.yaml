@@ -1,0 +1,37 @@
+study_name: progen3_112m_layer6_sae_multiobjective_100
+total_trials: 100
+token_budget: 4194304
+data_directory: /home/svs25/SAE/topk_sae/sweeps/optuna_20261209/data
+enabled_architectures:
+- topk
+- batchtopk
+- jumprelu
+training_objectives:
+- reconstruction
+production: true
+consecutive_failure_limit: 5
+minimum_disk_gb: 40
+qualification:
+  minimum_mean_l0: 1.0
+  maximum_mean_l0: 256.0
+  maximum_activation_density: 0.25
+  minimum_training_dictionary_utilization: 0.2
+  maximum_training_dead_feature_fraction: 0.8
+  identity_max_abs_logit_difference: 1.0e-06
+qualification_rationale:
+  mean_l0: Reject zero/constant-code degeneracy; at most twice the largest proposed
+    target (128) during variable-sparsity screening.
+  density: At most 25% of dictionary coefficients active per residue; a new screening
+    rule, not the original fidelity target.
+  utilization: At least 20% of directions fire over the full common TRAIN token budget;
+    screening guard, not proof of semantic quality.
+  identity: Retains the verified same-process tolerance, not a relaxed cross-process
+    comparison.
+  behavior: Original behavioral target remains strictly <5%; KL and prediction agreement
+    are always reported even for negative NLL changes.
+seed: 42
+token_budget_rationale: 4,194,304 common activation tokens (~96.51 benign training
+  passes); screening pilot, not historical 20,000-step equivalence. Frozen after 21
+  measured architecture/resource cases.
+precision: float32 SAE and normalization; bf16 frozen backbone; TF32 off; deterministic
+  flags; fresh paired baselines
