@@ -1,0 +1,3 @@
+resampling_unit,n_sequences,n_groups,mean_paired_activation_difference,ci_low,ci_high,n_bootstrap,seed,interpretation
+sequence_id,54,54,-0.0537312854409079,-0.0570107185128748,-0.0499604149965172,1000,42,observational selected cohort; no signed output/causal claim
+cluster_id,54,24,-0.0537312854409079,-0.0576064993405521,-0.0499602061248261,1000,42,observational selected cohort; no signed output/causal claim

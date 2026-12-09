@@ -1,0 +1,7 @@
+level,metric,response,n,spearman_r,ci_low,ci_high,bootstrap_replicates,seed,interpretation
+sequence (one per homology cluster),mse,delta_nll,39,0.7639676113360324,0.5786271925377674,0.8708023088439787,1000,42,"descriptive, no multiple-tested significance claim"
+sequence (one per homology cluster),nmse,delta_nll,39,0.7900809716599191,0.6002010173944119,0.8896593738931388,1000,42,"descriptive, no multiple-tested significance claim"
+sequence (one per homology cluster),reconstruction_cosine,delta_nll,39,-0.849595141700405,-0.9169423125966818,-0.719606174224238,1000,42,"descriptive, no multiple-tested significance claim"
+sequence (one per homology cluster),relative_error_l2,delta_nll,39,0.7900809716599191,0.6002010173944119,0.8896593738931388,1000,42,"descriptive, no multiple-tested significance claim"
+sequence (one per homology cluster),mean_error_norm,delta_nll,39,0.7688259109311741,0.5801865720105671,0.8744562490667156,1000,42,"descriptive, no multiple-tested significance claim"
+"token (descriptive only, correlated within sequence)",error_squared_norm,delta_nll_next_residue,9133,0.3072003739632307,,,0,42,no iid-token p-value or confidence interval

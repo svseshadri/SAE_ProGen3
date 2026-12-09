@@ -1,0 +1,6 @@
+representation,dimensions,n_train_sequences_clusters,n_test_sequences_clusters,n_positive_train,n_positive_test,test_auroc,test_auroc_ci_low,test_auroc_ci_high,test_auprc,test_accuracy,train_token_nonzero_fraction,test_token_nonzero_fraction,cpu_transform_seconds_train,cpu_transform_seconds_test,probe_fit_seconds,probe_iterations,seed,status
+native_384,384,64,39,39,18,1.0,1.0,1.0,1.0000000000000002,0.9743589743589745,1.0,1.0,0.0,0.0,0.0373799260705709,8,42,pilot; no tuning; no biological causal interpretation
+pca_32,32,64,39,39,18,1.0,1.0,1.0,1.0000000000000002,1.0,1.0,1.0,0.0155366826802492,0.0058622602373361,0.0031152628362178,6,42,pilot; no tuning; no biological causal interpretation
+pca_128,128,64,39,39,18,0.9973544973544972,0.9842084377610693,1.0,0.997076023391813,0.9743589743589745,1.0,1.0,0.0206463709473609,0.0081493332982063,0.0017680786550045,8,42,pilot; no tuning; no biological causal interpretation
+random_32,32,64,39,39,18,0.9814814814814814,0.9251303475935828,1.0,0.9753039456148334,0.9230769230769232,1.0,1.0,0.0153156369924545,0.0056867394596338,0.0009033866226673,6,42,pilot; no tuning; no biological causal interpretation
+sae_4096,4096,64,39,39,18,1.0,1.0,1.0,1.0000000000000002,0.9743589743589745,0.0078125,0.0078125,0.8595677055418491,0.4413949679583311,0.0520141869783401,9,42,pilot; no tuning; no biological causal interpretation

@@ -21,10 +21,10 @@ The objective is not merely to produce working software. Changes must preserve
 the scientific meaning, reproducibility, controls, and interpretability of the
 experiments.
 
-Before modifying analysis or experiment logic, inspect `PROJECT_STATUS.md` if
-it exists. `AGENTS.md` contains stable project rules; `PROJECT_STATUS.md`
-contains the current experimental state and should not be treated as a
-permanent methodological specification.
+Before modifying analysis or experiment logic, inspect
+`project_reports/PROJECT_STATUS.md` and all subsequent daily updates.
+`AGENTS.md` contains stable project rules; reports contain experimental state
+and should not be treated as permanent methodological specifications.
 
 ## Repository structure
 
@@ -335,53 +335,24 @@ result unless a new experiment is explicitly justified.
 
 ## Project status maintenance
 
-`PROJECT_STATUS.md` is the canonical human-readable record of the current
-scientific state of the project.
+Historical reports in `project_reports/`, including `PROJECT_STATUS.md`, are
+immutable. Do not edit or recreate the old root status document. Read the
+historical status and subsequent daily updates before scientific changes.
 
-After completing a task that materially changes the scientific state of the
-project, update `PROJECT_STATUS.md` before finishing the task.
+Record each research day's work in `project_reports/PROJECT_UPDATE_MMDDYY.md`
+(MMDDYY). If today's file already exists, preserve its contents and append
+labeled sections. Do not overwrite prior days' reports.
 
-Examples of status-changing events include:
-- a new experiment is successfully completed;
-- a scientific control passes or fails;
-- a candidate feature is promoted or demoted;
-- a statistical analysis changes the strength of a conclusion;
-- a previously suspected implementation bug is confirmed or ruled out;
-- a new canonical result artifact is generated;
-- the next experimental gate changes.
+After a task materially changes scientific state, record actual artifacts,
+quantitative evidence, failed/inconclusive controls, limitations, and the next
+gate in today's report. Preserve negative results. Distinguish COMPLETE,
+PARTIAL, INCONCLUSIVE, BLOCKED, and NOT STARTED. Never present planned work as
+completed. Include code changes, executed commands/tests, seeds, input/output
+paths, and a manifest sufficient for the next session to reproduce the work.
+Routine infrastructure failures need not change scientific conclusions.
 
-A failed run may still be scientifically informative. Record failures that
-change the interpretation, invalidate a planned analysis, reveal insufficient
-support, expose an implementation issue, or alter the next experimental step. 
-
-Do not record routine infrastructure failures such as transient CUDA OOM,
-network interruption, or missing optional packages unless they affect the
-scientific interpretation.
-
-Do NOT update `PROJECT_STATUS.md` for:
-- formatting-only changes;
-- refactors with no scientific effect;
-- failed runs that provide no new scientific information;
-- speculative interpretations not supported by generated results.
-
-When updating `PROJECT_STATUS.md`:
-
-1. inspect the actual result artifact(s);
-2. preserve prior important negative results;
-3. update the "Last updated" date;
-4. update the current stage if appropriate;
-5. move newly completed work into "Completed";
-6. update current evidence using actual generated values;
-7. update candidate rankings only if supported by the experiment;
-8. explicitly record failed or inconclusive confirmatory analyses;
-9. update the next gate / next experiment;
-10. never represent a planned experiment as completed.
-
-Keep the file concise. It should describe the current scientific state, not
-serve as a chronological laboratory notebook.
-
-Before reporting task completion, state whether `PROJECT_STATUS.md` required an
-update and whether it was updated.
+Before completion, state whether scientific reporting was required, whether
+today's report was created/updated, and whether historical records were preserved.
 
 ## Scientific source-of-truth hierarchy
 
@@ -389,7 +360,7 @@ When sources disagree, use the following order of authority:
 
 1. raw/canonical generated result artifacts;
 2. the code/configuration that produced those artifacts;
-3. PROJECT_STATUS.md;
+3. current daily project update, then historical PROJECT_STATUS.md;
 4. EXPERIMENT_LOG.md, if present;
 5. comments, README text, issue descriptions, or prior conversational context.
 

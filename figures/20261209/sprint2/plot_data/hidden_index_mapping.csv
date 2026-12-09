@@ -1,0 +1,12 @@
+hidden_tuple_index,block_input,block_output,location,normalization
+0,0.0,,"token_embedding + sequence_id_embedding, before block 0 normalization",no final normalization
+1,1.0,0.0,post block 0 residual stream / pre block 1,after preceding block residual additions; before next block input normalization
+2,2.0,1.0,post block 1 residual stream / pre block 2,after preceding block residual additions; before next block input normalization
+3,3.0,2.0,post block 2 residual stream / pre block 3,after preceding block residual additions; before next block input normalization
+4,4.0,3.0,post block 3 residual stream / pre block 4,after preceding block residual additions; before next block input normalization
+5,5.0,4.0,post block 4 residual stream / pre block 5,after preceding block residual additions; before next block input normalization
+6,6.0,5.0,post block 5 residual stream / pre block 6,after preceding block residual additions; before next block input normalization
+7,7.0,6.0,post block 6 residual stream / pre block 7,after preceding block residual additions; before next block input normalization
+8,8.0,7.0,post block 7 residual stream / pre block 8,after preceding block residual additions; before next block input normalization
+9,9.0,8.0,post block 8 residual stream / pre block 9,after preceding block residual additions; before next block input normalization
+10,,9.0,final model.norm output (not raw final-block output),final RMSNorm applied

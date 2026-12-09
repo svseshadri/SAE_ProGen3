@@ -1,0 +1,3 @@
+representation,n_directions,ambient_dimension,entropy_effective_rank,participation_ratio,numerical_rank
+decoder_normalized_directions,4096,384,321.37828733630624,287.62901239026064,384
+encoder_normalized_directions,4096,384,293.57838969828487,115.76182746835492,384

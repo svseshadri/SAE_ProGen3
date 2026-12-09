@@ -1,0 +1,6 @@
+feature_id,matched_concept,n_rows,n_sequences,n_concept_positive_sequences,n_concept_negative_sequences,beta_dose,beta_concept,beta_dose_x_concept,interaction_clustered_se,interaction_ci_low,interaction_ci_high,interaction_p,interaction_term,estimable,non_estimable_reason,interaction_q
+1,matched_control,192,64,64,0,,,,,,,,,False,missing concept-positive or concept-negative cohort,
+727,has_ipr001314,256,64,64,0,,,,,,,,,False,missing concept-positive or concept-negative cohort,
+1644,has_ps00135,256,64,49,15,0.1217738758222565,0.0500155633127137,0.0206628372029157,0.0077730791860511,0.0051295779252056,0.0361960964806259,0.0099439615385779,dose_centered:concept_positive_int,True,,0.0149159423078668
+2942,has_both_catalytic_motifs,384,64,49,15,0.0833324937926702,0.0314498763265093,0.031604928097954,0.0081166991702426,0.0153849990746138,0.0478248571212943,0.0002410863241975,dose_centered:concept_positive_int,True,,0.0007232589725927
+3256,has_ps00134,384,64,54,10,0.0607599534903953,0.07112070221301,0.0118276821243423,0.00524993319442,0.0013365277764073,0.0223188364722773,0.0277551917227876,dose_centered:concept_positive_int,True,,0.0277551917227876

@@ -1,0 +1,16 @@
+validation,expected,observed,absolute_error,tolerance,status
+positive_target_probability,0.2,0.2000000476837158,4.7683715809210276e-08,1e-06,PASS
+negative_target_probability,-0.2,-0.1999999284744262,7.152557374157098e-08,1e-06,PASS
+independent_second_batch_unequal_length,0.2,0.2000000476837158,4.7683715809210276e-08,1e-06,PASS
+exact_identity,0.0,0.0,0.0,0.0,PASS
+BOS_EOS_terminator_padding_excluded,0.0,0.0,0.0,0.0,PASS
+opposing_effects_signed_mean,0.0,0.0,0.0,0.0,PASS
+opposing_effects_absolute_mean,0.2,0.2,0.0,0.0,PASS
+opposing_effects_positive_fraction,0.5,0.5,0.0,0.0,PASS
+missing_annotations_excluded,2.0,2.0,0.0,0.0,PASS
+independent_numpy_logprob_batch0_logit1,0.2000000018994081,0.2000000476837158,4.5784307678431446e-08,1e-06,PASS
+independent_numpy_logprob_batch0_logit2,-0.199999997340047,-0.1999999284744262,6.886562076147129e-08,1e-06,PASS
+independent_numpy_logprob_batch1_logit1,0.2000000018994081,0.2000000476837158,4.5784307678431446e-08,1e-06,PASS
+benign_forward_signed_mean_equals_minus_delta_NLL,0.0,2.642822685139379e-07,2.642822685139379e-07,2e-06,PASS
+benign_identity_exact_signed_zero,0.0,0.0,0.0,0.0,PASS
+benign_magnitudes_do_not_conceal_cancellation,0.0,0.0,0.0,0.0,PASS

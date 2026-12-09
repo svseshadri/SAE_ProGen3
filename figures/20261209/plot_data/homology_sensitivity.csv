@@ -1,0 +1,4 @@
+feature_id,n_sequences,n_clusters,beta_dose_x_concept,ci_low,ci_high,p,status,q
+1644,64,26,0.0206628372029157,9.268458871744198e-05,0.0412329898171141,0.0490523767153398,exploratory homology-cluster robust sensitivity; legacy unsigned response,0.0735785650730097
+2942,64,26,0.031604928097954,0.0084535265863753,0.0547563296095327,0.009449736059997,exploratory homology-cluster robust sensitivity; legacy unsigned response,0.0283492081799911
+3256,64,26,0.0118276821243423,-0.0014456980508281,0.0251010622995128,0.0783986116700486,exploratory homology-cluster robust sensitivity; legacy unsigned response,0.0783986116700486

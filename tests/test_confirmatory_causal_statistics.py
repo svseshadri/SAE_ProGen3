@@ -20,7 +20,7 @@ def synthetic_feature_df(feature_id=3256, matched_concept="has_ps00134"):
         concept = seq_id >= 6
         seq_offset = 0.01 * seq_id
         for dose in [-1.0, 0.0, 1.0, 2.0]:
-            specificity = 0.2 + 0.1 * dose + 0.3 * int(concept) + 0.7 * dose * int(concept) + seq_offset
+            specificity = 0.2 + 0.1 * dose + 0.3 * int(concept) + 0.7 * dose * int(concept) + seq_offset + 0.01 * ((seq_id % 6) - 2.5) * dose
             rows.append(
                 {
                     "sequence_id": str(seq_id),
@@ -42,6 +42,8 @@ def test_interaction_coefficient_extracted_from_known_synthetic_effect():
     assert result.estimable
     assert np.isclose(result.beta_dose_x_concept, 0.7)
     assert result.interaction_term == "dose_centered:concept_positive_int"
+    assert np.isfinite(result.interaction_clustered_se) and result.interaction_clustered_se > 0
+    assert result.interaction_ci_low < 0.7 < result.interaction_ci_high
 
 
 def test_sequence_bootstrap_resamples_clusters_and_keeps_rows_grouped():

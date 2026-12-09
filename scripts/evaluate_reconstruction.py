@@ -65,7 +65,7 @@ def compute_explained_variance(x: torch.Tensor, x_hat: torch.Tensor) -> float:
 
 
 def load_sae_checkpoint(ckpt_path: str | Path, device: str) -> tuple[TopKSAE, dict[str, Any]]:
-    ckpt = torch.load(ckpt_path, map_location=device)
+    ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
     cfg = ckpt.get("config", {})
     sae = TopKSAE(d_in=cfg.get("d_in", 384), d_sae=cfg.get("d_sae", 4096), k=cfg.get("k", 32))
     sae.load_state_dict(ckpt["model_state_dict"])
@@ -96,12 +96,24 @@ def additive_sae_intervention(
     target_activation: torch.Tensor | float | None = None,
     input_mean: torch.Tensor | None = None,
     input_std: torch.Tensor | None = None,
+    token_mask: torch.Tensor | None = None,
 ) -> torch.Tensor:
     """Apply only the decoder displacement caused by changing one latent feature.
 
     This preserves the original hidden state exactly when target_activation matches the
-    current activation for the chosen feature.
+    current activation for the chosen feature. token_mask optionally restricts
+    interventions to explicit residue input positions (padding/special tokens excluded).
     """
+    if hidden_state.ndim < 2 or hidden_state.shape[-1] != sae.decoder.weight.shape[0]:
+        raise ValueError("Hidden dimensions must match the SAE decoder")
+    if not 0 <= feature_id < sae.decoder.weight.shape[1]:
+        raise ValueError("feature_id outside the decoder dictionary")
+    if (input_mean is None) != (input_std is None):
+        raise ValueError("Normalization requires both mean and std")
+    if input_std is not None and (not torch.isfinite(input_std).all() or (input_std <= 0).any()):
+        raise ValueError("Normalization std must be finite and positive")
+    if token_mask is not None and (token_mask.shape != hidden_state.shape[:-1] or token_mask.dtype != torch.bool):
+        raise ValueError("token_mask must be boolean and match all hidden token dimensions")
     flat_hidden = hidden_state.float().reshape(-1, hidden_state.shape[-1])
     x = flat_hidden
     if input_mean is not None and input_std is not None:
@@ -115,9 +127,15 @@ def additive_sae_intervention(
         target_activation = z_feature.clone()
     if isinstance(target_activation, (float, int)):
         target_activation = torch.full_like(z_feature, float(target_activation), device=z.device)
+    elif target_activation.shape == hidden_state.shape[:-1]:
+        target_activation = target_activation.reshape(-1).to(z.device)
     elif target_activation.shape != z_feature.shape:
         target_activation = target_activation.to(z.device).expand_as(z_feature)
 
+    if not torch.isfinite(target_activation).all():
+        raise ValueError("Target activations must be finite")
+    if token_mask is not None:
+        target_activation = torch.where(token_mask.reshape(-1).to(z.device), target_activation.to(z.device), z_feature)
     z_steered = z.clone()
     z_steered[:, feature_id] = target_activation.to(z_steered.device)
     delta_z = z_steered - z
@@ -194,8 +212,29 @@ def compute_residual_directional_sensitivity(
 
 
 def get_layer_hidden_state(outputs: Any, layer_index: int) -> torch.Tensor:
-    """ProGen3 hidden_states stores the embedding at index 0 and each post-layer state after that."""
+    """Legacy API: layer_index is a zero-based transformer block, NOT a hidden tuple index."""
     return outputs.hidden_states[layer_index + 1]
+
+
+def get_hidden_state_by_index(outputs: Any, hidden_index: int) -> torch.Tensor:
+    """Explicit hidden tuple index; checkpoint/cache hidden_index=6 means post block 5."""
+    if not 1 <= hidden_index < len(outputs.hidden_states) - 1:
+        raise ValueError("Expected an internal post-block hidden tuple index")
+    return outputs.hidden_states[hidden_index]
+
+
+def forward_with_replaced_hidden_index(model, batch, hidden_index: int, replacement_hidden):
+    """Patch the post-block state corresponding to an explicit hidden tuple index.
+
+    Final normalized tuple state and embedding state are intentionally unsupported.
+    Historical zero-based block API remains unchanged for reproducibility.
+    """
+    if not 1 <= hidden_index < len(model.model.layers):
+        raise ValueError("Expected an internal post-block hidden tuple index")
+    expected_shape = (*batch["input_ids"].shape, model.config.hidden_size)
+    if replacement_hidden.shape != expected_shape:
+        raise ValueError("Replacement must match batch, token, and hidden dimensions exactly")
+    return forward_with_replaced_hidden_state(model, batch, hidden_index - 1, replacement_hidden)
 
 
 def forward_with_replaced_hidden_state(

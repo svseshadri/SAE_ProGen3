@@ -1,0 +1,2 @@
+n_sequences,mean_base_nll,mean_patched_nll,mean_delta_nll,mean_sequence_relative_pct,relative_of_means_pct,mean_raw_hidden_nmse,mean_raw_hidden_explained_variance
+7963,2.145108393572046,2.666943405562616,0.5218350119905696,36.00152036406641,24.32674328039932,0.0184360665267909,0.983047401577208
