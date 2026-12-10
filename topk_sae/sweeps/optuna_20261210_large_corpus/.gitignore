@@ -1,0 +1,15 @@
+# Keep sweep_config.yaml, launch_sweep.sh, README.md and .gitignore trackable.
+*.db*
+*.log
+*.pid
+*.lock
+*.json
+*.csv
+data/
+checkpoints/
+trials/
+figures/
+logs/
+manifests/
+*.pkl
+*.pt

@@ -32,7 +32,8 @@ def finalize(directory,config,study,summary):
     if not config['production']:
         atomic_json(directory/'smoke_completion.json',{'finalized':True,'report_appended':False});return
     root=Path(__file__).resolve().parents[2];date=datetime.now(ZoneInfo('America/New_York'))
-    report=root/'project_reports'/f'PROJECT_UPDATE_{date:%m%d%y}.md'
+    report_name=config.get('report_filename_override') if config.get('report_date_override')==date.strftime('%Y-%m-%d') else None
+    report=root/'project_reports'/(report_name or f'PROJECT_UPDATE_{date:%m%d%y}.md')
     marker=f'<!-- Optuna completion {study.study_name} {study.user_attrs["protocol_hash"]} -->'
     text=f'\n\n{marker}\n## Optuna screening completion — {date:%Y-%m-%d}\n\n'
     text+=f'Study `{study.study_name}` completed its terminal-attempt budget. Screening results require independent confirmation. Causal promotion remains BLOCKED.\n\n'

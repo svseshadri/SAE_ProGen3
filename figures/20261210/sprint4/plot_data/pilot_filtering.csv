@@ -1,0 +1,13 @@
+source_split,step,input_sequences,excluded_sequences,remaining_sequences,retained_residues,retained_activation_tokens,input_residues,input_activation_tokens,rationale
+train,all source split,38318,0,38318,10118024,10271296,10118024,10271296,historical split boundaries
+train,background class,38318,13586,24732,6574144,6673072,10118024,10271296,class restriction alone not benign
+train,historical housekeeping whitelist,24732,24424,308,72587,73819,6574144,6673072,narrow entry-name proxy
+train,one per eligible cluster,308,124,184,42722,43458,72587,73819,seeded one representative per cluster
+val,all source split,8354,0,8354,2205286,2238702,2205286,2238702,historical split boundaries
+val,background class,8354,3059,5295,1405775,1426955,2205286,2238702,class restriction alone not benign
+val,historical housekeeping whitelist,5295,5205,90,21698,22058,1405775,1426955,narrow entry-name proxy
+val,one per eligible cluster,90,49,41,9397,9561,21698,22058,seeded one representative per cluster
+test,all source split,7963,0,7963,2102676,2134528,2102676,2134528,historical split boundaries
+test,background class,7963,2693,5270,1395487,1416567,2102676,2134528,class restriction alone not benign
+test,historical housekeeping whitelist,5270,5205,65,15378,15638,1395487,1416567,narrow entry-name proxy
+test,one per eligible cluster,65,26,39,9172,9328,15378,15638,seeded one representative per cluster

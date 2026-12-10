@@ -1,0 +1,300 @@
+study_name: progen3_112m_layer6_benign_expanded_tpe_200
+sampler_type: tpe_constrained
+startup_trials: 32
+sampler_seed: 42
+total_trials: 200
+token_budget: 33554432
+token_budget_status: FROZEN for initial screening only; meaningful late improvement
+  remains, convergence not established
+data_directory: /home/svs25/SAE/results/20261210/sprint4/data
+enabled_architectures:
+- topk
+- batchtopk
+- jumprelu
+training_objectives:
+- reconstruction
+production: true
+consecutive_failure_limit: 5
+minimum_disk_gb: 80
+authorized_gpu_uuid: GPU-5fbc02bc-7a1b-5150-fbef-222b4714867c
+qualification:
+  minimum_mean_l0: 1.0
+  maximum_mean_l0: 256.0
+  maximum_activation_density: 0.25
+  minimum_training_dictionary_utilization: 0.2
+  maximum_training_dead_feature_fraction: 0.8
+  identity_max_abs_logit_difference: 1.0e-06
+qualification_rationale:
+  mean_l0: Reject zero/constant-code degeneracy; at most twice the largest proposed
+    target (128) during variable-sparsity screening.
+  density: At most 25% of dictionary coefficients active per residue; a new screening
+    rule, not the original fidelity target.
+  utilization: At least 20% of directions fire over the full common TRAIN token budget;
+    screening guard, not proof of semantic quality.
+  identity: Retains the verified same-process tolerance, not a relaxed cross-process
+    comparison.
+  behavior: Original behavioral target remains strictly <5%; KL and prediction agreement
+    are always reported even for negative NLL changes.
+production_quality:
+  relative_delta_nll_pct_strict_max: 5.0
+  relative_delta_nll_ci_high_strict_max: 5.0
+  preferred_mean_l0_min: 16.0
+  preferred_mean_l0_max: 32.0
+  explained_variance_min: 0.95
+  kl_base_to_patched_max: 0.05
+  top1_agreement_min: 0.85
+  full_training_dead_feature_fraction_max: 0.05
+  full_training_dictionary_utilization_min: 0.95
+  independent_init_seeds_min: 3
+  independent_benign_confirmation_required: true
+  identity_max_abs_logit_difference: 0.0
+  hook_equivalence_required: true
+  backbone_preservation_required: true
+  rationale: Except historical strict5% and exact identity, prospective project-specific
+    research targets, not universal standards. CI bound is a robust confirmation guard,
+    not a replacement estimand. Training dead=never fired over documented full corpus
+    coverage; validation inactivity is not global death.
+objective_names:
+- relative_delta_nll_pct
+- kl_base_to_patched
+sparsity_constraints:
+  mean_l0_min: 16.0
+  mean_l0_max: 32.0
+  convention: strictly positive coefficients; token-weighted residue L0; no hidden
+    objective penalty
+search_space:
+  widths:
+  - 1024
+  - 4096
+  - 8192
+  - 16384
+  - 32768
+  target_sparsities:
+  - 8
+  - 16
+  - 24
+  - 32
+  - 48
+  - 64
+  batch_sizes:
+  - 1024
+  - 2048
+  - 4096
+  - 8192
+  lr_min: 0.0001
+  lr_max: 0.003
+search_space_status: FROZEN after all100 pilot analysis and six largest-width GPU
+  smokes; no claim of causal architecture superiority
+sampling: shuffle all eligible activation rows without replacement before repeat;
+  original split boundaries retained; train clusters retained without arbitrary one-protein
+  cap
+precision: bf16 backbone; float32 SAE/normalization; TF32 off; deterministic flags
+seed_protocol: init42/data42 fixed; independent seeds only in separately documented
+  replications
+learning_rate_schedule: constant
+auxiliary_feature_losses: none beyond existing JumpReLU surrogate; no unvalidated
+  dead-feature loss
+behavior_aware: 'BLOCKED and excluded: frozen-input-gradient MegaBlocks backend backward
+  failure'
+report_filename_override: PROJECT_UPDATE_121016.md
+report_date_override: '2026-12-10'
+dataset_scope: 5,136 positively reviewed annotated cellular-maintenance training proteins;1,381,750
+  tokens; below5M preferred target; bounded screening, not broad external confirmation
+qualification_scope: technical vs promising vs behavioral vs production distinguished;
+  final confirmation NOT RUN; causal promotion BLOCKED
+token_budget_rationale: Prespecified expanded-data32-development-protein curves at4/8/16/32Mi
+  tokens for three representative configs improve at the final checkpoint;33,554,432
+  is a common bounded screening budget (~24.28 full corpus passes), not a converged
+  finalist budget.
+search_space_rationale:
+  widths: 'Retain1024 as parsimonious reference: trial48 achieved23.09%, so do not
+    discard low width based only on trial67. Remove2048 to focus the limited200 attempts;
+    add32768 only after actual indexed-data memory/gradient/reload smoke.'
+  learning_rate: "Retain1e-4\u20133e-3 to include trial84 (1.4987e-4) as a k32 reference\
+    \ and broader promising region. Exclude1e-5\u20131e-4 (41 sampled trials, best40.16%,\
+    \ median116.82%) for screening efficiency, not proof those rates cannot converge\
+    \ with other budgets."
+  sparsity: "Retain8/48/64 exploratory targets while constraining actual measured\
+    \ L0 to16\u201332; add24 to cover center. Targets are not assumed realized L0."
+  batch: "Retain1024\u20138192; batch/optimizer-step count strongly confounded at\
+    \ fixed token budget."
+  weight_decay: "Retain off vs log1e-6\u20131e-3; pilot association weak, avoid optimizing\
+    \ unsupported novel mechanisms."
+  jump: All bandwidth/initial-penalty ranges retained because only31 conditional pilot
+    trials; no robust controlled narrowing evidence.
+  schedule_auxiliary: Constant rate; no unvalidated decay or extra dead-feature mitigation
+    added.
+enqueue_reference_trials:
+- id: pilot_67
+  source_pilot_trial: 67
+  params:
+    architecture: topk
+    d_sae: 8192
+    k: 16
+    lr: 0.0010041813901025356
+    batch_size: 1024
+    weight_decay_enabled: false
+  rationale: Exact historical hyperparameters retrained anew; no old objective values
+    imported. Sparse source58 is an explicitly exploratory reference likely outside
+    L0 constraint.
+- id: pilot_59
+  source_pilot_trial: 59
+  params:
+    architecture: jumprelu
+    d_sae: 8192
+    k: 32
+    lr: 0.0005306299099393451
+    batch_size: 2048
+    jump_bandwidth_fraction: 0.05
+    jump_penalty: 0.0009620310592200855
+    weight_decay_enabled: true
+    weight_decay: 2.3744190972568176e-06
+  rationale: Exact historical hyperparameters retrained anew; no old objective values
+    imported. Sparse source58 is an explicitly exploratory reference likely outside
+    L0 constraint.
+- id: pilot_84
+  source_pilot_trial: 84
+  params:
+    architecture: topk
+    d_sae: 8192
+    k: 32
+    lr: 0.00014987121580577162
+    batch_size: 2048
+    weight_decay_enabled: true
+    weight_decay: 0.00034080922908184136
+  rationale: Exact historical hyperparameters retrained anew; no old objective values
+    imported. Sparse source58 is an explicitly exploratory reference likely outside
+    L0 constraint.
+- id: pilot_29
+  source_pilot_trial: 29
+  params:
+    architecture: jumprelu
+    d_sae: 4096
+    k: 32
+    lr: 0.0028330323453272105
+    batch_size: 2048
+    jump_bandwidth_fraction: 0.05
+    jump_penalty: 0.00722866816098537
+    weight_decay_enabled: false
+  rationale: Exact historical hyperparameters retrained anew; no old objective values
+    imported. Sparse source58 is an explicitly exploratory reference likely outside
+    L0 constraint.
+- id: pilot_48
+  source_pilot_trial: 48
+  params:
+    architecture: topk
+    d_sae: 1024
+    k: 16
+    lr: 0.0015206304411286753
+    batch_size: 1024
+    weight_decay_enabled: true
+    weight_decay: 3.035845656849717e-06
+  rationale: Exact historical hyperparameters retrained anew; no old objective values
+    imported. Sparse source58 is an explicitly exploratory reference likely outside
+    L0 constraint.
+- id: pilot_58
+  source_pilot_trial: 58
+  params:
+    architecture: batchtopk
+    d_sae: 1024
+    k: 8
+    lr: 0.0028330323453272105
+    batch_size: 2048
+    weight_decay_enabled: true
+    weight_decay: 7.56242298543714e-05
+  rationale: Exact historical hyperparameters retrained anew; no old objective values
+    imported. Sparse source58 is an explicitly exploratory reference likely outside
+    L0 constraint.
+- id: topk_coverage_4096_16
+  source_pilot_trial: null
+  params:
+    architecture: topk
+    d_sae: 4096
+    k: 16
+    lr: 0.001
+    batch_size: 2048
+    weight_decay_enabled: false
+  rationale: Prespecified TopK-focused startup coverage without seed optimization.
+- id: topk_coverage_4096_24
+  source_pilot_trial: null
+  params:
+    architecture: topk
+    d_sae: 4096
+    k: 24
+    lr: 0.001
+    batch_size: 2048
+    weight_decay_enabled: false
+  rationale: Prespecified TopK-focused startup coverage without seed optimization.
+- id: topk_coverage_4096_32
+  source_pilot_trial: null
+  params:
+    architecture: topk
+    d_sae: 4096
+    k: 32
+    lr: 0.001
+    batch_size: 2048
+    weight_decay_enabled: false
+  rationale: Prespecified TopK-focused startup coverage without seed optimization.
+- id: topk_coverage_8192_16
+  source_pilot_trial: null
+  params:
+    architecture: topk
+    d_sae: 8192
+    k: 16
+    lr: 0.001
+    batch_size: 2048
+    weight_decay_enabled: false
+  rationale: Prespecified TopK-focused startup coverage without seed optimization.
+- id: topk_coverage_8192_24
+  source_pilot_trial: null
+  params:
+    architecture: topk
+    d_sae: 8192
+    k: 24
+    lr: 0.001
+    batch_size: 2048
+    weight_decay_enabled: false
+  rationale: Prespecified TopK-focused startup coverage without seed optimization.
+- id: topk_coverage_8192_32
+  source_pilot_trial: null
+  params:
+    architecture: topk
+    d_sae: 8192
+    k: 32
+    lr: 0.001
+    batch_size: 2048
+    weight_decay_enabled: false
+  rationale: Prespecified TopK-focused startup coverage without seed optimization.
+- id: topk_coverage_16384_16
+  source_pilot_trial: null
+  params:
+    architecture: topk
+    d_sae: 16384
+    k: 16
+    lr: 0.001
+    batch_size: 2048
+    weight_decay_enabled: false
+  rationale: Prespecified TopK-focused startup coverage without seed optimization.
+- id: topk_coverage_16384_24
+  source_pilot_trial: null
+  params:
+    architecture: topk
+    d_sae: 16384
+    k: 24
+    lr: 0.001
+    batch_size: 2048
+    weight_decay_enabled: false
+  rationale: Prespecified TopK-focused startup coverage without seed optimization.
+- id: topk_coverage_16384_32
+  source_pilot_trial: null
+  params:
+    architecture: topk
+    d_sae: 16384
+    k: 32
+    lr: 0.001
+    batch_size: 2048
+    weight_decay_enabled: false
+  rationale: Prespecified TopK-focused startup coverage without seed optimization.
+startup_coverage: 15 queued new configurations:12 TopK,2 JumpReLU,1 BatchTopK; remaining17
+  startup trials use TPE startup random sampling, then adaptive constrained TPE. All
+  architectures remain in search.

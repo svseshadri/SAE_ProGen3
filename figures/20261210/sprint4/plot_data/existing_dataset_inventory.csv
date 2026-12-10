@@ -1,0 +1,4 @@
+partition,path,format,bytes,sha256,sequences,background_sequences,s1a_sequences,residues,activation_tokens,clusters
+train,data/processed/s1a70/s1a70_train.csv,CSV,19487888,53f91c53169040531997c2fa65bc2911bc29eab6a02fd0592db521356cb44330,38318,24732,13586,10118024,10271296,17516
+val,data/processed/s1a70/s1a70_val.csv,CSV,4230042,2947150b62ce780176dfe4621f8d3d1f48c3a61b6000a26d86ba9f6ed62bd93a,8354,5295,3059,2205286,2238702,3800
+test,data/processed/s1a70/s1a70_test.csv,CSV,4033510,ea777b14bf61015c9aadf471a9a125a8e06479633adb9c3f326d0fb64ebf1890,7963,5270,2693,2102676,2134528,3772

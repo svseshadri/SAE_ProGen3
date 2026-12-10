@@ -18,14 +18,14 @@ def query(arguments):
     return list(csv.reader(io.StringIO(result)))
 
 
-def check_gpu(gpu,minimum_free_gb=20,require_host=True):
+def check_gpu(gpu,minimum_free_gb=20,require_host=True,authorized_uuid=None):
     host=socket.gethostname()
     if require_host and host.split('.')[0]!='coltrane':raise RuntimeError(f'Unauthorized host: {host}')
     devices=query(['--query-gpu=index,uuid,name,memory.total,memory.used,utilization.gpu'])
     matches=[row for row in devices if gpu in [row[0].strip(),row[1].strip()]]
     if len(matches)!=1:raise RuntimeError('Requested physical GPU not found uniquely')
     index,uuid,name,total,used,util=[x.strip() for x in matches[0]]
-    if uuid!=APPROVED_UUID:raise RuntimeError('This device was not the user-authorized GPU 4; do not bypass allocation')
+    if uuid!=(authorized_uuid or APPROVED_UUID):raise RuntimeError('Requested device does not match the explicitly authorized GPU UUID')
     processes=query(['--query-compute-apps=gpu_uuid,pid,process_name,used_memory'])
     foreign=[row for row in processes if row and row[0].strip()==uuid and int(row[1].strip())!=os.getpid()]
     if foreign:raise RuntimeError(f'GPU {index} has another compute process: {foreign}')
@@ -39,7 +39,7 @@ def check_gpu(gpu,minimum_free_gb=20,require_host=True):
         raise RuntimeError('Scheduler allocation detected but GPU authorization cannot be verified by this direct launcher')
     return {'host':host,'physical_index':int(index),'uuid':uuid,'model':name,'free_gib':free,'total_mib':float(total),
             'used_mib':float(used),'utilization_pct':float(util),'foreign_compute_processes':foreign,'logical_device':'cuda:0',
-            'authorization':'user explicitly identified GPU 4 as free; direct Coltrane execution; checked scheduler environment'}
+            'authorization':'explicit user-approved UUID; direct Coltrane execution; checked scheduler environment'}
 
 
 def disk_check(directory,minimum_gb=40):

@@ -1,0 +1,4 @@
+scope,observed_feature_fraction
+Ever during optimizer steps,1.0
+Final parameters: all training residues,0.8675537109375
+Final parameters:256 validation proteins,0.7945556640625

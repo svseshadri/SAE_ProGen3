@@ -100,9 +100,18 @@ def create_study(directory,name,seed=42):
     storage=optuna.storages.RDBStorage(url=f'sqlite:///{directory / "study.db"}',
         engine_kwargs={'connect_args':{'timeout':60}},heartbeat_interval=30,grace_period=120)
     from topk_sae.sweeps.exports import load_sampler
-    sampler=load_sampler(directory) or optuna.samplers.NSGAIISampler(seed=seed)
+    config={}
+    if (directory/'sweep_config.yaml').exists():
+        import yaml
+        config=yaml.safe_load((directory/'sweep_config.yaml').read_text())
+    sampler=load_sampler(directory)
+    if sampler is None:
+        if config.get('sampler_type')=='tpe_constrained':
+            from topk_sae.sweeps.large_protocol import sampler as make_sampler
+            sampler=make_sampler(seed,config.get('startup_trials',32))
+        else:sampler=optuna.samplers.NSGAIISampler(seed=seed)
     study=optuna.create_study(study_name=name,storage=storage,sampler=sampler,
                               directions=['minimize','minimize'],load_if_exists=True)
     if [d.name for d in study.directions]!=['MINIMIZE','MINIMIZE']:raise RuntimeError('Incompatible persistent study directions')
-    study.set_metric_names(['relative_delta_nll_pct','mean_l0'])
+    study.set_metric_names(['relative_delta_nll_pct','kl_base_to_patched'] if config.get('sampler_type')=='tpe_constrained' else ['relative_delta_nll_pct','mean_l0'])
     return study

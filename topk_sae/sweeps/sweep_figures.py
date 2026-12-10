@@ -43,8 +43,15 @@ def generate_figures(directory):
             ax.scatter(group[x],group[y],c=colors[architecture],label=architecture,s=15+group.d_sae/300,alpha=.75)
         ax.set(xlabel=x.replace('_',' '),ylabel=y.replace('_',' '));ax.legend(fontsize=7)
     fig,ax=plt.subplots(figsize=(6,4));scatter(ax,'mean_l0','relative_delta_nll_pct')
-    front=pd.read_csv(directory/'pareto_front.csv').sort_values('mean_l0')
+    front=pd.read_csv(directory/('sparsity_fidelity_front.csv' if (directory/'sparsity_fidelity_front.csv').exists() else 'pareto_front.csv')).sort_values('mean_l0')
     ax.plot(front.mean_l0,front.relative_delta_nll_pct,c='black',lw=.8,label='Non-dominated')
+    if (directory/'sparsity_fidelity_front.csv').exists():
+        primary=pd.read_csv(directory/'pareto_front.csv').sort_values('relative_delta_nll_pct')
+        primaryfig,primaryax=plt.subplots(figsize=(6,4));scatter(primaryax,'relative_delta_nll_pct','kl_base_to_patched')
+        primaryax.plot(primary.relative_delta_nll_pct,primary.kl_base_to_patched,c='black',lw=.8)
+        primaryax.set(xlabel='Mean sequence relative ΔNLL (%)',ylabel='KL(native || reconstruction) (nats/residue target)')
+        primaryax.axvline(5,c='#666666',ls='--');primaryax.axhline(.05,c='#666666',ls=':')
+        save(primaryfig,'10_nll_kl_frontier','Primary constrained NLL–KL frontier; sparsity feasible16–32. Screening only.')
     unqualified=complete.loc[~complete.qualified.eq(True)]
     ax.scatter(unqualified.mean_l0,unqualified.relative_delta_nll_pct,marker='x',c='black',label='Unqualified')
     reference=directory/'historical_reference.json'

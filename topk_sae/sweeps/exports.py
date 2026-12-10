@@ -31,10 +31,12 @@ def load_sampler(directory):
 
 def export_study(study,directory,total,status='RUNNING',progress=None,gpu=None):
     directory=Path(directory);rows=[]
+    kl_objective=study.metric_names==['relative_delta_nll_pct','kl_base_to_patched']
     for trial in study.get_trials(deepcopy=False):
         row={'trial_number':trial.number,'state':trial.state.name,
              'relative_delta_nll_pct':trial.values[0] if trial.values else None,
-             'mean_l0':trial.values[1] if trial.values else None,
+             'mean_l0':trial.values[1] if trial.values and not kl_objective else trial.user_attrs.get('metrics',{}).get('mean_l0'),
+             'kl_base_to_patched':trial.values[1] if trial.values and kl_objective else trial.user_attrs.get('metrics',{}).get('kl_base_to_patched'),
              'started':str(trial.datetime_start),'completed':str(trial.datetime_complete),
              'qualified':trial.user_attrs.get('qualified',False),
              'below_original_5pct_target':trial.user_attrs.get('below_original_5pct_target',False),
@@ -43,15 +45,22 @@ def export_study(study,directory,total,status='RUNNING',progress=None,gpu=None):
         row['qualification_failures']=json.dumps(trial.user_attrs.get('qualification_failures',[]))
         row.update({key:value for key,value in trial.user_attrs.get('metrics',{}).items() if isinstance(value,(int,float,bool,str))})
         rows.append(row)
-    columns=['trial_number','state','relative_delta_nll_pct','mean_l0','qualified','below_original_5pct_target','failure_reason']
+    columns=['trial_number','state','relative_delta_nll_pct','kl_base_to_patched','mean_l0','qualified','below_original_5pct_target','failure_reason']
     frame=pd.DataFrame(rows) if rows else pd.DataFrame(columns=columns)
     atomic_csv(frame,directory/'trials.csv')
     front_numbers={trial.number for trial in study.best_trials}
     front=frame.loc[frame.trial_number.isin(front_numbers)]
     atomic_csv(front,directory/'pareto_front.csv')
+    if kl_objective:
+        import numpy as np
+        valid=frame.loc[frame.state.eq('COMPLETE')]
+        points=valid[['relative_delta_nll_pct','mean_l0']].to_numpy()
+        keep=[not np.any(np.all(points<=p,axis=1)&np.any(points<p,axis=1)) for p in points]
+        atomic_csv(valid.loc[keep],directory/'sparsity_fidelity_front.csv')
     qualified=front.loc[front.qualified.eq(True)]
     atomic_json(directory/'best_configurations.json',{'pareto_trial_numbers':sorted(front_numbers),
         'qualified_pareto_configurations':[{k:(None if pd.isna(v) else v) for k,v in row.items()} for row in qualified.to_dict(orient='records')],
+        'objective_names':study.metric_names,
         'confirmation':'screening only; no independent final evaluation or seed replication',
         'sampler_resume':'sampler pickle persisted after terminal callbacks; abrupt death can lose uncommitted suggestion RNG progress; SQLite trial records remain authoritative'})
     counts={state.name:sum(t.state==state for t in study.get_trials(deepcopy=False)) for state in TrialState}
@@ -62,7 +71,11 @@ def export_study(study,directory,total,status='RUNNING',progress=None,gpu=None):
        'terminal_attempts':sum(counts[s.name] for s in TERMINAL),'total_terminal_budget':total,
        'remaining_trials':max(0,total-sum(counts[s.name] for s in TERMINAL)),'pareto_front_size':len(front),
        'lowest_relative_nll_degradation':min((t.values[0] for t in completed),default=None),
-       'lowest_mean_l0':min((t.values[1] for t in completed),default=None),
+       'study_directory':str(directory.resolve()),
+       'lowest_kl_divergence':min((t.user_attrs['metrics']['kl_base_to_patched'] for t in completed if 'kl_base_to_patched' in t.user_attrs.get('metrics',{})),default=None),
+       'technically_qualified_candidates':sum(t.user_attrs.get('qualified',False) for t in completed),
+       'candidates_below_5pct_point_estimate':sum(t.values[0]<5 for t in completed),
+       'lowest_mean_l0':min((t.user_attrs.get('metrics',{}).get('mean_l0',t.values[1] if not kl_objective else float('inf')) for t in completed),default=None),
        'qualified_trials_below_5pct':sum(t.user_attrs.get('below_original_5pct_target',False) for t in completed),
        'current_training_progress':progress or {},'current_trial_number':(progress or {}).get('current_trial_number'),
        'physical_gpu_index':(gpu or {}).get('physical_index'),'gpu_uuid':(gpu or {}).get('uuid'),

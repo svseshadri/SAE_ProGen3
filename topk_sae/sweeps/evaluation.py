@@ -24,8 +24,8 @@ class CandidateNumerics(RuntimeError):
 
 
 class EvaluationContext:
-    def __init__(self,data_directory,device='cuda:0',cohort='validation'):
-        self.data_directory=Path(data_directory);self.device=device;self.cohort_name=cohort
+    def __init__(self,data_directory,device='cuda:0',cohort='validation',rich_metrics=False):
+        self.data_directory=Path(data_directory);self.device=device;self.cohort_name=cohort;self.rich_metrics=rich_metrics;self.last_diagnostics={}
         self.cohort=pd.read_csv(self.data_directory/f'{cohort}_cohort.csv')
         self.model=ProGen3ForCausalLM.from_pretrained('Profluent-Bio/progen3-112m',
             revision='006a4f9bde532c0813d7b7d52838b24f9f3adfb1',local_files_only=True,
@@ -69,6 +69,7 @@ class EvaluationContext:
     def evaluate(self,sae,input_mean,input_std):
         start=time.perf_counter();sae.eval();rows=[];firing=torch.zeros(sae.d_sae,device=self.device,dtype=torch.long)
         l0_sum=0.;valid_tokens=0;max_identity=0.;baseline_seconds=0.;replacement_seconds=0.
+        l0_values=[];error_values=[];activation_sum=0.;bias_sum=torch.zeros(384,device=self.device,dtype=torch.float64)
         for _,row in self.cohort.iterrows():
             batch=self.batch(row.sequence)
             torch.cuda.synchronize();forward_start=time.perf_counter()
@@ -87,9 +88,14 @@ class EvaluationContext:
             patched=forward_with_replaced_hidden_index(self.model,batch,6,h_hat)
             torch.cuda.synchronize();replacement_seconds+=time.perf_counter()-replacement_start
             behavior,_=behavior_metrics(outputs.logits,patched,batch['labels'],mask)
-            representation,_=representation_metrics(hidden,h_hat.to(hidden.dtype),mask)
+            representation,token_representation=representation_metrics(hidden,h_hat.to(hidden.dtype),mask)
             z=encoded['z'][mask.reshape(-1)];active=z>0
             firing+=active.sum(0);l0_sum+=float(active.sum());valid_tokens+=len(z)
+            if self.rich_metrics:
+                l0_values.append(active.sum(-1).cpu().numpy());activation_sum+=float(z.sum())
+                error_values.append(token_representation['relative_error_norm'])
+                bias_sum+=(h_hat.to(hidden.dtype)[mask].float()-hidden[mask].float()).double().sum(0)
+                representation['reconstruction_norm_ratio']=float(h_hat.to(hidden.dtype)[mask].float().norm(dim=-1).mean()/hidden[mask].float().norm(dim=-1).mean())
             rows.append({'source_sequence_id':int(row.source_sequence_id),'accession':row.accession,'cluster_id':row.cluster_id,
                          'mean_l0':float(active.sum(-1).float().mean()),**behavior,**representation})
         dataframe=pd.DataFrame(rows)
@@ -111,6 +117,30 @@ class EvaluationContext:
             identity_max_abs_logit_difference=max_identity,hook_equivalence_pass=True,
             validation_wall_seconds=time.perf_counter()-start,
             backbone_preserved=backbone_fingerprint(self.model)==self.fingerprint)
+        if self.rich_metrics:
+            weights=dataframe.n_target_residues.to_numpy();total=int(weights.sum())
+            metrics.update(token_weighted_base_nll=float(np.average(dataframe.base_nll,weights=weights)),
+                token_weighted_patched_nll=float(np.average(dataframe.patched_nll,weights=weights)),
+                token_weighted_kl=float(np.average(dataframe.kl_base_to_patched,weights=weights)),
+                relative_of_sequence_aggregate_nll_pct=float(100*(dataframe.patched_nll.mean()-dataframe.base_nll.mean())/dataframe.base_nll.mean()),
+                mean_l1_activation=activation_sum/valid_tokens,conditional_nonzero_activation_magnitude=activation_sum/max(l0_sum,1),
+                high_frequency_validation_latent_fraction=float((firing/valid_tokens>=.1).float().mean()),
+                reconstruction_bias_l2=float((bias_sum/valid_tokens).norm()),
+                relative_error_l2=float(dataframe.relative_error_l2.mean()),reconstruction_norm_ratio=float(dataframe.reconstruction_norm_ratio.mean()))
+            for label,value in zip(['min','p05','median','p95','max'],np.quantile(np.concatenate(l0_values),[0,.05,.5,.95,1])):metrics['l0_'+label]=float(value)
+            for label,value in zip(['p05','median','p95'],np.quantile(np.concatenate(error_values),[.05,.5,.95])):metrics['relative_error_'+label]=float(value)
+            kl_bootstrap=dataframe.kl_base_to_patched.to_numpy()[rng.integers(len(dataframe),size=(2000,len(dataframe)))].mean(1)
+            metrics['kl_ci_low'],metrics['kl_ci_high']=[float(v) for v in np.quantile(kl_bootstrap,[.025,.975])]
+            metrics['worst_sequence_relative_nll_pct']=float(dataframe.relative_nll_degradation_pct.max())
+            metrics['worst_sequence_kl']=float(dataframe.kl_base_to_patched.max())
+            dec=torch.nn.functional.normalize(sae.decoder.weight.float(),dim=0)
+            chosen=torch.linspace(0,sae.d_sae-1,min(128,sae.d_sae),device=self.device).long()
+            similarity=dec[:,chosen].T@dec;similarity[torch.arange(len(chosen),device=self.device),chosen]=-float('inf')
+            metrics['sampled_decoder_nearest_cosine_median']=float(similarity.max(-1).values.median())
+            metrics['decoder_similarity_scope']='128 evenly indexed query directions vs all directions; geometry only'
+            self.last_diagnostics={'feature_prevalence_validation':(firing/valid_tokens).cpu().numpy(),'validation_firing_counts':firing.cpu().numpy(),
+                'token_l0':np.concatenate(l0_values),'token_relative_reconstruction_error':np.concatenate(error_values),
+                'encoder_direction_norms':sae.encoder.weight.norm(dim=1).cpu().numpy(),'decoder_direction_norms':sae.decoder.weight.norm(dim=0).cpu().numpy()}
         if not metrics['backbone_preserved']:raise ProtocolFailure('Frozen backbone fingerprint changed')
         if not all(np.isfinite(metrics[key]) for key in numeric+['relative_delta_nll_pct','mean_l0']):
             raise CandidateNumerics('Invalid behavioral objective or additional metrics')
