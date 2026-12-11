@@ -39,3 +39,11 @@ results/summaries/sprint5_finalist_convergence/*
 !results/summaries/sprint5_finalist_convergence/*.csv
 !results/summaries/sprint5_finalist_convergence/candidate_configurations.json
 !results/summaries/sprint5_finalist_convergence/README.md
+
+# Versioned134M finalist scientific summaries; no runtime payloads.
+!results/summaries/sprint5_finalist_convergence_134m/
+results/summaries/sprint5_finalist_convergence_134m/*
+!results/summaries/sprint5_finalist_convergence_134m/*.csv
+!results/summaries/sprint5_finalist_convergence_134m/candidate_configurations.json
+!results/summaries/sprint5_finalist_convergence_134m/continuation_decision.json
+!results/summaries/sprint5_finalist_convergence_134m/README.md

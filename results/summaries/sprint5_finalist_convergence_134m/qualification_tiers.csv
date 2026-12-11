@@ -1,0 +1,6 @@
+trial_number,technical_qualified,sparsity_feasible,mean_NLL_point_target,upper_NLL_CI_target,all_measured_targets_met,independent_seeds,independent_confirmation,overall_production_ready
+140,True,True,False,False,False,NOT RUN,NOT RUN,False
+150,True,False,True,False,False,NOT RUN,NOT RUN,False
+40,True,True,False,False,False,NOT RUN,NOT RUN,False
+38,True,True,False,False,False,NOT RUN,NOT RUN,False
+118,True,False,False,False,False,NOT RUN,NOT RUN,False

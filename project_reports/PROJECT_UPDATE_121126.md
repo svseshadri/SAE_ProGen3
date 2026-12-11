@@ -3596,3 +3596,515 @@ Source trial118; total tokens134217728; exact source checkpointSHA9153aa87db77d8
   }
 }
 ```
+
+
+## Sprint 5C — Paired Convergence Analysis and Final Training-Budget Decision
+
+### Prespecified Analysis and Preservation
+
+Audit the completed134M stage read-only, preserving all20 existing milestone records and campaign source/readiness/checkpoints. Primary contrast67,108,864→134,217,728 on256fixed proteins: per-sequence after-minus-before relativeNLL, signedΔNLL andKL; paired whole-recorded-cluster2000draw seed42 bootstrap. Secondary10000draw sensitivity never replaces the primary interval. Analyze33→67 and33→134 as overlapping developmental contrasts, not replications. Keep32-protein development separate. Quantify native drift and algebraic common-denominator sensitivity before applying the original frozen268M decision protocol, whose bytes/hash remain unchanged. No268M launch, independentseed training or reservedfinal outcomes. New artifacts isolated inSprint5C directories.
+
+### Sprint 5C Interim Results and Decision
+
+The completed134M campaign audit passes for all five trajectories and all20 historical milestone records. Every recorded continuation batch hash matches replay from the original source sampler; the67M boundary and final134M sampler state match retained checkpoints. Model/optimizer/normalization/configuration/provenance checks and latest CPU state restoration pass. The actual latest campaign runtime is2,940.803729seconds (49.0134minutes).
+
+The primary67M→134M NLL changes (after−before, pp) are140:−0.881531 [−1.101867,−0.647733];150:−0.639345 [−0.943715,−0.371611];40:−0.618015 [−0.829157,−0.415457];38:+0.136521 [−0.153382,+0.451548];118:−0.023692 [−0.306238,+0.265870]. Primary paired whole-cluster bootstrap uses2000draws/seed42. Larger10000draw sensitivity remains secondary. Trial150's4.571960% mean passes the historical point target, but its upperCI, sparsity,KL,top1 and dictionary requirements still prevent production qualification.
+
+The exact prospective decision protocol SHA256 is `4ac5edd8542bbe937f46469ba8a9be7baf0b9fef4ba39c67770399e4b56b54f6`. Trials140 and40 pass its full-validation point/CI/sparsity/utilization criteria. Trial40's32-protein development NLL worsens across67→134M, so its broader benefit remains caveated/inconclusive under the protocol's corroboration wording. Trial140 improves on development and retains a comfortable positive benefit under both common-denominator and common-native algebraic sensitivity. The global trigger relies on140, not40alone or the dense150.
+
+Recommendation: **PROCEED WITH PRESPECIFIED 268M CAMPAIGN.** GateX PASS is scientific justification only. The frozen all-five design remains unchanged; no268M job, seed replication or reserved evaluation is launched. Native mean drift is+0.0000474548nats; per-sequence maxabsolute drift0.01076698nats, so paired biological CIs do not establish numerical-run repeatability. A same-process repeated-checkpoint control is NOT RUN because the leading trigger is not near the decision floors and scalar sensitivities do not change its conclusion; the limitation remains explicit.
+
+Trial140 recovers5017features inactive at67M;4024have≥10firings at134M and993remainrare. Of those recovered,3318were already active at100M and3639had earlier33M/50M activity. Its recovered decoder same-index cosine median is0.10293, compared with0.92054 for features supported atallfive checkpoints. Activity recovery is therefore not evidence of unchanged semantic identity. Existing tied-initialization/AuxK proposals remain separate design options rather than automatically enabled objectives.
+
+
+<!-- Sprint5C measured report v1 -->
+
+### Sprint 5C Executive Summary
+
+**PROCEED WITH PRESPECIFIED 268M CAMPAIGN.** The original resource/benefit trigger passes through trial140. No268M training, independent seed replication or reserved evaluation was launched. All five configurations remain in the frozen comparison. Trial150 crosses the historical mean-NLL point threshold at4.571960%, but remains dense and fails robustCI/KL/top1/utilization requirements. No production-qualified SAE exists. Trial40's formal validation pass retains an explicit development disagreement; the global decision does not rely on it alone.
+
+### Starting Repository State
+
+Inspected actual commit `036e130f2234465c4d03ad5be25ff6bd5bb27903`; initial Git status was clean. Read all historical reports, Sprint5/5B sections and all20 continuation records. Reused validated restoration, coverage, paired join/bootstrap, dictionary categories and plotting palette. Frozen decision protocol `results/20261211/sprint5b/protocols/subsequent_budget_decision.json`, SHA256 `4ac5edd8542bbe937f46469ba8a9be7baf0b9fef4ba39c67770399e4b56b54f6`, was read before new outcomes and remains byte-identical. New files are isolated in results/20261211/sprint5c, figures/20261211/sprint5c and the versioned134M summary directory.
+
+### Completed134M Campaign Audit
+
+All five reached134,217,728 tokens; actual stage runtime **2940.803729seconds (49.0134minutes)**. Reconciled20 report JSON milestone records and canonical evaluations, including10new100M/134M records. Source and latest hashes, original configurations/lr/batch/wd/objective, normalization tensors/hash, training manifest, design/backbone fingerprints, optimizer groups/state and all RNG payloads reconcile. Every recorded continuation batch hash was replayed from the original33M coverage state; retained67M and final134M sampler states match. All latest model/optimizer states restore exactly on CPU; no cross-device trajectory equality is claimed. Prior exact same-device GPU continuation evidence remains scoped separately. All recorded same-run identities are0 and hook checks pass. Cohort accession/sourceID/cluster joins and residue target counts match. Masks are verified by unchanged source contract and support; serialized per-token masks and native logits were not independently saved. No missing/duplicate steps or incomplete milestone outputs. The old duplicate-launch PID-file issue is retained: statusPID/process/lock are authoritative; no historical log repair was made.
+
+| trial_number | status | tokens | steps | source_history_rows | continued_history_rows | latest_CPU_restore_exact | sampler_all_batches_exact | milestones | no_reserved_outcomes |
+|---|---|---|---|---|---|---|---|---|---|
+| 140 | PASS | 134217728 | 32768 | 65 | 24576 | True | True | 4 | True |
+| 150 | PASS | 134217728 | 32768 | 65 | 24576 | True | True | 4 | True |
+| 40 | PASS | 134217728 | 16384 | 33 | 12288 | True | True | 4 | True |
+| 38 | PASS | 134217728 | 32768 | 33 | 24576 | True | True | 4 | True |
+| 118 | PASS | 134217728 | 131072 | 33 | 98304 | True | True | 4 | True |
+
+Machine-readable checkpoint, sample-stream, history and milestone audit artifacts are under audit/. Reserved final outcomes were not accessed.
+
+### Complete Training Histories
+
+Joined original sparse training_history.csv with every continuation row through134M. Actual source coordinates, monotonic optimizer/tokens,33M/67M boundaries, constant learning rates, finite losses/gradients, zero regularizers, corpus-pass and clipping indicators verified. Objective is normalized all-CLM activation MSE; total objective equals MSE for theseTopK/BatchTopK finalists. SAE/normalization float32, backbonebf16, TF32off and training-only normalization are unchanged. At134M the fixed1,381,750-row corpus has about97.14 processed-pass equivalents; repeated passes are not independent data. Full histories are saved locally; compact plots retain all original sparse rows and≤512 actual points per continuation stage, no smoothing or invented coordinates.
+
+Separate scopes remain:4096-activation normalized-prefix diagnostics at original screening checkpoints; live32-protein development at50/67/100/134M; full256-protein validation at33/67/134M. No full-validation outcomes were filled at50/100M and no retrospective GPU checkpoint evaluations were necessary.
+
+### Primary Paired67M→134M Analysis
+
+Primary change is AFTER−BEFORE per-sequence relativeNLL; negative favors training. NLL improvement and KL reduction negate the signed changes. Whole-recorded-cluster paired bootstrap:2000draws,seed42,256proteins/256clusters,67,783residue targets; every draw valid. Joins require accession+sourceID+cluster, no unmatched rows dropped. Primary metrics and secondary NMSE/MSE/EV/cosine/top1/top5/entropy/L0/relative-error changes are saved with pairedCIs. The10000draw analysis is secondary MonteCarlo sensitivity and never replaces primary intervals. Cohort/candidates are development-informed; intervals are not independent confirmation or numerical-run uncertainty.
+
+| trial_number | nll_improvement_pp | relative_nll_degradation_pct_change_ci_low | relative_nll_degradation_pct_change_ci_high | kl_reduction | kl_base_to_patched_change_ci_low | kl_base_to_patched_change_ci_high |
+|---|---|---|---|---|---|---|
+| 140 | 0.8815313 | -1.101867 | -0.6477333 | 0.01085138 | -0.0131145 | -0.008687789 |
+| 150 | 0.6393446 | -0.9437152 | -0.3716108 | 0.007662037 | -0.01006495 | -0.005527102 |
+| 40 | 0.6180152 | -0.8291571 | -0.4154572 | 0.006354022 | -0.008272396 | -0.0045817 |
+| 38 | -0.1365212 | -0.1533825 | 0.4515481 | -0.001086201 | -0.00194022 | 0.004067891 |
+| 118 | 0.02369182 | -0.3062384 | 0.2658701 | 0.0005656532 | -0.003571473 | 0.002723092 |
+
+The displayed intervals are signed-change intervals, while point improvements are positive for benefit. Exact unrounded values drive the gate.
+
+### Cumulative33M→134M Analysis
+
+All three contrasts are reported. They overlap and share checkpoints; they are not independent replications.33→67 effects and CIs reproduce preservedSprint5B values exactly.
+
+| trial_number | contrast | additional_tokens | nll_improvement_pp | nll_relative_reduction_pct | kl_reduction | kl_relative_reduction_pct | nmse_change | top1_agreement_change | mean_l0_token_weighted_change | final_training_corpus_dictionary_utilization_change |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 140 | 33to67 | 33554432 | 1.158284 | 14.54657 | 0.01196505 | 7.545097 | -0.001961883 | 0.01572938 | -0.0147087 | -0.06243896 |
+| 140 | 67to134 | 67108864 | 0.8815313 | 12.95549 | 0.01085138 | 7.401255 | -0.001850827 | 0.008749255 | -0.04368352 | 0.1051636 |
+| 140 | 33to134 | 100663296 | 2.039816 | 25.61748 | 0.02281642 | 14.38792 | -0.00381271 | 0.02447863 | -0.05839222 | 0.04272461 |
+| 150 | 33to67 | 33554432 | 0.4007183 | 7.140354 | 0.00540992 | 4.467471 | -0.001542867 | 0.0084027 | -8.851777e-05 | -0.003265381 |
+| 150 | 67to134 | 67108864 | 0.6393446 | 12.26842 | 0.007662037 | 6.623139 | -0.001365533 | 0.007625557 | -0.08826697 | 0.05761719 |
+| 150 | 33to134 | 100663296 | 1.040063 | 18.53276 | 0.01307196 | 10.79472 | -0.0029084 | 0.01602826 | -0.08835549 | 0.05435181 |
+| 40 | 33to67 | 33554432 | 2.102895 | 21.35148 | 0.02322746 | 13.20421 | -0.003930078 | 0.01924996 | -0.03130578 | -0.04528809 |
+| 40 | 67to134 | 67108864 | 0.6180152 | 7.978455 | 0.006354022 | 4.161606 | -0.0007063202 | 0.008495204 | 0.00278831 | 0.0178833 |
+| 40 | 33to134 | 100663296 | 2.720911 | 27.62641 | 0.02958148 | 16.81631 | -0.004636398 | 0.02774517 | -0.02851747 | -0.02740479 |
+| 38 | 33to67 | 33554432 | 1.235344 | 11.27845 | 0.01323629 | 7.008398 | -0.001946503 | 0.009105051 | -0.04121977 | 0.01940918 |
+| 38 | 67to134 | 67108864 | -0.1365212 | -1.404858 | -0.001086201 | -0.6184708 | 0.0007406075 | 0.0002941624 | -0.01867725 | 0.009155273 |
+| 38 | 33to134 | 100663296 | 1.098823 | 10.03204 | 0.01215009 | 6.433272 | -0.001205896 | 0.009399214 | -0.05989702 | 0.02856445 |
+| 118 | 33to67 | 33554432 | 1.248004 | 8.566709 | 0.01361015 | 6.068171 | -0.001759514 | 0.009559362 | 0.1654397 | 0.0004882812 |
+| 118 | 67to134 | 67108864 | 0.02369182 | 0.1778656 | 0.0005656532 | 0.2684927 | -0.0003512197 | 0.00140917 | 0.08974227 | 0 |
+| 118 | 33to134 | 100663296 | 1.271696 | 8.729337 | 0.0141758 | 6.320371 | -0.002110734 | 0.01096853 | 0.255182 | 0.0004882812 |
+
+### Numerical Baseline Repeatability
+
+New native mean drift is+0.0000474548nats, median−0.0000235438,SD.00226525,maxabsolute.01076698,q95absolute.00437662,q99absolute.00731911. Small mean drift does not make individual effects negligible. Native logits/cross-run agreement/KL were NOT SAVED and are not inferred. Scalar common-denominator sensitivity preserves each same-run delta numerator but uses the67M native denominator; common-native sensitivity also fixes the native scalar baseline, without treating cross-process logits as paired. These diagnostics do not replace the frozen estimand.
+
+| trial_number | primary_relative_change_mean | common_denominator_change_mean | common_denominator_change_ci_high | common_native_change_mean | common_native_change_ci_high | max_abs_denominator_component |
+|---|---|---|---|---|---|---|
+| 140 | -0.8815313 | -0.8809716 | -0.6484705 | -0.8773171 | -0.6468326 | 0.1385216 |
+| 150 | -0.6393446 | -0.6387026 | -0.3716842 | -0.635048 | -0.3709971 | 0.1205789 |
+| 40 | -0.6180152 | -0.6173868 | -0.4152745 | -0.6137324 | -0.412451 | 0.1623344 |
+| 38 | 0.1365212 | 0.1380174 | 0.4545311 | 0.1416713 | 0.4641061 | 0.2275995 |
+| 118 | -0.02369182 | -0.02190209 | 0.2677507 | -0.01824699 | 0.2701015 | 0.2605944 |
+
+For140, primary improvement.881531pp versus common-denominator.880972pp and common-native.877317pp; all upper change-CIs remain negative and point benefits comfortably exceed.25pp. No targeted repeated-checkpoint GPU control was needed to resolve this trigger, so it remains NOT RUN. Numerical-run uncertainty is preserved; paired biological bootstraps do not cover it.
+
+### Development-Cohort Convergence
+
+All four fixed32-protein checkpoints and IDs reconcile. Paired67→100,100→134 and67→134 analyses include relativeNLL,signedΔNLL,KL,NMSE,EV andtop1, with2000whole-cluster draws. Development cannot substitute for full validation.
+
+| trial_number | from_tokens | to_tokens | change | ci_low | ci_high | n_sequences |
+|---|---|---|---|---|---|---|
+| 140 | 50331648 | 67108864 | -0.1963589 | -0.7485172 | 0.3777792 | 32 |
+| 140 | 67108864 | 100663296 | -1.019456 | -2.128197 | -0.176038 | 32 |
+| 140 | 100663296 | 134217728 | -0.4117767 | -0.9739285 | 0.1176032 | 32 |
+| 140 | 67108864 | 134217728 | -1.431233 | -2.422878 | -0.6725292 | 32 |
+| 150 | 50331648 | 67108864 | -0.3215543 | -0.8552405 | 0.1757469 | 32 |
+| 150 | 67108864 | 100663296 | -0.5137785 | -1.382117 | 0.5404809 | 32 |
+| 150 | 100663296 | 134217728 | 0.3668816 | -0.2776578 | 0.9456107 | 32 |
+| 150 | 67108864 | 134217728 | -0.1468969 | -1.075041 | 0.7800269 | 32 |
+| 40 | 50331648 | 67108864 | -0.6842606 | -1.504082 | 0.09893443 | 32 |
+| 40 | 67108864 | 100663296 | 0.0377085 | -0.7164815 | 0.9019588 | 32 |
+| 40 | 100663296 | 134217728 | 0.2429819 | -0.3298843 | 0.7725091 | 32 |
+| 40 | 67108864 | 134217728 | 0.2806904 | -0.3882256 | 1.071154 | 32 |
+| 38 | 50331648 | 67108864 | 0.1958013 | -0.5887938 | 1.056719 | 32 |
+| 38 | 67108864 | 100663296 | -0.681333 | -2.585436 | 1.038994 | 32 |
+| 38 | 100663296 | 134217728 | 0.469348 | -0.6121003 | 1.642117 | 32 |
+| 38 | 67108864 | 134217728 | -0.211985 | -1.629896 | 0.9602229 | 32 |
+| 118 | 50331648 | 67108864 | -0.8055932 | -1.714771 | 0.08624695 | 32 |
+| 118 | 67108864 | 100663296 | 0.02649097 | -0.6900565 | 0.8145852 | 32 |
+| 118 | 100663296 | 134217728 | 0.928909 | -0.1702786 | 2.274386 | 32 |
+| 118 | 67108864 | 134217728 | 0.9554 | -0.2780836 | 2.471819 | 32 |
+
+140continues improving;150shows a late local reversal after100M despite net benefit;40fluctuates and ends above its67M development degradation despite full-validation benefit.38is inconsistent;118late development is unfavorable. Smallcohort uncertainty and numerical variability prevent a causal objective-misalignment claim.40is not the sole/global justification for extending the frozen campaign.
+
+### Marginal Training Benefit
+
+First extension adds33,554,432tokens, second67,108,864. Token-, update- and observed-wall-normalized changes are distinct contrasts, not interchangeable costs. Runtime windows include evaluator/loading/checkpoint overhead; numerical training interval estimates retain periodic I/O and exclude firstupdate.
+
+| trial_number | contrast | additional_updates | nll_improvement_pp_per_million_tokens | kl_reduction_per_million_tokens | nmse_improvement_per_million_tokens | nll_improvement_pp_per_1000_updates | nll_improvement_pp_per_minute |
+|---|---|---|---|---|---|---|---|
+| 140 | 33to67 | 8192 | 0.03451956 | 0.0003565861 | 5.846867e-05 | 0.1413921 | 0.1492742 |
+| 140 | 67to134 | 16384 | 0.01313584 | 0.0001616981 | 2.757947e-05 | 0.0538044 | 0.06357314 |
+| 150 | 33to67 | 8192 | 0.01194233 | 0.0001612282 | 4.598102e-05 | 0.0489158 | 0.05406987 |
+| 150 | 67to134 | 16384 | 0.009526977 | 0.0001141732 | 2.034803e-05 | 0.0390225 | 0.04680671 |
+| 40 | 33to67 | 4096 | 0.06267117 | 0.0006922322 | 0.0001171255 | 0.5134022 | 0.5016587 |
+| 40 | 67to134 | 8192 | 0.009209144 | 9.468231e-05 | 1.052499e-05 | 0.0754413 | 0.08031291 |
+| 38 | 33to67 | 8192 | 0.03681613 | 0.0003944721 | 5.801032e-05 | 0.1507989 | 0.39731 |
+| 38 | 67to134 | 16384 | -0.002034324 | -1.618566e-05 | -1.103591e-05 | -0.00833259 | -0.02408405 |
+| 118 | 33to67 | 32768 | 0.03719343 | 0.0004056141 | 5.243761e-05 | 0.03808607 | 0.387176 |
+| 118 | 67to134 | 65536 | 0.0003530356 | 8.42889e-06 | 5.233582e-06 | 0.0003615084 | 0.002916408 |
+
+| trial_number | nll_improvement_pp_per_million_tokens_second_to_first_ratio | kl_reduction_per_million_tokens_second_to_first_ratio | nmse_improvement_per_million_tokens_second_to_first_ratio |
+|---|---|---|---|
+| 38 | -0.05525631 | -0.04103119 | -0.1902405 |
+| 40 | 0.1469439 | 0.1367782 | 0.08986083 |
+| 118 | 0.00949188 | 0.02078057 | 0.09980588 |
+| 140 | 0.3805332 | 0.4534616 | 0.4716966 |
+| 150 | 0.7977483 | 0.7081469 | 0.442531 |
+
+140/40/150continue improving with lower per-token benefit;38has an unfavorable point change but itsCI spanszero;118has near-zero benefit with CI spanningzero, consistent with an apparent plateau but not proven convergence. Three validation points cannot identify an asymptotic ceiling. No fitted scaling law or extrapolated behavioral success is claimed.
+
+### Dictionary Recovery and Feature-State Dynamics
+
+All five fixed snapshots use the same1,361,206 eligible training residues/5136proteins and whole-protein CLM pooling. Inactive0,rare1–9,supported≥10 are disjoint/exhaustive. Cumulative optimizer firing and validation non-observation are separate. Continued indices identify parameter lineage, not proven semantic identity.
+
+| trial_number | tokens | utilization | inactive | rare | supported | top1pct_mass_share | top5pct_mass_share | effective_mass_features |
+|---|---|---|---|---|---|---|---|---|
+| 140 | 33554432 | 0.8023376 | 0.1976624 | 0.2303162 | 0.5720215 | 0.3096709 | 0.4716381 | 1600.507 |
+| 140 | 50331648 | 0.743988 | 0.256012 | 0.1455383 | 0.5984497 | 0.3204099 | 0.4676576 | 1490.209 |
+| 140 | 67108864 | 0.7398987 | 0.2601013 | 0.1063232 | 0.6335754 | 0.3277813 | 0.4680785 | 1425.119 |
+| 140 | 100663296 | 0.8132324 | 0.1867676 | 0.07406616 | 0.7391663 | 0.3378194 | 0.4675466 | 1350.407 |
+| 140 | 134217728 | 0.8450623 | 0.1549377 | 0.04281616 | 0.8022461 | 0.3421312 | 0.4643102 | 1317.531 |
+| 150 | 33554432 | 0.8617249 | 0.1382751 | 0.1190186 | 0.7427063 | 0.2396472 | 0.3816521 | 2540.122 |
+| 150 | 50331648 | 0.8447571 | 0.1552429 | 0.07904053 | 0.7657166 | 0.2481637 | 0.3782467 | 2393.127 |
+| 150 | 67108864 | 0.8584595 | 0.1415405 | 0.06292725 | 0.7955322 | 0.2556127 | 0.3786642 | 2290.009 |
+| 150 | 100663296 | 0.9025574 | 0.09744263 | 0.04016113 | 0.8623962 | 0.2666792 | 0.3827872 | 2155.23 |
+| 150 | 134217728 | 0.9160767 | 0.08392334 | 0.0184021 | 0.8976746 | 0.2726557 | 0.3840359 | 2086.499 |
+| 40 | 33554432 | 0.9851074 | 0.01489258 | 0.1390991 | 0.8460083 | 0.2362228 | 0.40008 | 1699.449 |
+| 40 | 50331648 | 0.9240723 | 0.07592773 | 0.06774902 | 0.8563232 | 0.2515238 | 0.4035727 | 1573.356 |
+| 40 | 67108864 | 0.9398193 | 0.06018066 | 0.06054688 | 0.8792725 | 0.2650555 | 0.4111989 | 1463.14 |
+| 40 | 100663296 | 0.9354248 | 0.0645752 | 0.02496338 | 0.9104614 | 0.2805262 | 0.420935 | 1344.402 |
+| 40 | 134217728 | 0.9577026 | 0.04229736 | 0.01239014 | 0.9453125 | 0.2894226 | 0.4273599 | 1285.061 |
+| 38 | 33554432 | 0.9705811 | 0.02941895 | 0.0390625 | 0.9315186 | 0.2160144 | 0.4112402 | 1152.559 |
+| 38 | 50331648 | 0.9761963 | 0.02380371 | 0.009887695 | 0.9663086 | 0.2265919 | 0.4286604 | 1072.846 |
+| 38 | 67108864 | 0.9899902 | 0.01000977 | 0.004150391 | 0.9858398 | 0.2344934 | 0.4400564 | 1020.27 |
+| 38 | 100663296 | 0.9970703 | 0.002929688 | 0.0004882812 | 0.996582 | 0.2445763 | 0.4545989 | 953.146 |
+| 38 | 134217728 | 0.9991455 | 0.0008544922 | 0 | 0.9991455 | 0.2498742 | 0.4621596 | 918.6998 |
+| 118 | 33554432 | 0.9995117 | 0.0004882812 | 0 | 0.9995117 | 0.1802099 | 0.4208612 | 716.0517 |
+| 118 | 50331648 | 1 | 0 | 0.0002441406 | 0.9997559 | 0.1867877 | 0.4363984 | 668.88 |
+| 118 | 67108864 | 1 | 0 | 0 | 1 | 0.1905848 | 0.4453478 | 644.299 |
+| 118 | 100663296 | 1 | 0 | 0 | 1 | 0.1953248 | 0.4565637 | 615.4146 |
+| 118 | 134217728 | 1 | 0 | 0 | 1 | 0.1992562 | 0.4612337 | 599.0249 |
+
+| trial_number | width | persistent_inactive_all5 | persistent_supported_all5 | persistent_active_all5 | repeated_state_changes_ge2 | reactivated_67_to134 | recovered_rare_at134 | recovered_supported_at134 | recovered_active_at100 | recovered_previously_active33_or50 | active67_lost_at134 | rare67_supported134 | supported67_rare134 | supported67_inactive134 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 140 | 32768 | 677 | 18036 | 19319 | 9629 | 5017 | 993 | 4024 | 3318 | 3639 | 1571 | 1768 | 46 | 219 |
+| 150 | 32768 | 495 | 23930 | 24974 | 5400 | 2694 | 426 | 2268 | 1878 | 1749 | 806 | 1196 | 21 | 96 |
+| 40 | 16384 | 17 | 13424 | 14431 | 1717 | 643 | 101 | 542 | 376 | 600 | 350 | 578 | 10 | 28 |
+| 38 | 8192 | 0 | 7605 | 7815 | 186 | 76 | 0 | 76 | 62 | 58 | 1 | 33 | 0 | 0 |
+| 118 | 4096 | 0 | 4094 | 4094 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+| trial_number | recovered_n | supported_at100_and134_n | count134_q0.05 | count134_q0.5 | count134_q0.95 | prevalence134_q0.05 | prevalence134_q0.5 | prevalence134_q0.95 | conditional_magnitude134_q0.05 | conditional_magnitude134_q0.5 | conditional_magnitude134_q0.95 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 140 | 5017 | 2358 | 1 | 351 | 1321.4 | 7.346427e-07 | 0.0002578596 | 0.0009707568 | 0.3822136 | 0.7601516 | 1.248999 |
+| 150 | 2694 | 1349 | 1 | 542.5 | 2322.45 | 7.346427e-07 | 0.0003985436 | 0.001706171 | 0.2763955 | 0.4824224 | 0.7289666 |
+| 40 | 643 | 258 | 1 | 610 | 2771.3 | 7.346427e-07 | 0.000448132 | 0.002035915 | 0.4024325 | 0.7069154 | 1.046946 |
+| 38 | 76 | 61 | 767.5 | 2301 | 7216.5 | 0.0005638382 | 0.001690413 | 0.005301549 | 0.7269993 | 0.9890318 | 1.44132 |
+| 118 | 0 | 0 | nan | nan | nan | nan | nan | nan | nan | nan | nan |
+
+140recovers5017features inactive67M:4024supported134M and993rare.3318were active100M,3639had33M/50M activity;1571features active67M become inactive134M. Recovery is therefore a mixture of new/recurrent support and turnover, not proof of novelty or usefulness. Saved recovered_features.csv includes allfive count coordinates, prevalence and conditional magnitude. Adjacent and33→134/67→134 transition matrices, persistent inactivity/support and repeated category switches are recorded. A≥10 count is descriptive support on the same training corpus, not held-out generalization. Activation-mass shares and effective counts are reported independently of utilization; no semantic redundancy/absorption/splitting claims.
+
+### Feature Geometry
+
+Prioritized140and40 without a dense feature×feature matrix. Same-index encoder/decoder cosine and norm-change distributions compare67M/134M for all, reactivated, persistently supported and persistently inactive groups. Zero-norm directions are explicitly excluded with support counts; none occurred in these groups.
+
+| trial_number | direction | group | n_features | valid_cosines | zero_norm_excluded | cosine_median | cosine_min | norm_change_median |
+|---|---|---|---|---|---|---|---|---|
+| 140 | decoder | all | 32768 | 32768 | 0 | 0.8721719 | -0.1339264 | 1.431017e-08 |
+| 140 | decoder | reactivated | 5017 | 5017 | 0 | 0.1029312 | -0.1061766 | 5.052519e-05 |
+| 140 | decoder | persistent_supported_all5 | 18036 | 18036 | 0 | 0.920545 | 0.03430262 | -2.739859e-05 |
+| 140 | decoder | persistent_inactive_all5 | 677 | 677 | 0 | 0.8181458 | 0.4181061 | 1.328498e-09 |
+| 140 | encoder | all | 32768 | 32768 | 0 | 0.8205309 | 0.1034802 | 0.2341118 |
+| 140 | encoder | reactivated | 5017 | 5017 | 0 | 0.4703278 | 0.1403832 | 0.3929657 |
+| 140 | encoder | persistent_supported_all5 | 18036 | 18036 | 0 | 0.8798781 | 0.3119925 | 0.2327049 |
+| 140 | encoder | persistent_inactive_all5 | 677 | 677 | 0 | 0.6172755 | 0.3303154 | 0.1160706 |
+| 40 | decoder | all | 16384 | 16384 | 0 | 0.910471 | -0.1097424 | -2.772929e-05 |
+| 40 | decoder | reactivated | 643 | 643 | 0 | 0.1235849 | -0.1097424 | 0.0001736197 |
+| 40 | decoder | persistent_supported_all5 | 13424 | 13424 | 0 | 0.9198046 | 0.2127993 | -6.480477e-05 |
+| 40 | decoder | persistent_inactive_all5 | 17 | 17 | 0 | 0.8601188 | 0.653313 | -3.977727e-09 |
+| 40 | encoder | all | 16384 | 16384 | 0 | 0.8587889 | 0.1000516 | 0.2371416 |
+| 40 | encoder | reactivated | 643 | 643 | 0 | 0.4975942 | 0.119954 | 0.3002755 |
+| 40 | encoder | persistent_supported_all5 | 13424 | 13424 | 0 | 0.8708771 | 0.3484322 | 0.2346492 |
+| 40 | encoder | persistent_inactive_all5 | 17 | 17 | 0 | 0.5483075 | 0.3104298 | 0.05021442 |
+
+140reactivated decoder median cosine.10293 versus.92054 for persistent support indicates substantial direction change. It does not establish a new concept, semantic preservation, feature absorption or causal recovery. Encoder norms, prevalence and conditional magnitude are descriptive accompanying measurements.
+
+### Sequence-Level Behavioral Heterogeneity
+
+Exactzero paired changes define the unchanged category; it is not a statement of biological equivalence. No difficult proteins are excluded. Tail behavior, relative and signed absoluteNLL,KL,baseline denominator, length, NMSE,top1 and benign family support are retained; family means require n≥5 and remain descriptive.
+
+| trial_number | stage | fraction_improved | fraction_worsened | fraction_unchanged_exact | median_paired_nll_improvement_pp | relative_nll_degradation_pct_q0.9 | relative_nll_degradation_pct_q0.95 | relative_nll_degradation_pct_q1 | fraction_gt10 | fraction_gt50 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 140 | 67M | 0.671875 | 0.328125 | 0 | 0.6254142 | 18.10031 | 27.48405 | 83.10702 | 0.1835938 | 0.01953125 |
+| 140 | 134M | 0.671875 | 0.328125 | 0 | 0.6254142 | 15.65447 | 24.17919 | 77.42908 | 0.1757812 | 0.01953125 |
+| 150 | 67M | 0.5703125 | 0.4296875 | 0 | 0.2509162 | 13.11631 | 22.22198 | 67.29176 | 0.1367188 | 0.0078125 |
+| 150 | 134M | 0.5703125 | 0.4296875 | 0 | 0.2509162 | 10.89246 | 19.07647 | 67.77287 | 0.1132812 | 0.00390625 |
+| 40 | 67M | 0.6484375 | 0.3515625 | 0 | 0.4670727 | 17.74459 | 28.34011 | 85.45124 | 0.2109375 | 0.01953125 |
+| 40 | 134M | 0.6484375 | 0.3515625 | 0 | 0.4670727 | 16.88666 | 26.73082 | 87.78753 | 0.1835938 | 0.015625 |
+| 38 | 67M | 0.484375 | 0.515625 | 0 | -0.05550903 | 23.51298 | 31.17235 | 91.44503 | 0.3007812 | 0.0234375 |
+| 38 | 134M | 0.484375 | 0.515625 | 0 | -0.05550903 | 22.62719 | 34.96873 | 87.96732 | 0.2929688 | 0.02734375 |
+| 118 | 67M | 0.5351562 | 0.4648438 | 0 | 0.09724856 | 32.85777 | 47.29324 | 90.25806 | 0.4257812 | 0.03515625 |
+| 118 | 134M | 0.5351562 | 0.4648438 | 0 | 0.09724856 | 32.30187 | 45.57699 | 94.93513 | 0.40625 | 0.0390625 |
+
+| trial_number | n_sequences | improve_both | improve_first_only | improve_second_only | worsen_both | unchanged_at_least_one | spearman_shared_checkpoint_effects | scope |
+|---|---|---|---|---|---|---|---|---|
+| 140 | 256 | 111 | 64 | 61 | 20 | 0 | -0.0826276 | descriptive; shared67M checkpoint induces dependence |
+| 150 | 256 | 70 | 81 | 76 | 29 | 0 | -0.3662652 | descriptive; shared67M checkpoint induces dependence |
+| 40 | 256 | 126 | 74 | 40 | 16 | 0 | -0.2000737 | descriptive; shared67M checkpoint induces dependence |
+| 38 | 256 | 66 | 103 | 58 | 29 | 0 | -0.3595409 | descriptive; shared67M checkpoint induces dependence |
+| 118 | 256 | 91 | 101 | 46 | 18 | 0 | -0.1689138 | descriptive; shared67M checkpoint induces dependence |
+
+Cross-stage effects share67M, inducing dependence; their correlations and four improvement/worsening groups are not independent replicates or causal evidence. Some tails can worsen despite lower means; all observations remain in eligibility.
+
+### Numerical versus Behavioral Fidelity
+
+Within-candidate/cohort and cross-candidate/fixed-checkpoint association tables are separate, with no independent-row significance test.140/40/150improve full-validation numerical and behavioral metrics;38latestNMSE andNLL worsen;118slightNMSE improvement brings negligible behavioral benefit. Development fluctuations differ from full validation. HighEV does not imply fidelity:140EV.956787 still hasNLL5.922777%,KL.135764 andtop1.770077.150meanNLL4.571960% is meaningful diagnostic progress butKL.108024 andtop1.793582 remain far from.05/.85. These patterns motivate separately controlled objective research, not proof of a causal objective defect.
+
+### Updated Production Qualification
+
+| trial_number | relative_delta_nll_pct | relative_delta_nll_ci_low | relative_delta_nll_ci_high | kl_base_to_patched | mean_l0 | nmse | explained_variance | top1_agreement | final_training_corpus_dictionary_utilization |
+|---|---|---|---|---|---|---|---|---|---|
+| 140 | 5.922777 | 4.684265 | 7.222683 | 0.135764 | 31.94161 | 0.02806775 | 0.9567875 | 0.770077 | 0.8450623 |
+| 150 | 4.57196 | 3.599265 | 5.600276 | 0.1080238 | 63.91164 | 0.02212809 | 0.9658227 | 0.7935818 | 0.9160767 |
+| 40 | 7.128036 | 5.787177 | 8.559556 | 0.146328 | 31.97148 | 0.02992504 | 0.9539025 | 0.7606313 | 0.9577026 |
+| 38 | 9.854312 | 8.304851 | 11.42811 | 0.1767131 | 31.91659 | 0.03470391 | 0.9465649 | 0.7382808 | 0.9991455 |
+| 118 | 13.29638 | 11.46673 | 15.16536 | 0.2101117 | 32.14698 | 0.03827961 | 0.9409562 | 0.7156113 | 1 |
+
+| trial_number | technical_qualified | sparsity_feasible | mean_NLL_point_target | upper_NLL_CI_target | all_measured_targets_met | independent_seeds | independent_confirmation | overall_production_ready |
+|---|---|---|---|---|---|---|---|---|
+| 140 | True | True | False | False | False | NOT RUN | NOT RUN | False |
+| 150 | True | False | True | False | False | NOT RUN | NOT RUN | False |
+| 40 | True | True | False | False | False | NOT RUN | NOT RUN | False |
+| 38 | True | True | False | False | False | NOT RUN | NOT RUN | False |
+| 118 | True | False | False | False | False | NOT RUN | NOT RUN | False |
+
+Every frozen target, observed value and signed margin is in production_qualification.csv.150pointNLLPASS, upperCI5.600276%FAIL, L063.911645FAIL,KL/top1/utilizationFAIL.140bestfeasible stillNLLFAIL andutilization.845062<.95.40nowpassesL0/EV/utilization butfailsNLL/KL/top1.38EVandbehaviorfail.118L032.146984is truly infeasible, not rounded. Inactive and utilization are complements, not independent votes for ranking. Independentseeds and confirmationNOTRUN; overall readinessFALSE.
+
+### Frozen268M Continuation Decision
+
+**PROCEED WITH PRESPECIFIED 268M CAMPAIGN.** Original protocolSHA256 `4ac5edd8542bbe937f46469ba8a9be7baf0b9fef4ba39c67770399e4b56b54f6` is unchanged. Its numeric floors and strict CIs are applied before any268M results; no threshold was relaxed.
+
+| trial_number | criterion | observed | required | direction | signed_margin | status |
+|---|---|---|---|---|---|---|
+| 140 | nll_improvement_pp | 0.8815312937113049 | 0.25 | lower | 0.6315313 | PASS |
+| 140 | nll_change_ci_high | -0.6477332929433031 | 0 | strict_upper | 0.6477333 | PASS |
+| 140 | kl_reduction | 0.010851377208382475 | 0.003 | lower | 0.007851377 | PASS |
+| 140 | kl_change_ci_high | -0.008687788679344523 | 0 | strict_upper | 0.008687789 | PASS |
+| 140 | utilization_change | 0.10516357421875 | -0.02 | lower | 0.1251636 | PASS |
+| 140 | l0_lower | 31.941607777761387 | 16 | lower | 15.94161 | PASS |
+| 140 | l0_upper | 31.941607777761387 | 32 | upper | 0.05839222 | PASS |
+| 140 | identity | 0.0 | 0 | equal | -0 | PASS |
+| 140 | hook | True | 1 | lower | 0 | PASS |
+| 140 | backbone | True | 1 | lower | 0 | PASS |
+| 140 | numerical_validity | True | 1 | lower | 0 | PASS |
+| 150 | nll_improvement_pp | 0.6393446361682891 | 0.25 | lower | 0.3893446 | PASS |
+| 150 | nll_change_ci_high | -0.3716108221331526 | 0 | strict_upper | 0.3716108 | PASS |
+| 150 | kl_reduction | 0.007662036672627435 | 0.003 | lower | 0.004662037 | PASS |
+| 150 | kl_change_ci_high | -0.005527101953475722 | 0 | strict_upper | 0.005527102 | PASS |
+| 150 | utilization_change | 0.0576171875 | -0.02 | lower | 0.07761719 | PASS |
+| 150 | l0_lower | 63.91164451263591 | 16 | lower | 47.91164 | PASS |
+| 150 | l0_upper | 63.91164451263591 | 32 | upper | -31.91164 | FAIL |
+| 150 | identity | 0.0 | 0 | equal | -0 | PASS |
+| 150 | hook | True | 1 | lower | 0 | PASS |
+| 150 | backbone | True | 1 | lower | 0 | PASS |
+| 150 | numerical_validity | True | 1 | lower | 0 | PASS |
+| 40 | nll_improvement_pp | 0.6180151652042696 | 0.25 | lower | 0.3680152 | PASS |
+| 40 | nll_change_ci_high | -0.4154571600301097 | 0 | strict_upper | 0.4154572 | PASS |
+| 40 | kl_reduction | 0.006354022276354952 | 0.003 | lower | 0.003354022 | PASS |
+| 40 | kl_change_ci_high | -0.004581699548680259 | 0 | strict_upper | 0.0045817 | PASS |
+| 40 | utilization_change | 0.01788330078125 | -0.02 | lower | 0.0378833 | PASS |
+| 40 | l0_lower | 31.97148252511692 | 16 | lower | 15.97148 | PASS |
+| 40 | l0_upper | 31.97148252511692 | 32 | upper | 0.02851747 | PASS |
+| 40 | identity | 0.0 | 0 | equal | -0 | PASS |
+| 40 | hook | True | 1 | lower | 0 | PASS |
+| 40 | backbone | True | 1 | lower | 0 | PASS |
+| 40 | numerical_validity | True | 1 | lower | 0 | PASS |
+| 38 | nll_improvement_pp | -0.13652116199591546 | 0.25 | lower | -0.3865212 | FAIL |
+| 38 | nll_change_ci_high | 0.4515481076849025 | 0 | strict_upper | -0.4515481 | FAIL |
+| 38 | kl_reduction | -0.0010862012331926975 | 0.003 | lower | -0.004086201 | FAIL |
+| 38 | kl_change_ci_high | 0.004067891077102106 | 0 | strict_upper | -0.004067891 | FAIL |
+| 38 | utilization_change | 0.0091552734375 | -0.02 | lower | 0.02915527 | PASS |
+| 38 | l0_lower | 31.916586754791023 | 16 | lower | 15.91659 | PASS |
+| 38 | l0_upper | 31.916586754791023 | 32 | upper | 0.08341325 | PASS |
+| 38 | identity | 0.0 | 0 | equal | -0 | PASS |
+| 38 | hook | True | 1 | lower | 0 | PASS |
+| 38 | backbone | True | 1 | lower | 0 | PASS |
+| 38 | numerical_validity | True | 1 | lower | 0 | PASS |
+| 118 | nll_improvement_pp | 0.023691815295023906 | 0.25 | lower | -0.2263082 | FAIL |
+| 118 | nll_change_ci_high | 0.2658700777297778 | 0 | strict_upper | -0.2658701 | FAIL |
+| 118 | kl_reduction | 0.0005656532484863456 | 0.003 | lower | -0.002434347 | FAIL |
+| 118 | kl_change_ci_high | 0.0027230921752561597 | 0 | strict_upper | -0.002723092 | FAIL |
+| 118 | utilization_change | 0.0 | -0.02 | lower | 0.02 | PASS |
+| 118 | l0_lower | 32.146983756989215 | 16 | lower | 16.14698 | PASS |
+| 118 | l0_upper | 32.146983756989215 | 32 | upper | -0.1469838 | FAIL |
+| 118 | identity | 0.0 | 0 | equal | -0 | PASS |
+| 118 | hook | True | 1 | lower | 0 | PASS |
+| 118 | backbone | True | 1 | lower | 0 | PASS |
+| 118 | numerical_validity | True | 1 | lower | 0 | PASS |
+
+| trial_number | formal_candidate_gate | contextual_candidate_gate | development_nll_change |
+|---|---|---|---|
+| 140 | PASS | PASS | -1.431233 |
+| 150 | FAIL | FAIL | -0.1468969 |
+| 40 | PASS | INCONCLUSIVE | 0.2806904 |
+| 38 | FAIL | FAIL | -0.211985 |
+| 118 | FAIL | FAIL | 0.9554 |
+
+Formal140and40pass.40has development disagreement and a contextualINCONCLUSIVE verdict;140has concordant development and scalar numerical sensitivities and satisfies the global appropriate-sparse-candidate trigger.38cannot pass through utilization alone;118cannot pass rounding;150cannot pass the sparse trigger through its densepoint result. This is resource/benefit justification, not production qualification, automatic authorization or permission to drop candidates. A140/40-only campaign might be efficient, but would be a separate explicitly approved protocol; the current default remains allfive.
+
+### Behavior-Aware Methodological Readiness
+
+PARTIAL, unchanged. Prior supported non-memory-optimized backend validates frozen input gradients, masks, identity, finiteSAEgradients, weighted accumulation,foursteps and model/optimizer restore. Outstanding serial/padded objective difference.00851495, disabled per-forward decoder normalization versus production policy, no long-run/throughputmatched/seed evidence remain. No new behavior-aware GPU work was needed or run inSprint5C. Proposed follow-up: analytical mask/pooling checks, repeatednative/identity comparisons acrossserial/padded execution, one canonical projection policy at optimizer boundaries, exactRNGrecovery, then bounded64–256step benign paired-objective pilot before production-scale claims. Existing3.59s/.852GiB fixture is contextual, not a resource guarantee atlargerbatch. Do not claim a new objective will outperform MSE before testing it.
+
+### Dictionary-Quality Methodology
+
+The unchanged objective recovered substantial support, so67M inactivity was not universally irreversible. Persistent allfive inactivity remains677features for140 and17for40, while broader recovery and direction drift are measurable. Preserve the existing current/tied-initialization/AuxK design as a separate option; do not automatically resample or enable auxiliary losses. First assess the next conventional endpoint and seed stability. Synthetic dead-window/residual-detach/zero-aux/gradient/orientation/recovery tests and a resource smoke are prerequisites to a controlled factorial pilot. Full corpus coverage does not establish semantic completeness or held-out feature usefulness.
+
+### Independent Seed Replication Preparation
+
+Prepared, NOT RUN. Recommend140and40 as primary configurations after the conditional268M endpoint;150may be a separately labeled dense diagnostic.38/118remain controlled references with lower production-development priority. Fresh initseeds42/43/44,dataorder42 isolate initialization effects; continued42checkpoints are not independent seeds. Lock exactconfig,normalization,corpus,budget,checkpoint-selection,metrics/cohorts andthresholds before newseed outcomes. If268M is not authorized, separately lock134M for developmental replication rather than silently mixbudgets. Existing42can count only with exact locked protocol/budget; fullseed summaries mean/SD/range differ from sequencebootstrapCIs. Linear planning: fresh268M training is roughly4× the measured latest67M-added training interval, plus newly measuredload/evaluation cost; two newseeds per140/40 require several GPUhours, not a completed experiment. Reserved368outcomes remain untouched until all selection/replication prerequisites are met.
+
+### Scientific Validation Gates
+
+| gate | status | evidence |
+|---|---|---|
+| A | PASS | Retained verified tuple6=block5out/block6in and live/cache equivalence |
+| B | PASS | Exact identity in new paired validation and isolated backend fixture |
+| C | PARTIAL | Dense150 pointtargetPASS4.571960%, upperCI/sparsityFAIL; every sparsity-feasible mean remains>5%; no overall sparse behaviorPASS |
+| D | PASS | Signed next-token scoring retained; new analytical differentiable KL alignment test passes |
+| E | PARTIAL | Cluster-disjoint internal data; no untouched external confirmation |
+| F | BLOCKED | No protease steering/generation/causal promotion |
+| G | PASS | Paired same-process protocol retained; strict cross-process backbone equality unresolved |
+| H | PASS | Prior matched conventional controls retained within old training-domain scope; new-domain baselines NOT RUN |
+| I | PASS | Completed equal-token bounded screening reconciles; not convergence |
+| J | PARTIAL | 40meetsL0/EV/utilization;140utilizationrecoversbutstill<.95; support andgeometry notsemanticinterpretability |
+| K | NOT RUN | Finalist replication/locked confirmation not completed |
+| L | PASS | Frozen study read-only; all records/checkpoint hashes reconcile |
+| M | PASS | Existing launcher previously tested; source/design hashes and idle-GPU/lock/restore preflight retained for134M |
+| N | PASS | Frozen conservative benign corpus and boundaries retained; preferred scale not met |
+| O | PASS | Prior cache provenance/integrity retained; no new extraction or payload changes |
+| P | PARTIAL | Three matched validation checkpoints show diminishingreturns; no asymptoticconvergence claim |
+| Q | BLOCKED | No candidate meets allmeasuredtargets; seeds and independentconfirmation NOTRUN |
+| R | PASS | 200 source records/objectives/constraints/checkpoints reconcile;0 discrepancies |
+| S | PASS | Five contrasting finalists frozen before new training outcomes |
+| T | PASS | Prior exactGPUrestore scope retained; allnewlatestCPUstate/sample/provenance checks pass |
+| U | PARTIAL | 140/40/150 continuingvalidationbenefit;38pointregression uncertain;118apparentplateau with CIspanningzero |
+| V | NOT RUN | Fresh independent42/43/44 replication recommendations prepared; no runs |
+| W | NOT RUN | Reserved368outcomes untouched; independentconfirmation prerequisites unmet |
+| X | PASS | Originalfrozen268Mcriteria pass through140, with developmentcorroboration and robustalgebraicsensitivity.40formalpasscaveat retained. Noauthorization orproductionPASS implied. |
+
+GateC recognizes dense150point success without claiming sparse behavioralPASS. GateXPASS is independent of gateQBLOCKED. GateU retains candidate-specific improvement, apparentplateau, regression and uncertainty; completion is not convergence.
+
+### Figures Generated
+
+| figure_number | title | output_paths |
+|---|---|---|
+| 1 | complete_training_trajectories | figures/20261211/sprint5c/01_complete_training_trajectories.pdf;figures/20261211/sprint5c/01_complete_training_trajectories.svg;figures/20261211/sprint5c/01_complete_training_trajectories.png |
+| 2 | numerical_development_validation | figures/20261211/sprint5c/02_numerical_development_validation.pdf;figures/20261211/sprint5c/02_numerical_development_validation.svg;figures/20261211/sprint5c/02_numerical_development_validation.png |
+| 3 | behavioral_convergence | figures/20261211/sprint5c/03_behavioral_convergence.pdf;figures/20261211/sprint5c/03_behavioral_convergence.svg;figures/20261211/sprint5c/03_behavioral_convergence.png |
+| 4 | paired_checkpoint_benefit | figures/20261211/sprint5c/04_paired_checkpoint_benefit.pdf;figures/20261211/sprint5c/04_paired_checkpoint_benefit.svg;figures/20261211/sprint5c/04_paired_checkpoint_benefit.png |
+| 5 | marginal_training_returns | figures/20261211/sprint5c/05_marginal_training_returns.pdf;figures/20261211/sprint5c/05_marginal_training_returns.svg;figures/20261211/sprint5c/05_marginal_training_returns.png |
+| 6 | dictionary_recovery | figures/20261211/sprint5c/06_dictionary_recovery.pdf;figures/20261211/sprint5c/06_dictionary_recovery.svg;figures/20261211/sprint5c/06_dictionary_recovery.png |
+| 7 | feature_states_concentration | figures/20261211/sprint5c/07_feature_states_concentration.pdf;figures/20261211/sprint5c/07_feature_states_concentration.svg;figures/20261211/sprint5c/07_feature_states_concentration.png |
+| 8 | numerical_behavioral_fidelity | figures/20261211/sprint5c/08_numerical_behavioral_fidelity.pdf;figures/20261211/sprint5c/08_numerical_behavioral_fidelity.svg;figures/20261211/sprint5c/08_numerical_behavioral_fidelity.png |
+| 9 | within_trajectory_feature_geometry | figures/20261211/sprint5c/09_within_trajectory_feature_geometry.pdf;figures/20261211/sprint5c/09_within_trajectory_feature_geometry.svg;figures/20261211/sprint5c/09_within_trajectory_feature_geometry.png |
+| 10 | sequence_behavior_heterogeneity | figures/20261211/sprint5c/10_sequence_behavior_heterogeneity.pdf;figures/20261211/sprint5c/10_sequence_behavior_heterogeneity.svg;figures/20261211/sprint5c/10_sequence_behavior_heterogeneity.png |
+| 11 | fidelity_dictionary_quality | figures/20261211/sprint5c/11_fidelity_dictionary_quality.pdf;figures/20261211/sprint5c/11_fidelity_dictionary_quality.svg;figures/20261211/sprint5c/11_fidelity_dictionary_quality.png |
+| 12 | numerical_repeatability | figures/20261211/sprint5c/12_numerical_repeatability.pdf;figures/20261211/sprint5c/12_numerical_repeatability.svg;figures/20261211/sprint5c/12_numerical_repeatability.png |
+| 13 | production_qualification | figures/20261211/sprint5c/13_production_qualification.pdf;figures/20261211/sprint5c/13_production_qualification.svg;figures/20261211/sprint5c/13_production_qualification.png |
+| 14 | frozen_268m_decision | figures/20261211/sprint5c/14_frozen_268m_decision.pdf;figures/20261211/sprint5c/14_frozen_268m_decision.svg;figures/20261211/sprint5c/14_frozen_268m_decision.png |
+| 15 | optimizer_computational_diagnostics | figures/20261211/sprint5c/15_optimizer_computational_diagnostics.pdf;figures/20261211/sprint5c/15_optimizer_computational_diagnostics.svg;figures/20261211/sprint5c/15_optimizer_computational_diagnostics.png |
+
+All15requested sets exported as vectorPDF/SVG and300dpiPNG, with source tables, plotting commands, purposes, interpretations and limitations. Colors remain consistent withSprint5B. Principal figures regenerate from compact summaries without models/checkpoints/SQLite. Gate and production dashboards show actual values/margins and distinguish contextual/ineligible/NOTRUN conditions. A mixedboolean/numeric table-format error initially interrupted rendering and delayed the summarymanifest; logs were retained, formatting corrected and the fullsuite regenerated. No scientific measurements were changed to repair a figure.
+
+### Code and Infrastructure Changes
+
+Added `analysis/sprint5c_prepare.py`, `analysis/sprint5c_summary.py`, `analysis/sprint5c_figures.py`, `analysis/sprint5c_analysis.py`, `analysis/sprint5c_report.py`, `tests/test_sprint5c.py`. Root.gitignore adds narrowly scoped134Msummary exceptions; today'sreport is appended only. Frozen campaign/training/evaluation/model/submodule sources, source fingerprints, original protocol, checkpoints and previous summary/figure directories remain unchanged. The new analysis reuses helpers without calling the67M-specific Sprint5B main.
+
+### Tests and Reproducibility
+
+Baseline118passed/23warnings; focused24passed/2warnings; full134passed/23warnings. Regression cases cover inclusive floors/strictCIzero, inadequateKL orNLL benefit, excessiveutilizationloss,dense/just-above32ineligibility,missing/nonfinite metrics,improvement-vs-change signs,denominator algebra,reactivation/rarity,source sampler replay corruption/boundary state,multi-stagecoordinates/duplicates and measuredruntimeprojection. Existing pairedclusterbootstrap/provenance/identity/normalization/checkpoint/reportpreservation tests remain passing. No warnings suppressed: upstreamFlashAttentionAMPdeprecation andOptunaexperimental/heartbeat notices retain their documented meaning; locks/processchecks remain authoritative.
+
+Commands use `/home/svs25/.conda/envs/sae/bin/python`, task-localcoherentOptuna4.5 via`PYTHONPATH=$PWD/results/20261210/sprint4/runtime_packages`. Executed: `python -m analysis.sprint5c_analysis`; `python -m analysis.sprint5c_prepare`; `python -m analysis.sprint5c_summary`; `python -m analysis.sprint5c_figures --from-summary results/summaries/sprint5_finalist_convergence_134m`; `python -m pytest -q`. Source SHA inventory and actual logs are undermanifests/logs. No new activation extraction, expensive backbone evaluation, training, package installation or upstream changes.
+
+### Computational Resources
+
+Actual134Mstage **2940.803729s**, not the previous46.3minute estimate. Measured-window versus inferred-training timing is explicit below. Campaign peakGPUmemory is NOT RECORDED, never substituted from an oldsmoke.
+
+| trial_number | observed_candidate_window_seconds | training_interval_less_evaluation_seconds | development_seconds | full_validation_seconds | dictionary_seconds | loading_IO_residual_seconds | approx_tokens_per_second |
+|---|---|---|---|---|---|---|---|
+| 140 | 831.9847 | 761.6796 | 7.653356 | 30.7228 | 20.02141 | 11.90757 | 88106.42 |
+| 150 | 819.555 | 755.8212 | 7.676151 | 30.64942 | 20.08491 | 5.323336 | 88789.34 |
+| 40 | 461.7055 | 403.4101 | 7.63457 | 30.52257 | 16.3455 | 3.792682 | 166353.9 |
+| 38 | 340.1118 | 285.1663 | 7.621255 | 30.28533 | 14.88329 | 2.155649 | 235332.4 |
+| 118 | 487.4178 | 431.4677 | 7.554743 | 30.19624 | 16.56565 | 1.633403 | 155536.2 |
+
+Conditional268M adds134,217,728tokens each,671,088,640aggregate. Timingmodel doubles measuredtrainingintervals from the lateststage, retains the same2development/2dictionary/1full-validation pattern and I/Oresidual. Projection **92.97minutes**, or **111.57minutes** with20%headroom, not an executed result. Additional retained checkpoints **1.737GiB**, pluslargestatomictemporary300.5MiB, logs andevaluationdata;20GiBfree-spaceguard. Filesystem/GPU contention may changecost.
+
+| trial_number | projected_training_seconds | recorded_evaluation_seconds | loading_IO_residual_seconds | projected_candidate_seconds |
+|---|---|---|---|---|
+| 140 | 1523.359 | 58.39757 | 11.90757 | 1593.664 |
+| 150 | 1511.642 | 58.41048 | 5.323336 | 1575.376 |
+| 40 | 806.8203 | 54.50264 | 3.792682 | 865.1156 |
+| 38 | 570.3326 | 52.78987 | 2.155649 | 625.2781 |
+| 118 | 862.9355 | 54.31663 | 1.633403 | 918.8855 |
+
+Engineering state:`READY_NOT_LAUNCHED`. Host/GPU7UUID,occupancy,freeVRAM,disk,CUDA-enabledTorch andpinnedOptuna were checked without a new GPUexperiment. GPUis notreserved;launcher rechecks currentavailability.
+
+### Conditional Launch Commands
+
+Scientific and engineering prerequisites pass; **explicit user authorization is still required**. The command was verified but NOT EXECUTED:
+
+```bash
+cd /home/svs25/SAE
+RUN_DIR="$PWD/results/20261211/sprint5/convergence"
+nohup bash "$PWD/scripts/launch_sprint5_convergence.sh" \
+  --gpu GPU-5fbc02bc-7a1b-5150-fbef-222b4714867c \
+  --through-tokens 268435456 \
+  >> "$RUN_DIR/campaign.log" 2>&1 < /dev/null &
+echo $! > "$RUN_DIR/campaign.pid"
+```
+
+Monitor `tail -f "$RUN_DIR/campaign.log"`, `cat "$RUN_DIR/status.json"`, `nvidia-smi -i 7`. Read the actualPID fromstatus.json and verify its exactcommand withps; the stalePIDfile from a rejected duplicate is not authoritative. Only then `kill -TERM "$ACTIVE_PID"`;waitSTOPPED/releasedlock and repeatidenticallaunchtoresumelatestdurablecheckpoint. Source/design/GPUguard and60secondrecoverypolicy remain unchanged; abruptfailuremayreplayunsavedsteps,whichfutureauditsmustflag. At201,326,592and268,435,456 retain development/fulltrainingdictionary checkpoints;fullvalidationonly268,435,456. Futurecompletion appendsactualAmerica/New_Yorkresearchdate. FullPIDverification/resumeinstructions inprotocols/CONDITIONAL_268M.md.
+
+### Remaining Blockers
+
+No overallproductionqualification; no strict-sparse meanNLL<5; dense150upperCI/sparsity/KL/top1/utilizationfail;40developmentdisagreement;38/118weaklatestbenefit. Numerical-run uncertainty isnot inbiologicalCIs. Native logits/repeatedsame-processcontrol unavailable/notrun. Same-index recovery doesnot establish semantics; feature support measuredontrainingcorpusnotconfirmation. Behavior-awarebatching/projection/longrun issues unresolved. Seeds/confirmationNOTRUN. ActualcampaignGPUpeaknotrecorded. Historicalcacheextractioncommit/remotehomology/data-scale limitations remain; no sourceeligibility relaxed.
+
+### Research Conclusions
+
+The completed134Mexperiment justifies one further **prespecified allfive** conventional-training stage through268M under the unchanged empiricalrule, driven by140's corroborated sparse benefit anddictionaryrecovery. This is not a guarantee of thresholdcrossing or eventualproductionquality. Marginalreturns diminish and38/118 offer weakproduction-developmentpromise, but removingthem would be a separate approvedexperimentaldesign. Continue targetedmethodologicalvalidation inparallel only when independently authorized;do not replace a negative outcome with a favorable objective or alter thiscampaign.
+
+### Immediate Next Steps
+
+1. Obtain explicit authorization before the verified268Mstage;do not launchautomatically.
+2. Reassess allfive same-budget outcomes,pairedbenefits,tailbehavior,L0/dictionarysupport andcost at the last frozenstage;no indefiniteextension presumed.
+3. Lock140/40 configurationandbudget for independentseeds42/43/44;optionally include150asdensediagnostic.
+4. Resolvebehavior-awarepadding/projection/accounting/recovery issues before anyproduction-objective comparison.
+5. Keep tiedinit/AuxK a separate gatedoption ifpersistentsupport/stability evidence warrants it;reservedfinal evaluation onlyafterlockedreplication.
+
+### Git-Trackable Summaries
+
+`results/summaries/sprint5_finalist_convergence_134m` contains compact numerical/configuration/decision artifacts sufficient for allprincipal figures and independent gate review. Existing67Msummary remains untouched. Includes allrequestedfilenames plus checkpoint/sample/milestone audit,geometry/recovery,drift,qualification-tier andassociation supplements. No checkpoints,SQLite,rawactivation orper-tokenpayloads. Normalgitcheck-ignore checks pass;no force-add/commit/push/reset/discard.
+
+### Historical Artifact Integrity
+
+PASS: **3124historicalpaths** checked. Original reportprefix **217857bytes**, SHA256`b2e579ae8c393c747812a1d3236300a82d72a41adf387ebac756bc12194f72de`, preserved exactly, includingall20milestones. Allotherhistoricalartifacts unchanged; source/milestone/latestweights explicitlyhashed duringaudit, whileenormousactivationpayloadsexistingmetadata+size/mtimeavoidredundantfullhashing. SourceprotocolSHA remains4ac5edd8542bbe937f46469ba8a9be7baf0b9fef4ba39c67770399e4b56b54f6. No canonicalresult repair or olddirectory overwrite.
+
+### Artifact Manifest
+
+manifests/experiment_manifest.csv recordsactualstatesincludingfailedrenderattempts;artifact_manifest.csv listsnewpaths/sizes/hashes/purposes;historical_before/after.json preservesintegrity;source_fingerprints.json recordsnewcodeandfrozenlauncherhashes;scientific_gates.csv includesA–X;figure_manifest.csv recordsall15realfigureinputs/outputs/commands/interpretation/limitations. Protocolsrecordverifiedconditionalcommand/resourcesandfollow-upreadiness;no downstreamworkisclaimedcomplete.
+
+
+### Sprint 5C Closing Handoff
+
+The final recommendation is **PROCEED WITH PRESPECIFIED 268M CAMPAIGN.** This is the original frozen empirical decision, not a forecast of production success. Trial140 supplies the corroborated sparse trigger; trial40's formal pass retains development uncertainty. All five configurations remain in the existing design. The verified command is ready but **has not been executed**; explicit user authorization is required.
+
+The final full suite passed **134 tests with 23 existing warnings**. Fifteen figure sets were generated in PDF, SVG and 300-DPI PNG, and all principal figures regenerated using compact numerical summaries alone. The final budget dashboard and feature-geometry figure were visually inspected. Frozen campaign code and the original decision protocol remain unchanged. Failed initial formatting/manifest-generation logs were preserved, and no measurement was edited to repair a plot.
+
+An additional scalar sensitivity check for dense trial150 gives a134M mean relative NLL of4.576256% using the67M native baseline, compared with the primary4.571960%. Its sensitivity95% upper bound remains5.636930%, so the point crossing is not a confirmed robust threshold achievement. This is algebraic analysis of saved scalar NLLs, not an actual repeated-backbone experiment or replacement estimand.
+
+Dictionary recovery does not establish semantic stability: trial140's recovered-feature decoder directions have median same-index cosine0.10293, versus0.92054 for features supported at all five checkpoints. Some apparent inactivity is temporary; immediate automatic AuxK or resampling is therefore not justified from the67M snapshot alone. The auxiliary-method design remains available for a separate gated comparison. Behavior-aware methodology remains PARTIAL; seeds and reserved confirmation remain NOT RUN. Causal promotion and production qualification remain BLOCKED.
+
+The measured134M campaign took49.0134minutes. The conditional268M projection is92.9720minutes, or111.5664minutes with20% planning headroom, with1.737GiB additional retained checkpoint payload plus temporary files and logs. Actual campaign GPU peak memory was not recorded. GPU7 was idle at the closing occupancy check; the launcher must verify availability again before a future run.
+
+Historical integrity passed for3,124 paths. The original217,857-byte report prefix, including all twenty milestone records and earlier Sprint5/5B analysis, is exact. Old studies, checkpoints, results, figures and summaries were preserved. No commit, push, reset, discard or force-add was performed.

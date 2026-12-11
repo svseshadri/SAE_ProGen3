@@ -1,0 +1,6 @@
+trial_number,n_sequences,improve_both,improve_first_only,improve_second_only,worsen_both,unchanged_at_least_one,spearman_shared_checkpoint_effects,scope
+140,256,111,64,61,20,0,-0.08262760357061111,descriptive; shared67M checkpoint induces dependence
+150,256,70,81,76,29,0,-0.3662651636530098,descriptive; shared67M checkpoint induces dependence
+40,256,126,74,40,16,0,-0.20007367246509494,descriptive; shared67M checkpoint induces dependence
+38,256,66,103,58,29,0,-0.3595409418631265,descriptive; shared67M checkpoint induces dependence
+118,256,91,101,46,18,0,-0.16891379606317233,descriptive; shared67M checkpoint induces dependence

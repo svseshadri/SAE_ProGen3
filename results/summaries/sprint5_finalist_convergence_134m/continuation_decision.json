@@ -1,0 +1,20 @@
+{
+  "recommendation": "PROCEED WITH PRESPECIFIED 268M CAMPAIGN.",
+  "gate_X": "PASS",
+  "frozen_protocol_path": "results/20261211/sprint5b/protocols/subsequent_budget_decision.json",
+  "frozen_protocol_sha256": "4ac5edd8542bbe937f46469ba8a9be7baf0b9fef4ba39c67770399e4b56b54f6",
+  "formal_pass_candidates": [
+    40,
+    140
+  ],
+  "development_corroborated_pass_candidates": [
+    140
+  ],
+  "common_denominator_sensitivity_preserves_direction": true,
+  "candidate40_caveat": "Full-validation formal pass but development67\u2192134 mean NLL worsens; investigate; global trigger does not rely on40 alone.",
+  "design": "Allfive unchanged; no automaticlaunch or subset substitution",
+  "production_qualified": false,
+  "reserved_confirmation": "NOT RUN",
+  "independent_seeds": "NOT RUN",
+  "optional_same_process_control": "NOT RUN; passing140effects and algebraic sensitivity comfortably exceed decisionfloors; retains numerical-run uncertainty, no cross-process equality claim"
+}
