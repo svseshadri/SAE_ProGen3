@@ -21,3 +21,14 @@ __pycache__/
 # =========================
 .venv/
 .env
+
+# Compact, explicitly selected scientific summaries may be tracked normally.
+!results/
+results/*
+!results/summaries/
+results/summaries/*
+!results/summaries/optuna_20261210_large_corpus/
+results/summaries/optuna_20261210_large_corpus/*
+!results/summaries/optuna_20261210_large_corpus/*.csv
+!results/summaries/optuna_20261210_large_corpus/best_configurations.json
+!results/summaries/optuna_20261210_large_corpus/README.md

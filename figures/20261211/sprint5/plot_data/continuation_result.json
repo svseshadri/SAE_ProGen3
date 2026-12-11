@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "source_checkpoint_sha256": "47740b6af1833564658c5b1685c10af1c35484daa2363b8b32aeb2ad5a950625",
+  "differences": {
+    "model_state_dict": 0.0,
+    "optimizer_state_dict": 0.0,
+    "coverage_sampler": 0.0,
+    "training_firing_counts": 0.0,
+    "rng_numpy": 0.0,
+    "rng_python": 0.0,
+    "rng_torch": 0.0,
+    "rng_cuda": 0.0
+  },
+  "sample_indices_exact": true,
+  "max_loss_difference": 0.0,
+  "same_process_patched_nll_difference": 0.0,
+  "same_process_relative_nll_difference_pp": 0.0,
+  "final_tokens": 33619968,
+  "final_steps": 8208,
+  "wall_seconds": 10.01016048900783,
+  "peak_gpu_memory_bytes": 3763379712,
+  "identity_uninterrupted": 0.0,
+  "identity_restored": 0.0,
+  "source_snapshot_not_modified": true,
+  "long_convergence_executed": false,
+  "scope": "Short optimizer-state validation from actual saved screening snapshot; no claim of pre-evaluation historical trajectory or cross-process backbone equality."
+}

@@ -1,0 +1,66 @@
+trial_number,criterion,status
+140,Mean NLL <5%,FAIL
+150,Mean NLL <5%,FAIL
+40,Mean NLL <5%,FAIL
+38,Mean NLL <5%,FAIL
+118,Mean NLL <5%,FAIL
+140,Upper CI <5%,FAIL
+150,Upper CI <5%,FAIL
+40,Upper CI <5%,FAIL
+38,Upper CI <5%,FAIL
+118,Upper CI <5%,FAIL
+140,"L0 in [16,32]",PASS
+150,"L0 in [16,32]",FAIL
+40,"L0 in [16,32]",PASS
+38,"L0 in [16,32]",PASS
+118,"L0 in [16,32]",PASS
+140,EV ≥0.95,PASS
+150,EV ≥0.95,PASS
+40,EV ≥0.95,FAIL
+38,EV ≥0.95,FAIL
+118,EV ≥0.95,FAIL
+140,KL ≤0.05,FAIL
+150,KL ≤0.05,FAIL
+40,KL ≤0.05,FAIL
+38,KL ≤0.05,FAIL
+118,KL ≤0.05,FAIL
+140,Top1 ≥0.85,FAIL
+150,Top1 ≥0.85,FAIL
+40,Top1 ≥0.85,FAIL
+38,Top1 ≥0.85,FAIL
+118,Top1 ≥0.85,FAIL
+140,Final utilization ≥0.95,FAIL
+150,Final utilization ≥0.95,FAIL
+40,Final utilization ≥0.95,PASS
+38,Final utilization ≥0.95,PASS
+118,Final utilization ≥0.95,PASS
+140,Inactive fraction ≤0.05,FAIL
+150,Inactive fraction ≤0.05,FAIL
+40,Inactive fraction ≤0.05,PASS
+38,Inactive fraction ≤0.05,PASS
+118,Inactive fraction ≤0.05,PASS
+140,Identity exact,PASS
+150,Identity exact,PASS
+40,Identity exact,PASS
+38,Identity exact,PASS
+118,Identity exact,PASS
+140,Hook equivalence,PASS
+150,Hook equivalence,PASS
+40,Hook equivalence,PASS
+38,Hook equivalence,PASS
+118,Hook equivalence,PASS
+140,Backbone preserved,PASS
+150,Backbone preserved,PASS
+40,Backbone preserved,PASS
+38,Backbone preserved,PASS
+118,Backbone preserved,PASS
+140,Three independent seeds,NOT RUN
+150,Three independent seeds,NOT RUN
+40,Three independent seeds,NOT RUN
+38,Three independent seeds,NOT RUN
+118,Three independent seeds,NOT RUN
+140,Reserved confirmation,NOT RUN
+150,Reserved confirmation,NOT RUN
+40,Reserved confirmation,NOT RUN
+38,Reserved confirmation,NOT RUN
+118,Reserved confirmation,NOT RUN

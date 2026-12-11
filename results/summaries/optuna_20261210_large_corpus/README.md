@@ -1,0 +1,19 @@
+# Completed200-trial expanded-corpus screening summary
+
+Source:`topk_sae/sweeps/optuna_20261210_large_corpus/study.db`, study `progen3_112m_layer6_benign_expanded_tpe_200`.
+Read-only source database SHA256:`3a84144714907f562f7d1bb94123b9e00aefa7a938c96a33868565594df3e891`. Source commit inspected:`b2b753863749f4dffcc77921d217da20bf7db505`.
+Export: `python -m analysis.sprint5_summary`; independent CSV-only verification: `python -m analysis.sprint5_summary --verify-only` (NumPy/pandas, no backbone/checkpoints/Optuna storage needed).
+
+200 COMPLETE,195 technically qualified,0below5%. Source150 minimizes both NLL(5.612023%) and KL(.121096), but L064 violates strict16–32. Source140 remains the correct qualified+sparsity-constrained frontier. Filtering an existing frontier after qualification is generally unsafe, but current population-first D={140} agrees with the historical export.
+
+`trials_summary.csv` contains all200 rows and exact printed floating objective/config values; missing conditional parameters stay blank. `pareto_fronts.csv` identifies AallNLL/KL, BfeasibleNLL/KL, CtechnicalNLL/KL, Dtechnical+feasibleNLL/KL, EL0/NLL, FL0/KL and GposthocNLL/KL/final inactive fraction. Filtering is applied BEFORE dominance. Equal-valued points are retained; nonfinite rows excluded per objectives. G and relaxed-boundary summaries are descriptive, not changes to frozen optimization.
+
+Behavior:full SAE reconstruction,tuple6(block5out/block6in),no native residual; mean sequence relativeNLL=mean_i100*(patchedNLL_i−baselineNLL_i)/baselineNLL_i. KL=sequence mean KL(native||reconstructed), nats per correctly aligned next-residue target. L0=token-weighted mean count(z>0) across67,783 residue positions in256 proteins/clusters. CIs:2,000sequence/recorded-cluster bootstrap draws,seed42; exploratory selection uncertainty,not independent confirmation. Baseline/patch sequence NLL and ratio of aggregates are not interchangeable with the primary mean of sequence ratios.
+
+Training:5,136 proteins/2,620 clusters/1,381,750 all-CLM tokens (1,361,206 residues),33,554,432 processed tokens,one full shuffled coverage before repeat,init42/data42,train-only per-dimension normalization,float32SAE,bf16ProGen3-112m revision006a4f9bde532c0813d7b7d52838b24f9f3adfb1. Conditional architectures TopK/BatchTopK/JumpReLU. Dictionary final-snapshot utilization is measured on all eligible training residues with fixed parameters and whole-protein inference pooling; cumulative optimizer-history activity and validation non-observation are separate. Rare fraction includes only0<count<10 (zeros excluded), so rare and inactive categories are disjoint.
+
+Frozen production requirements:mean andupper95%CI<5%,L016–32,EV>=.95,KL<=.05,top1>=.85,finaltrainingutil>=.95/inactive<=.05,exactidentity,verifiedhook/frozenbackbone,>=3independentinitseeds,independentbenignconfirmation. Technical qualification alone does not imply these. All200 screening candidates fail the original5%point target. No causal promotion,steering or functional generation.
+
+Adaptive constrained TPE and unequal architecture sampling confound importance/architecture associations. Old source data were used in historical research; reserved internal368 are not external confirmation. Dataset/normalization stayed fixed. Original caches lack exact extraction commit provenance; mapping/sample/live compatibility was verified earlier. Strict cross-process1e-6 backbone reproducibility remains unresolved; all comparisons use fresh paired same-process baselines. Saved numerical curves do not supply intermediate behavioral outcomes. No checkpoint/database/activation payloads are included here.
+
+Files are normally Git-trackable via narrowly scoped root ignore exceptions. No force-add,commit orpush performed. All original source study artifacts remain unchanged.
