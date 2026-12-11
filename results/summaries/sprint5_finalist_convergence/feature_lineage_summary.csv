@@ -1,0 +1,6 @@
+trial_number,width,active_all3,inactive_all3,active_before_after,became_inactive_endpoint,became_active_endpoint,inactive_both_endpoints
+140,32768,19833,2331,21629,4662,2616,3861
+150,32768,25170,1641,26150,2087,1980,2551
+40,16384,14677,65,15259,881,139,105
+38,8192,7816,19,7897,54,213,28
+118,4096,4094,0,4094,0,2,0

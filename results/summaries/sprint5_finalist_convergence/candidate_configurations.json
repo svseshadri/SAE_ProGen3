@@ -1,0 +1,97 @@
+{
+  "candidates": [
+    {
+      "source_trial": 140,
+      "config": {
+        "architecture": "topk",
+        "d_in": 384,
+        "d_sae": 32768,
+        "k": 32,
+        "lr": 0.0006428410581165242,
+        "batch_size": 4096,
+        "training_objective": "reconstruction",
+        "seed": 42,
+        "data_seed": 42,
+        "learning_rate_schedule": "constant",
+        "weight_decay": 1.0790824772585708e-05,
+        "expansion_ratio": 85.33333333333333
+      },
+      "source_checkpoint_sha256": "47740b6af1833564658c5b1685c10af1c35484daa2363b8b32aeb2ad5a950625"
+    },
+    {
+      "source_trial": 150,
+      "config": {
+        "architecture": "topk",
+        "d_in": 384,
+        "d_sae": 32768,
+        "k": 64,
+        "lr": 0.0004216645712115962,
+        "batch_size": 4096,
+        "training_objective": "reconstruction",
+        "seed": 42,
+        "data_seed": 42,
+        "learning_rate_schedule": "constant",
+        "weight_decay": 0.0,
+        "expansion_ratio": 85.33333333333333
+      },
+      "source_checkpoint_sha256": "89defeebfc19e359f2af9b880c229cffe0ad346cd0dd4fc4332f96f070a28899"
+    },
+    {
+      "source_trial": 40,
+      "config": {
+        "architecture": "topk",
+        "d_in": 384,
+        "d_sae": 16384,
+        "k": 32,
+        "lr": 0.0008272446989099692,
+        "batch_size": 8192,
+        "training_objective": "reconstruction",
+        "seed": 42,
+        "data_seed": 42,
+        "learning_rate_schedule": "constant",
+        "weight_decay": 0.00034649298572990114,
+        "expansion_ratio": 42.666666666666664
+      },
+      "source_checkpoint_sha256": "04daf977f3496a21889a479fd0a2cacb22bbc866ecb316ace283f376d29319b9"
+    },
+    {
+      "source_trial": 38,
+      "config": {
+        "architecture": "topk",
+        "d_in": 384,
+        "d_sae": 8192,
+        "k": 32,
+        "lr": 0.0010791567785581905,
+        "batch_size": 4096,
+        "training_objective": "reconstruction",
+        "seed": 42,
+        "data_seed": 42,
+        "learning_rate_schedule": "constant",
+        "weight_decay": 0.0007484328251895707,
+        "expansion_ratio": 21.333333333333332
+      },
+      "source_checkpoint_sha256": "55de9668c34f0ab02e1caad614901c1d037825e0867b595b41a3c8fb79a4387f"
+    },
+    {
+      "source_trial": 118,
+      "config": {
+        "architecture": "batchtopk",
+        "d_in": 384,
+        "d_sae": 4096,
+        "k": 32,
+        "lr": 0.00029265806789919446,
+        "batch_size": 1024,
+        "training_objective": "reconstruction",
+        "seed": 42,
+        "data_seed": 42,
+        "learning_rate_schedule": "constant",
+        "weight_decay": 0.0,
+        "expansion_ratio": 10.666666666666666
+      },
+      "source_checkpoint_sha256": "9153aa87db77d83b4987033b05aa8ff6434ba6ab079e7195783150a475f69abc"
+    }
+  ],
+  "normalization_sha256": "6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5",
+  "design_hash": "438bc5a58cabbd5246ad6c34026f7c5e1d7d94866ec3ce968816405a1f98be7e",
+  "training_tokens_per_pass": 1381750
+}

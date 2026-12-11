@@ -1892,3 +1892,292 @@ Source trial118; total tokens67108864; exact source checkpointSHA9153aa87db77d83
   }
 }
 ```
+
+
+## Sprint 5B — Convergence Analysis and Next-Stage Experiments
+
+### Prespecified Scope and Controls
+
+Audit the completed five-finalist 67,108,864-token stage and reconcile measured histories before drawing convergence conclusions. Use separate fixed-prefix numerical development, 32-protein behavioral development and 256-protein validation labels. Paired changes resample whole recorded homology clusters (2,000 draws, seed42); report separate-run native-baseline drift. Dictionary states remain inactive=0, rare=1–9, supported≥10. Preserve all original checkpoints, campaign source/readiness hashes and the existing report prefix. No reserved final outcomes, causal promotion or new Optuna sweep. Prepare the existing 134,217,728-token command, but do not launch it without user authorization. Short isolated benign gradient feasibility may run after checking GPU7. New outputs are isolated in results/20261211/sprint5b and figures/20261211/sprint5b.
+
+### Sprint 5B Interim Audit and Prespecified Next-Stage Decisions
+
+The completed campaign audit passes for all five candidates and ten milestone evaluations. All continuation sample-batch hashes were replayed from the source coverage state and match; checkpoint configuration, normalization, optimizer/counters, backbone fingerprints and report JSON agree. Latest checkpoints restore exactly on CPU within the metadata/state validation scope; prior same-device GPU continuation evidence remains retained. The campaign actually ran for 1,541.716835 seconds. No reserved final outcomes were accessed.
+
+Matched full-validation mean relative NLL degradation improved to 6.804308% (140), 5.211304% (150), 7.746051% (40), 9.717791% (38), and 13.320068% (118). Paired whole-cluster bootstrap intervals favor improvement for all five, but these are exploratory comparisons on reused validation data. Native-baseline mean drift is −0.0000474548 nats and maximum per-sequence absolute drift is 0.01076698 nats across the separate runs; exact cross-process backbone equivalence is not established.
+
+All five full-validation numerical endpoints also improve. At the separate development32 checkpoints, trial38 has a +0.195801 percentage-point NLL change despite improved NMSE; paired95%CI [−0.588794,1.056719] includes zero. Trial150 development NMSE slightly worsens while NLL improves. These are limited local divergences, not proof that either metric can substitute for the other or that the training objective is causally responsible.
+
+Trial140 final utilization declines from80.2338% to73.9899%, with4,662 source-active features becoming inactive and2,616 source-inactive features becoming active. Trial40 loses4.5288 utilization points, while38 gains1.9409. Rare and inactive categories remain disjoint. Trial150 still violates L0 at63.999911, and118 violates it at32.057241; neither is rounded into eligibility.
+
+Before any134M outcomes, the subsequent268M recommendation is frozen in `results/20261211/sprint5b/protocols/subsequent_budget_decision.json`: require at least one sparsity-feasible candidate with ≥0.25pp NLL improvement and ≥0.003nats KL reduction, paired upper change-CIs belowzero, utilization loss≤0.02absolute, and numerical/identity/backbone stability. This changes no production threshold. All five remain in the next134,217,728-token stage. Any later candidate subset requires a separately reviewed protocol; the existing launcher will not silently drop candidates. The next substantial stage is READY_NOT_LAUNCHED and requires user authorization.
+
+The isolated four-step behavior-aware fixture passes finite gradients, frozen-backbone integrity, exact recovery of parameters/optimizer/loss, and exact native and padded-batch identity. Serial versus padded objective differs by0.00851495; batching equivalence and long-run production behavior remain unresolved. Production behavior-aware training remains disabled/PARTIAL. No auxiliary objective was introduced into the frozen continuation campaign.
+
+
+<!-- Sprint5B complete measured analysis v1 -->
+
+
+### Sprint 5B Executive Summary
+
+Completed the read-only five-finalist convergence audit, source/continuation history reconciliation, paired sequence/cluster comparisons, dictionary feature-state transitions, numerical–behavioral diagnostics, and eleven publication figure sets. All five full-validation means improve after another33,554,432 tokens, but none reaches the original strict5% target. Trial140 remains best within strict sparsity but loses final dictionary support; trial40 improves most in NLL percentage points; trial38 retains high utilization. Trial150 remains dense diagnostic and trial118 is narrowly outside the L0 bound. Convergence is not established. The next134,217,728-token stage is READY, NOT LAUNCHED; seeds and reserved final confirmation are NOT RUN; causal promotion BLOCKED.
+
+### Completed Convergence Campaign Audit
+
+Actual inspected commit `6f2b54af8ba750ecc8f537f2c0eb8054697df1bd`, initial working tree clean. Read the complete historical reports and reconciled every one of ten existing continuation milestone JSON records exactly with canonical local metrics. All five latest checkpoints reached67,108,864 tokens; all10 milestone checkpoint hashes and5latest status hashes match. Source checkpoint identities, exact configurations, normalization tensors/hash, corpus manifest hash, backbone fingerprints, seed42/dataorder42, optimizer groups/state and token/update accounting agree. Replayed every continuation batch from the original coverage sampler; every logged sample hash and final sampler state match. Every latest checkpoint restores model and optimizer state exactly on CPU; this metadata/state test does not replace prior same-device GPU trajectory tests or establish cross-device trajectory equality. All same-run identity metrics0 and hook checksPASS. Cohort accessions, source IDs/cluster identifiers, residue support and tokenL0 arrays reconcile. No duplicate, missing or reset continuation-step rows. Original screening logs are sparse observations and were not backfilled.
+
+Actual campaign runtime **1541.716835s = 25.695min**, not the earlier planning estimate. Audit artifacts: `audit/candidate_audit.csv`, `audit/checkpoint_hashes.csv`, `audit/runtime.csv`, `audit/campaign_audit.json`. Existing campaign lock is free, oldPID exited, no incomplete evaluations or failure file. Reserved final outcomes not accessed. Final campaign CUDA peak memory was not recorded; no substitute value is claimed.
+
+### Verified 67.11M-Token Results
+
+Each candidate evaluated on the same256proteins/256recordedclusters/67,783next-residue targets, fresh same-process native/identity for each reconstructed forward.
+
+| trial_number | relative_delta_nll_pct | relative_delta_nll_ci_low | relative_delta_nll_ci_high | kl_base_to_patched | mean_l0 | nmse | explained_variance | top1_agreement | final_training_corpus_dictionary_utilization |
+|---|---|---|---|---|---|---|---|---|---|
+| 140 | 6.804308 | 5.540658 | 8.178505 | 0.1466154 | 31.98529 | 0.02991858 | 0.9539061 | 0.7613278 | 0.7398987 |
+| 150 | 5.211304 | 4.19898 | 6.265282 | 0.1156859 | 63.99991 | 0.02349363 | 0.963727 | 0.7859563 | 0.8584595 |
+| 40 | 7.746051 | 6.400551 | 9.145902 | 0.152682 | 31.96869 | 0.03063136 | 0.9527911 | 0.7521361 | 0.9398193 |
+| 38 | 9.717791 | 8.1958 | 11.27287 | 0.1756269 | 31.93526 | 0.0339633 | 0.9476397 | 0.7379866 | 0.9899902 |
+| 118 | 13.32007 | 11.55582 | 15.14427 | 0.2106774 | 32.05724 | 0.03863083 | 0.9404145 | 0.7142021 | 1 |
+
+The32-protein development results are separate rows/figures, not intermediate full-validation outcomes. Canonical source: `results/20261211/sprint5/convergence/trial_NNNN/evaluation_67108864/metrics.json` and matching validation_sequence_metrics.csv. The quoted expected results were verified, not hardcoded into generated results.
+
+### Unified Training and Validation Histories
+
+Original `training_history.csv` and `validation_history.csv` joined with continuation `training_history.csv` in separate Sprint5B files. Source histories cover first recorded optimizer update through33,554,432; continuation begins exactly sourcebudget+batch and ends67,108,864. Loss=mean square of train-normalized all-CLM activations, not residue-only raw hidden-space error. Total objective equals reconstruction loss for theseTopK/BatchTopK candidates; regularizer0. Constant learning rate, source float32SAE/bf16backbone, frozen normalization/corpus and whole-coverage sampling preserved. Exact source-specific batch sizes mean optimizer-step comparisons are not equal-token comparisons. Full local histories retain all measured rows; compact plotting tables keep all original sparse rows and deterministic≤512 actual continuation observations including endpoints, no smoothing or invented measurements.
+
+Three distinct numerical scopes stay separate: original fixed4096activation-prefix normalized-space diagnostic; live32protein behavioral-development metrics at50.33M/67.11M; full256protein validation at33.55M/67.11M. No33.55M32-protein or50.33Mfull-validation measurements exist and none were fabricated. No retrospective GPU checkpoint evaluation was necessary. Figures label missing scope explicitly and never join different cohorts into one validation curve.
+
+### Numerical and Behavioral Convergence
+
+All five full-validation NMSE values decrease, EV and top1 improve, and relativeNLL/KL decrease from33.55M to67.11M. HighEV still does not imply behavioral equivalence: even140EV.953906 has6.804308%NLL degradation andKL.146615. Two matched full-validation points establish improvement, not a plateau or asymptotic threshold attainment. Original prefix/single-batch training traces cannot substitute for behavioral estimates.
+
+On development32, trial38 NMSE improves .042292→.040844 while NLL worsens13.957878→14.153679% (+.195801pp), paired95%CI[−.588794,1.056719], inconclusive. Trial150 development NMSE slightly worsens .028394→.028515 while NLL improves7.960144→7.638590%. These local discrepancies are retained, not removed to produce monotone curves, and are not causal proof of an objective mismatch. Figure6 separates these development trajectories from full validation. Development paired effects: `paired/development_checkpoint_changes.csv`.
+
+### Paired Checkpoint Comparisons
+
+Join accession+source_sequence_id+cluster_id one-to-one, verify identical residue target counts, then resample whole recorded homology clusters2000times/seed42. All256sequences are one per cluster. Changes are AFTER−BEFORE; negative favors fidelity. Positive `nll_improvement_pp` is BEFORE−AFTER. Bootstrap ratios are paired per-sequence native-relative changes; no substitution of ratio-of-aggregates. These are exploratory comparisons on adaptively selected/reused validation data, not independent confirmation; no causal claims.
+
+| trial_number | nll_improvement_pp | relative_nll_degradation_pct_change_ci_low | relative_nll_degradation_pct_change_ci_high | delta_nll_change | delta_nll_change_ci_low | delta_nll_change_ci_high | kl_base_to_patched_change | kl_base_to_patched_change_ci_low | kl_base_to_patched_change_ci_high |
+|---|---|---|---|---|---|---|---|---|---|
+| 140 | 1.158284 | -1.474346 | -0.8638775 | -0.01676737 | -0.02108398 | -0.0125373 | -0.01196505 | -0.01486707 | -0.009178972 |
+| 150 | 0.4007183 | -0.659183 | -0.1468905 | -0.00584695 | -0.009645496 | -0.002145764 | -0.00540992 | -0.008540797 | -0.002673914 |
+| 40 | 2.102895 | -2.448596 | -1.767024 | -0.02848282 | -0.03316042 | -0.02410869 | -0.02322746 | -0.02663217 | -0.01998573 |
+| 38 | 1.235344 | -1.63659 | -0.8735377 | -0.0164156 | -0.02158228 | -0.01148488 | -0.01323629 | -0.01744524 | -0.009559391 |
+| 118 | 1.248004 | -1.633135 | -0.8908369 | -0.01672856 | -0.02179937 | -0.01177286 | -0.01361015 | -0.01801817 | -0.009118946 |
+
+Native mean drift across separate evaluation runs is−0.0000474548433nats, maxper-sequence absolute drift0.0107669830nats. Fresh paired same-process baselines were retained within each checkpoint; cross-process exact repeatability is not claimed. Paired bootstrap estimates biological-sequence variability, not numerical-run uncertainty; the baseline drift remains a limitation. Per-sequence native drift is available in the paired table.
+
+### Marginal Training Benefit
+
+All candidates received another33,554,432tokens. Actual additional updates depend on original batch; no optimizerreset. Runtime-adjusted values use observed candidate wall windows, including loading, checkpoint and evaluation overhead, rather than a fabricated pure training timer.
+
+| trial_number | additional_tokens | additional_updates | nll_relative_reduction_pct | kl_relative_reduction_pct | nll_improvement_pp_per_million_tokens | nll_improvement_pp_per_1000_updates | nll_improvement_pp_per_minute_window | observed_candidate_window_seconds |
+|---|---|---|---|---|---|---|---|---|
+| 140 | 33554432 | 8192 | 14.54657 | 7.545097 | 0.03451956 | 0.1413921 | 0.1492742 | 465.5663 |
+| 150 | 33554432 | 8192 | 7.140354 | 4.467471 | 0.01194233 | 0.0489158 | 0.05406987 | 444.6672 |
+| 40 | 33554432 | 4096 | 21.35148 | 13.20421 | 0.06267117 | 0.5134022 | 0.5016587 | 251.5131 |
+| 38 | 33554432 | 8192 | 11.27845 | 7.008398 | 0.03681613 | 0.1507989 | 0.39731 | 186.5563 |
+| 118 | 33554432 | 32768 | 8.566709 | 6.068171 | 0.03719343 | 0.03808607 | 0.387176 | 193.4011 |
+
+Numerical and dictionary changes are reported separately in paired_checkpoint_changes.csv. More training improves fidelity but does not predict eventual5%success; the marginal benefit differs across candidates.
+
+### Dictionary Utilization and Feature-State Dynamics
+
+Same full1,361,206training residues in5136proteins, fixed checkpoint parameters, whole-protein CLM inference pooling at each milestone, four specials excluded from counts. Inactive=count0;rare=1–9;supported≥10; disjoint and exhaustive. Cumulative history activity and validation non-observation remain separate. Within-trajectory feature indices follow the same parameter lineage; index equality is not evidence of unchanged semantics and is not cross-seed correspondence.
+
+| trial_number | tokens | utilization | inactive | rare | supported | top1pct_mass_share | effective_mass_features |
+|---|---|---|---|---|---|---|---|
+| 140 | 33554432 | 0.8023376 | 0.1976624 | 0.2303162 | 0.5720215 | 0.3096709 | 1600.507 |
+| 140 | 50331648 | 0.743988 | 0.256012 | 0.1455383 | 0.5984497 | 0.3204099 | 1490.209 |
+| 140 | 67108864 | 0.7398987 | 0.2601013 | 0.1063232 | 0.6335754 | 0.3277813 | 1425.119 |
+| 150 | 33554432 | 0.8617249 | 0.1382751 | 0.1190186 | 0.7427063 | 0.2396472 | 2540.122 |
+| 150 | 50331648 | 0.8447571 | 0.1552429 | 0.07904053 | 0.7657166 | 0.2481637 | 2393.127 |
+| 150 | 67108864 | 0.8584595 | 0.1415405 | 0.06292725 | 0.7955322 | 0.2556127 | 2290.009 |
+| 40 | 33554432 | 0.9851074 | 0.01489258 | 0.1390991 | 0.8460083 | 0.2362228 | 1699.449 |
+| 40 | 50331648 | 0.9240723 | 0.07592773 | 0.06774902 | 0.8563232 | 0.2515238 | 1573.356 |
+| 40 | 67108864 | 0.9398193 | 0.06018066 | 0.06054688 | 0.8792725 | 0.2650555 | 1463.14 |
+| 38 | 33554432 | 0.9705811 | 0.02941895 | 0.0390625 | 0.9315186 | 0.2160144 | 1152.559 |
+| 38 | 50331648 | 0.9761963 | 0.02380371 | 0.009887695 | 0.9663086 | 0.2265919 | 1072.846 |
+| 38 | 67108864 | 0.9899902 | 0.01000977 | 0.004150391 | 0.9858398 | 0.2344934 | 1020.27 |
+| 118 | 33554432 | 0.9995117 | 0.0004882812 | 0 | 0.9995117 | 0.1802099 | 716.0517 |
+| 118 | 50331648 | 1 | 0 | 0.0002441406 | 0.9997559 | 0.1867877 | 668.88 |
+| 118 | 67108864 | 1 | 0 | 0 | 1 | 0.1905848 | 644.299 |
+
+| trial_number | width | active_all3 | inactive_all3 | active_before_after | became_inactive_endpoint | became_active_endpoint | inactive_both_endpoints |
+|---|---|---|---|---|---|---|---|
+| 140 | 32768 | 19833 | 2331 | 21629 | 4662 | 2616 | 3861 |
+| 150 | 32768 | 25170 | 1641 | 26150 | 2087 | 1980 | 2551 |
+| 40 | 16384 | 14677 | 65 | 15259 | 881 | 139 | 105 |
+| 38 | 8192 | 7816 | 19 | 7897 | 54 | 213 | 28 |
+| 118 | 4096 | 4094 | 0 | 4094 | 0 | 2 | 0 |
+
+Trial140 loses2046net active features:4,662become inactive and2,616become active across endpoints. Trial40 loses742net;38gains159net;118gains2. Trial140 top1%-feature activation mass rises30.9671%→32.7781%, and inverse-concentration effective mass features fall1600.51→1425.12. Yet its supported≥10 fraction rises57.2021%→63.3575% while rare and totalactive fractions shrink. Thus finalutilization alone does not capture all support dynamics. Increased concentration is observed, but feature competition/absorption/redundancy/semantic explanations remain hypotheses. All adjacent and direct endpoint3×3state transitions, prevalence quantiles and active-conditional magnitude quantiles are saved. Rare+inactive may be added only because the verified categories are disjoint.
+
+### Sequence-Level Behavioral Heterogeneity
+
+| trial_number | stage | n_sequences | fraction_improved | fraction_worsened | relative_nll_degradation_pct_q0.5 | relative_nll_degradation_pct_q0.9 | relative_nll_degradation_pct_q0.95 | relative_nll_degradation_pct_q1 | fraction_degradation_gt10 | fraction_degradation_gt50 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 140 | before | 256 | 0.6835938 | 0.3164062 | 4.53511 | 19.70472 | 30.03768 | 87.62286 | 0.203125 | 0.01953125 |
+| 140 | after | 256 | 0.6835938 | 0.3164062 | 3.281861 | 18.10031 | 27.48405 | 83.10702 | 0.1835938 | 0.01953125 |
+| 150 | before | 256 | 0.5898438 | 0.4101562 | 2.875072 | 13.5649 | 23.26359 | 63.41312 | 0.1367188 | 0.00390625 |
+| 150 | after | 256 | 0.5898438 | 0.4101562 | 2.675719 | 13.11631 | 22.22198 | 67.29176 | 0.1367188 | 0.0078125 |
+| 40 | before | 256 | 0.78125 | 0.21875 | 6.132069 | 22.55429 | 32.55034 | 87.65549 | 0.3046875 | 0.01953125 |
+| 40 | after | 256 | 0.78125 | 0.21875 | 4.533973 | 17.74459 | 28.34011 | 85.45124 | 0.2109375 | 0.01953125 |
+| 38 | before | 256 | 0.6601562 | 0.3398438 | 6.374467 | 26.92043 | 38.86154 | 92.59766 | 0.3242188 | 0.02734375 |
+| 38 | after | 256 | 0.6601562 | 0.3398438 | 5.718305 | 23.51298 | 31.17235 | 91.44503 | 0.3007812 | 0.0234375 |
+| 118 | before | 256 | 0.75 | 0.25 | 9.516782 | 36.13314 | 46.79876 | 92.97604 | 0.4726562 | 0.046875 |
+| 118 | after | 256 | 0.75 | 0.25 | 8.202047 | 32.85777 | 47.29324 | 90.25806 | 0.4257812 | 0.03515625 |
+
+Improved-sequence fractions range58.98%–78.13%; aggregate improvement is not universal. Trial14095thpercentile falls30.04→27.48% andworst87.62→83.11%, but150maximum worsens63.41→67.29% and11895thpercentile worsens46.80→47.29%. AbsoluteNLL andKL ECDFs/tails are plotted beside relativeNLL to expose denominator effects. Length/baselineNLL/NMSE/top1 association tables are descriptive; family summaries require n≥5 and preserve support counts. No difficult sequences or sparse families were silently removed or reassigned. Residues are never treated as independent protein replicates.
+
+### Updated Candidate Assessment
+
+Retain allfive for the controlled134Mstage. Trial140 leads feasible fidelity but finalutilization.739899 is far below.95; trial40 has largest absoluteNLL benefit and balances fidelity/utilization, although.939819 now narrowly misses.95. Trial38 has.989990utilization but9.717791%degradation andEV.947640. Trial1505.211304%is closest, butL063.999911 remains a dense diagnostic. Trial118utilization1.0 does not offset13.320068%NLL,KL.210677,EV.940414 andL032.057241. These are developmental roles, not production endorsements or causal-feature claims.
+
+### Frozen Production Qualification
+
+Every mean/upperCI<5,L016–32,EV≥.95,KL≤.05,top1≥.85,finalutil≥.95,inactive≤.05,identity0,verifiedhook,frozenbackbone,independentinitseeds andindependentconfirmation target is evaluated separately with observed value,target direction andsigned margin in `audit/production_qualification.csv`. Technical qualification is retained independently. Allfive fail originalmean5%target andKL/top1targets. Trial118upperL0violation0.0572414912 is not rounded away;150upperviolation31.9999114822 also remains. Independentseeds andconfirmation NOT RUN. No fullproductionqualification.
+
+### Next 134.22M-Token Convergence Stage
+
+Existing validated launcher/source/readiness/design hashes unchanged. Latest source67.11Mcheckpoints, exactoptimizer/RNG/coverage state and source identities audited/restorable. Next total134,217,728,additional67,108,864each,allfive retained. Development at100,663,296/134,217,728; full256validation only134,217,728; samefulltrainingdictionary each milestone. Original architecture,k,width,lr,batch,wd,objective,normalization,corpus,sampling,seeds unchanged. No reservedfinaldata. **READY, NOT LAUNCHED: user authorization required.**
+
+Subsequent268Mdecision was frozen before134Moutcomes: at least one strict-sparsity-feasible candidate must improve primaryNLL≥0.25pp andKL≥.003nats, with upperpaired-changeCIs<0, utilization loss≤.02absolute and numerical/identity/backbone stability. Floors are below observed minimum0.4007pp/.00541nats but material versus remaining feasible gap1.8043pp. They are project-specific prospective resource/benefit criteria, not alteredproductiontargets or proof of repeatability. If uncertainty spanszero, baseline drift grows materially, cohorts disagree or utilization declines>2points, investigate rather than automaticextension. Anylatercandidate-subsetchange requires separately reviewedprotocol; no silentchange toallfivecampaign. Dense150crossing5alone is not feasible production success. Full decision:protocols/subsequent_budget_decision.json.
+
+### Dictionary-Quality Methodological Investigation
+
+Design only, NOT RUN. Frozen continuation objective/checkpoints unchanged. Proposed separate fresh benign comparison: current initialization/MSE, tied encoder=decoder-transpose/MSE, and tiedinitialization plus separately specifiedAuxK; use2×2factorial if resources allow. [Gao etal., Scaling and evaluating sparse autoencoders](https://arxiv.org/abs/2406.04093) motivates evaluating dead-latent mitigation but does not establish transfer to this protein model. Existing TopK/BatchTopK objective has noAuxK; JumpReLU sparsity regularizer is a different mechanism. Inactivity/concentration observations support investigation, not a proven competition mechanism.
+
+Before execution: freeze residual detachment/deadwindow/k_aux/coefficient and budgets; analytical toy gradients, zeroaux/no-op, tensororientation, checkpoint/RNG tests; then tiny≤1024feature benign smoke with measuredcost before matchedpilot. Keep dataset,normalization,sampling/budget/initseeds anddecoderpolicy controlled; report allfixedsnapshot,rarity,mass,fidelity,sparsity andcost metrics. No broadauxiliary sweep. Complete hypotheses,controls,resources and prerequisites inprotocols/dictionary_methods.json.
+
+### Behavior-Aware Feasibility Progress
+
+Isolated4-step/two-benign-reference extension reuses alignedKL and supported non-memory-optimized groupedGEMM path. No upstream edits, packageupdates, trainablebackbone, or new objective in frozen campaigns.366residuetargets;nativebackenddifference0;serialidentity0;paddedbatchidentity0;finite nonzeroSAEgradients;backbonehash/frozenweights preserved;2+save/reload+2exactly matches uninterrupted4steps inmodel,optimizer andobjective (allmaxdifferences0). MSE-onlyfixture control shares initialization,steps,optimizer,masks and decoderpolicy. Proper residue-weighted accumulation and paddedmask counts are tested; losscoefficient.1is fixture-only,not tuned.
+
+Serial versus padded objective difference **0.008514950**, so exactbatching equivalence is not claimed. The fixture uses unit decoder initialization then disables per-forward projection, as the earlier gradientfixture; this differs from productiontraining and prevents using these4stepcurves as a controlled production-objective comparison. RNG states are saved/restored, but end-state RNG equality was not independently reported by this fixture; prior conventional continuation tests retain their separate exactRNGscope. No multiseed,long-run,throughputmatched or productionrecovery campaign. Status **PARTIAL**, productiondisabled. Wall3.590s,peak0.852GiB. Stepmetrics/protocol/checkpoint saved only underSprint5B.
+
+### Seed Replication Preparation
+
+PREPARED, NOT RUN. Init42/43/44 with dataorder42 to isolate initialization effects; each independentseed is freshtraining, not a continued copy of42. Lock candidate subset/commonbudget from134M or conditionally268M evidence, plus exactsourcehyperparameters,normalization,trainmanifest,checkpointselection andevaluation before newseed outcomes. Reportallindividualseeds,mean/SD/range separately fromsequencebootstrapCI; neverchooseonlybestseed. Reserved368outcomes remain untouched untilallselection/budget/seed prerequisites locked. This internal reserved cohort is not untouchedexternalconfirmation. Full protocol:protocols/seed_replication.json.
+
+### Scientific Validation Gates
+
+| gate | status | evidence |
+|---|---|---|
+| A | PASS | Retained verified tuple6=block5out/block6in and live/cache equivalence |
+| B | PASS | Exact identity in new paired validation and isolated backend fixture |
+| C | FAIL | All latest meanNLL>5%;150dense and118L0upper violation also fail eligibility |
+| D | PASS | Signed next-token scoring retained; new analytical differentiable KL alignment test passes |
+| E | PARTIAL | Cluster-disjoint internal data; no untouched external confirmation |
+| F | BLOCKED | No protease steering/generation/causal promotion |
+| G | PASS | Paired same-process protocol retained; strict cross-process backbone equality unresolved |
+| H | PASS | Prior matched conventional controls retained within old training-domain scope; new-domain baselines NOT RUN |
+| I | PASS | Completed equal-token bounded screening reconciles; not convergence |
+| J | PARTIAL | All snapshots/transitions audited;140/40 lose utilization,38improves;no combined quality success |
+| K | NOT RUN | Finalist replication/locked confirmation not completed |
+| L | PASS | Frozen study read-only; all records/checkpoint hashes reconcile |
+| M | PASS | Existing launcher previously tested; source/design hashes and idle-GPU/lock/restore preflight retained for134M |
+| N | PASS | Frozen conservative benign corpus and boundaries retained; preferred scale not met |
+| O | PASS | Prior cache provenance/integrity retained; no new extraction or payload changes |
+| P | PARTIAL | Actual doubling improves paired validation means; budget adequacy/plateau not established |
+| Q | BLOCKED | MeanNLL/KL/top1 fail; seeds and independent confirmation NOT RUN |
+| R | PASS | 200 source records/objectives/constraints/checkpoints reconcile;0 discrepancies |
+| S | PASS | Five contrasting finalists frozen before new training outcomes |
+| T | PASS | Prior exact same-device GPU recovery retained; current five latest payloads audit/CPU restore/sample-stream pass |
+| U | PARTIAL | Measured67.11M stage improves all five validation means; local development divergence/tails and dictionary decline; no convergence claim |
+| V | NOT RUN | Independent expanded finalist initseeds42/43/44 prepared, budget not locked |
+| W | NOT RUN | Reserved368 outcomes untouched; prerequisites not satisfied |
+
+GateUisPARTIAL for measured continuingimprovement, not PASSforconvergence. GateCFAIL,Q/F BLOCKED,V/W NOT RUN. Behavior-aware feasibility is independent of productiontraining readiness.
+
+### Figures Generated
+
+| figure_number | title | output_paths |
+|---|---|---|
+| 1 | training_trajectories | figures/20261211/sprint5b/01_training_trajectories.pdf;figures/20261211/sprint5b/01_training_trajectories.svg;figures/20261211/sprint5b/01_training_trajectories.png |
+| 11 | optimizer_diagnostics | figures/20261211/sprint5b/11_optimizer_diagnostics.pdf;figures/20261211/sprint5b/11_optimizer_diagnostics.svg;figures/20261211/sprint5b/11_optimizer_diagnostics.png |
+| 2 | numerical_development_validation | figures/20261211/sprint5b/02_numerical_development_validation.pdf;figures/20261211/sprint5b/02_numerical_development_validation.svg;figures/20261211/sprint5b/02_numerical_development_validation.png |
+| 3 | behavioral_convergence | figures/20261211/sprint5b/03_behavioral_convergence.pdf;figures/20261211/sprint5b/03_behavioral_convergence.svg;figures/20261211/sprint5b/03_behavioral_convergence.png |
+| 4 | marginal_convergence_benefit | figures/20261211/sprint5b/04_marginal_convergence_benefit.pdf;figures/20261211/sprint5b/04_marginal_convergence_benefit.svg;figures/20261211/sprint5b/04_marginal_convergence_benefit.png |
+| 5 | dictionary_utilization_dynamics | figures/20261211/sprint5b/05_dictionary_utilization_dynamics.pdf;figures/20261211/sprint5b/05_dictionary_utilization_dynamics.svg;figures/20261211/sprint5b/05_dictionary_utilization_dynamics.png |
+| 6 | numerical_behavioral_fidelity | figures/20261211/sprint5b/06_numerical_behavioral_fidelity.pdf;figures/20261211/sprint5b/06_numerical_behavioral_fidelity.svg;figures/20261211/sprint5b/06_numerical_behavioral_fidelity.png |
+| 7 | sparsity_activation_dynamics | figures/20261211/sprint5b/07_sparsity_activation_dynamics.pdf;figures/20261211/sprint5b/07_sparsity_activation_dynamics.svg;figures/20261211/sprint5b/07_sparsity_activation_dynamics.png |
+| 8 | paired_sequence_changes | figures/20261211/sprint5b/08_paired_sequence_changes.pdf;figures/20261211/sprint5b/08_paired_sequence_changes.svg;figures/20261211/sprint5b/08_paired_sequence_changes.png |
+| 9 | fidelity_dictionary_tradeoff | figures/20261211/sprint5b/09_fidelity_dictionary_tradeoff.pdf;figures/20261211/sprint5b/09_fidelity_dictionary_tradeoff.svg;figures/20261211/sprint5b/09_fidelity_dictionary_tradeoff.png |
+| 10 | production_qualification | figures/20261211/sprint5b/10_production_qualification.pdf;figures/20261211/sprint5b/10_production_qualification.svg;figures/20261211/sprint5b/10_production_qualification.png |
+
+Allten requestedsets plus optimizerdiagnostic supplement: vectorPDF/SVG and300dpiPNG. Whitebackground,colorblindtrialpalette,panellabels,units anduncertainty; actualdata/commands/interpretation/limitations inmanifest. Fulltrainingloss/tokenandupdate views,distinctcohortnumericalcurves,behavioralCIs,pairedbenefit,dictionarytransitions,localdivergence,activation/sparsity,sequenceECDF/tails,qualitytradeoffs andeveryproductiontarget included. Complete principal figures regenerated successfully solely fromcompactCSV/JSON summaries, without models/checkpoints/SQLite. Plotdata deterministic actualrows; no smoothing orfabricatedmissingmeasurements.
+
+### Code Changes
+
+Added analysis/sprint5b_convergence.py, sprint5b_behavior.py, sprint5b_figures.py, sprint5b_protocols.py, sprint5b_summary.py and sprint5b_report.py; tests/test_sprint5b.py. Modified.gitignoreonlyfornarrowcompactsummaryexceptions; reportappendonly. Existing continuation/training/evaluation/sampler/architecture/model/submodule sources andreadiness fingerprints unchanged. Sharedrestoration,coverage,alignedKL,dictionarycategories,atomicJSON andappendOnce helpers reused.
+
+### Tests and Reproducibility
+
+Baseline110passed/23warnings; focused19passed/2warnings; finalcomplete118passed/23warnings. Testscover source/continuedhistoryduplicate/gap/boundary/accounting/LR/metriccontracts,identifier/residuesupportjoins,clusterbootstrap/zeroeffects,statecategories/transitions,strictproductionthresholds/margins/NOTRUNseeds,measured-pointplotdataandunequalresidueweightedlossgradients. Existing reportappend/preservation/checkpoint/RNG/architecture testsretained. No warnings suppressed; FlashAttentiondeprecatedAMPdecorators andOptunaexperimental/heartbeat noticesremain. Ask/tellheartbeats do not replaceexplicitprocess/lockchecks. Exactlogs inSprint5B/logs. `bash -n scripts/launch_sprint5_convergence.sh`PASS;compact-onlyfigure regenerationPASS;normalGittrackingcheckPASS;historicalintegrityPASS.
+
+Commands: task-local coherentOptuna4.5 via`PYTHONPATH=$PWD/results/20261210/sprint4/runtime_packages`; interpreter`/home/svs25/.conda/envs/sae/bin/python`. `python -m analysis.sprint5b_convergence`; `python -m analysis.sprint5b_protocols`; `python -m analysis.sprint5b_summary`; `python -m analysis.sprint5b_figures --from-summary results/summaries/sprint5_finalist_convergence`; `python -m pytest -q`. Shortbehaviorfixturecommand recorded inlogs/protocol,CUDA_VISIBLE_DEVICESGPU7UUID,CUBLAS_WORKSPACE_CONFIG=:4096:8,TF32off,seed42. No expensivecheckpointoutcomes rerun; noactivationextraction.
+
+### GPU Resources and Runtime Estimates
+
+HostColtrane,physicalGPU7UUIDGPU-5fbc02bc-7a1b-5150-fbef-222b4714867c,L40S; verifiedidle/no foreigncompute processes,~44.98GiBfree atpreflight;~895GiBdiskfree. Directexecutionauthorization/scheduler environment checkedbysharedhardwarehelper. GPUisrecheckedbylauncher,notreservedbythisreport. No nextstageprocessstarted.
+
+| trial_number | approx_tokens_per_second | observed_candidate_window_seconds | projected_training_seconds | projected_evaluation_seconds | observed_loading_IO_residual_seconds | projected_candidate_seconds |
+|---|---|---|---|---|---|---|
+| 140 | 85812.03 | 465.5663 | 782.0449 | 62.38778 | 12.15609 | 856.5888 |
+| 150 | 88456.9 | 444.6672 | 758.6617 | 59.90113 | 5.435183 | 823.998 |
+| 40 | 173436.4 | 251.5131 | 386.9365 | 54.58189 | 3.462932 | 444.9813 |
+| 38 | 255595.5 | 186.5563 | 262.5588 | 53.1281 | 2.148745 | 317.8357 |
+| 118 | 239973.8 | 193.4011 | 279.6508 | 51.9676 | 1.608102 | 333.2265 |
+
+Measuredcampaign25.695min;projectednextstage**46.277min**,with20%planningheadroom**55.533min**. Additional67,108,864tokenspercandidate. Trainingestimate subtractssavedintermediateevaluatorclocksfromactualstepintervals,includesperiodiccheckpointI/O,excludesfirstupdate; residualwindowcapturesloading/hashing/finalcheckpointoverhead. Evaluationpatternstayssame(two development/fulltrainingdictionary plus one256validation). These are projections,not measurednextstagecost. CampaignpeakmemoryNOTRECORDED;prior3.505GiBsmokeiscontextonly. Atleasttwonewretainedmilestonepayloadspercandidateplus latestatomicreplacementandlogs;20GiBfree-spaceguard. Exact payloadsizes available in checkpoint audit; no sourceweights overwritten.
+
+### Verified Launch and Resume Commands
+
+Notexecutedbythissprint. Exactsupportedcommand:
+
+```bash
+cd /home/svs25/SAE
+RUN_DIR="$PWD/results/20261211/sprint5/convergence"
+nohup bash "$PWD/scripts/launch_sprint5_convergence.sh" \
+  --gpu GPU-5fbc02bc-7a1b-5150-fbef-222b4714867c \
+  --through-tokens 134217728 \
+  >> "$RUN_DIR/campaign.log" 2>&1 < /dev/null &
+echo $! > "$RUN_DIR/campaign.pid"
+```
+
+Monitor`tail -f "$RUN_DIR/campaign.log"`, `cat "$RUN_DIR/status.json"`, `ps -p "$(cat "$RUN_DIR/campaign.pid")" -o pid,etime,args`, `nvidia-smi -i 7`. AfterverifyingrecordedPIDandcommandbelongtothiscampaign,`kill -TERM "$(cat "$RUN_DIR/campaign.pid")"`;waitSTOPPED/releasedlock;repeatidenticallaunchtoresumefromlatestdurablecheckpoint. Abruptfailurecanrepeatstepsafterlast60scheckpoint;futurehistoryauditmustflagduplicatesratherthansilentlydeduplicate. Source/readiness/designandGPUchecksremainmandatory. FuturemilestoneresultsappendactualAmerica/New_Yorkresearchdate. `protocols/NEXT_STAGE.md`containscopy-pasteinstructions.
+
+### Remaining Blockers
+
+No5%candidate,noKL≤.05/top1≥.85candidate;150dense,118strictsparsityviolation;140dictionarydecline. No convergenceplateau,newfinalistindependentseeds orreservedconfirmation. Cross-processbackboneequalityunresolved;pairedCIsdonotcoverthatnumericaluncertainty. Some tails worsen despite aggregateimprovement. Paddedbehaviorfixturelossdiff andproductiondecoderpolicycomparabilityunresolved. ConventionalcampaignCUDApeakwasnotlogged. Training/devmetricsdifferentcohortsandcoordinatesremainnotinterchangeable. Originalcacheextractioncommitprovenanceandremotehomologylimitationsretainedfromearlierreports. Allnegativefindingspreserved.
+
+### Research Conclusions and Immediate Next Steps
+
+Proceedonlywithuserauthorizedallfive134Mstageusingunchangedcheckpointsandhyperparameters. AssesspairedNLL/KLbenefit,tails,strictL0anddictionarysupportbeforeconditional268Mdecision. Trial40isabalanceddevelopmentcandidatebutnowbelowutiltarget;140strongestfeasiblefidelityhasdecliningdictionarysupport;38highutilneedsbehavioralimprovement. Dense150cannotqualifysolelybycrossing5%. KeepAuxK/tiedinitandbehavior-awaremethodologyseparateandgated. Lockbudget/candidatesbeforefreshindependentseeds,thenreserveconfirmation. Noarchitecturalsuperiority,mechanisticcause,productionreadinessorcausalpromotionclaimed.
+
+### Git-Trackable Scientific Summaries
+
+`results/summaries/sprint5_finalist_convergence/`:19compactfiles,~2.45MiB,includingall12requestedfilenamespluspairedsequence/featuredistribution/lineage/family/runtime/developmentpairedsupplementsneededtoregeneratefigures. READMEdocumentsestimands,cohorts,sampling,sourcepaths,fingerprints,baselineandtiminglimitations,subsamplingandregenerationcommands. Narrowignoreexceptionsallowordinarytracking;checkpoints/SQLite/activationsremainignored. Noadd/forceadd/commit/push/reset/discard.
+
+### Historical Artifact Integrity
+
+PASS: **2927historicalpaths**checked;alloriginalfilesunchangedexceptpermittedappendtotodayreport. Originalreportprefix**109375bytes**,SHA256`259218a76214926cb611bba21eca659cea1d85d0801e1d913a6a09c9a3e46cba`,preservedexactlyincludingalltenmilestones. Before/aftermanifestssaved. SmallartifactsandDBSHAchecked;largeimmutablepayloadsuseexistingverifiedmetadataandunchangedsize/mtimepluscheckpointauditSHA,avoidingredundantenormousactivationhashing. Existingcampaignsource/readiness/checkpoints/results/figuresnotmodified.
+
+### Artifact Manifest
+
+`manifests/experiment_manifest.csv`explicitstates;`manifests/artifact_manifest.csv`newfiles/sizes/SHA/purposes;`source_fingerprints.json`newcodeandfrozencampaignhashes;`historical_before.json`/`historical_after.json`;`scientific_gates.csv`;figures/20261211/sprint5b/figure_manifest.csv. Summaryfilesnormallytrackable;runtimeoutputsisolatedandnotcommitted.
+
+
+### Sprint 5B Closing Handoff
+
+The complete suite passed **118 tests with 23 warnings**, compared with 110 tests and the same warning count before implementation. The 11 figure sets include the ten requested sets and an optimizer-diagnostic supplement, each exported as PDF, SVG, and 300-DPI PNG. All principal figures were regenerated using only the compact summaries. No missing behavioral measurements were filled or interpolated as results.
+
+The strongest feasible fidelity result remains trial140 at 6.8043% degradation. Trial150 reaches 5.2113% but remains too dense. Trial40 shows the largest mean improvement, while its utilization falls below the frozen 95% target. Trial38 combines high utilization with a larger fidelity gap; its development-cohort numerical/behavioral divergence is inconclusive. Trial118 has excellent utilization but fails fidelity and the strict measured sparsity bound. None is production-qualified.
+
+All five should remain in the next controlled 134,217,728-token stage. The measured-performance projection is 46.3 minutes, or 55.5 minutes with 20% planning headroom. This stage is **READY, NOT LAUNCHED** and still requires user authorization. Exact launch, monitoring, graceful-stop and resume commands are in `results/20261211/sprint5b/protocols/NEXT_STAGE.md`. The later268M decision, separate dictionary-method comparison and seed protocol were frozen before any next-stage outcomes.
+
+GateU is PARTIAL for measured continuing improvement; it does not establish convergence. GateC remains FAIL; production qualification and causal promotion remain BLOCKED; independent finalist seeds and reserved confirmation remain NOT RUN. The behavior-aware extension remains PARTIAL because its four-step recovery success does not resolve padded-versus-serial differences or production decoder-normalization comparability.
+
+Historical integrity passed for 2,927 paths, and the original109,375-byte report prefix—including all ten continuation milestones—remains exact. Frozen campaign source fingerprints and all original experimental files are unchanged. No commit, push, reset, discard or force-add was performed.

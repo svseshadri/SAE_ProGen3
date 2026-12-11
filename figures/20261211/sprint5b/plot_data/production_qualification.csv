@@ -1,0 +1,71 @@
+trial_number,criterion,metric,observed,target,target_direction,signed_margin,status
+140,mean_relative_nll,relative_delta_nll_pct,6.8043081554205855,5.0,strict_upper,-1.8043081554205855,FAIL
+140,upper_ci,relative_delta_nll_ci_high,8.17850495726161,5.0,strict_upper,-3.1785049572616106,FAIL
+140,l0_lower,mean_l0,31.985291297227917,16.0,lower,15.985291297227917,PASS
+140,l0_upper,mean_l0,31.985291297227917,32.0,upper,0.014708702772082916,PASS
+140,explained_variance,explained_variance,0.9539061242248863,0.95,lower,0.0039061242248863426,PASS
+140,KL,kl_base_to_patched,0.14661536683161103,0.05,upper,-0.09661536683161102,FAIL
+140,top1,top1_agreement,0.761327768675983,0.85,lower,-0.08867223132401703,FAIL
+140,final_utilization,final_training_corpus_dictionary_utilization,0.739898681640625,0.95,lower,-0.21010131835937496,FAIL
+140,inactive,final_training_corpus_dead_feature_fraction,0.260101318359375,0.05,upper,-0.210101318359375,FAIL
+140,identity,identity_max_abs_logit_difference,0.0,0.0,upper,0.0,PASS
+140,hook,hook_equivalence_pass,1.0,1.0,lower,0.0,PASS
+140,backbone,backbone_preserved,1.0,1.0,lower,0.0,PASS
+140,independent_seeds,,,,,,NOT RUN
+140,independent_confirmation,,,,,,NOT RUN
+150,mean_relative_nll,relative_delta_nll_pct,5.211304302595863,5.0,strict_upper,-0.2113043025958632,FAIL
+150,upper_ci,relative_delta_nll_ci_high,6.265282341936835,5.0,strict_upper,-1.2652823419368353,FAIL
+150,l0_lower,mean_l0,63.99991148223006,16.0,lower,47.99991148223006,PASS
+150,l0_upper,mean_l0,63.99991148223006,32.0,upper,-31.99991148223006,FAIL
+150,explained_variance,explained_variance,0.963727023685351,0.95,lower,0.013727023685351059,PASS
+150,KL,kl_base_to_patched,0.11568587476267567,0.05,upper,-0.06568587476267566,FAIL
+150,top1,top1_agreement,0.7859562720404938,0.85,lower,-0.06404372795950619,FAIL
+150,final_utilization,final_training_corpus_dictionary_utilization,0.85845947265625,0.95,lower,-0.09154052734374996,FAIL
+150,inactive,final_training_corpus_dead_feature_fraction,0.14154052734375,0.05,upper,-0.09154052734375,FAIL
+150,identity,identity_max_abs_logit_difference,0.0,0.0,upper,0.0,PASS
+150,hook,hook_equivalence_pass,1.0,1.0,lower,0.0,PASS
+150,backbone,backbone_preserved,1.0,1.0,lower,0.0,PASS
+150,independent_seeds,,,,,,NOT RUN
+150,independent_confirmation,,,,,,NOT RUN
+40,mean_relative_nll,relative_delta_nll_pct,7.7460508861968265,5.0,strict_upper,-2.7460508861968265,FAIL
+40,upper_ci,relative_delta_nll_ci_high,9.145901565989014,5.0,strict_upper,-4.145901565989014,FAIL
+40,l0_lower,mean_l0,31.968694215363733,16.0,lower,15.968694215363733,PASS
+40,l0_upper,mean_l0,31.968694215363733,32.0,upper,0.031305784636266765,PASS
+40,explained_variance,explained_variance,0.9527910980395973,0.95,lower,0.0027910980395973173,PASS
+40,KL,kl_base_to_patched,0.15268198654484877,0.05,upper,-0.10268198654484877,FAIL
+40,top1,top1_agreement,0.7521360538667068,0.85,lower,-0.09786394613329319,FAIL
+40,final_utilization,final_training_corpus_dictionary_utilization,0.9398193359375,0.95,lower,-0.010180664062499956,FAIL
+40,inactive,final_training_corpus_dead_feature_fraction,0.0601806640625,0.05,upper,-0.010180664062499997,FAIL
+40,identity,identity_max_abs_logit_difference,0.0,0.0,upper,0.0,PASS
+40,hook,hook_equivalence_pass,1.0,1.0,lower,0.0,PASS
+40,backbone,backbone_preserved,1.0,1.0,lower,0.0,PASS
+40,independent_seeds,,,,,,NOT RUN
+40,independent_confirmation,,,,,,NOT RUN
+38,mean_relative_nll,relative_delta_nll_pct,9.71779133259406,5.0,strict_upper,-4.717791332594061,FAIL
+38,upper_ci,relative_delta_nll_ci_high,11.272870726336077,5.0,strict_upper,-6.272870726336077,FAIL
+38,l0_lower,mean_l0,31.935264004248854,16.0,lower,15.935264004248854,PASS
+38,l0_upper,mean_l0,31.935264004248854,32.0,upper,0.06473599575114619,PASS
+38,explained_variance,explained_variance,0.9476396744139493,0.95,lower,-0.0023603255860507044,FAIL
+38,KL,kl_base_to_patched,0.17562693599393242,0.05,upper,-0.12562693599393243,FAIL
+38,top1,top1_agreement,0.7379865996772423,0.85,lower,-0.11201340032275764,FAIL
+38,final_utilization,final_training_corpus_dictionary_utilization,0.989990234375,0.95,lower,0.039990234375000044,PASS
+38,inactive,final_training_corpus_dead_feature_fraction,0.010009765625,0.05,upper,0.039990234375,PASS
+38,identity,identity_max_abs_logit_difference,0.0,0.0,upper,0.0,PASS
+38,hook,hook_equivalence_pass,1.0,1.0,lower,0.0,PASS
+38,backbone,backbone_preserved,1.0,1.0,lower,0.0,PASS
+38,independent_seeds,,,,,,NOT RUN
+38,independent_confirmation,,,,,,NOT RUN
+118,mean_relative_nll,relative_delta_nll_pct,13.320067509805085,5.0,strict_upper,-8.320067509805085,FAIL
+118,upper_ci,relative_delta_nll_ci_high,15.144269738215371,5.0,strict_upper,-10.144269738215371,FAIL
+118,l0_lower,mean_l0,32.05724149122936,16.0,lower,16.057241491229362,PASS
+118,l0_upper,mean_l0,32.05724149122936,32.0,upper,-0.057241491229362396,FAIL
+118,explained_variance,explained_variance,0.940414470853284,0.95,lower,-0.009585529146715954,FAIL
+118,KL,kl_base_to_patched,0.21067736129043624,0.05,upper,-0.16067736129043625,FAIL
+118,top1,top1_agreement,0.7142021412728354,0.85,lower,-0.13579785872716454,FAIL
+118,final_utilization,final_training_corpus_dictionary_utilization,1.0,0.95,lower,0.050000000000000044,PASS
+118,inactive,final_training_corpus_dead_feature_fraction,0.0,0.05,upper,0.05,PASS
+118,identity,identity_max_abs_logit_difference,0.0,0.0,upper,0.0,PASS
+118,hook,hook_equivalence_pass,1.0,1.0,lower,0.0,PASS
+118,backbone,backbone_preserved,1.0,1.0,lower,0.0,PASS
+118,independent_seeds,,,,,,NOT RUN
+118,independent_confirmation,,,,,,NOT RUN

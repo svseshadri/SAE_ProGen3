@@ -32,3 +32,10 @@ results/summaries/optuna_20261210_large_corpus/*
 !results/summaries/optuna_20261210_large_corpus/*.csv
 !results/summaries/optuna_20261210_large_corpus/best_configurations.json
 !results/summaries/optuna_20261210_large_corpus/README.md
+
+# Compact finalist-convergence summaries; runtime/checkpoint paths stay ignored.
+!results/summaries/sprint5_finalist_convergence/
+results/summaries/sprint5_finalist_convergence/*
+!results/summaries/sprint5_finalist_convergence/*.csv
+!results/summaries/sprint5_finalist_convergence/candidate_configurations.json
+!results/summaries/sprint5_finalist_convergence/README.md
