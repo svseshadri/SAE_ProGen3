@@ -1,0 +1,112 @@
+{
+  "version": "20261213-v1",
+  "status": "FROZEN_BEFORE_NEWSEED_OUTCOMES",
+  "jobs": [
+    {
+      "name": "trial0140_seed43",
+      "source_trial": 140,
+      "reference_sha256": "dccebe59ce33e9a768f9ac002e563f652942667955f1e852ef6895dbfb4bb702",
+      "config": {
+        "architecture": "topk",
+        "d_in": 384,
+        "d_sae": 32768,
+        "k": 32,
+        "lr": 0.0006428410581165242,
+        "batch_size": 4096,
+        "training_objective": "reconstruction",
+        "seed": 43,
+        "data_seed": 42,
+        "learning_rate_schedule": "constant",
+        "weight_decay": 1.0790824772585708e-05,
+        "expansion_ratio": 85.33333333333333
+      }
+    },
+    {
+      "name": "trial0140_seed44",
+      "source_trial": 140,
+      "reference_sha256": "dccebe59ce33e9a768f9ac002e563f652942667955f1e852ef6895dbfb4bb702",
+      "config": {
+        "architecture": "topk",
+        "d_in": 384,
+        "d_sae": 32768,
+        "k": 32,
+        "lr": 0.0006428410581165242,
+        "batch_size": 4096,
+        "training_objective": "reconstruction",
+        "seed": 44,
+        "data_seed": 42,
+        "learning_rate_schedule": "constant",
+        "weight_decay": 1.0790824772585708e-05,
+        "expansion_ratio": 85.33333333333333
+      }
+    },
+    {
+      "name": "trial0040_seed43",
+      "source_trial": 40,
+      "reference_sha256": "f9e99915e6106531a0c7877ae7adb1260b23438eda2243cce1c466026b56ae88",
+      "config": {
+        "architecture": "topk",
+        "d_in": 384,
+        "d_sae": 16384,
+        "k": 32,
+        "lr": 0.0008272446989099692,
+        "batch_size": 8192,
+        "training_objective": "reconstruction",
+        "seed": 43,
+        "data_seed": 42,
+        "learning_rate_schedule": "constant",
+        "weight_decay": 0.00034649298572990114,
+        "expansion_ratio": 42.666666666666664
+      }
+    },
+    {
+      "name": "trial0040_seed44",
+      "source_trial": 40,
+      "reference_sha256": "f9e99915e6106531a0c7877ae7adb1260b23438eda2243cce1c466026b56ae88",
+      "config": {
+        "architecture": "topk",
+        "d_in": 384,
+        "d_sae": 16384,
+        "k": 32,
+        "lr": 0.0008272446989099692,
+        "batch_size": 8192,
+        "training_objective": "reconstruction",
+        "seed": 44,
+        "data_seed": 42,
+        "learning_rate_schedule": "constant",
+        "weight_decay": 0.00034649298572990114,
+        "expansion_ratio": 42.666666666666664
+      }
+    }
+  ],
+  "token_budget": 268435456,
+  "total_additional_tokens": 1073741824,
+  "normalization_sha256": "6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5",
+  "dataset_manifest_sha256": "22344c220204365daef137584fd117bb3bb33e5a7a0a7545783258460fd7409e",
+  "init_seeds": [
+    42,
+    43,
+    44
+  ],
+  "data_seed": 42,
+  "evaluation_milestones": [
+    33554432,
+    50331648,
+    67108864,
+    100663296,
+    134217728,
+    201326592,
+    268435456
+  ],
+  "full_validation_milestones": [
+    33554432,
+    67108864,
+    134217728,
+    268435456
+  ],
+  "seed42_eligibility": "Audited originalconfiguration/Xavierinit/fixeddataorder/AdamW/projection/sampling schedule. Newtrain-loop matches historical source in exactsynthetic state/optimizer/sampler/RNG parity including numerical-prefix projection. Same actualsaved33Msnapshot boundary; metricclones/RNGisolation do not change training. Existing42 counts as protocolcompatiblehistorical replicate, not newseed evidence.",
+  "decoder_policy": "Historicalper-forwarddetachedcolumnnormalization, noextraoptimizerboundary/gradientprojection; specialnumericalprefix forwards8/16/24/33M preserved. Later metrics use clones andpreservedRNG. Final268Mcheckpoint, no bestseed selection.",
+  "retention": "Retain7milestones+latest for featurelineage/methodologicalaudit; no rawcachecopy. Original42source pointers unchanged.",
+  "confirmation": "Reserved368NOTRUN; independentinitializationrobustness is separate from finalconfirmation; all3seedindividuals/mean/SD/range versussequenceCI separately reported",
+  "authorization": "Four substantialfresh runs NOTRUN; require explicituserauthorization afterreadiness."
+}

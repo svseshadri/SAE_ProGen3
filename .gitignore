@@ -47,3 +47,15 @@ results/summaries/sprint5_finalist_convergence_134m/*
 !results/summaries/sprint5_finalist_convergence_134m/candidate_configurations.json
 !results/summaries/sprint5_finalist_convergence_134m/continuation_decision.json
 !results/summaries/sprint5_finalist_convergence_134m/README.md
+
+# Sprint6A compact scientific tables/protocols only; never checkpoints or caches.
+!results/summaries/sprint6a_conventional_final/
+results/summaries/sprint6a_conventional_final/*
+!results/summaries/sprint6a_conventional_final/*.csv
+!results/summaries/sprint6a_conventional_final/*.json
+!results/summaries/sprint6a_conventional_final/README.md
+!results/summaries/sprint6a_methodological_validation/
+results/summaries/sprint6a_methodological_validation/*
+!results/summaries/sprint6a_methodological_validation/*.csv
+!results/summaries/sprint6a_methodological_validation/*.json
+!results/summaries/sprint6a_methodological_validation/README.md

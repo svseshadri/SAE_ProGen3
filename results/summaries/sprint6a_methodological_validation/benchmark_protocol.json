@@ -1,0 +1,32 @@
+{
+  "status": "PREPARED_PARTIAL",
+  "roles": {
+    "methodology_development": 32,
+    "feature_concept_selection": 151,
+    "observational_evaluation_internal": 256
+  },
+  "role_independence": "accession/recordedcluster disjoint amongroles; originaldevelopment/validation influencedSAEselection, so observational-evaluationinternal is NOTindependentconfirmation",
+  "provenance": "FrozenreviewedUniProt/InterProfamilycrossrefs plus documented EBIcatalog snapshot; no newannotation scan, familyhierarchies overlap; assignedprimaryfamily alone doesnotproveabsenceofanotherfamily",
+  "concepts": "Prespecify benignmetabolic/maintenancefamily panel using selection support>=10positives and>=10independentlyverifiednegatives. Missing/crossrefabsence staysunknown; currentinputs havepositives but no vettedexplicitnegative catalog, so featureassociation experiment isBLOCKED untilnegativecontract established.",
+  "support_metrics": "Residueprevalence,sequenceprevalence,conditionalpositive magnitude,counts/quantiles,between-sample stability with whole-sequence/recordedcluster bootstrap; existingfulltrainingcounts canbe reused as descriptive support, not concept evidence",
+  "association_metrics": "Selection-only feature/concept selection andthresholdcalibration; heldoutAUROC/AUPRC,prevalencebaseline,precision/recall atlockedthreshold,effectsize/wholeclusterCI; BH across allpreplannedestimable feature\u00d7concepttests, missing/degenerate hypotheses explicit. Unknownannotations excluded, notnegative.",
+  "localization": "NOTRUN; require independentverifiedresidueannotations; sequencefamilylabels cannot be expanded intoresiduelabels. Nohistoricalprotease-specific motif reuse asnewtarget.",
+  "correspondence": "CONDITIONAL afterfreshseedruns: sameconfiguration acrossseeds, chunkeddecodernearestcandidates plus activationcorrelation onsharedbenignanchors, mutualmatches/unmatchedfeatures, nullpermutation andholdoutstability; geometry,activity,conceptassociation reportedseparately. IDs never assumedmatched, no absorption/splitting/polysemanticity claims fromsimilarity alone.",
+  "baselines": "Native384dimensions plus train-onlynormalizedPCA andseededrandomprojections withmatchedfeature/evaluationbudgets; identicalcohorts/masks/transforms. Historical39reference baselines use differenttraincohort/normalization andcannot be copied asnewmatchedresults. Learnedtransforms/probes fittedtraining/selectiononly.",
+  "external_confirmation": "NOTRUN; acquire newreviewedbenignproteins withpositiveandexplicitnegative/positionannotationcontracts,standardAAandeligibility, jointlycluster againstallhistoricalpartitions andfreeze hashes before outcomes. Prepareacquisition plan only; do notacquire/extractlargecorpusnow.",
+  "reserved368": "Not consumed for exploratoryannotationtuning oroutcomeevaluation; only metadata manifests used earlier forpartitioncontracts. No reserved outcomes accessed.",
+  "source_literature": [
+    "https://www.nature.com/articles/s41592-025-02836-7",
+    "https://arxiv.org/abs/2405.12241"
+  ],
+  "literature_scope": "ProteinSAE conceptmapping andlanguage-model end-to-endKL motivate separate benchmark/behavior objectives; publishedothermodels do not establish success inProGen3.",
+  "statuses": {
+    "data_roles_and_positive_provenance": "VALIDATED",
+    "synthetic_missing_label_FDR_helpers": "VALIDATED_BY_TESTS",
+    "explicit_negative_and_localization_contract": "NOT_READY",
+    "new_observational_concept_evidence": "NOTRUN",
+    "independent_observational_confirmation": "NOTRUN",
+    "causal_validation": "BLOCKED"
+  },
+  "Gate_AA": "PARTIAL"
+}

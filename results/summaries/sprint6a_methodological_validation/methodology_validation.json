@@ -1,0 +1,51 @@
+{
+  "status": "PARTIAL",
+  "bounded_correctness_pass": true,
+  "native_backend_max_diff": 0.0,
+  "same_layout_identity": 0.0,
+  "residue_targets": 366,
+  "same_layout_repeatability": [
+    {
+      "layout": "serial",
+      "max_abs_repeat_tensor_difference": 3.0517578125e-05
+    },
+    {
+      "layout": "padded",
+      "max_abs_repeat_tensor_difference": 6.103515625e-05
+    }
+  ],
+  "cross_layout_native_hidden_max_diff": 8.0,
+  "cross_layout_reconstruction_max_diff": 243.17529296875,
+  "cross_layout_native_logits_max_diff": 0.6875,
+  "cross_layout_patched_logits_max_diff": 46.5,
+  "recovery_max_differences": {
+    "model": 0.0,
+    "optimizer": 0.0,
+    "rng": 0.0,
+    "data_order": 0.0,
+    "loss": 0.0
+  },
+  "final_steps": 8,
+  "final_residue_exposures": 2928,
+  "frozen_backbone_preserved": true,
+  "canonical_methodology": "serialoneprotein native/identity/patch, residue-weightedgradaccumulation, onceperstep projection sharedbetweenobjectives",
+  "policy_comparability": "singleforward matches conventionalperforward; accumulatedmicrobatches are explicitnewpolicyfactor, not retroactiveproductionchange",
+  "batching_interpretation": "Support/reductionidentical; crosslayoutnativehidden/logits vary underbf16backend. Exactlayout equality notpresumed and no toleranceincreased. Separate layout-specific baselines required.",
+  "wall_seconds": 5.739339921623468,
+  "peak_gpu_memory_bytes": 918520320,
+  "hardware": {
+    "host": "coltrane.egr.duke.edu",
+    "physical_index": 7,
+    "uuid": "GPU-5fbc02bc-7a1b-5150-fbef-222b4714867c",
+    "model": "NVIDIA L40S",
+    "free_gib": 44.9853515625,
+    "total_mib": 46068.0,
+    "used_mib": 3.0,
+    "utilization_pct": 0.0,
+    "foreign_compute_processes": [],
+    "logical_device": "cuda:0",
+    "authorization": "explicit user-approved UUID; direct Coltrane execution; checked scheduler environment"
+  },
+  "production_behavior_aware_ready": false,
+  "limitations": "2references/8steps; no longrun,seedrobustness,heldoutbenefit or productionobjective superiority; matchedlargercomparison NOTRUN"
+}

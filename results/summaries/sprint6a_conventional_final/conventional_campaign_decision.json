@@ -1,0 +1,10 @@
+{
+  "decision": "CLOSE_PLANNED_CONVENTIONAL_CAMPAIGN; NO_AUTOMATIC_536M",
+  "planned_endpoint": 268435456,
+  "completed": true,
+  "production_qualified": false,
+  "no_new_continuation_rule": true,
+  "historical268M_protocol_path": "results/20261211/sprint5b/protocols/subsequent_budget_decision.json",
+  "historical268M_protocol_sha256": "4ac5edd8542bbe937f46469ba8a9be7baf0b9fef4ba39c67770399e4b56b54f6",
+  "next_priority": "Lock140/40anddiagnostic150; prepareindependentseeds and isolatedobjective/maskingvalidation; no substantialjobs launched"
+}

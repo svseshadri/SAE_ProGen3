@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "closed_stdin_nohup": true,
+  "SIGTERM_status": "STOPPED",
+  "PID_matches_status": true,
+  "resumed_token_increment": 16384,
+  "total_smoke_steps": 6,
+  "state_differences": {
+    "model_state_dict": 0.0,
+    "optimizer_state_dict": 0.0,
+    "coverage_sampler": 0.0,
+    "training_firing_counts": 0.0,
+    "rng_numpy": 0.0,
+    "rng_python": 0.0,
+    "rng_torch": 0.0,
+    "rng_cuda": 0.0
+  },
+  "full_replicas_launched": false,
+  "smoke_evaluation_completed": true,
+  "peak_gpu_memory_bytes": 3763379712
+}

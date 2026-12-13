@@ -1,0 +1,37 @@
+{
+  "status": "PARTIAL",
+  "fixed_weights_preserved": true,
+  "backbone_preserved": true,
+  "same_layout_identity": 0.0,
+  "repeats": [
+    {
+      "layout": "serial",
+      "max_valid_tensor_repeat_difference": 0.0
+    },
+    {
+      "layout": "padded",
+      "max_valid_tensor_repeat_difference": 0.0
+    },
+    {
+      "layout": "equal_length_duplicate",
+      "max_valid_tensor_repeat_difference": 0.0
+    }
+  ],
+  "canonical_choice": "serialsingle-protein pairednative/identity/reconstruction, sameasconventionalevaluation;fixedtargetsupport andresidue-weightedobjective",
+  "interpretation": "Differences persisting in equal-lengthduplicate control cannot be attributed solely to padding. Numerical/backend batchlayout dependence remains; no assertionofexactcrosslayout equivalence or relaxedtolerance. Earlier repeatloopprojectionconfound is separatelypreserved.",
+  "hardware": {
+    "host": "coltrane.egr.duke.edu",
+    "physical_index": 7,
+    "uuid": "GPU-5fbc02bc-7a1b-5150-fbef-222b4714867c",
+    "model": "NVIDIA L40S",
+    "free_gib": 44.9853515625,
+    "total_mib": 46068.0,
+    "used_mib": 3.0,
+    "utilization_pct": 0.0,
+    "foreign_compute_processes": [],
+    "logical_device": "cuda:0",
+    "authorization": "explicit user-approved UUID; direct Coltrane execution; checked scheduler environment"
+  },
+  "wall_seconds": 3.717478483915329,
+  "no_training": true
+}

@@ -1,0 +1,29 @@
+{
+  "status": "FROZEN_BEFORE_OUTCOMES",
+  "accessions": [
+    "P36973",
+    "Q3ALX6"
+  ],
+  "lengths": [
+    181,
+    185
+  ],
+  "seed": 42,
+  "data_order_seed": 42,
+  "layout_order": [
+    "serial",
+    "padded",
+    "serial",
+    "padded"
+  ],
+  "repetitions_per_layout": 2,
+  "steps": 8,
+  "interrupt_after": 4,
+  "architecture": "TopK384/1024/k16",
+  "optimizer": "AdamW lr.0003 wd.01 clip1",
+  "objective": "normalized residueMSE +lambda KL(native||patched), alignednextresidue;lambda0 versus.1 retainedfrompriorfixture,notoptimized",
+  "reduction": "residue-weightedserialaccumulation;meanovervalidresidues and384dims forMSE;sumvocabKLmeantargets",
+  "decoder_policy": "onceperoptimizerstepdetachedprojection sharedbybothobjectives;normalize_decoderdisabledonlywithincontext. Explicit methodologicalfactor versus historical per-forward; conventionalreplicationunchanged",
+  "acceptance": "identicalsupport/labels,maskedpaddingexcluded,exactsame-layoutidentity,nativebackenddifference<=1e-6,allfiniteSAEgradsnonzero,frozenbackbonehash,8vs4+restore+4 model/optimizer/RNG/dataorder/counters/loss exact; layoutdifferences characterized not tolerance-relaxed",
+  "scope": "boundedmethodologyonly,no productionobjectivecomparisons or heldoutgeneralization"
+}
