@@ -46,3 +46,340 @@ Milestone 1 remains PARTIAL. The stored checkpoint identities were checked at th
 ### Dataset manifest and normalization integrity
 
 Both local files, `data_manifest.json` and `normalization.pt`, match the SHA-256 values recorded for all six locked sparse references. This check covers the manifest and normalization file bytes. It did not rehash every underlying cache payload, load the model, or access the reserved confirmation cohort. The prior checkpoint audit and scientific gate statuses remain in effect.
+
+
+---
+
+## Sprint 7A CPU-Only Reproducibility Audit, Methodological Reviews, and Qualification-Gaps Figure
+
+Recorded 2026-12-22T15:01-05:00 (session window ~14:51–15:02 EST, ~11 minutes wall time). At entry, `main` and `origin/main` both pointed to `77367c7` (`initial project report 12/22`, one commit after `4329702` `12/22 diagnostics`), working tree was clean, and the `progen3/` submodule was clean at `5c8c88c10b369a8c3044e11d586266f68dfca0bf`. All work in this session executed strictly on **CPU** (`CUDA_VISIBLE_DEVICES=""`) in `/home/svs25/.conda/envs/sae/bin/python` (Python 3.10.20, PyTorch `2.5.1+cu124`, NumPy `2.0.2`, pytest `9.1.1`) with `PYTHONPATH="$PWD/results/20261210/sprint4/runtime_packages"`. No locked checkpoints, historical hardware configs, historical reports, or reserved confirmation outcomes (`final`, 368 proteins) were modified or evaluated.
+
+### Activity Status Summary
+
+| Activity | Status | Scope / Reason |
+|---|---|---|
+| Milestone 1 — CPU read-only reproducibility, manifest, cache-metadata & test audit | **COMPLETE** (CPU portion) / **PARTIAL** (overall Milestone 1) | All file hashes, partition metadata, cache stat/meta checks, normalization tensors, source reconciliation, historical metric cross-checks, and 163 CPU tests pass. Live GPU ProGen-3 backbone fingerprint and cached-vs-live activation equivalence remain **PARTIAL** pending explicit GPU UUID authorization. |
+| Milestone 2 — General behavior-aware SAE numerical correctness audit & standalone benchmark proposal | **COMPLETE** (audit & proposal) / **NOT RUN** (benchmark execution) | Five concrete numerical correctness issues identified from code and Sprint 6A artifacts; standalone unrelated-benign benchmark designed and awaiting authorization before any GPU compute. |
+| Milestone 3 — Observational interpretability readiness audit | **COMPLETE** (readiness audit) / **BLOCKED** (feature-concept association & localization) | Supported vs unsupported claims mapped quantitatively; zero InterPro families reach >=10 clusters in both selection and internal evaluation; no vetted explicit-negative or residue-localization contract exists; matched native/PCA/random baselines not run. |
+| Milestone 4 — Lab-meeting figure verification & Qualification Gaps figure | **COMPLETE** | All 6 Sprint 6B figures verified bit-identically (PNG) on CPU; new vector PDF + 300-DPI PNG Qualification Gaps figure generated directly from canonical CSVs and visually verified. |
+| Independent confirmation (Gate W) / Production (Gate Q) / Causal promotion (Gate F) | **NOT RUN** (W) / **BLOCKED** (Q, F) | Reserved 368-protein confirmation outcomes remain untouched; 0/6 sparse references pass behavioral production targets; no causal/functional claims authorized. |
+
+---
+
+### 1. Milestone 1 — Remaining CPU Reproducibility Audit (`PARTIAL` overall; CPU portion `COMPLETE`)
+
+**Research motivation:** Complete every non-GPU verification item in Milestone 1 without repeating the already-completed 14-checkpoint SHA-256 audit (`results/20261222/sprint7a/manifests/reference_integrity.json`) or top-level `data_manifest.json`/`normalization.pt` hash checks.
+
+**Methodology & Provenance:** Executed read-only Python verification (`0.21s` wall time) against `results/20261210/sprint4/data/data_manifest.json`, `results/summaries/sprint6b_independent_replication/replicated_reference_manifest.json`, canonical Sprint 6B/6A summary CSVs, and `IndexedActivationCache` (non-final partitions only). Output saved to [`results/20261222/sprint7a/manifests/reproducibility_audit.json`](../results/20261222/sprint7a/manifests/reproducibility_audit.json).
+
+**Actual results:**
+- **Partition cohort & index hashes (`data_manifest.json`):** 4/4 partitions (`train`: 5,136 seqs / 2,620 clusters / 1,361,206 residues; `development`: 183 / 183 / 47,947; `validation`: 256 / 256 / 67,783; `final`: 368 / 368 / 96,996) match their recorded `cohort_sha256`, `index_sha256`, sequence counts, cluster counts, and residue sums. (`final` was audited at the CSV hash and metadata-count level only; zero activations or model outcomes were loaded.)
+- **Policy & catalog provenance:** `policy_sha256` matches `results/20261210/sprint4/data/eligibility_policy.json` (`8026ac64...`); `eligibility_catalog_sha256` matches `results/20261210/sprint4/interpro_entry_list.tsv` (`5b01a290...`).
+- **Cached activation fingerprints (`cache_fingerprints`, 9/9 MATCH):**
+  - All 6 large binary/tensor files (`s1a70_{train,val,test}_layer6_raw.pt` and `s1a70_{train,val,test}_acts.f16.bin`) match recorded byte sizes and `mtime_ns` exactly per the manifest contract.
+  - All 3 memmap metadata files (`s1a70_{train,val,test}_acts.meta.json`) match recorded SHA-256 hashes, byte sizes, and `mtime_ns`, confirming `hidden_index=6`, `model_name="Profluent-Bio/progen3-112m"`, `dtype="float16"`, `d=384` (shapes `[10271296, 384]`, `[2238702, 384]`, `[2134528, 384]`).
+  - CPU `IndexedActivationCache` spot-checks on `train`, `development`, and `validation` confirm exact indexed token counts (`1,381,750` / `48,679` / `68,807`) and finite residue activation slices.
+- **Normalization provenance (`normalization.pt`):** Loaded on CPU: `input_mean` and `input_std` have shape `[384]`, dtype `torch.float32`, 100% finite, `fit_partition="train"`, `n_tokens=1,381,750`, and `index_sha256` matching `train_index.csv` (`18d7eaab...`).
+- **Frozen source & replication manifest reconciliation (`replicated_reference_manifest.json`):**
+  - `frozen_replication_manifest_sha256` (`311c7cb7...`) matches both `results/20261213/sprint6a/replication_preparation/replication_manifest.json` and `results/summaries/sprint6a_conventional_final/replication_manifest.json`.
+  - Across all 22 files in `original_frozen_source_sha256`: **21/22 MATCH** byte-for-byte; **1/22 DIFFERS** (`topk_sae/sweeps/independent_replication.py`: expected `790de88d...`, actual `468d92cb...`), which matches the documented post-campaign `source_accounting_correction` adding cumulative inactivity accounting.
+- **Historical evaluation cross-consistency:** Max absolute difference = `0.0` across `relative_delta_nll_pct`, `kl_base_to_patched`, `top1_agreement`, `explained_variance`, `mean_l0`, and `final_training_corpus_dictionary_utilization` between (a) `final_seed_metrics.csv` and `seed_checkpoint_metrics.csv` at 268,435,456 tokens, (b) `replicated_reference_manifest.json` dense Trial 150 metrics and `results/summaries/sprint6a_conventional_final/checkpoint_metrics.csv`, (c) `production_qualification.csv` (0 mismatches), and (d) `between_seed_summary.csv` at 268.4M (0 mismatches).
+
+**GPU Availability & Authorization Discrepancy (Documented Without Modifying Historical Configs):**
+- Host: `coltrane.egr.duke.edu`; no active Slurm/PBS/LSF scheduler environment variables (`direct execution`).
+- Observed `nvidia-smi` occupancy at 2026-12-22 14:52 EST:
+  - GPUs 0–3: **occupied** by other users (`VLLM::EngineCore` 42,334 MiB on GPU 0; `VLLM::Worker_TP0/TP1` 41,030 MiB each on GPUs 1–2; `devant/bin/python` 15,610 MiB on GPU 3).
+  - GPUs 4, 5, 6, 7 (NVIDIA L40S, 46,068 MiB each): **idle** (0 MiB used, 0% utilization, zero compute processes).
+- **Explicit configuration discrepancy:**
+  1. Currently exposed shell environment: `CUDA_VISIBLE_DEVICES=5` → physical **GPU 5** (`GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615`, idle).
+  2. Historical hardware helper default (`topk_sae/sweeps/hardware.py`, unmodified): `APPROVED_UUID` → physical **GPU 4** (`GPU-b7d60129-3c7c-be12-1d8b-000380b07136`, idle).
+  3. Sprint 6A/6B scripts (`analysis/sprint6a_methodology.py`, `analysis/sprint6a_batching.py`, `analysis/sprint6b_geometry.py`, unmodified): explicit `authorized_uuid` → physical **GPU 7** (`GPU-5fbc02bc-7a1b-5150-fbef-222b4714867c`, idle).
+- **Outstanding GPU-dependent Milestone 1 prerequisites (reason Milestone 1 stays `PARTIAL`):**
+  1. Authorize a specific idle physical GPU UUID for Sprint 7A.
+  2. Load frozen ProGen-3 112M (`revision=006a4f9bde532c0813d7b7d52838b24f9f3adfb1`, `local_files_only=True`, bf16) and verify `backbone_fingerprint == 88fa87ffbca6a5da6975f0dc424da661d4251733339f6b247711617437a02162`.
+  3. Verify live tuple-index-6 activation equivalence against cached memmaps on a bounded non-final probe cohort (`cache_probe_cohort.csv` / development subset) and confirm live identity-patch logit diff == `0.0` for a locked checkpoint.
+
+---
+
+### 2. General Behavior-Aware SAE Methodology Review & Standalone Benchmark Proposal (`COMPLETE` audit/proposal; execution `NOT RUN`)
+
+**Research motivation:** Gate Z remains `PARTIAL` after Sprint 6A/6B, while all 6 conventional MSE-only sparse references fail every behavioral production target (NLL 5.56–6.65% vs `<5%`, KL 0.133–0.141 vs `<=0.05`, Top-1 76.5–77.4% vs `>=85%`) despite passing explained variance (`95.47–95.70% >= 95%`). Before authorizing any behavior-aware (KL-augmented) training, every numerical correctness confound in the existing implementation must be isolated.
+
+**Code & Validation Artifacts Audited:** `analysis/sprint5_behavior_aware.py`, `topk_sae/sweeps/methodology.py`, `analysis/sprint6a_methodology.py`, `analysis/sprint6a_batching.py`, `topk_sae/models/train_topk_sae.py`, `topk_sae/models/screening_sae.py`, `scripts/evaluate_reconstruction.py`, `results/20261211/sprint5/behavior_aware_feasibility/feasibility.json`, and `results/summaries/sprint6a_methodological_validation/{methodology_validation.json,methodology_steps.csv,fixed_weight_batching_result.json,fixed_weight_layout_differences.csv}`.
+
+**Substantive Unresolved Numerical Correctness Issues Identified:**
+1. **Execution-layout non-invariance without padding (bf16 + Top-K amplification):** In `fixed_weight_layout_differences.csv`, duplicating a single 181-residue protein into batch size 2 (`equal_length_duplicate`, zero padding, fixed weights, `0.0` same-layout repeat drift) produces `native_hidden_max_abs = 8.0` (relative L2 `0.00928`), which Top-K support flips amplify to `reconstructed_hidden_relative_L2 = 0.1540` (15.4%) and `patched_logits_max_abs = 48.75` (vs `0.5234` native). Batched and serial (`batch_size=1`) passes are therefore **not** numerically interchangeable; layout must remain fixed (`serial` single-sequence with exact residue-weighted gradient accumulation) across all compared conditions.
+2. **Special-token supervision asymmetry in `objective_components()` (newly identified confound):** In `analysis/sprint6a_methodology.py:42`, `rec = out['x_hat'] * std + mean` replaces **all** CLM positions `0 .. L+3` (`<bos>`, `1`, residues `2..L+1`, `2`, `<eos>`). However, `topk_sae/sweeps/methodology.py:23` computes `mse` exclusively on `mask` (`2..L+1`), providing **zero MSE gradient** on `<bos>` (`0`) and `term1` (`1`). Meanwhile, `aligned_kl()` slices `logits[:, :-1]` at `mask[:, 1:]` (logit indices `1..L`), so `KL` directly depends on the reconstructed hidden states at positions `0` and `1` (both predicting residue 1 at index 1 and feeding causal self-attention keys/values for all downstream residues). Under `MSE-only`, positions `0` and `1` receive zero supervision yet are SAE-patched at evaluation, artificially handicapping `MSE-only` relative to `MSE + λ·KL` (which *does* backpropagate KL gradients into positions `0` and `1`). Any fair matched comparison must either (a) compute MSE over all non-padding CLM tokens (`0..L+3`, matching conventional cached training) while scoring KL/NLL on valid residues (`mask[:, 1:]`), or (b) leave special tokens unpatched (`where(mask, rec, h)`) identically in both conditions.
+3. **Decoder normalization timing, non-orthogonal gradients, and unnormalized checkpoints:**
+   - `TopKSAE.forward()` mutates `decoder.weight.data` in-place prior to decoding; calling `decoder_step_projection(sae)` repeatedly inside evaluation loops caused `3.05e-5`–`6.10e-5` repeat drift in `sprint6a_methodology.py`.
+   - `decoder_step_projection` projects columns **before** `forward`/`backward`, does **not** project radial gradient components out of `decoder.weight.grad` (`g_⊥ = g - <g, d> d`) before `AdamW` updates `m_t`/`v_t`, and interacts with `AdamW` weight decay (`wd=0.01` default in `sprint6a_methodology.py:62`) which radially shrinks unit columns prior to next-step renormalization.
+   - Because projection occurs at the start of the next step rather than after `opt.step()`, saved checkpoints (`step4.pt`) store slightly off-unit-sphere decoder weights unless re-projected after `opt.step()`.
+4. **Asymmetric gradient clipping and bf16 backward quantization:**
+   - In `methodology_steps.csv`, `MSE_plus_KL` (`λ=0.1`) produces step-1 gradient norm `2.203` vs `0.191` for `MSE_only` (**11.5× larger**), triggering `clip_grad_norm_(1.0)` on 3/8 steps (`2.203`, `1.254`, `1.056`) vs 0/8 steps for `MSE_only` (`0.130–0.191`). Global norm clipping therefore throttles the MSE gradient whenever KL spikes, confounding objective attribution unless gradient norms per component are logged and `λ`/clipping policies are controlled.
+   - `scripts/evaluate_reconstruction.py:280` casts float32 `replacement_hidden` to `bfloat16` inside `forward_with_replaced_hidden_state()`, quantizing KL-path gradients to 7-bit mantissa precision while MSE gradients remain float32, and redundantly recomputes blocks `0..5` on every patched forward despite overwriting their output at `layer_idx == 5`.
+5. **Checkpoint & cross-process recovery limitations:** Exact 8 vs 4+restore+4 parity (`0.0` diff) was verified only within a single GPU session over 2 sequences and relies on runtime mutation of `module.args.memory_optimized_mlp = False`. Cross-process bf16 repeatability (Gate G) and post-step normalized checkpoint invariants remain unverified.
+
+#### Proposal: Standalone Behavior-Preservation Benchmark on Unrelated Benign Data (`PREPARED / AWAITING APPROVAL — NOT RUN`)
+
+- **Domain separation:** Kept completely separate from any protein-design, protease, or causal-steering workflow. Uses a standalone, public, non-biological autoregressive text/sequence benchmark: **frozen GPT-2 Small (124M, fp32/bf16 toggleable) residual-stream layer 6 (`d_in=768`)** on a fixed, deterministic slice of **unrelated benign public text (WikiText-2 / TinyStories-style benign prose, locally frozen with SHA-256 manifest)**—*OR*, if staying strictly offline with zero external downloads, a **synthetic benign Markov/grammar transformer benchmark (small 6-layer causal Transformer, `d_in=256`, trained/frozen once on deterministic synthetic formal-language sequences with exact ground-truth next-token distributions)**. *(Recommendation: **synthetic formal-language Transformer** if strictly offline/zero-download is preferred, or **locally cached GPT-2 Small on benign public text** if realistic natural-language LM statistics are desired; both remain 100% independent of protein data and ProGen-3.)*
+- **Experimental hypothesis ($H_1$):** Under identical architecture (TopK SAE, fixed expansion ratio and `k`), identical initialization seed, identical token-exposure schedule, identical non-padding reconstruction token scope (eliminating the special-token asymmetry above), canonical serial/fixed-batch layout, and post-step unit-norm + tangent-space decoder gradient projection, augmenting reconstruction MSE with aligned next-token KL divergence ($\mathcal{L} = \mathcal{L}_{\text{MSE}} + \lambda \mathcal{L}_{\text{KL}}$, with $\lambda$ chosen from a prespecified development-only grid $\{0, 0.03, 0.1, 0.3\}$) reduces held-out relative NLL degradation and predictive KL divergence relative to matched MSE-only ($\lambda=0$) **without** degrading final dictionary utilization below 95% or causing gradient instability.
+- **Matched controls:**
+  1. **Untouched native model** and **exact identity patch** (`max_abs_logit_diff == 0.0`).
+  2. **Matched MSE-only control ($\lambda=0$)** sharing exact initialization, token order, optimizer (`AdamW`, `wd=0` on unit-norm decoder or orthogonalized gradient projection), layout, and exposure budget.
+  3. **Precision & projection ablation (bounded preflight):** fp32 vs bf16 backbone cast check, and unprojected vs tangent-projected decoder gradients, to isolate numerical artifacts before running the main comparison.
+  4. **Disjoint splits:** Training set, development set (for $\lambda$ selection only), and untouched held-out assessment set (cluster/document-disjoint; evaluated once after freezing $\lambda$).
+- **Primary outcome & secondary diagnostics:**
+  - *Primary:* Paired held-out relative NLL degradation (%) and `KL(native || reconstructed)` (nats/token) at matched realized `L0`, with document-level paired bootstrap 95% CIs across $\ge 3$ independent initialization seeds.
+  - *Secondary:* Top-1 agreement, explained variance, NMSE, final-corpus dictionary utilization, effective activation-mass feature count ($1/\sum p_j^2$), component-wise gradient norms (`||g_MSE||`, `||g_KL||`), and clipping fraction.
+- **Implementation requirements:**
+  - Standalone module (e.g. `benchmarks/behavior_aware_standalone/`) isolated from `topk_sae/sweeps/` and `progen3/`.
+  - Forward hook starting **after** the target layer (caching prefix states once, avoiding redundant layer `0..L-1` recomputation during patched forward).
+  - Explicit post-step decoder unit-norm projection + optional tangent-space gradient projection (`g_dec -= (g_dec * w_dec).sum(0, keepdim=True) * w_dec`).
+  - Full deterministic checkpoint/optimizer/RNG/data-order resume test (`N` vs `N/2 + restore + N/2 == 0.0`).
+- **Estimated computational budget:** On 1 authorized idle L40S GPU (46 GiB):
+  - Preflight numerical invariants + resume check: `< 3 minutes`, `< 4 GiB` VRAM.
+  - Development $\lambda$-grid (4 values × 1 seed, ~2M tokens): `~15–25 minutes`, `< 8 GiB` VRAM.
+  - Held-out 3-seed confirmation (MSE-only vs best $\lambda$, 3 seeds × 2 conditions = 6 runs): `~45–90 minutes` total wall time, `< 8 GiB` VRAM.
+- **Prespecified stopping criteria:**
+  1. Abort immediately if identity patch `max_abs_logit_diff > 0` (fp32) or `> 1e-6` (bf16), or if any parameter gradient is non-finite.
+  2. Abort a $\lambda$ arm if `||g_KL|| / ||g_MSE|| > 20` persistently (>25% of steps after warmup) or if held-out dictionary utilization drops below 80% or explained variance drops below 90% on development.
+  3. Do **not** escalate to ProGen-3 training unless the standalone benchmark demonstrates reproducible held-out KL/NLL improvement across all 3 seeds without dictionary collapse or numerical drift.
+- **Limitations:** Results on an unrelated benign LM validate *algorithmic and numerical behavior-preservation properties* only; they do not establish ProGen-3 production readiness or biological interpretability, which still require separate authorization and ProGen-3-specific validation.
+
+---
+
+### 3. Observational Interpretability Readiness Audit (`COMPLETE` audit; association/localization `BLOCKED`)
+
+**Research motivation:** Audit Gate AA and Gate AB readiness from actual code (`analysis/sprint6a_benchmark.py`, `analysis/sprint6b_geometry.py`, `analysis/sprint6b_activation.py`, `analysis/ps00134_annotation_provenance.py`) and canonical outputs (`annotation_support.csv`, `data_roles.csv`, `benchmark_protocol.json`, `annotation_states.csv`, `correspondence_categories.csv`, `activation_correspondence_summary.csv`, `cross_seed_geometry_summary.csv`, `dataset_support_and_shortfall.json`).
+
+**Quantitative Claim-Support Audit:**
+
+| Claim / Evidence Level | Status | Quantitative Evidence / Blocking Gap |
+|---|---|---|
+| Aggregate behavioral fidelity reproducibility across 3 tested seeds (fixed data order 42, internal 256-protein validation) | **SUPPORTED** (internal descriptive) | Trial 140: `5.618% ± 0.055 pp` SD, KL `0.1335`; Trial 40: `6.612% ± 0.037 pp` SD, KL `0.1405`; conditional paired advantage `-0.994 pp` (95% cluster CI `[-1.214, -0.787]`). Not external confirmation. |
+| Reproducible nonmonotonic dictionary utilization recovery accompanied by activation-mass concentration | **SUPPORTED** (internal descriptive) | Gross 67M→268M reactivations: `6,593–7,088` (Trial 140, `>97%` supported `>=10` firings) and `907–1,115` (Trial 40), while inverse-Simpson effective mass falls and top-1% share rises. Activity recovery ≠ semantic recovery. |
+| Cross-seed decoder geometric recurrence above isotropic/rotated/exploratory Gaussian nulls | **SUPPORTED** (geometric only) | Mean signed NN cosine `~0.538` (140) and `~0.589` (40) vs `0.20–0.21` (primary nulls) and `0.233–0.240` (exploratory coordinate-moment null); only `13.0–13.2%` (140) and `17.3–17.7%` (40) reach `cos >= 0.8`. |
+| Bounded internal held-out activation correspondence on common-eligible geometric matches | **PARTIALLY SUPPORTED** (sparse support, internal only) | On 32 dev / 32 assessment reused internal proteins (`8,502`/`8,471` residues): common-eligible mean Pearson `r = 0.525–0.539` (140) and `0.511–0.527` (40) vs `0.0024–0.0034` / `0.0017–0.0025` for prevalence controls. **However**, `87.0–87.3%` of Trial 140 matches (`28,502–28,600 / 32,768`) and `70.5–70.9%` of Trial 40 matches (`11,543–11,624 / 16,384`)—including `85.2–85.4%` (140) and `77.2–77.3%` (40) of strong `cos >= 0.8` matches—are **unassessable** (`<10` firings or constant). |
+| Per-InterPro-family observational feature–concept enrichment on current benign splits | **BLOCKED** | Under `data_roles.csv` (`selection`: 151 seqs / 59 families; `internal_eval`: 256 seqs / 79 families), only **1** family (`IPR001406`, n=11) reaches `>=10` clusters in selection, and **3** (`IPR006130`: 11, `IPR023940`: 11, `IPR003721`: 10) reach `>=10` in internal evaluation—yielding **0 InterPro families** with `>=10` positives in *both* selection and internal evaluation. |
+| Coarser functional-group (8 regex groups) observational association | **BLOCKED** (missing negative contract & reused internal split) | 7/8 functional groups reach `>=10` positives in both selection (10–38) and internal eval (16–83; `cellular_redox` has 4 and 1). However, groups are regex-mapped from InterPro names (`eligibility_policy.json`), lack an **independently vetted explicit-negative catalog** (missing cross-ref remains `UNKNOWN`/`NaN` per `annotation_states.csv` and `explicit_labels()`), and reuse internal partitions that influenced SAE selection. |
+| Residue-level localization claims | **BLOCKED** | Zero verified residue-coordinate provenance exists in the benign cohort (and `ps00134_annotation_provenance.py` confirmed zero position-level provenance in historical S1A artifacts). Sequence-level family labels must never be expanded to residue labels. |
+| Representation-baseline superiority (SAE vs native 384-D / PCA / random) | **NOT RUN / BLOCKED** | `benchmark_protocol.json` requires train-only normalized native 384-D, PCA, and seeded random-projection baselines on identical cohorts/masks; historical 39-reference baselines used a different corpus/normalization and cannot be reused. |
+| Independent external confirmation / causal control / functional generation | **NOT RUN** (Gate W) / **BLOCKED** (Gate F) | Preferred corpus shortfall remains `14,864` proteins / `3.62M` tokens (`dataset_support_and_shortfall.json`); no external acquisition, causal intervention, or generative steering performed. |
+
+**Statistical & Annotation Prerequisites Required Before Advancing Gate AA:**
+1. Establish an explicit-negative annotation contract separating `VERIFIED_NEGATIVE` from `UNKNOWN`/`MISSING`/`AMBIGUOUS` (enforcing `>=10` verified positives and `>=10` verified negatives per concept in both selection and evaluation roles).
+2. Either acquire an externally clustered, independently annotated benign cohort with verified residue-coordinate spans (for localization and family-level `>=10` support), or restrict any exploratory internal benchmark to clearly labeled descriptive support without claiming external confirmation.
+3. Implement matched train-only native 384-D, PCA, and seeded random-projection baselines with selection-only threshold calibration, whole-cluster bootstrap CIs, and `bh_preserving_missing()` FDR across all prespecified estimable feature × concept tests.
+
+---
+
+### 4. Presentation-Quality Figures (`COMPLETE`)
+
+- **Verification of the 6 canonical Sprint 6B figures (`figures/20261213/sprint6b/01_*.{pdf,png}` .. `06_*.{pdf,png}`):**
+  - All 6 PDFs and 6 300-DPI PNGs exist, have non-zero sizes (`235–726 KB` PNGs; `3561–4163 × 2068–2069 px`, 300 DPI), and all source tables exist.
+  - `tests/test_sprint6b.py::test_figure_reproduction_from_only_compact_sources` passed on CPU, confirming **bit-identical SHA-256 PNG reproduction** from compact canonical tables alone.
+- **New Sprint 7A Figure — Remaining Scientific Qualification Gaps (`COMPLETE`):**
+  - Script: [`analysis/sprint7a_qualification_figure.py`](../analysis/sprint7a_qualification_figure.py) (reads canonical Sprint 6B `final_seed_metrics.csv`, `production_qualification.csv`, `scientific_validation_gates.csv`, and Sprint 6A `checkpoint_metrics.csv` directly—zero hardcoded metrics).
+  - Exports:
+    - Vector PDF: [`figures/20261222/sprint7a/01_remaining_scientific_qualification_gaps.pdf`](../figures/20261222/sprint7a/01_remaining_scientific_qualification_gaps.pdf) (`44.8 KB`, Type 42 fonts)
+    - 300-DPI PNG: [`figures/20261222/sprint7a/01_remaining_scientific_qualification_gaps.png`](../figures/20261222/sprint7a/01_remaining_scientific_qualification_gaps.png) (`946.9 KB`, `4560×3120 px`, 300 DPI)
+    - Manifest: [`results/20261222/sprint7a/manifests/figure_manifest.csv`](../results/20261222/sprint7a/manifests/figure_manifest.csv)
+  - Visual review: Visually inspected the rendered PNG, resolved initial label collisions across Panels A/B/D/F/G, and re-verified zero overlaps. Clearly separates the 3-seed sparse references (Trial 140 blue, Trial 40 green) from the single-seed dense diagnostic (Trial 150* hatched amber, `L0 = 63.8`), showing all six quantitative criteria (NLL with 95% cluster CI, KL with 95% cluster CI, Top-1 agreement, L0, utilization, explained variance) alongside the 11-gate readiness strip (explicitly highlighting Gate W `NOT RUN` with 368 reserved proteins untouched and Gates Q/F `BLOCKED`).
+  - Reproduction command: `CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.sprint7a_qualification_figure`
+
+---
+
+### 5. Executed Tests, Resources Used, Artifacts, and Next Steps
+
+**Tests Executed (CPU-Only, Verified SAE Environment):**
+1. Initial full baseline suite (`CUDA_VISIBLE_DEVICES="" PYTHONPATH="$PWD/results/20261210/sprint4/runtime_packages" /home/svs25/.conda/envs/sae/bin/python -m pytest tests -v --tb=short -ra`): **161 passed, 0 failed, 0 skipped, 23 unsuppressed warnings in 19.95s**.
+2. Focused Sprint 7A figure test (`tests/test_sprint7a_qualification_figure.py`): **2 passed, 0 failed, 0 skipped, 0 warnings in 2.03s**.
+3. Final full regression suite (`CUDA_VISIBLE_DEVICES="" PYTHONPATH="$PWD/results/20261210/sprint4/runtime_packages" /home/svs25/.conda/envs/sae/bin/python -m pytest tests -q -ra`): **163 passed, 0 failed, 0 skipped, 23 unsuppressed warnings in 20.38s** (all 23 warnings are upstream `flash_attn` AMP deprecation `FutureWarning`s and `optuna` experimental/heartbeat warnings).
+4. **CPU vs GPU distinction:** All 163 tests in `tests/` execute entirely on CPU (no live GPU backbone execution in `tests/`). Live GPU checks (`analysis/sprint5_behavior_aware.py`, `analysis/sprint6a_methodology.py`, `analysis/sprint6a_batching.py`, `analysis/sprint6b_geometry.py`, `analysis/sprint6b_activation.py`, and Milestone 1 live ProGen-3 activation equivalence) were **NOT RUN** in this CPU-only phase.
+
+**Computational Resources Used:**
+- CPU-only on `coltrane.egr.duke.edu`; total compute wall time `< 1 minute` across audit (`0.21s`), figure generation (`~2s`), and pytest runs (`~42s` total); **0 GPU allocations, 0 MiB GPU memory used**.
+
+**Artifact Manifest (Created / Updated This Session):**
+- `results/20261222/sprint7a/manifests/reproducibility_audit.json` (new, CPU audit manifest)
+- `results/20261222/sprint7a/manifests/figure_manifest.csv` (new, Sprint 7A figure manifest)
+- `analysis/sprint7a_qualification_figure.py` (new, canonical figure generator)
+- `tests/test_sprint7a_qualification_figure.py` (new, 2 focused regression tests)
+- `figures/20261222/sprint7a/01_remaining_scientific_qualification_gaps.pdf` (new, vector PDF)
+- `figures/20261222/sprint7a/01_remaining_scientific_qualification_gaps.png` (new, 300-DPI PNG)
+- `project_reports/PROJECT_UPDATE_122226.md` (append-only update; prior entries and all historical reports untouched)
+- Unchanged: all 14 locked checkpoints, `topk_sae/sweeps/hardware.py`, `results/20261222/sprint7a/manifests/reference_integrity.json`, `figures/20261213/sprint6b/*`, `progen3/`, and all reserved `final` (368-protein) outcomes. No git commit, merge, or push performed.
+
+**Unresolved Scientific Blockers:**
+1. **Milestone 1 GPU authorization:** Live ProGen-3 backbone fingerprint and cached-vs-live tuple-6 activation equivalence require explicit authorization of one idle GPU UUID (reconciling GPU 5 vs GPU 4 vs GPU 7 without altering historical scripts).
+2. **Gate Z (Behavior-aware methodology):** Special-token MSE supervision asymmetry, post-step/tangent decoder normalization policy, asymmetric KL/MSE gradient clipping, and bf16 layout/cast sensitivity must be resolved before any controlled behavior-aware comparison.
+3. **Gate Q (Production fidelity):** All 6 sparse seeds fail NLL (`<5%`), KL (`<=0.05`), and Top-1 (`>=85%`); Trial 140 also fails utilization (`>=95%`); dense Trial 150 fails L0 (`<=32`), KL, Top-1, and NLL upper CI (`5.55%`).
+4. **Gate AA (Observational interpretability):** Zero InterPro families have `>=10` clusters in both selection and internal evaluation; no explicit-negative or verified residue-coordinate annotation contract; no matched native/PCA/random baselines; `70.5–87.3%` of cross-seed matches are unassessable on the 32-protein activation panel.
+5. **Gate W & Gate F:** Independent external confirmation (`NOT RUN`, 368 reserved proteins untouched) and causal/functional control (`BLOCKED`).
+
+**Recommended Next Steps (Prioritized):**
+1. **Single highest-priority next experiment (requires approval + 1 authorized idle GPU UUID):** Execute the **bounded standalone behavior-preservation benchmark on unrelated benign data** (with the special-token supervision symmetry fix, post-step + tangent-projected decoder normalization, component-wise gradient norm logging, and exact resume check) *preceded by* a `<60s` read-only Milestone 1 live ProGen-3 backbone/cache equivalence check on the same explicitly authorized GPU. This closes Milestone 1 to `COMPLETE` and directly tests whether KL-augmented training can close the 2.1–2.8× behavioral KL gap without dictionary collapse before committing any ProGen-3 training budget.
+2. **Parallel non-GPU work:** Define and freeze an explicit-negative and residue-coordinate annotation contract (plus external acquisition plan) and implement matched train-only native 384-D / PCA / random-projection baselines to unblock Gate AA.
+3. **Hold strictly blocked:** No 536M continuation, no reserved-368 evaluation (Gate W), and no causal/functional steering (Gate F) until a candidate passes sparse behavioral targets on development/internal validation.
+
+
+---
+
+## Sprint 7B — Behavioral Fidelity, Representation Stability, and Quantitative Characterization
+
+Recorded 2026-12-22T15:21-05:00 (session window ~15:08–15:23 EST, ~15 minutes total wall time). Entry repository state: `main` and `origin/main` at `77367c7` (`initial project report 12/22`) with Sprint 7A's uncommitted artifacts preserved intact. All Sprint 7B investigations executed strictly on **CPU** (`CUDA_VISIBLE_DEVICES=""`) using `/home/svs25/.conda/envs/sae/bin/python` (Python 3.10.20, PyTorch `2.5.1+cu124`, NumPy `2.0.2`, pytest `9.1.1`) with `PYTHONPATH="$PWD/results/20261210/sprint4/runtime_packages"`. **0 GPUs allocated; 0 MiB GPU memory used.** No historical checkpoints, hardware configs, historical reports, or reserved 368-protein confirmation outcomes were modified or evaluated.
+
+### Sprint 7B Activity Status Overview
+
+| Investigation | Status | Scope / Label |
+|---|---|---|
+| Experiment 1 — Behavioral error distribution, tail concentration & relative-vs-absolute sensitivity | **COMPLETE** | Internal 256-protein validation cohort at 268.4M tokens (6 sparse seeds + Dense 150) |
+| Experiment 2 — Error reproducibility, preference consistency & variance decomposition | **COMPLETE** (variance decomposition **EXPLORATORY**) | Matched `256 × 2 × 3` balanced table; fixed data order 42, common training corpus |
+| Experiment 3 — Dictionary utilization vs effective feature diversity across 7 milestones | **COMPLETE** | Exact full-corpus `final_dictionary.npz` firing counts & activation sums (5,136 proteins, 1,361,206 residues) |
+| Experiment 4 — Cross-seed correspondence coverage & support-threshold sensitivity | **COMPLETE** | Bounded internal 32-dev / 32-assessment cached correspondence pilot (8,471 assessment residues) |
+| Section 8 — Standalone non-biological CPU behavior-preservation benchmark | **COMPLETE** | Isolated 64-D synthetic sparse-factor MLP task (5 seeds, zero ProGen-3 or protein data) |
+| Sprint 7B Figures 1–5 (vector PDF + 300-DPI PNG + manifest) | **COMPLETE** | All 5 figures generated from canonical CSVs and visually verified |
+| Production qualification (Gate Q), Independent confirmation (Gate W), Causal promotion (Gate F) | **BLOCKED** (Q, F) / **NOT RUN** (W) | Inherited gate statuses unchanged |
+
+---
+
+### Experiment 1 — Characterize the Distribution of Behavioral Errors (`COMPLETE`)
+
+1. **Scientific question:** Does the observed ~5.62% mean relative NLL degradation (Trial 140) represent a uniform loss of predictive fidelity across proteins, or is it disproportionately concentrated in a small upper tail of high-error observations—and is that tail an artifact of small native-NLL denominators?
+2. **Motivation:** Previous aggregate summaries reported mean degradation (`5.618%` for Trial 140, `6.612%` for Trial 40) alongside a severe upper tail (`max 70–86%`), making aggregate interpretation incomplete without full distributional and denominator analysis.
+3. **Hypothesis:** Mean degradation is heavily right-skewed relative to the median and concentrated in the top 5–10% of proteins; comparing relative NLL against absolute `delta_nll` and native `base_nll` will separate genuine absolute prediction loss from small-denominator inflation.
+4. **Experimental design:** CPU-only secondary statistical analysis of all 7 aligned 268,435,456-token validation sequence tables (`Trial 140` seeds 42/43/44, `Trial 40` seeds 42/43/44, `Dense 150` seed 42; 256 proteins, 256 clusters, 67,783 target residues). All 256 proteins retained in primary evaluation; trimming and winsorization strictly labeled descriptive sensitivity only.
+5. **Existing data sources:** `results/20261211/sprint5/convergence/trial_{0140,0040,0150}/evaluation_268435456/validation_sequence_metrics.csv` and `results/20261213/independent_replications/trial{0140,0040}_seed{43,44}/evaluation_268435456/validation_sequences.csv`.
+6. **Statistical methods:** Per-seed quantiles (`q05`–`q99`, min/max, IQR, SD), improvement/exceedance fractions, Lorenz-like positive-degradation concentration shares ($d_i^+ = \max(d_i, 0)$), upper-tail trimming (`top 1%/5%/10%`) and winsorization (`q99/q95/q90`), 2,000-draw whole-cluster bootstrap 95% CIs (seed 42), and Pearson/Spearman/top-10% overlap analysis between `relative_nll_degradation_pct`, `delta_nll`, and `base_nll`. Exact reconciliation against Sprint 6B `final_seed_metrics.csv`: max abs diff = `0.0`.
+7. **Quantitative results:**
+   - **Full-cohort skew (Relative NLL %):**
+     - **Trial 140 (s42/s43/s44):** mean `5.629% / 5.667% / 5.558%` (95% CIs `[4.44, 6.86]`, `[4.48, 6.97]`, `[4.36, 6.82]`) vs median **`2.570% / 2.503% / 2.371%`** (`mean/median = 2.19–2.34×`); SD `10.29–10.51%`, IQR `5.39–5.88%`, `q95 = 22.17–22.76%`, `q99 = 52.98–56.49%`, `max = 70.26–73.02%`. **`18.75–19.14%`** (48–49/256) of proteins *improve* (`<0%`), `28.5–30.1%` exceed `5%`, `14.8–18.0%` exceed `10%`, `6.3–7.4%` exceed `20%`, and `1.6–2.0%` exceed `50%`.
+     - **Trial 40 (s42/s43/s44):** mean `6.612% / 6.649% / 6.576%` vs median **`3.316% / 3.215% / 3.399%`**; improved (`<0%`) `11.7–12.5%`; `max = 77.61–86.40%`.
+     - **Dense 150 (s42 diagnostic):** mean `4.527%` vs median **`2.094%`**; improved `18.75%`; `max = 67.19%`.
+   - **Upper-tail concentration of total positive degradation:**
+     - **Top 1% (3/256 proteins):** `12.89–13.09%` (Trial 140), `11.81–12.33%` (Trial 40), `12.63%` (Dense 150).
+     - **Top 5% (13/256):** **`35.81–37.19%`** (Trial 140; 95% cluster CIs `[28.6%, 41.7%]` to `[29.9%, 42.5%]`), `32.85–34.59%` (Trial 40), `35.19%` (Dense 150).
+     - **Top 10% (26/256):** **`51.57–53.24%`** (Trial 140), `48.37–49.70%` (Trial 40), `51.96%` (Dense 150).
+     - **Top 20% (51/256):** `70.45–71.81%` (Trial 140), `67.07–67.99%` (Trial 40).
+   - **Descriptive mean sensitivity (original qualification unchanged):** Trimming the top 1% (3 proteins) lowers Trial 140's descriptive mean to `4.875–4.958%`; upper-`q95` winsorization lowers it to `4.577–4.661%`; trimming top 5% (`-13` seqs) lowers it to `3.604–3.725%` (`4.480–4.664%` for Trial 40); trimming top 10% lowers it to `2.781–2.910%`.
+   - **Relative vs Absolute NLL denominator analysis:** `relative_nll_degradation_pct` and absolute `delta_nll` correlate strongly (**Pearson `r = 0.949–0.951`**, **Spearman `ρ = 0.977–0.986`** across all 7 runs), sharing **`21–22 / 26`** top-10% proteins (`Jaccard 0.677–0.733`) and **`10 / 13`** top-5% proteins (for both 140 and 40). In Trial 140, the top-10% relative-error proteins suffer **~10× larger median absolute `delta_nll`** (`0.321–0.332` vs `0.032–0.033` nats) AND have moderately lower native `base_nll` (`median 1.19–1.27` vs `1.60–1.61` nats; `Spearman ρ(rel, base_nll) = -0.445 to -0.496`).
+8. **Effect sizes and uncertainty:** Top-5% concentration (`~36.7%`, 95% CI `~29–43%`) is ~7.3× higher than uniform expectation (`5%`). Mean-minus-median gap is `~3.14 pp` (Trial 140) and `~3.30 pp` (Trial 40).
+9. **Limitations & alternative explanations:** Internal reused 256-protein validation cohort; trimming/winsorization cannot justify relaxing Gate Q; biological causes of high-error proteins (e.g., family, length, low entropy) are not inferred here.
+10. **Visualizations & outputs:** [`01_behavioral_error_distribution_and_concentration.{pdf,png}`](../figures/20261222/sprint7b/01_behavioral_error_distribution_and_concentration.png); `exp1_{behavioral_error_distribution,tail_contribution,mean_sensitivity,cumulative_positive_contribution,relative_vs_absolute_sensitivity,matched_per_protein_observations}.csv`; `results/20261222/sprint7b/manifests/exp1_manifest.json`.
+11. **Scientific interpretation:** Aggregate degradation is **not** uniform: >50% of all positive degradation arises from the worst 10% of proteins, and ~70% of proteins remain below 5%. Crucially, this upper tail reflects genuine ~10× larger absolute NLL loss on low-native-NLL (high-confidence) proteins—not merely a division-by-small-denominator artifact.
+12. **Recommended next steps:** Profile whether behavior-aware (KL-weighted) training selectively reduces these high-confidence/high-error tail failures without sacrificing median fidelity.
+
+---
+
+### Experiment 2 — Quantify the Reproducibility of Behavioral Errors (`COMPLETE`; variance decomposition `EXPLORATORY`)
+
+1. **Scientific question:** How reproducible are per-protein behavioral errors across independent initialization seeds and configurations, how consistently does Trial 140 beat Trial 40 at the individual-protein level, and what fraction of total error variance is protein-level vs configuration-level vs initialization-level?
+2. **Motivation:** High cross-seed rank correlations were noted previously, but individual-seed preference consistency and an explicit variance partition had not been quantified.
+3. **Hypothesis:** Observation-level heterogeneity dominates total variance across seeds and configurations, while initialization noise may rival the ~1 pp mean configuration gap on individual proteins.
+4. **Experimental design:** Matched balanced `256 proteins × 2 configurations (140, 40) × 3 initialization seeds (42, 43, 44)` = `1,536` evaluations for `relative_nll_degradation_pct`, `delta_nll`, and `kl_base_to_patched`. Exact protein/cluster ordering verified before pairing.
+5. **Existing data sources:** Same aligned 268.4M validation sequence tables as Experiment 1 (`analysis/sprint7b_error_reproducibility.py`).
+6. **Statistical methods:** Paired 2,000-draw whole-cluster bootstrap 95% CIs (seed 42) for pairwise Pearson `r`, Spearman `ρ`, mean/median paired differences, and top-5%/10% Jaccard overlap; preference consistency checked both across matched seed labels (`3/3`) and strictly across all `3×3 = 9` cross-configuration seed pairs (`max_s(140) < min_s(40)`); **exploratory** exact orthogonal balanced nested ANOVA sum-of-squares decomposition ($y_{p,c,s} = \mu + \alpha_p + \beta_c + (\alpha\beta)_{pc} + \gamma_{s(c)} + \epsilon_{p,c,s}$, since seeds 42/43/44 are independent initializations nested within each configuration) with 2,000-draw whole-protein bootstrap 95% CIs, plus within-configuration single-seed `ICC(C,1)`.
+7. **Quantitative results:**
+   - **Within-configuration pairwise seed reproducibility (Relative NLL):**
+     - **Trial 140:** Pearson `r = 0.974–0.981` (95% CIs `[0.948, 0.989]`), Spearman `ρ = 0.892–0.909`, top-10% Jaccard `0.793–0.857` (**`23/26 = 88.5%`** of top-10% proteins appear in the top 10% across *all 3 seeds*; **`10/13 = 76.9%`** for top 5%). Single-seed `ICC = 0.978`; mean within-protein between-seed SD = `1.139 pp` (vs between-protein SD `10.30 pp`).
+     - **Trial 40:** Pearson `r = 0.984–0.987` (95% CIs `[0.972, 0.992]`), Spearman `ρ = 0.895–0.918`, top-10% Jaccard `0.793–0.857` (**`23/26`** in all 3 seeds; **`12/13 = 92.3%`** for top 5%). Single-seed `ICC = 0.985`; mean within-protein SD = `1.091 pp`.
+   - **Cross-configuration agreement (Trial 140 vs Trial 40, 3-seed mean):** Pearson **`r = 0.988`** (`[0.982, 0.992]`), Spearman **`ρ = 0.955`**, mean paired diff **`-0.994 pp`**, median paired diff **`-0.734 pp`**, top-5% Jaccard **`1.000`** (`13/13`), top-10% Jaccard **`0.857`** (`24/26`).
+   - **Configuration preference consistency (key nuanced finding):**
+     - Using 3-seed means: Trial 140 beats Trial 40 on `192/256 (75.0%)` proteins (Relative NLL) and `171/256 (66.8%)` (KL).
+     - Across **all 3 matched seeds**: Trial 140 wins all 3 on only **`91/256 (35.5%)`** (`32.4%` for KL), Trial 40 wins all 3 on **`10/256 (3.9%)`** (`6.2%` for KL), and **`155/256 (60.5%)` flip preference across seeds** (`61.3%` for KL)!
+     - Under **strict all-9 cross-seed dominance**: Trial 140 dominates on **`59/256 (23.0%)`**, Trial 40 on **`2/256 (0.8%)`**, and **`195/256 (76.2%)` overlap across seeds**.
+   - **Exploratory nested variance decomposition (share of total SS, 95% protein-bootstrap CI):**
+     - **Relative NLL:** Protein **`97.86%`** `[96.49%, 98.46%]`, Residual Protein×Seed `1.23%`, Protein×Config `0.70%`, Config main `0.22%`, Seed(Config) `0.0013%`.
+     - **Absolute `delta_nll`:** Protein **`97.59%`** `[95.86%, 98.35%]`, Residual `1.47%`, Protein×Config `0.68%`, Config `0.26%`, Seed `0.0023%`.
+     - **KL divergence:** Protein **`98.51%`** `[97.64%, 98.93%]`, Residual `0.87%`, Protein×Config `0.53%`, Config `0.09%`, Seed `0.0013%`.
+8. **Effect sizes and uncertainty:** Protein heterogeneity exceeds configuration variance by ~450× (Relative NLL) to ~1,100× (KL); yet because within-protein between-seed SD (`~1.09–1.14 pp`) matches the mean configuration advantage (`-0.994 pp`), individual-protein preference flips in 60.5% of sequences.
+9. **Limitations & alternative explanations:** Only 3 initialization seeds per configuration, common training corpus, and fixed data-order seed 42; variance decomposition is explicitly **EXPLORATORY**; Trial 140 and Trial 40 differ in batch size, learning rate, weight decay, and width, so configuration effects cannot be causally attributed to width alone.
+10. **Visualizations & outputs:** [`02_behavioral_error_reproducibility.{pdf,png}`](../figures/20261222/sprint7b/02_behavioral_error_reproducibility.png); `exp2_{error_reproducibility_pairwise,configuration_preference_consistency,variance_decomposition_exploratory,within_config_variance_summary,upper_tail_membership_consistency}.csv`; `results/20261222/sprint7b/manifests/exp2_manifest.json`.
+11. **Scientific interpretation:** *Which* proteins suffer behavioral reconstruction failure is an extraordinarily reproducible property of the frozen ProGen-3 activations under Top-K compression (`~98%` of error variance, `ICC ~0.98`, `23/26` top-10% proteins identical across all 3 seeds). Meanwhile, the ~1 pp average advantage of Trial 140 over Trial 40 is consistent in aggregate but sits near the scale of single-seed protein-level noise (`~1.1 pp`).
+12. **Recommended next steps:** Test whether changing the *training objective* (e.g., KL-augmented SAE training) shifts the ~98% protein-level error floor rather than merely nudging the ~0.2% configuration share.
+
+---
+
+### Experiment 3 — Dictionary Utilization Versus Effective Diversity (`COMPLETE`)
+
+1. **Scientific question:** Does the reproducible dictionary utilization recovery between 67M and 268M tokens correspond to increased effective representation diversity, or do raw slot activity and effective diversity diverge?
+2. **Motivation:** Raw utilization rises strongly after 67M tokens, but prior snapshots suggested growing activation concentration. Full per-feature count and activation-sum arrays allow exact multi-metric diversity quantification.
+3. **Hypothesis:** Raw and supported slot fractions increase during recovery while concentration-sensitive effective diversity (inverse Simpson) declines and activation mass concentrates into a small hub subset.
+4. **Experimental design:** CPU computation across all 7 recorded milestones (`33.6M` to `268.4M` tokens) for all 6 sparse runs (`140` & `40`, seeds 42–44) plus `Dense 150` (seed 42; 49 total milestone snapshots).
+5. **Existing data sources:** Full `final_dictionary.npz` / `final_dictionary_diagnostics.npz` arrays (`final_training_feature_firing_counts` and `final_training_feature_activation_sum`, evaluated over 5,136 training proteins / 1,361,206 residues). Reconciled against Sprint 6B `dictionary_utilization_summary.csv` (max diff: utilization `0.0`, top-1% share `8.3e-17`, inverse Simpson `2.3e-13`).
+6. **Statistical methods:** Explicitly distinguished four concepts: (i) raw active fraction (`>0`), (ii) supported fraction (`>=10`), (iii) firing-frequency-weighted diversity, and (iv) activation-mass-weighted diversity—computing inverse-Simpson effective size ($1/\sum p_j^2$), width-normalized effective size ($N_{\text{eff}}/d_{\text{sae}}$), Shannon entropy ($H$) & perplexity ($\exp(H)$), top-1%/5%/10% shares, and exact Gini across all slots vs active slots only.
+7. **Quantitative results:**
+   - **67M → 268M Recovery Window Divergence (ALL 6 sparse trajectories):**
+     - **Raw utilization RISES:** Trial 140 `+17.51 to +19.53 pp` (supported `+26.91 to +27.45 pp`); Trial 40 `+5.13 to +6.42 pp` (supported `+11.13 to +11.29 pp`).
+     - **Inverse-Simpson effective size FALLS sharply:** Activation-mass $N_{\text{eff}}$ drops **`-12.91% to -13.60%`** in Trial 140 (`~1,430 → 1,231–1,250`) and **`-15.71% to -18.19%`** in Trial 40 (`~1,430 → 1,179–1,197`). Firing-frequency $N_{\text{eff}}$ drops even more steeply: **`-28.65% to -28.94%`** (Trial 140) and **`-32.34% to -33.48%`** (Trial 40).
+     - **Top-1% activation-mass share RISES:** `+2.72 to +2.89 pp` in Trial 140 (reaching **`35.53–35.96%`**) and `+3.58 to +3.86 pp` in Trial 40 (reaching **`30.29–30.70%`**).
+   - **Width invariance of effective size at 268.4M:** Despite doubling width (`16,384 → 32,768`), Trial 140's absolute activation-mass effective size (`1,231–1,250`, mean `1,238`) is almost identical to Trial 40's (`1,179–1,197`, mean `1,190`, only `+4.0%`), cutting width-normalized effective diversity nearly in half (**`3.76–3.82%`** vs **`7.19–7.31%`**). Dense 150 (`k=64`, 32K) reaches `1,813` (`5.53%` of width; frequency-weighted `3,071`).
+   - **Bimodal head-vs-tail nuance (Shannon perplexity & active-slot Gini):** While head-sensitive inverse Simpson ($q=2$) falls `-13% to -18%`, tail-sensitive Shannon perplexity ($q=1$) *rises* `+13.1% to +15.6%` in Trial 140 (dipping `-2.0% to -3.6%` in Trial 40), and active-slot Gini decreases slightly (`-0.021 to -0.048`, ending at `0.590–0.593` in 140 and `0.548–0.550` in 40) as revived features populate the low-mass tail.
+8. **Effect sizes and uncertainty:** All 3 seeds per configuration agree tightly (268M mass $N_{\text{eff}}$ SD = `10.4` features for Trial 140, `10.2` for Trial 40; top-1% share SD `<0.22 pp`).
+9. **Limitations & alternative explanations:** Firing and activation-mass diversity are measured on the fixed 5,136-protein training corpus and do **not** establish semantic diversity or monosemanticity.
+10. **Visualizations & outputs:** [`03_dictionary_utilization_vs_effective_diversity.{pdf,png}`](../figures/20261222/sprint7b/03_dictionary_utilization_vs_effective_diversity.png); `exp3_{dictionary_diversity_trajectories,dictionary_diversity_seed_summary,utilization_vs_diversity_deltas}.csv`; `results/20261222/sprint7b/manifests/exp3_manifest.json`.
+11. **Scientific interpretation:** Raw utilization and head-weighted effective diversity **diverge sharply** during recovery: reviving thousands of inactive slots expands the low-mass tail without preventing a ~328-feature (top-1%) core from absorbing >35% of total activation mass, leaving effective dictionary size pinned at ~1,200 features (~3.8% of 32K width).
+12. **Recommended next steps:** Investigate whether high-prevalence hub features drive or mitigate the high-error protein tail in Experiment 1, and track effective diversity alongside utilization in any future behavior-aware objective.
+
+---
+
+### Experiment 4 — Cross-Seed Correspondence and Statistical Support (`COMPLETE`)
+
+1. **Scientific question:** How sensitive are Sprint 6B's cross-seed correspondence conclusions to feature support and assessment coverage?
+2. **Motivation:** Conditional activation correlations among eligible matches are strong (`r ≈ 0.52–0.54` vs `~0.002` controls), yet most dictionary features never reach the `>=10` firing threshold on the 32-protein assessment panel.
+3. **Hypothesis:** Dictionary-wide verified correspondence is substantially narrower than conditional correspondence, coverage remains low even in the highest geometric-cosine bins, and raising minimum support monotonically raises conditional correlation while shrinking dictionary coverage.
+4. **Experimental design:** CPU reanalysis of all 6 within-configuration seed pairs (`140` & `40`; `42–43`, `42–44`, `43–44`) across full per-feature correspondence arrays (`32,768` / `16,384` rows per pair), stratifying by 8 signed-cosine bins and 9 minimum-support thresholds (`1` to `100` firings in both seeds).
+5. **Existing data sources:** `results/summaries/sprint6b_independent_replication/{cross_seed_geometry_summary,activation_correspondence_summary,correspondence_categories}.csv` and `results/20261213/sprint6b/activation_correspondence/trial{140,40}_{sa}_{sb}_{geometric_match,development_prevalence_control}_per_feature.csv`. Exact reconciliation max abs diff = `0.0`.
+6. **Statistical methods:** Exact coverage fractions, common-eligible comparisons, dictionary-wide verified lower-bound fractions (`assessable & r >= 0.5`, `r >= 0.7`, `cos >= 0.8 & r >= 0.5`), cosine-bin stratified coverage vs conditional Pearson `r`, and support-threshold sweeps (`min_support >= 10` for exact saved correlations; `1, 3, 5` for coverage only). No extrapolation to unassessable features; unassessable features never called failed matches.
+7. **Quantitative results:**
+   - **Dictionary-wide coverage gap (mean across 3 seed pairs):**
+     - **Trial 140 (32K):** Mean NN cosine `0.538` (vs `0.209` isotropic / `0.208` rotated / `0.240` exploratory moment null), reciprocal `61.7%`, `cos >= 0.8`: `13.1%`. **Assessable (`>=10` firings):** only **`12.8%`** (`4,168–4,266`); **Unassessable:** **`87.2%`** (`28,502–28,600`). Common-eligible with prevalence control: **`5.8%`** (`1,897–1,917`). Conditional common-eligible Pearson `r = 0.533` vs `0.0029` control. **Verified dictionary-wide coverage (`assessable & r >= 0.5`):** **`7.6%`** of the 32K dictionary (`4.9%` at `r >= 0.7`; only `1.9%` simultaneously `cos >= 0.8 & r >= 0.5`).
+     - **Trial 40 (16K):** Mean NN cosine `0.589`, reciprocal `68.0%`, `cos >= 0.8`: `17.6%`. **Assessable:** **`29.2%`** (`4,760–4,841`); **Unassessable:** **`70.8%`**. Common-eligible: **`14.0%`**. Conditional common-eligible `r = 0.519` vs `0.0021` control. **Verified dictionary-wide (`r >= 0.5`):** **`16.8%`** (`10.7%` at `r >= 0.7`).
+   - **Cosine-bin stratification (coverage vs conditional correlation):** Conditional Pearson `r` rises almost linearly with decoder cosine across all bins—from **`0.127 / 0.137`** (`<0.3` bin) to **`0.529 / 0.538`** (`0.5–0.6`) to **`0.826 / 0.818`** (`0.8–0.9`) and **`0.906 / 0.911`** (`>=0.9`, vs `0.0001–0.0006` prevalence control!). **Yet assessment coverage remains low even in the strongest bins:** `0.8–0.9` is only **`12.1%`** assessable in Trial 140 (`20.2%` in 40), and `>=0.9` is only **`20.3%`** assessable in Trial 140 (`27.2%` in 40).
+   - **Support-threshold sensitivity (`min_support_both` = 1 → 100):** Relaxing support to `>=1` covers `71.4%` (140) and `90.9%` (40), `>=5` covers `28.4%` / `50.4%` (correlations uncomputed below historical `min_support=10`). Tightening support from `10 → 20 → 30 → 50 → 100` shrinks coverage from **`12.8% → 4.4% → 2.3% → 1.1% → 0.55%`** (Trial 140) and **`29.2% → 12.6% → 6.7% → 3.2% → 1.3%`** (Trial 40), while common-eligible activation Pearson **climbs monotonically** from **`0.533 → 0.630 → 0.709 → 0.804 → 0.904`** (Trial 140) and **`0.519 → 0.567 → 0.640 → 0.730 → 0.865`** (Trial 40; controls stay `<= 0.017`).
+8. **Effect sizes and uncertainty:** Across all 3 seed pairs per configuration, coverage fractions vary by `<0.5 pp` and conditional `r` varies by `<0.017`, showing tight seed stability within the bounded 32-protein panel.
+9. **Limitations & alternative explanations:** Reused internal 32-protein panel (8,471 residues); `70.8–87.2%` unassessable features cannot be treated as either confirmed or failed matches; activation correspondence is internal representation stability, not biological semantic equivalence.
+10. **Visualizations & outputs:** [`04_cross_seed_correspondence_and_coverage.{pdf,png}`](../figures/20261222/sprint7b/04_cross_seed_correspondence_and_coverage.png); `exp4_{coverage_adjusted_correspondence,correspondence_by_configuration,cosine_bin_coverage_and_correspondence,support_threshold_sensitivity}.csv`; `results/20261222/sprint7b/manifests/exp4_manifest.json`.
+11. **Scientific interpretation:** Geometric alignment strongly predicts activation correspondence *among assessable features* (`r ≈ 0.91` for `cos >= 0.9`), and high-frequency features are highly reproducible (`r ≈ 0.87–0.90` at `>=100` firings). However, because `71–87%` of the dictionary fires `<10` times on 32 proteins—including `73–88%` of `cos >= 0.8` matches—only `7.6%` (Trial 140) and `16.8%` (Trial 40) of the full dictionary is empirically verified at `r >= 0.5`.
+12. **Recommended next steps:** Expand cached activation assessment to a substantially larger disjoint benign residue pool (without touching reserved 368 outcomes) before making dictionary-wide feature-universality claims.
+
+---
+
+### Section 8 — Independent Standalone Non-Biological CPU Benchmark (`COMPLETE`)
+
+1. **Scientific question:** In an isolated general-purpose ML setting with zero biological data, can high numerical reconstruction accuracy (Explained Variance `~96%`) diverge sharply from downstream predictive fidelity (KL / NLL / Top-1), and does gradient-balanced `MSE + λ·KL` training reduce behavioral loss at matched sparsity?
+2. **Motivation:** All ProGen-3 sparse models achieve `95.5–95.7%` EV while failing KL (`0.133–0.141` vs `<=0.05`) and NLL (`5.6–6.6%` vs `<5%`). Testing the underlying mechanism on a fast, controlled CPU benchmark isolates general optimization/numerical behavior before authorizing any ProGen-3 GPU pilot.
+3. **Hypothesis (stated before execution):** (H1) When high-variance nuisance factors dominate Euclidean variance while lower-variance factors drive downstream class logits, an MSE-only TopK SAE achieves high EV (`>90%`) alongside severe KL/NLL degradation. (H2) Adding aligned downstream KL with post-step unit-norm + tangent-space decoder gradient projection reduces held-out KL and relative NLL degradation across 5 seeds at matched `L0`.
+4. **Experimental design:** `analysis/sprint7b_standalone_benchmark.py` (CPU-only, `37.7s` total wall time, zero `progen3/` or protein imports). Synthetic 64-D sparse-factor dataset (`n_train=8,192`, `n_dev=2,048`, `n_assess=4,096`; 28 nuisance factors carrying `95.26%` of variance, 16 predictive factors carrying `4.51%` of variance driving a frozen 2-layer GELU MLP 16-class head). TopK SAE (`d_in=64, d_sae=256, k=8`, train-only standardization, `AdamW lr=1e-3, wd=0`, post-step unit-norm + tangent gradient projection). Prespecified dev-only `λ` grid `{0.0, 0.05, 0.2, 0.5, 1.0}` (seed 42); frozen best `λ` evaluated once on untouched `assessment` across 5 seeds (`42–46`) vs matched MSE-only (`k=8`) and Dense MSE-only (`k=16`).
+5. **Existing data sources:** None (100% synthetic deterministic generation, seed `2026`).
+6. **Statistical methods:** 5-seed means/SDs, paired seed differences, exact invariant verification (`frozen_head_preserved=True`, `resume_max_state_diff=0.0`, `max_identity_logit_diff=0.0`, `max_decoder_unit_norm_err=2.38e-7`).
+7. **Quantitative results:**
+   - **Dev `λ`-sweep (non-monotonic gradient-balance finding):**
+     - `λ=0.00`: EV `95.74%`, KL `0.663`, rel NLL `37.17%`, `||g_MSE||=0.093`, `||g_KL||=0.000`.
+     - **`λ=0.05` (selected):** EV `94.67%`, KL **`0.473`**, rel NLL **`25.63%`**, `||g_MSE||=0.102`, `||g_KL||=0.144` (ratio `1.4×`).
+     - **`λ=0.20 / 0.50 / 1.00` (negative/destabilization finding):** `||g_KL||/||g_MSE||` surges to **`3.9× / 6.8× / 11.6×`**, collapsing EV (`87.68% → 73.47% → 50.24%`) and *worsening* KL (`0.642 / 0.666 / 0.588`)!
+   - **Held-out untouched assessment (5 seeds, `n=4,096`):**
+     - **MSE-only (`k=8`):** EV **`95.84% ± 0.10%`**, KL **`0.719 ± 0.042`**, rel NLL **`45.91% ± 3.56%`**, Top-1 `50.83%`, util `98.67%`, eff. mass `42.6`.
+     - **MSE + `0.05·KL` (`k=8`):** EV **`94.43% ± 0.35%`** (`-1.41 pp`), KL **`0.507 ± 0.021`** (**`-29.5%`**, `-0.212 ± 0.028` nats), rel NLL **`30.94% ± 1.61%`** (**`-14.97 ± 2.63 pp`**), Top-1 **`56.11%`** (`+5.28 pp`), util `98.13%`, eff. mass **`49.4`** (`+16.0%`). Improved KL and rel NLL in **5/5 seeds**.
+     - **Dense MSE-only (`k=16`):** EV `97.44% ± 0.16%`, KL `0.355 ± 0.016`, rel NLL `21.11% ± 0.95%`, Top-1 `64.22%`, util `100.0%`.
+8. **Effect sizes and uncertainty:** Paired 5-seed KL reduction = `-0.212 ± 0.028` nats (`-29.5%`, 5/5 seeds); relative NLL reduction = `-14.97 ± 2.63 pp` (5/5 seeds), at `-1.41 pp` EV cost.
+9. **Limitations & alternative explanations:** Synthetic 64-D non-biological MLP classification task; explicitly does **not** establish efficacy on ProGen-3 or biological sequences, and was not transferred into the protein workflow.
+10. **Visualizations & outputs:** [`05_standalone_nonbio_behavior_benchmark.{pdf,png}`](../figures/20261222/sprint7b/05_standalone_nonbio_behavior_benchmark.png); `exp5_standalone_{dev_lambda_grid,assessment_seeds,assessment_summary}.csv`; `results/20261222/sprint7b/manifests/exp5_standalone_benchmark_manifest.json`.
+11. **Scientific interpretation:** Demonstrates in a controlled non-biological system both (a) how `~96%` Euclidean EV can coexist with severe predictive degradation when predictive features occupy a low-variance subspace, and (b) that moderate, gradient-balanced `MSE + λ·KL` recovers substantial behavioral fidelity (`-29.5%` KL) across all 5 seeds while excessive `λ` (`||g_KL|| >> ||g_MSE||`) degrades *both* EV and KL—directly illuminating the 11.5× gradient imbalance identified in Sprint 6A's ProGen-3 fixture.
+12. **Recommended next steps:** When an idle GPU UUID is explicitly authorized, evaluate a bounded, gradient-balanced behavior-aware pilot on ProGen-3 (fixing the Sprint 7A special-token supervision asymmetry and decoder tangent/post-step projection).
+
+---
+
+### Sprint 7B Verification, Tests, Resources, and Artifact Manifest
+
+- **Tests executed (CPU-only, `CUDA_VISIBLE_DEVICES=""`):**
+  - Focused Sprint 7B tests (`tests/test_sprint7b_analysis.py`): **7 passed, 0 failed, 0 skipped, 2 upstream `flash_attn` warnings in 11.64s**.
+  - Full CPU regression suite (`CUDA_VISIBLE_DEVICES="" PYTHONPATH="$PWD/results/20261210/sprint4/runtime_packages" /home/svs25/.conda/envs/sae/bin/python -m pytest tests -q -ra`): **170 passed, 0 failed, 0 skipped, 23 unsuppressed warnings in 28.06s**.
+- **Computational resources consumed:** Strictly CPU-only on `coltrane.egr.duke.edu` (`exp1` `28.9s`, `exp2` `31.2s`, `exp3` `0.25s`, `exp4` `0.21s`, `exp5` `37.7s`, figure rendering `~12s`, pytest `~40s`; **~2.5 minutes active CPU compute total; 0 GPUs used**).
+- **New Sprint 7B files created:**
+  - Code: `analysis/sprint7b_{behavioral_errors,error_reproducibility,dictionary_diversity,correspondence_coverage,standalone_benchmark,figures}.py`
+  - Tests: `tests/test_sprint7b_analysis.py`
+  - Canonical summaries (21 CSVs + README): `results/summaries/sprint7b_quantitative_characterization/`
+  - Manifests (6 files): `results/20261222/sprint7b/manifests/{exp1_manifest,exp2_manifest,exp3_manifest,exp4_manifest,exp5_standalone_benchmark_manifest}.json`, `figure_manifest.csv`
+  - Figures (5 vector PDFs + 5 300-DPI PNGs): `figures/20261222/sprint7b/01_behavioral_error_distribution_and_concentration.{pdf,png}` through `05_standalone_nonbio_behavior_benchmark.{pdf,png}`
+- **Historical & Sprint 7A preservation:** All 14 locked checkpoints, `topk_sae/sweeps/hardware.py`, historical reports, Sprint 6B/7A figures, and reserved 368-protein confirmation outcomes remain completely untouched. No git commit, merge, or push performed.
