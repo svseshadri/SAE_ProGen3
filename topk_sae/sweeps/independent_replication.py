@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 import torch
 from topk_sae.sweeps.replication import advance_replica
+from topk_sae.sweeps.cumulative import cumulative_dictionary_metrics
 from topk_sae.sweeps.continuation import RestorableTrainer,sha256_file,preserve_rng
 from topk_sae.sweeps.study_state import atomic_json,canonical_hash,exclusive_study_lock,utc_now
 from topk_sae.sweeps.hardware import check_gpu,disk_check
@@ -99,7 +100,7 @@ def evaluate_replica(path,folder,context,token,job,manifest):
         if token in manifest['full_validation_milestones']:groups.append(('validation',pd.read_csv(DATA/'validation_cohort.csv')))
         all_metrics={}
         for name,cohort in groups:
-            context.cohort=cohort;m,seq=context.evaluate(clone,mean,std);m.update(dictionary);m.update(tokens_processed=token,optimizer_steps=p['step'],seed=job['config']['seed'],data_seed=42,source_trial=job['source_trial'],checkpoint_sha256=sha256_file(path));m['training_dictionary_utilization']=float((p['training_firing_counts']>0).float().mean());m['gradient_clipping_fraction']=p['clipped_steps']/p['step'];m.update(quality(m,token));all_metrics[name]=m;seq.to_csv(destination/f'{name}_sequences.csv',index=False)
+            context.cohort=cohort;m,seq=context.evaluate(clone,mean,std);m.update(dictionary);m.update(tokens_processed=token,optimizer_steps=p['step'],seed=job['config']['seed'],data_seed=42,source_trial=job['source_trial'],checkpoint_sha256=sha256_file(path));m.update(cumulative_dictionary_metrics(p['training_firing_counts'],p['config']['d_sae']));m['gradient_clipping_fraction']=p['clipped_steps']/p['step'];m.update(quality(m,token));all_metrics[name]=m;seq.to_csv(destination/f'{name}_sequences.csv',index=False)
             if context.last_diagnostics:np.savez_compressed(destination/f'{name}_diagnostics.npz',**context.last_diagnostics)
         context.cohort=original;atomic_json(destination/'metrics.json',all_metrics);atomic_json(destination/'complete.json',{'tokens':token,'checkpoint_sha256':sha256_file(path),'completed_utc':utc_now()})
     date=datetime.now(ZoneInfo('America/New_York'));report=ROOT/'project_reports'/f'PROJECT_UPDATE_{date:%m%d%y}.md';marker=f'<!-- independentreplication {job["name"]} tokens{token} -->'

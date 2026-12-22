@@ -4155,3 +4155,426 @@ trial0040_seed44, 268435456tokens. ReservedconfirmationNOTRUN. Artifacts:`/home/
   }
 }
 ```
+
+
+## Sprint 6B — Independent Replication Analysis and Cross-Seed Dictionary Characterization
+
+### Prespecified scope and hypotheses
+
+Inspect commit5654c12530a43f6c3fcb0cd5fe655ad263f0bbaf (title238M; actual budget268435456). Completed replica writer must be absent before source correction. Historical metrics/checkpoints remain read-only. Audit all28 milestones, provenance and sample streams before dependent analyses. Diagnose cumulative inactivity metadata from saved firing counts; no threshold relaxation or substitution of final-snapshot inactivity.
+
+Freeze `results/20261213/sprint6b/protocols/analysis_protocol.json` before cross-seed outcomes. Use sample SD across three seeds and paired whole-cluster bootstrap2000draws/seed42 conditional on fixed models. H1–H4 concern replicated nonmonotonic utilization, supported gross recovery, configuration-dependent recovery and concentration versus activity. Signed exact blockwise decoder matching includes width/dimension-matched isotropic and anisotropy-preserving rotated-target nulls. Activation matching and assessment use separate cached benign development panels; no reserved368 outcomes or new extraction. No semantic, causal or production claims follow from geometric matching. Geometry/activation GPU work requires idle-device checks, synthetic tests and bounded resource preflight.
+
+Preserve the unmerged documentation worktree and branch; do not merge, commit or push. All new outputs are separately versioned; historical preservation inventory is frozen before implementation. No substantial training is authorized.
+
+
+### Sprint6B exploratory null amendment
+
+After inspecting primary geometric matching, freeze an additional **exploratory** null matching empirical decoder-direction means and covariance in shared coordinates. The primary isotropic and rotated-target results remain unchanged. This sensitivity addresses shared coordinate anisotropy; it is not retrospectively prespecified or a semantic negative control. All six seed-pair comparisons and all null results will be reported. Protocol: `results/20261213/sprint6b/protocols/exploratory_covariance_null.json`. No training or backbone extraction.
+
+
+<!-- SPRINT6B_FINAL_ANALYSIS -->
+
+### Sprint6B Executive Summary
+
+The completed four-run campaign passes the technical integrity audit:28milestones, full268435456-token budgets, original identities and fixed data streams verified. Missing cumulative inactivity was an evaluator metadata bug; separately versioned corrections restore technical qualification for all four replicas without retraining or changing measured behavior. Aggregate performance, nonmonotonic dictionary formation and increasing mass concentration reproduce across the tested seeds. Cross-seed decoder correspondence exceeds all reported nulls, including an explicitly exploratory moment-matched sensitivity. A bounded internal activation pilot supports correspondence for an assessable subset, not semantics or universality. Production and causal promotion remain BLOCKED.
+
+
+### Repository State and Historical Preservation
+
+Actual commit `5654c12530a43f6c3fcb0cd5fe655ad263f0bbaf`, branchmain, initially clean. Commit title238M is a label error; actual budget268435456. Read reports and existing implementations before changes. The cleanup branch/worktree remains unmerged and untouched; its navigation structure informs new main-tree docs, not an automatic merge. Historical inventory is frozen before implementation. Original report bytes remain an exact prefix. No reserved368 outcomes accessed.
+
+
+### Completed Independent Replication Campaign Audit
+
+COMPLETE/PASS. Runtime10243.107641s =2h50m43.108s, measured from campaign status; peak allocatedGPU3.5049GiB. PID3272434 absent and lock released before source correction.28/28 JSONreport records and evaluation checkpoint SHAs reconcile. All7milestones per replica match schedule; fullvalidation33/67/134/268M,32-protein development at other recorded milestones, fulltraining-residue dictionary atall7. Models/Adam/latest-vs-finalarchive state agree exactly; CPU restore passes. Every training sample-index hash replays; seeds43/44 share exact within-configuration streams and match seed42 sampler at33M. Different batch sizes imply different optimizer-step groupings. Freshness evidence is verified frozen source, explicit fresh-init provenance and histories beginning atstep1; no original step0 tensor digest was saved. RNG completeness/restore checks retain the earlier exact same-device short recovery scope; full campaigns were not artificially interrupted.
+
+| trial | seed | status | tokens | steps | fresh_initialization_evidence | first_loss | CPU_restore_exact | sampler_exact | optimizer_latest_archive_exact |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 140 | 43 | PASS | 268435456 | 65536 | verified frozen source/provenance; history starts step1 with fresh-scale loss; no saved step0 tensor digest | 1.033141 | True | True | True |
+| 140 | 44 | PASS | 268435456 | 65536 | verified frozen source/provenance; history starts step1 with fresh-scale loss; no saved step0 tensor digest | 1.03748 | True | True | True |
+| 40 | 43 | PASS | 268435456 | 32768 | verified frozen source/provenance; history starts step1 with fresh-scale loss; no saved step0 tensor digest | 1.05057 | True | True | True |
+| 40 | 44 | PASS | 268435456 | 32768 | verified frozen source/provenance; history starts step1 with fresh-scale loss; no saved step0 tensor digest | 1.058444 | True | True | True |
+
+
+### Qualification Metadata Discrepancy and Correction
+
+Original evaluator omitted `training_dead_feature_fraction`; strict qualify() therefore emitted nonfinite_or_missing_metrics and insufficient_training_dictionary_use. Saved integer firing tensors have the right width, finite nonnegative counts, and cumulative utilization1.0/inactivity0.0 at the final snapshots. New shared helper validates width, counts and reported consistency; evaluator now records both complementary cumulative fields. Final-snapshot dead fractions are deliberately not substituted. Original metrics/report records remain byte-identical. Corrected JSONs live under `corrected_qualification/`; CSV records original path/SHA, method, original failure and corrected status. All four fresh final technical qualifications PASS; production remains false. The original readiness source hash is intentionally not rewritten: future full launches require a new reviewed readiness version.
+
+| trial | seed | missing_field | reconstructed_value | original_qualified | corrected_qualified | remaining_failures | production_qualified |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 140 | 43 | training_dead_feature_fraction | 0 | False | True | [] | False |
+| 140 | 44 | training_dead_feature_fraction | 0 | False | True | [] | False |
+| 40 | 43 | training_dead_feature_fraction | 0 | False | True | [] | False |
+| 40 | 44 | training_dead_feature_fraction | 0 | False | True | [] | False |
+
+
+### Final Individual-Seed Results
+
+Primary support:256proteins/256recordedclusters/67783alignedresidue targets, identical support reconciled by accession/sourceID/cluster/count. Initialization42 remains the historical eligible reference. Allnewmeasurements are originalsavedoutputs, not hardcoded expectations.
+
+| trial | init_seed | relative_delta_nll_pct | kl_base_to_patched | mean_l0 | nmse | explained_variance | top1_agreement | final_training_corpus_dictionary_utilization |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 140 | 42 | 5.629018 | 0.1334951 | 31.93034 | 0.02805088 | 0.9567912 | 0.7743033 | 0.914978 |
+| 140 | 43 | 5.667227 | 0.1330263 | 31.95494 | 0.02809034 | 0.9567531 | 0.7722515 | 0.9111328 |
+| 140 | 44 | 5.558453 | 0.1339673 | 31.93122 | 0.02795665 | 0.9570301 | 0.7721956 | 0.9171448 |
+| 40 | 42 | 6.611595 | 0.1404686 | 31.94354 | 0.02867049 | 0.9558556 | 0.7677206 | 0.9910889 |
+| 40 | 43 | 6.649314 | 0.1410184 | 31.94143 | 0.02944584 | 0.9546739 | 0.7651272 | 0.9918823 |
+| 40 | 44 | 6.575815 | 0.1399467 | 31.92893 | 0.02871952 | 0.9557683 | 0.7668703 | 0.9910278 |
+
+
+### Between-Seed Reproducibility
+
+Sample SD usesddof1 across exactly three initializations. Full canonical table includes means/SD/median/min/max/range for all specified numerical, behavioral and dictionary metrics. This is conditional evidence for fixed configurations, corpus, dataorder andbudget; three initializations estimate population variance imprecisely. Protein-bootstrap confidence intervals are distinct. No pooling of1536model-protein rows or residues as independent training replicates.
+
+| trial | metric | mean | sd | minimum | maximum | range |
+| --- | --- | --- | --- | --- | --- | --- |
+| 40 | relative_delta_nll_pct | 6.612241 | 0.03675391 | 6.575815 | 6.649314 | 0.07349931 |
+| 40 | kl_base_to_patched | 0.1404779 | 0.0005359146 | 0.1399467 | 0.1410184 | 0.001071708 |
+| 40 | final_training_corpus_dictionary_utilization | 0.991333 | 0.0004766998 | 0.9910278 | 0.9918823 | 0.0008544922 |
+| 140 | relative_delta_nll_pct | 5.618233 | 0.05518332 | 5.558453 | 5.667227 | 0.1087742 |
+| 140 | kl_base_to_patched | 0.1334962 | 0.0004704826 | 0.1330263 | 0.1339673 | 0.000940963 |
+| 140 | final_training_corpus_dictionary_utilization | 0.9144185 | 0.003044782 | 0.9111328 | 0.9171448 | 0.006011963 |
+
+
+### Trial140 versus Trial40 Comparison
+
+All seed-labeled configuration contrasts favor140 for NLL andKL. Conditional mean-over-seed advantage is0.994009pp NLL(95%clusterCI0.787212–1.214217),15.03% relative to40; KLadvantage0.0069817nats(95%CI0.005023–0.009067),4.97%. SampleSD of seed-labeled differences is0.020226pp NLL/.001006KL. Seedlabels are not matched initial tensors across architectures. Learningrate,batchsize,weightdecay andwidth differ; not causalwidth evidence. Conditional bootstrap preserves allsix outcomes per cluster.
+
+| seed | scope | relative_nll_degradation_pct | relative_nll_degradation_pct_ci_low | relative_nll_degradation_pct_ci_high | kl_base_to_patched | kl_base_to_patched_ci_low | kl_base_to_patched_ci_high | metric | mean | ci_low | ci_high | seed_difference_sd | relative_advantage_pct | direction_consistent |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 42 | 140-minus40; seed-labeled descriptive contrast, configurations differ beyond width | -0.9825773 | -1.268357 | -0.669972 | -0.006973568 | -0.00954185 | -0.004554029 | — | — | — | — | — | — | — |
+| 43 | 140-minus40; seed-labeled descriptive contrast, configurations differ beyond width | -0.9820869 | -1.258351 | -0.7300764 | -0.007992142 | -0.01068045 | -0.005571519 | — | — | — | — | — | — | — |
+| 44 | 140-minus40; seed-labeled descriptive contrast, configurations differ beyond width | -1.017362 | -1.355059 | -0.7188846 | -0.005979471 | -0.009025554 | -0.00316805 | — | — | — | — | — | — | — |
+| mean_of3_conditional | — | — | — | — | — | — | — | relative_nll_degradation_pct | -0.9940087 | -1.214217 | -0.7872121 | 0.02022586 | 15.03285 | True |
+| mean_of3_conditional | — | — | — | — | — | — | — | kl_base_to_patched | -0.006981727 | -0.009067381 | -0.005022513 | 0.00100636 | 4.969981 | True |
+
+
+### Replicated Behavioral Convergence
+
+Allsix cumulative NLL trajectories improve; improvement peradditionalmilliontokens declines across each of the three increments. Trial140NLLSD decreases.40076→.18792→.12258→.05518pp; trial40.11921→.12254→.08698→.03675, so not monotonic at everycheckpoint. Final140seed44NLLbenefitCI includeszero and itsKL increases~.000703: preserve this negative counterexample. No mathematicalconvergence claim or automatic536M. Measured-minute metrics use fresh contiguous evaluationcompletion windows and historical seed42 saved active-candidate windows, including evaluation/I-O, not isolatedoptimizerprofiling.
+
+| trial | seed | relative_nll_degradation_pct_change | relative_nll_degradation_pct_ci_low | relative_nll_degradation_pct_ci_high | kl_base_to_patched_change | nll_improvement_pp_per_million_tokens |
+| --- | --- | --- | --- | --- | --- | --- |
+| 140 | 42 | -0.2937588 | -0.5310995 | -0.0510554 | -0.002268928 | 0.002188674 |
+| 140 | 43 | -0.3028554 | -0.5541524 | -0.06273036 | -0.003915659 | 0.002256449 |
+| 140 | 44 | -0.1796582 | -0.4666939 | 0.1128713 | 0.0007029941 | 0.001338558 |
+| 40 | 42 | -0.5164403 | -0.7352744 | -0.3070017 | -0.005859335 | 0.00384778 |
+| 40 | 43 | -0.3936208 | -0.5989288 | -0.1895972 | -0.005040125 | 0.002932703 |
+| 40 | 44 | -0.6410723 | -0.9008783 | -0.3899248 | -0.00745902 | 0.004776361 |
+
+
+### Numerical Repeatability and Sensitivity
+
+Final native meanNLL seed42=1.6397413767 versusfresh=1.6396939219; mean drift−0.00004745484nats/residue. Maximum individual nativeNLL drift~.010767; savedscalaragreement never establishes native-logit equality. Allprotein supports match; masks/logits were not separately stored, so only source/count consistency is established. Common-denominator/common-native sensitivity preserves the substantial configuration gap and small seed-difference directions. Historical42early33→67 and67→134 have nonzero native drift; final134→268 and fresh trajectories are explicitly characterized in convergence_native_sensitivity.csv. No unnecessary fullvalidation rerun.
+
+| trial | seed | mean_native_drift | max_abs | primary_change | common_denominator_change | common_native_change |
+| --- | --- | --- | --- | --- | --- | --- |
+| 40 | 43 | -4.745484e-05 | 0.01076698 | 0.03771863 | 0.03695438 | 0.0335187 |
+| 40 | 44 | -4.745484e-05 | 0.01076698 | -0.03578069 | -0.03676102 | -0.04019696 |
+| 140 | 43 | -4.745484e-05 | 0.01076698 | 0.03820909 | 0.03735124 | 0.03391499 |
+| 140 | 44 | -4.745484e-05 | 0.01076698 | -0.0705651 | -0.07170288 | -0.07513914 |
+
+
+### Replicated Dictionary Recovery
+
+H1 supported descriptively inall6: utilization falls fromfirstsnapshot thenrecovers. Report minimum **measured** utilization, notcontinuousminimum. Trial140min occurs67M for allseeds;40min at50M(seed42) or100M(seeds43/44). H3configurations differ descriptively, without isolatedwidthcausality.
+
+| trial | seed | initial_utilization | minimum_measured_utilization | minimum_tokens | recovery_from_minimum | final_utilization |
+| --- | --- | --- | --- | --- | --- | --- |
+| 140 | 42 | 0.8023376 | 0.7398987 | 67108864 | 0.1750793 | 0.914978 |
+| 140 | 43 | 0.8153992 | 0.7158203 | 67108864 | 0.1953125 | 0.9111328 |
+| 140 | 44 | 0.8725281 | 0.7295837 | 67108864 | 0.187561 | 0.9171448 |
+| 40 | 42 | 0.9851074 | 0.9240723 | 50331648 | 0.0670166 | 0.9910889 |
+| 40 | 43 | 0.9893188 | 0.9260864 | 100663296 | 0.0657959 | 0.9918823 |
+| 40 | 44 | 0.9932251 | 0.9173584 | 100663296 | 0.07366943 | 0.9910278 |
+
+
+### Individual Feature-State Transitions
+
+Saved featurearrays share1361206trainingresidues/5136proteins, tuple6 caches andwholeprotein specialexclusion. Inactive0,rare1–9,supported>=10. Alladjacent plus67→268,first→final andminimum→final transitions are computed. H2 supported: recoveredactivity predominantly supported. Grossreactivation andnet activechange differ; feature indices track withinoneinitialization only. Persistent inactivity/support, repeatedchanges,new support andlosses retained.
+
+| trial | seed | gross_reactivated67_final | net_active_change67_final | recovered_supported | recovered_supported_fraction | persistent_inactive | persistent_supported | repeated_state_changes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 140 | 42 | 6593 | 5737 | 6445 | 0.9775519 | 245 | 18036 | 10902 |
+| 140 | 43 | 7088 | 6400 | 6898 | 0.9731941 | 198 | 18440 | 10767 |
+| 140 | 44 | 6869 | 6146 | 6718 | 0.9780172 | 182 | 18521 | 10824 |
+| 40 | 42 | 907 | 840 | 901 | 0.9933848 | 0 | 13424 | 1973 |
+| 40 | 43 | 973 | 913 | 970 | 0.9969168 | 3 | 13359 | 2012 |
+| 40 | 44 | 1115 | 1052 | 1109 | 0.9946188 | 2 | 13476 | 2013 |
+
+
+### Activation Concentration Dynamics
+
+H4 supported acrossall6: utilization rises fromitsmeasuredminimum whiletop1% massshare rises andinverse-Simpson effectivecount falls. Top5% shares,prevalence andconditionalmagnitude quantiles retained. Moreobservedactivefeatures doesnot implymoreeffectiveorsemanticdiversity. Established effectivecount=1/sum(p²), notentropy exponent; aninitialimplementationusedthewrongdefinition andwasrejected before conclusions, preservedlocally andregeneratedfromsavedarrays. Seed42exactlyreproduces historicalconcentration.
+
+| trial | seed | top1pct_mass_at_min | top1pct_mass_final | effective_at_min | effective_final |
+| --- | --- | --- | --- | --- | --- |
+| 40 | 42 | 0.2515238 | 0.3036494 | 1573.356 | 1196.989 |
+| 40 | 43 | 0.2843269 | 0.3069685 | 1308.756 | 1178.639 |
+| 40 | 44 | 0.2811709 | 0.3029174 | 1322.245 | 1195.42 |
+| 140 | 42 | 0.3277813 | 0.3553304 | 1425.119 | 1231.36 |
+| 140 | 43 | 0.3323328 | 0.3595814 | 1435.409 | 1250.093 |
+| 140 | 44 | 0.3327879 | 0.3572323 | 1403.585 | 1232.62 |
+
+
+### Within-Trajectory Feature Geometry
+
+Comparisons67→268,134→268 andminimum→final, withsame-indexdecoder/encoder cosines,normchanges andzero-norm exclusions. Reactivated meansinactiveatthatcontraststart andactiveatendpoint; no crossseedID assumption. Decoderreactivatedmedian134→268≈.053–.068 versuspersistentsupported≈.933–.944 acrossall6. This reproducesgeometricdrift, notrecoveryofaknownconcept. Rare-to-supported andsupported-to-inactive groupsincluded; emptygroups remainmissing.
+
+| trial | seed | group | n_features | cosine_median | norm_change_median |
+| --- | --- | --- | --- | --- | --- |
+| 140 | 42 | reactivated | 2858 | 0.06723903 | 6.228554e-05 |
+| 140 | 42 | persistent_supported | 18036 | 0.9328448 | -1.342705e-05 |
+| 140 | 43 | reactivated | 3015 | 0.06495301 | 5.504246e-05 |
+| 140 | 43 | persistent_supported | 18440 | 0.932965 | -1.998464e-05 |
+| 140 | 44 | reactivated | 2679 | 0.06793344 | 6.171009e-05 |
+| 140 | 44 | persistent_supported | 18521 | 0.9340956 | -1.635159e-05 |
+| 40 | 42 | reactivated | 574 | 0.05802988 | 0.0001434994 |
+| 40 | 42 | persistent_supported | 13424 | 0.944465 | -4.30744e-05 |
+| 40 | 43 | reactivated | 641 | 0.05347332 | 0.0001496756 |
+| 40 | 43 | persistent_supported | 13359 | 0.9420955 | -4.99188e-05 |
+| 40 | 44 | reactivated | 679 | 0.05536826 | 0.0001349802 |
+| 40 | 44 | persistent_supported | 13476 | 0.9428276 | -4.2524e-05 |
+
+
+### Cross-Seed Correspondence Protocol
+
+Prespecified primary6withinconfigurationpairs (42/43,42/44,43/44 for140and40). Signed unitdecodercolumncosine, exact512query×4096candidatetiles,FP32/TF32off,lowestcandidateindex ties,top2gap<.02ambiguity, thresholds.8/.9/.95. No full32Ksquarematrix. Isotropic dimension/widthmatched androtated-targetGram-preservingnulls werefrozenbeforeoutcomes. Anadditional shared-coordinate momentGaussian null was frozen as explicitlyEXPLORATORY afterprimaryresults. Allnullresultsretained, no favorablemodelselection. Unequal-widthsecondaryinterface validatedsynthetically butsubstantivecrossconfigurationmatching NOTRUN. CrossseedencoderNN matching NOTRUN; withintrajectoryencoderdrift isseparate.
+
+
+### Cross-Seed Geometric Correspondence
+
+Realnearest similarities exceedallreportednulls; reciprocalmatching andambiguity aremeasured. Acrosspair/direction means,140actualcos≈.538 versusisotropic.209/rotated.208/exploratorymoment.240;40actual≈.589 versus.201/.200/.233. Reciprocalfractions≈.617/.680, notcompletebijection. Only~13.1%/~17.6%queries reachcos>=.8. Nulls addresswidth/extremevalues; rotationpreserves targetGram butnotsharedcoordinateframe; momentGaussian matchesmoments beforerenormalization butnothigherorderstructure. Noempiricalbiologicalunrelateddictionarycontrol, semanticequivalence oruniversalityclaim.
+
+| trial | kind | mean_cosine | reciprocal_fraction | fraction_ge0.8 | ambiguity_fraction_gap_lt02 |
+| --- | --- | --- | --- | --- | --- |
+| 40 | EXPLORATORY_coordinate_moment_matched | 0.2331858 | 0.4667969 | 0 | 0.7717183 |
+| 40 | actual | 0.5886766 | 0.6797892 | 0.1756694 | 0.1106873 |
+| 40 | isotropic_width_matched | 0.2009507 | 0.4991862 | 0 | 0.8132629 |
+| 40 | rotated_target_Gram_preserved | 0.2000839 | 0.4685059 | 0 | 0.8159485 |
+| 140 | EXPLORATORY_coordinate_moment_matched | 0.2402956 | 0.4566345 | 0 | 0.7913513 |
+| 140 | actual | 0.5378622 | 0.6165466 | 0.1309204 | 0.1833903 |
+| 140 | isotropic_width_matched | 0.2090056 | 0.4997152 | 0 | 0.8246206 |
+| 140 | rotated_target_Gram_preserved | 0.2078484 | 0.4609884 | 0 | 0.8291626 |
+
+
+### Activation Correspondence Methodology and Results
+
+COMPLETE boundedinternalpilot, notexternalconfirmation. Same frozen-normalized tuple6states for64cached benignproteins;32development8502residues and32assessment8471residues, clusterdisjoint. Geometricmatching usesnoactivationdata; alternativecontrols chosenfromdevelopmentprevalence beforeassessment. Bothfeaturesneed>=10assessmentfirings andnonzerovariance; allunassessablematches counted. Actualassessablecounts~4168–4266/32768 and4760–4841/16384. Oncommonassessablepairs, geometricmeanPearson~.511–.539 versuscontrols~.0017–.0034. Geometry/activationSpearman amongactualeligiblepairs~.696–.712. Cooccurrence,Jaccard,conditionalcosine,top10positionoverlap andtokenhalf stability retained. Thesearemodel-pairdescriptors, notindependentfeature-replicate inference orsemanticlabels. Manyfeaturesremainunassessable.
+
+| trial | seed_a | seed_b | kind | eligible_matches | unassessable_matches | common_eligible_n | pearson_common_mean | geometric_activation_spearman |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 140 | 42 | 43 | geometric_match | 4266 | 28502 | 1906 | 0.5254529 | 0.7078469 |
+| 140 | 42 | 43 | development_prevalence_control | 2500 | 30268 | 1906 | 0.002767538 | 0.02927772 |
+| 140 | 42 | 44 | geometric_match | 4170 | 28598 | 1917 | 0.5348823 | 0.7088736 |
+| 140 | 42 | 44 | development_prevalence_control | 2457 | 30311 | 1917 | 0.003434329 | -0.01544257 |
+| 140 | 43 | 44 | geometric_match | 4168 | 28600 | 1897 | 0.538527 | 0.7123056 |
+| 140 | 43 | 44 | development_prevalence_control | 2443 | 30325 | 1897 | 0.002414292 | -0.04637415 |
+| 40 | 42 | 43 | geometric_match | 4763 | 11621 | 1999 | 0.5193527 | 0.6966892 |
+| 40 | 42 | 43 | development_prevalence_control | 2348 | 14036 | 1999 | 0.002530283 | 0.03408532 |
+| 40 | 42 | 44 | geometric_match | 4760 | 11624 | 2396 | 0.527029 | 0.7023713 |
+| 40 | 42 | 44 | development_prevalence_control | 2996 | 13388 | 2396 | 0.002013134 | 0.005125446 |
+| 40 | 43 | 44 | geometric_match | 4841 | 11543 | 2497 | 0.5106994 | 0.6958682 |
+| 40 | 43 | 44 | development_prevalence_control | 3043 | 13341 | 2497 | 0.001724811 | 0.02788663 |
+
+
+### Sequence-Level Behavioral Consistency
+
+Acrossseedpairs, NLLrankSpearman≈.892–.918 andPearson≈.974–.987; difficultproteins tendtoremaindifficult. Top26-of256errorproteinsetJaccard≈.793–.857. Perproteinmean/sampleSD forNLL,absoluteΔNLL,KL,top1 andNMSE retainall256proteins; upper tailsareplotted ratherthanexcluded. Mean-overseedconfigurationdifferences includeheterogeneousproteins; nocausesinferred.
+
+| trial | seed_a | seed_b | pearson | spearman | top10pct_jaccard |
+| --- | --- | --- | --- | --- | --- |
+| 140 | 42 | 43 | 0.97937 | 0.8919118 | 0.8571429 |
+| 140 | 42 | 44 | 0.9741101 | 0.8983434 | 0.7931034 |
+| 140 | 43 | 44 | 0.9811984 | 0.9090002 | 0.8571429 |
+| 40 | 42 | 43 | 0.9836661 | 0.8969 | 0.8571429 |
+| 40 | 42 | 44 | 0.9870195 | 0.9178109 | 0.7931034 |
+| 40 | 43 | 44 | 0.9843037 | 0.8954817 | 0.8571429 |
+
+
+### Updated Reference Model Roles
+
+Retaintrial140asprimaryconventionalfidelityconfiguration,trial40ashighutilizationcontrast,trial150asdense singlediagnostic. Preserve seed42historicalcheckpointidentities; no bestseedreplacement. Versionedreplicated_reference_manifest.json recordsall6primarycheckpoints plusseparatedense150, exactSHAs/configs/norm/corpus/backbone andoriginalfrozenfingerprints. Originalreference lockunchanged.
+
+
+### Production Qualification
+
+Technicalqualification aftermetadatarepair isdistinctfromscientificproductionqualification. All6primarymodels haveL0within16–32 andEV>=.95, buteach failsmeanNLL,upperNLLCI,KL andtop1requirements. Trial140also failsfinalutilization/inactivity;40passesdictionarycoverage. Threeinitializationscompleted, finalindependentbenignconfirmationNOTRUN. Everyindividualcriterion retained; averagingnevererasesindividualfailure. Dense150remainsdiagnosticonly.
+
+| trial | seed | criterion | observed | target | status |
+| --- | --- | --- | --- | --- | --- |
+| 140 | 42 | mean_relative_nll | 5.629018 | 5 | FAIL |
+| 140 | 42 | KL | 0.1334951 | 0.05 | FAIL |
+| 140 | 42 | top1 | 0.7743033 | 0.85 | FAIL |
+| 140 | 42 | final_utilization | 0.914978 | 0.95 | FAIL |
+| 140 | 42 | independent_seeds | 3 | 3 | PASS |
+| 140 | 42 | independent_confirmation | — | — | NOT RUN |
+| 140 | 43 | mean_relative_nll | 5.667227 | 5 | FAIL |
+| 140 | 43 | KL | 0.1330263 | 0.05 | FAIL |
+| 140 | 43 | top1 | 0.7722515 | 0.85 | FAIL |
+| 140 | 43 | final_utilization | 0.9111328 | 0.95 | FAIL |
+| 140 | 43 | independent_seeds | 3 | 3 | PASS |
+| 140 | 43 | independent_confirmation | — | — | NOT RUN |
+| 140 | 44 | mean_relative_nll | 5.558453 | 5 | FAIL |
+| 140 | 44 | KL | 0.1339673 | 0.05 | FAIL |
+| 140 | 44 | top1 | 0.7721956 | 0.85 | FAIL |
+| 140 | 44 | final_utilization | 0.9171448 | 0.95 | FAIL |
+| 140 | 44 | independent_seeds | 3 | 3 | PASS |
+| 140 | 44 | independent_confirmation | — | — | NOT RUN |
+| 40 | 42 | mean_relative_nll | 6.611595 | 5 | FAIL |
+| 40 | 42 | KL | 0.1404686 | 0.05 | FAIL |
+| 40 | 42 | top1 | 0.7677206 | 0.85 | FAIL |
+| 40 | 42 | final_utilization | 0.9910889 | 0.95 | PASS |
+| 40 | 42 | independent_seeds | 3 | 3 | PASS |
+| 40 | 42 | independent_confirmation | — | — | NOT RUN |
+| 40 | 43 | mean_relative_nll | 6.649314 | 5 | FAIL |
+| 40 | 43 | KL | 0.1410184 | 0.05 | FAIL |
+| 40 | 43 | top1 | 0.7651272 | 0.85 | FAIL |
+| 40 | 43 | final_utilization | 0.9918823 | 0.95 | PASS |
+| 40 | 43 | independent_seeds | 3 | 3 | PASS |
+| 40 | 43 | independent_confirmation | — | — | NOT RUN |
+| 40 | 44 | mean_relative_nll | 6.575815 | 5 | FAIL |
+| 40 | 44 | KL | 0.1399467 | 0.05 | FAIL |
+| 40 | 44 | top1 | 0.7668703 | 0.85 | FAIL |
+| 40 | 44 | final_utilization | 0.9910278 | 0.95 | PASS |
+| 40 | 44 | independent_seeds | 3 | 3 | PASS |
+| 40 | 44 | independent_confirmation | — | — | NOT RUN |
+
+
+### Behavior-Aware Methodological Readiness
+
+GateZPARTIAL. Earlierfixedweightserial/padded/equallengthrepeats0 andidentity0verifiedfromactualoutputs; layoutdifferencespersistwithoutpadding. Earlier8vs4restore4 model/Adam/RNG/order/loss0verified. Serialcanonicalconvention andonce-per-stepversusper-forwardprojection remainexplicitfactors. Futurecomparison protocol prepared: matchedMSE versusMSE+.1alignedKL withsameinitialization,exposures,optimizer,execution/masks/projection, development-only selection anddisjointbenignassessment. Futurefirstpilotbounded8steps/tworeferences withstopcriteria; substantialbudgetneedsauthorization. Nopredictiveobjectivesuperiorityclaim.
+
+
+### Observational Interpretability Readiness
+
+GateAAPARTIAL. Newexplicitstates distinguishverifiedpositive,verifiednegative,unknown,missing andambiguous. Onlyindependentlyverifiedbinarylabelsenterassociation; absentcrossrefisnotnegative. Localizationrequirescoordinateconvention/source/evidence/sequenceversion andverifiedresidue↔CLMtokenmapping, neversequencefamilylabels expandedtoresidues. Existingfamilycrossrefs lackvettednegatives/localitycontracts; reusedinternaldata notindependentconfirmation. Minimum10positive/10verifiednegative,clusterdisjointroles,BHprespecifiedtests,selection-onlythresholdsandmatchednative/PCA/randombaselines remainrequirements. No newsemanticassociation orcausalfeatureinterpretation.
+
+
+### Scientific Validation Gates
+
+Preserve A–AA definitions/scopes. VnowPASSforcompletion/integrity only; YPASSaugmentedversionedlock. ABPARTIALoverallwithgeometriccorrectnessPASS andboundedactivationpilotcomplete; observationalsemanticsNOTRUN. Q/Fblocked,WNOTRUN,Z/AAPARTIAL. ExistinghistoricalsourcefingerprintPASS pertainsoriginalrun; postcampaignsourcecorrectiondoesnotrewriteit.
+
+| gate | status | evidence |
+| --- | --- | --- |
+| A | PASS | Inherited scoped evidence: Retained verified tuple6=block5out/block6in and live/cache equivalence |
+| B | PASS | Inherited scoped evidence: Exact identity in new paired validation and isolated backend fixture |
+| C | PARTIAL | Allsixsparsepoints>5%; originaldense150pointpass remainsdiagnostic only. |
+| D | PASS | Inherited scoped evidence: Signed next-token scoring retained; new analytical differentiable KL alignment test passes |
+| E | PARTIAL | Inherited scoped evidence: Cluster-disjoint internal data; no untouched external confirmation |
+| F | BLOCKED | No semantic,causalcontrol orfunctionalvalidation. |
+| G | PASS | Inherited scoped evidence: Paired same-process protocol retained; strict cross-process backbone equality unresolved |
+| H | PASS | Inherited scoped evidence: Prior matched conventional controls retained within old training-domain scope; new-domain baselines NOT RUN |
+| I | PASS | Inherited scoped evidence: Completed equal-token bounded screening reconciles; not convergence |
+| J | PARTIAL | Reproducedsupportrecovery andhighermassconcentration; notsemanticdiversity. |
+| K | PARTIAL | Initializationreplication complete; independentfinalconfirmation NOTRUN. |
+| L | PASS | Inherited scoped evidence: Frozen study read-only; all records/checkpoint hashes reconcile |
+| M | PASS | Historical scopedlauncher evidence retained; newisolatedfreshlauncher closedstdin/SIGTERM/resume validated. |
+| N | PASS | Inherited scoped evidence: Frozen conservative benign corpus and boundaries retained; preferred scale not met |
+| O | PASS | Inherited scoped evidence: Prior cache provenance/integrity retained; no new extraction or payload changes |
+| P | PARTIAL | Diminishing per-token NLLreturns reproduced inall6; no mathematicalconvergence proof. |
+| Q | BLOCKED | Everyprimaryseed failsmean/upperNLL,KL,top1requirements;140alsofinalutilization. No finalconfirmation. |
+| R | PASS | Inherited scoped evidence: 200 source records/objectives/constraints/checkpoints reconcile;0 discrepancies |
+| S | PASS | Inherited scoped evidence: Five contrasting finalists frozen before new training outcomes |
+| T | PASS | All5final state/sample-stream audits; fresh6stepGPU stop/resume exactmodel/Adam/sampler/RNG; separateCPU historicalprefixparity. |
+| U | PARTIAL | All3seed trajectories characterized through268M;140seed44finalKL rises andNLLbenefitCIspanszero; noautomatic536M. |
+| V | PASS | Prespecified4freshreplicas/28milestones/sample-stream/provenance/checkpointaudit pass; tested3-seeddescriptive performance only, notproductionqualification or all-initializationrobustness. |
+| W | NOT RUN | Reserved368outcomes untouched. |
+| X | PASS | Historical268Mdecision preserved and stagecompleted. Doesnotauthorize536M. |
+| Y | PASS | Original140/40/150 seed42identities unchanged; versionedreplicatedmanifest adds allsix references withoutbestseedselection. |
+| Z | PARTIAL | Existing boundedidentity/recovery/gradientpasses retained; batchingwithoutpadding andprojectionpolicyfactor unresolved; no newtraining. |
+| AA | PARTIAL | Annotationstate/coordinatecontracts prepared; vettednegative/localitydata andindependentconfirmation notestablished. |
+| AB | PARTIAL | Geometricmatchingcorrectness PASS (exact signedblockwise/permutation/ties); realgeometricrecurrence measured; activationmethodvalidated andboundedinternalheldoutpilotCOMPLETE; insufficientactivityformanyfeatures; semantic/externalcorrespondence NOTRUN. |
+
+
+### Publication-Quality Figures
+
+SixnewfocusedfiguresPDF+300dpiPNG, onecanonicalmanifest incompactsummary; noSVGorplot-dataCSVduplication. PrimaryREADMEfigures1/2/3; geometric/activation/sequence evidence4/5/6. Earlier15-figure suiteunchanged. Figure5isactualboundedheldoutinternaldata, notfabricatedplaceholder. Plotcommand `python -m analysis.sprint6b_figures` readscompacttablesdirectly, withhistoricaldense150fromSprint6A.
+
+| figure_number | title | status | source_tables |
+| --- | --- | --- | --- |
+| 1 | reproducible_behavioral_convergence | COMPLETE | results/summaries/sprint6b_independent_replication/seed_checkpoint_metrics.csv;results/summaries/sprint6b_independent_replication/final_seed_metrics.csv;results/summaries/sprint6b_independent_replication/between_seed_summary.csv |
+| 2 | reproducible_dictionary_formation | COMPLETE | results/summaries/sprint6b_independent_replication/dictionary_utilization_summary.csv;results/summaries/sprint6b_independent_replication/feature_recovery_summary.csv |
+| 3 | fidelity_dictionary_tradeoff | COMPLETE | results/summaries/sprint6b_independent_replication/final_seed_metrics.csv;results/summaries/sprint6b_independent_replication/../sprint6a_conventional_final/checkpoint_metrics.csv |
+| 4 | cross_seed_geometric_correspondence | COMPLETE | results/summaries/sprint6b_independent_replication/cross_seed_geometry_summary.csv;results/summaries/sprint6b_independent_replication/cross_seed_geometry_quantiles.csv |
+| 5 | heldout_activation_correspondence | COMPLETE | results/summaries/sprint6b_independent_replication/activation_correspondence_summary.csv;results/summaries/sprint6b_independent_replication/activation_correspondence_quantiles.csv;results/summaries/sprint6b_independent_replication/geometric_activation_bins.csv |
+| 6 | sequence_behavioral_reproducibility | COMPLETE | results/summaries/sprint6b_independent_replication/per_protein_seed_summary.csv;results/summaries/sprint6b_independent_replication/sequence_consistency_summary.csv;results/summaries/sprint6b_independent_replication/configuration_comparison.csv |
+
+
+### Compact Canonical Summaries
+
+Singleauthoritativecompactdirectory `results/summaries/sprint6b_independent_replication/`. Localrawper-featuremaps,codes/checkpointsremainignored. Onecanonicaltableperscientificresult; auxiliaryquantile/bin tables supportcheckpoint-freefigures. Newnarrow.gitignoreexceptions onlyCSV/JSON/README. Noforce-add/deletionofhistoricalsummaries. READMEdocumentsestimands,sampling,nulls,resource/interpretationlimits andcommands.
+
+
+### Repository Documentation Updates
+
+MainREADMEupdatedafterauditPASS with exactly3findings and3newprimaryfigures. Newdocsprovidecurrentstatus,methodology,reproducibility,resultsindex andexplicitcleanup-handoff. Separateunmergeddocumentationworktree/branch preserved; no automaticmerge,push,commit orstructuralmoves. No historicalreportrewritten.
+
+
+### Code Changes
+
+New analysis.replication_statistics andanalysis.dictionary_correspondence providevalidatedreusablehelpers. NewSprint6Banalysis/geometry/activation/supplement/figures/covariancenull/finalize modules composeexistingloaders/pairedbootstrap/dictionaryhelpers. Newtopk_sae.sweeps.cumulative validatescumulativefiringaccounting; oneexisting evaluatorlineusesit. Existingqualify() andthresholds untouched. Tests,testedmasks/loadersemantics andoldlaunchersremainconsistent.
+
+
+### Regression Tests and Warnings
+
+Baseline143passed/23warnings; focused17passed/2warnings; final160passed/23warnings. Executed`PYTHONPATH="$PWD/results/20261210/sprint4/runtime_packages" /home/svs25/.conda/envs/sae/bin/python -m pytest tests -q` andfocusedtests/test_sprint6b.py.17newcases covermetadatarepair/missing/inconsistent/nonfinite/width, sampleSD/conditionalbootstrap, schedule/gross-versusnet, signedpermutation/blockwise/reciprocity/ties/unequalwidth/nullreproducibility, activitysupport/constants/sparse-versusdense/panelseparation andinverse-Simpsondefinition. Existingprovenance/append-only/restoretests retained. UpstreamAMPdeprecations/OptunaexperimentalAPI/manualheartbeatwarnings unsuppressed. Initialaudit/statisticsattemptfailedonschemaassumption(dead_feature_fractionversusactualvalidation_dictionary_utilization); narrowmatchingtestsfoundargsortstable keyword-onlyAPI. Fixedbothwithoutchangingrawdata. Effective-massdefinitionerrorrejectedandregeneratedfromsavedarrays; firstattemptsyntaxerrorfixedbeforeexecution. Failedlogs/initialrejectedtable retained. Noexperimentreruntoobtainfavorableoutcome.
+
+
+### Computational Resources
+
+ColtraneGPU7UUIDGPU-5fbc02bc-7a1b-5150-fbef-222b4714867c,L40S,environment/occupancy/schedulerpolicycheckedbyexistinghardwarehelper beforeeachsequentialboundedGPUtask. Nootheruserdeviceused,nocoincidentlargejobs,noenvironmentchanges. Geometrypeak~.35GiB;activation~.81GiB; sixSAEsoneatatime,no backboneextraction. Allaudits/statistics/plots/testsCPU; successfulaudit/statisticsrun~51.76s. Trainingruntime10243.108s ismeasured, notoldprojection. Resourcelimits600sprimary/activation,180sexploratorynull respected.
+
+| task | seconds | peak_gpu_bytes | status |
+| --- | --- | --- | --- |
+| geometry | 11.57034 | 377487872 | COMPLETE |
+| covariance_null_exploratory | 8.456707 | 272629760 | COMPLETE_EXPLORATORY |
+| cached_activation_pilot | 23.09707 | 866899968 | COMPLETE_BOUNDED_INTERNAL_PILOT |
+
+
+### Remaining Limitations
+
+Threeinitializationsimprecise; fixeddataorder/corpus/internalreusedcohort; noexternalconfirmation. Nodecoderfeatureidentityassumption, nosemanticlabeling/universality/splitting/absorptionclaim. Activationpilotlimitedto64proteins;most32Kfeaturesunassessable atsupportthreshold. NullGaussianmomentsnotcompletehigher-ordercontrols; noempiricalbiologicalunrelateddictionarycontrol orcrossseedencoderNNanalysis. Snapshotminimaaremeasuredonly. Unsavedlogits/masks preventretrospective exacttensorclaims. LatestchecksrestoredCPUwithpriorGPUrecoveryscope, notrerunfullGPUtraining. Oldsourcefingerprintcontracts intentionallyunchangedaftermetadatafix; futurelaunchneedsnewreadiness. Reserved368,536M,AuxK/newsweep andsubstantialbehaviortrainingNOTRUN.
+
+
+### Prioritized Research Recommendations
+
+1. Reviewqualifiedreplicationandcorrespondenceresults; retainlockedseed42references.
+2. Nextscientificallyuseful experiment: explicitlyauthorized boundedmatchedbehavior-preservationpilot undercanonicalserialexecution, withdecoderprojectionpolicycontrolled andheldoutbenignassessment, beforeanysubstantialtraining. Do nottuneonreused256validation.
+3. Expandactivityassessmentonlyafterresource/supportreview, thenestablishannotationnegative/localitycontracts andmatchedrepresentationbaselines.
+4. Independentlyconfirmfidelityonlyaftercandidate/protocolfreeze; noautomatic536M orcausalpromotion.
+
+
+### Artifact Manifest
+
+`manifests/experiment_manifest.json`, `artifact_manifest.csv` andhistoricalbefore/after/integrity inventories recordactualstates,commands,software/hardware,inputs/outputs,failures andpreservation. Canonicalfigure_manifest.csv issolefiguremanifest. Historicalreports/canonicaldata/checkpoints remainunchangedexceptappend-onlytodayreport; authorizedexisting-sourcecorrection isexplicitlylisted. No commit/push.
+
+
+### Sprint6B closing validation and readable handoff
+
+The final suite now passes **161 tests with23 unsuppressed warnings**, including **18 Sprint6B tests**. The added integration regression regenerates all six figures in a temporary directory using only compact committed-style sources, with GPU visibility disabled, and verifies bit-identical PNG output. PDF metadata timestamps are not treated as scientific changes. The final figure layout was visually reviewed and refined for readable labels; no plotted values changed. Earlier160-test counts above describe the preceding test stage.
+
+The independent campaign audit passed for all four fresh runs and all28 milestones. Corrected technical qualification is PASS; production qualification remains BLOCKED. The missing metric was cumulative optimizer-history inactivity, not final-snapshot inactivity. Its reconstruction uses saved integer firing counts and changes no training result. The evaluator fix is small and postdates the completed writer and original source-fingerprint audit. Original raw metrics, checkpoints and readiness manifests were not rewritten.
+
+Across the three tested seeds, trial140 has mean relative NLL degradation5.618233% (sampleSD.055183 percentage points), KL.1334962, and utilization91.4419%. Trial40 has6.612241% (SD.036754), KL.1404779, and utilization99.1333%. Trial140’s conditional mean NLL advantage is.994009 points, with a whole-cluster95% interval.787212–1.214217, preserving all six model outcomes per resampled protein. This interval is conditional on these models, not an estimate over all possible initializations.
+
+All six dictionaries decline in measured utilization and recover. Gross inactive67M-to-active268M counts are6593/7088/6869 for trial140 seeds42/43/44, and907/973/1115 for trial40. Supported recoveries are6445/6898/6718 and901/970/1109, respectively. Utilization rises while top1% activation-mass share rises and the established inverse-Simpson effective count falls. More active slots therefore do not establish more effective or semantic diversity.
+
+Exact signed blockwise matching finds partial geometric recurrence: average nearest-neighbor cosine is approximately.538 for trial140 and.589 for trial40. Primary isotropic/rotated-target null means are around.20–.21. The additional **exploratory** shared-coordinate moment-matched Gaussian null gives approximately.240/.233; it was frozen after primary outcomes and is not retroactively confirmatory. Only about13.1%/17.6% of queries exceed cosine.8. Nulls do not establish biological semantics or universal features.
+
+The bounded cached activation pilot used32 correspondence-development proteins and32 disjoint assessment proteins,8502/8471 residues. On common assessable pairs, geometric-match mean activation Pearson correlation is approximately.511–.539, versus.0017–.0034 for development-prevalence controls. Most32K features lack sufficient assessment support; every such exclusion remains counted. This is internal representation correspondence, not external or semantic confirmation. No backbone extraction or SAE training was performed.
+
+Negative and unresolved findings remain explicit: trial140 seed44’s final-stage NLL benefit interval includes zero and its KL increases; sparse models still fail behavioral production targets; native scalar NLL drift does not establish logit equality; batching discrepancies and decoder-projection policy keep GateZ PARTIAL; missing vetted negative/localization annotations and independent data keep GateAA PARTIAL. GateV passes campaign completion/integrity, GateY remains PASS, GateAB is PARTIAL overall, GateW is NOT RUN, and GatesQ/F remain BLOCKED.
+
+The next recommended experiment is a separately authorized, bounded matched behavior-preservation pilot under canonical serial execution with projection policy controlled and a disjoint benign assessment panel. No automatic536M continuation, Optuna sweep, AuxK training, reserved368 evaluation, substantial behavior-aware campaign or causal promotion was launched.
+
+The main README retains exactly three findings and references the new primary figures1–3. The separate documentation-consolidation worktree and unmerged branch remain preserved. All raw feature/matching intermediates stay local; `results/summaries/sprint6b_independent_replication/` is the single canonical compact numerical source. Historical preservation is checked against the before inventory, with explicit scope for full hashes versus large-file metadata. This report was updated append-only; no commit or push occurred.
+
+### Sprint6B final support, tails and integrity checks
+
+The final-code suite passes161 tests with23 warnings; focused tests pass18 with2 warnings. All six source evaluations were explicitly checked to have identical protein-key order before the conditional mean-over-seeds calculation. The implementation now fails closed if that ordering contract is violated. Sequence-tail and configuration-case summaries are reproducibly generated by `analysis.sprint6b_supplement.sequence_summaries()`.
+
+Final per-protein95th-percentile NLL degradation is22.17–22.76% across trial140 seeds and23.68–25.89% across trial40 seeds; maxima are70.26–73.02% and77.61–86.40%. Trial140 has lower mean-over-seeds degradation on192/256 proteins, not all proteins. Twenty proteins improve relative to native under140 while worsening under40; three show the reverse. Mean-over-seeds protein difficulty ranks correlate at Spearman.9552 across configurations. These are descriptive cases without inferred biological causes.
+
+A separately versioned secondary unequal-width matching specification is PREPARED/NOT RUN; no forced bijection or causal width interpretation is permitted. The main six within-configuration comparisons remain the measured cross-seed result. Final documentation links resolve, compilation and diff-whitespace checks pass, and all3898 historical inventory checks pass with the stated full-hash/large-file-metadata scope. No automatic commit, merge, push or additional training was performed.

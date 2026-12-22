@@ -1,0 +1,6 @@
+annotation_state,binary_label,included
+VERIFIED_POSITIVE,1.0,True
+VERIFIED_NEGATIVE,0.0,True
+UNKNOWN,,False
+MISSING,,False
+AMBIGUOUS,,False

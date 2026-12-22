@@ -1,0 +1,29 @@
+gate,status,evidence
+A,PASS,Inherited scoped evidence: Retained verified tuple6=block5out/block6in and live/cache equivalence
+B,PASS,Inherited scoped evidence: Exact identity in new paired validation and isolated backend fixture
+C,PARTIAL,Allsixsparsepoints>5%; originaldense150pointpass remainsdiagnostic only.
+D,PASS,Inherited scoped evidence: Signed next-token scoring retained; new analytical differentiable KL alignment test passes
+E,PARTIAL,Inherited scoped evidence: Cluster-disjoint internal data; no untouched external confirmation
+F,BLOCKED,"No semantic,causalcontrol orfunctionalvalidation."
+G,PASS,Inherited scoped evidence: Paired same-process protocol retained; strict cross-process backbone equality unresolved
+H,PASS,Inherited scoped evidence: Prior matched conventional controls retained within old training-domain scope; new-domain baselines NOT RUN
+I,PASS,Inherited scoped evidence: Completed equal-token bounded screening reconciles; not convergence
+J,PARTIAL,Reproducedsupportrecovery andhighermassconcentration; notsemanticdiversity.
+K,PARTIAL,Initializationreplication complete; independentfinalconfirmation NOTRUN.
+L,PASS,Inherited scoped evidence: Frozen study read-only; all records/checkpoint hashes reconcile
+M,PASS,Historical scopedlauncher evidence retained; newisolatedfreshlauncher closedstdin/SIGTERM/resume validated.
+N,PASS,Inherited scoped evidence: Frozen conservative benign corpus and boundaries retained; preferred scale not met
+O,PASS,Inherited scoped evidence: Prior cache provenance/integrity retained; no new extraction or payload changes
+P,PARTIAL,Diminishing per-token NLLreturns reproduced inall6; no mathematicalconvergence proof.
+Q,BLOCKED,"Everyprimaryseed failsmean/upperNLL,KL,top1requirements;140alsofinalutilization. No finalconfirmation."
+R,PASS,Inherited scoped evidence: 200 source records/objectives/constraints/checkpoints reconcile;0 discrepancies
+S,PASS,Inherited scoped evidence: Five contrasting finalists frozen before new training outcomes
+T,PASS,All5final state/sample-stream audits; fresh6stepGPU stop/resume exactmodel/Adam/sampler/RNG; separateCPU historicalprefixparity.
+U,PARTIAL,All3seed trajectories characterized through268M;140seed44finalKL rises andNLLbenefitCIspanszero; noautomatic536M.
+V,PASS,"Prespecified4freshreplicas/28milestones/sample-stream/provenance/checkpointaudit pass; tested3-seeddescriptive performance only, notproductionqualification or all-initializationrobustness."
+W,NOT RUN,Reserved368outcomes untouched.
+X,PASS,Historical268Mdecision preserved and stagecompleted. Doesnotauthorize536M.
+Y,PASS,Original140/40/150 seed42identities unchanged; versionedreplicatedmanifest adds allsix references withoutbestseedselection.
+Z,PARTIAL,Existing boundedidentity/recovery/gradientpasses retained; batchingwithoutpadding andprojectionpolicyfactor unresolved; no newtraining.
+AA,PARTIAL,Annotationstate/coordinatecontracts prepared; vettednegative/localitydata andindependentconfirmation notestablished.
+AB,PARTIAL,Geometricmatchingcorrectness PASS (exact signedblockwise/permutation/ties); realgeometricrecurrence measured; activationmethodvalidated andboundedinternalheldoutpilotCOMPLETE; insufficientactivityformanyfeatures; semantic/externalcorrespondence NOTRUN.

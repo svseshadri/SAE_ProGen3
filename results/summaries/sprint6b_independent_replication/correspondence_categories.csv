@@ -1,0 +1,7 @@
+trial,seed_a,seed_b,strong_geometry_ge08,strong_geometry_assessable,strong_geometry_insufficient_activity,remaining_lower_geometry,semantic_evidence
+140,42,43,4246,628,3618,28522,NOT ESTABLISHED; activity-supported geometric relation only
+140,42,44,4306,649,3657,28462,NOT ESTABLISHED; activity-supported geometric relation only
+140,43,44,4323,632,3691,28445,NOT ESTABLISHED; activity-supported geometric relation only
+40,42,43,2898,661,2237,13486,NOT ESTABLISHED; activity-supported geometric relation only
+40,42,44,2842,644,2198,13542,NOT ESTABLISHED; activity-supported geometric relation only
+40,43,44,2893,657,2236,13491,NOT ESTABLISHED; activity-supported geometric relation only

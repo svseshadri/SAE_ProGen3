@@ -1,0 +1,5 @@
+trial,seed,status,tokens,steps,fresh_initialization_evidence,first_loss,CPU_restore_exact,sampler_exact,optimizer_latest_archive_exact
+140,43,PASS,268435456,65536,verified frozen source/provenance; history starts step1 with fresh-scale loss; no saved step0 tensor digest,1.0331406593322754,True,True,True
+140,44,PASS,268435456,65536,verified frozen source/provenance; history starts step1 with fresh-scale loss; no saved step0 tensor digest,1.0374798774719238,True,True,True
+40,43,PASS,268435456,32768,verified frozen source/provenance; history starts step1 with fresh-scale loss; no saved step0 tensor digest,1.050570011138916,True,True,True
+40,44,PASS,268435456,32768,verified frozen source/provenance; history starts step1 with fresh-scale loss; no saved step0 tensor digest,1.0584440231323242,True,True,True

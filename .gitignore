@@ -59,3 +59,10 @@ results/summaries/sprint6a_methodological_validation/*
 !results/summaries/sprint6a_methodological_validation/*.csv
 !results/summaries/sprint6a_methodological_validation/*.json
 !results/summaries/sprint6a_methodological_validation/README.md
+
+# Sprint6B: one canonical compact summary; no raw matching arrays/checkpoints.
+!results/summaries/sprint6b_independent_replication/
+results/summaries/sprint6b_independent_replication/*
+!results/summaries/sprint6b_independent_replication/*.csv
+!results/summaries/sprint6b_independent_replication/*.json
+!results/summaries/sprint6b_independent_replication/README.md

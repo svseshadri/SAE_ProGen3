@@ -1,0 +1,5 @@
+trial,seed,measured_candidate_window_seconds,start_utc,end_utc,scope
+140,43,3350.722734,2026-12-13 10:09:14.208900+00:00,2026-12-13 11:05:04.931634+00:00,wall window including validation/dictionary/I-O; not isolated optimizer throughput
+140,44,3291.983245,2026-12-13 11:05:04.931634+00:00,2026-12-13 11:59:56.914879+00:00,wall window including validation/dictionary/I-O; not isolated optimizer throughput
+40,43,1804.0995,2026-12-13 11:59:56.914879+00:00,2026-12-13 12:30:01.014379+00:00,wall window including validation/dictionary/I-O; not isolated optimizer throughput
+40,44,1795.660175,2026-12-13 12:30:01.014379+00:00,2026-12-13 12:59:56.674554+00:00,wall window including validation/dictionary/I-O; not isolated optimizer throughput

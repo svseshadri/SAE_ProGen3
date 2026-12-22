@@ -1,0 +1,6 @@
+seed,scope,relative_nll_degradation_pct,relative_nll_degradation_pct_ci_low,relative_nll_degradation_pct_ci_high,kl_base_to_patched,kl_base_to_patched_ci_low,kl_base_to_patched_ci_high,metric,mean,ci_low,ci_high,seed_difference_sd,relative_advantage_pct,direction_consistent
+42,"140-minus40; seed-labeled descriptive contrast, configurations differ beyond width",-0.982577337850671,-1.2683572475386427,-0.6699719567403919,-0.006973568048124433,-0.009541850461118884,-0.004554028695019946,,,,,,,
+43,"140-minus40; seed-labeled descriptive contrast, configurations differ beyond width",-0.9820868731330847,-1.2583513414250773,-0.7300763804414605,-0.007992141623617497,-0.010680450554946212,-0.005571518711849423,,,,,,,
+44,"140-minus40; seed-labeled descriptive contrast, configurations differ beyond width",-1.0173617533691868,-1.3550587452646141,-0.7188845695387502,-0.005979470664897236,-0.00902555414227209,-0.0031680501269420354,,,,,,,
+mean_of3_conditional,,,,,,,,relative_nll_degradation_pct,-0.9940086547843143,-1.2142166062978506,-0.7872121237313271,0.020225863369603855,15.032854916506146,True
+mean_of3_conditional,,,,,,,,kl_base_to_patched,-0.006981726778879722,-0.009067381426469486,-0.005022513211527743,0.001006360283737707,4.9699809950311655,True

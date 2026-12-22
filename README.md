@@ -1,142 +1,66 @@
-# ProGen-3 Sparse Autoencoder — Model, Findings, and Feature Atlas
+# Sparse Autoencoders for Mechanistic Interpretability of ProGen-3
 
-This repository contains the analyses, model outputs, and a presentation dashboard for a sparse autoencoder trained on protein sequences (ProGen-3). This README focuses on the model, experimental workflows, key findings, and the artifact outputs you can inspect to reproduce or evaluate results.
+## Overview
 
-Current scientific state: [December 9 audit](project_reports/PROJECT_UPDATE_120926.md). Historical reports are immutable; subsequent work is recorded in daily `PROJECT_UPDATE_MMDDYY.md` files.
+We investigate sparse representations of autoregressive protein-language-model activations, predictive fidelity and observational interpretability using a frozen ProGen-3 112M backbone. Successful biological causal control or functional steering has not been established.
 
-## Model summary
+## Key findings
 
-- Architecture: ProGen-3 sparse autoencoder variant with a Top‑K sparsity mechanism.
-- Target representation: layer-6 dictionary (run-specific naming indicates dictionary size and Top‑K, e.g. `d4096_k32`).
-- Training objective: learn a sparse dictionary so that individual latent dimensions encode compact biological features (motifs, enzymatic signatures) rather than broadly distributed signals.
+### Finding 1 — Reproducible sparse behavioral fidelity
 
-## Datasets & preprocessing
+Trial 140 reaches **5.618% mean relative NLL degradation**, with **0.055 percentage-point sample SD** across initialization seeds42/43/44. Each was trained through 268,435,456 activation tokens with fixed data-order seed 42 and evaluated on the same256-protein internal validation cohort. Aggregate performance is reproducible across these three tested initializations; this is not independent final confirmation or a population-level robustness guarantee. All sparse models still miss the strict below-5% target.
 
-- Positive and background FASTA sources, clusters, and rep sequences are stored under `data/fasta` and `data/mmseqs`.
-- Preprocessed CSV splits, memmap embeddings, and QC outputs are under `data/processed`, `data/embeddings_memmap`, and `data/plots/qc_plots`.
-- Scripts used for preprocessing are in `data/utils` (notable: `convert_pt_to_memmap.py`, `build_s1a_dataset.py`, `prepare_fastas.py`).
+![Reproducible behavioral convergence](figures/20261213/sprint6b/01_reproducible_behavioral_convergence.png)
 
-## Core analyses
+### Finding 2 — Reproducible nonmonotonic dictionary formation
 
-1. Feature discovery & ranking
+All six trajectories show a decline in measured utilization followed by recovery. Trial 140 has6,593–7,088 features inactive at 67M and active at 268M; more than 97% of those recoveries have at least ten observed firings. Activity recovery is not semantic recovery: recovered directions drift, and activation mass becomes more concentrated even while utilization rises.
 
-   - Latent dimensions were scored using reconstruction impact, sparsity measures, and biological enrichment signals. Per-run summaries appear under `results/*/analysis/latent_summary.json`.
+![Reproducible dictionary formation](figures/20261213/sprint6b/02_reproducible_dictionary_formation.png)
 
-2. Biological enrichment
+### Finding 3 — Reproducible fidelity–dictionary-quality trade-off
 
-   - Global enrichment tables and per-feature summaries are under `results/global_feature_enrichment.csv` and in per-run analysis folders.
-   - Computed metrics include AUROC, point-biserial correlations, Fisher odds ratios, and q-values for multiple-testing control.
+Trial 140 consistently preserves predictions better; trial 40 consistently uses more dictionary slots. Across the three seeds, their mean NLL degradation is **5.618% versus 6.612%**, while final utilization is **91.44% versus 99.13%**. Numerical reconstruction remains strong despite behavioral gaps. Configurations differ beyond width, so this is not an isolated causal width effect. No model meets all production requirements.
 
-3. Causal dose-response interventions
+![Fidelity and dictionary-quality trade-off](figures/20261213/sprint6b/03_fidelity_dictionary_tradeoff.png)
 
-   - Historical teacher-forced experiments set absolute latent activation targets and measured downstream perturbations. These were not autoregressive generation experiments; zero target is an ablation for active latents.
-   - Results are available in `results/causal_feature_dose_response.csv` and summarized visually in the `dashboard/` app.
+## Current reference models
 
-4. Reconstruction and ablation studies
+The original seed 42 checkpoint identities remain the representatives; the best-performing new seed is not substituted.
 
-   - Ablations measure how removing or zeroing specific latents affects reconstruction error and downstream metrics. See `results/reconstruction_evaluation.summary.json`.
+| Reference | Width | Measured L0 | NLL degradation | KL | Explained variance | Utilization |
+|---|---:|---:|---:|---:|---:|---:|
+| Fidelity reference, trial 140 |32768|31.93|5.629%|.13350|95.68%|91.50%|
+| Balanced reference, trial 40 |16384|31.94|6.612%|.14047|95.59%|99.11%|
+| Dense diagnostic, trial 150 |32768|63.83|4.527%|.10578|96.61%|95.06%|
 
-## Key findings (high level)
+All values use256 proteins, 256 recorded clusters and 67,783 residue targets. NLL is the sequence mean of relative changes; KL is native‖reconstruction in nats/residue. [All six models and exact identities](results/summaries/sprint6b_independent_replication/replicated_reference_manifest.json) and [individual-seed statistics](results/summaries/sprint6b_independent_replication/final_seed_metrics.csv) remain explicit.300 architecture-screening trials and the five-finalist conventional campaign are complete.
 
-- Multiple layer-6 latents consistently enrich for proteolytic/enzymatic motifs (examples: trypsin/chymotrypsin-like patterns) across independent metrics.
-- Historical dose-response results establish model sensitivity to decoder directions under the recorded implementation. Their unsigned, same-position top-k perturbation metric does not establish biological localization, directional control, or generative function. The December 9 audit also identified a training/intervention layer mismatch: training uses hidden tuple index 6, while legacy interventions use zero-based block 6 (tuple index 7).
+## Methods
 
-## Primary artifacts and where to find them
+Tuple index 6 is verified as block 5 output/block 6 input, with 384 hidden dimensions. Screening included TopK, BatchTopK and JumpReLU. Training-only normalization, a frozen backbone, aligned next-residue targets and matched native/identity controls preserve metric meaning. Full reconstruction is a diagnostic distinct from additive latent displacement. See [methodology](docs/methodology.md).
 
-- `results/global_feature_enrichment.csv` — aggregated enrichment for candidate latents.
-- `results/causal_feature_dose_response.csv` — per-feature dose-response measurement table.
-- `results/reconstruction_evaluation.summary.json` — reconstruction and ablation metrics.
-- `results/topk_sae_layer6_d4096_k32_run1/` — per-run artifacts, checkpoints, history (`history.json`), and analysis outputs.
+## Reproducibility
 
-## Interpretation guidance & caveats
-
-- Enrichment is correlational; causal claims require careful controls. Our dose-response tests extend claims toward causality but do not fully rule out confounds.
-- Validate top candidates by inspecting representative sequences, sequence logos, and by testing on held-out or orthogonal datasets.
-- Review q-values, sample sizes, and effect sizes in per-feature outputs before making strong biological assertions.
-
-## Dashboard (presentation layer)
-
-The `dashboard/` folder contains a Next.js app used to present and explore results. It is a visualization and communication tool — the raw CSV/JSON artifacts in `results/` are the authoritative data sources for analysis and publication.
-
-Notable implementation details:
-
-- The dashboard uses a client-only `3dmol` viewer for the protein hero; the viewer is dynamically imported and configured with a transparent WebGL canvas (`backgroundAlpha: 0`) so the page background shows through.
-- Main charts are inline SVGs tuned for editorial spacing; the explained-variance chart uses padded plotting margins and axis labels to avoid overlap between data and labels.
-
-## Quick developer note (optional)
-
-If you want to run the dashboard locally for inspection:
+Verified commands, from the repository root in a compatible research environment:
 
 ```bash
-cd dashboard
-npm install
-npm run dev
+python -m analysis.sprint6b_figures
+python -m pytest tests -q
 ```
 
-This note is intentionally minimal — the README prioritizes the model, analyses, and artifacts.
+Sprint 6B: **161 tests passed, 23 unsuppressed warnings**. Figure inputs live in one [canonical summary](results/summaries/sprint6b_independent_replication/README.md); no copied plot-data directory is needed. Weights, caches, raw matching arrays and SQLite studies are mostly local/ignored. A fresh clone is not a self-contained training environment. See [reproducibility and limits](docs/reproducibility.md).
 
-## Suggested next steps for research
+## Current research status
 
-- Add per-feature sequence logos and motif alignments for human verification.
-- Extend causal baselines (random-latent, counterfactuals) and include negative controls.
-- Validate candidates on independent datasets or through orthogonal experimental assays where possible.
+Conventional screening, planned268M training, reference lock and the four-run independent replication audit are complete. Cross-seed geometry and a bounded internal activation pilot show partial correspondence, not universal semantic features. Behavior-aware methodology and the observational benchmark remain PARTIAL; independent final confirmation is NOT RUN; production qualification and causal promotion remain BLOCKED. No automatic 536M continuation or substantial new training was launched.
 
-## Authors & contact
+## Documentation
+
+- [Current status and historical reports](docs/research_status.md)
+- [Results and supplementary figures](docs/results_index.md)
+- [Detailed methodology](docs/methodology.md)
+- [Reproducibility](docs/reproducibility.md)
+- [Unmerged consolidation-worktree handoff](docs/consolidation_handoff.md)
 
 Sri Seshadri / Romero Lab
-
-## Reproduce the December 9 audit
-
-Use the existing CUDA-enabled `sae` environment (Python 3.10, PyTorch 2.5.1+cu124); do not substitute the broken default Python runtime. From the repository root:
-
-```bash
-python -m analysis.sprint_audit
-python -m analysis.feature_atlas --output results/20261209/atlas_smoke --n-sequences 4 --features 1 727 1644 2942 3256 3228 --device cuda
-python -m analysis.feature_atlas --output results/20261209/atlas --n-sequences 128 --device cuda
-python -m analysis.native_cohort_validation --device cuda
-python -m analysis.layer_alignment_audit --device cuda
-python -m analysis.atlas_diagnostics
-python -m analysis.sprint_audit
-python -m analysis.sprint_figures
-python -m pytest tests -q
-```
-
-The atlas reuses mapped activation caches; it runs only the SAE. The layer audit loads the locally cached backbone for a single background-sequence identity check. These commands write only the new date-specific outputs. Use new output directories on future research days. `get_hidden_state_by_index` and `forward_with_replaced_hidden_index` use the cache/checkpoint hidden tuple convention; legacy layer APIs retain their zero-based block convention. New output scoring uses `analysis.autoregressive_metrics.next_token_signed_deltas` and an explicit residue target mask.
-
-## Sprint 2: corrected reconstruction benchmark
-
-The trained-index benchmark on 39 housekeeping references from 39 test homology
-clusters fails the original <5% behavioral target: mean sequence relative NLL
-change is 38.91% (95% cluster/sequence bootstrap CI 26.05–53.68%). Raw NMSE is
-0.0542 and raw explained variance is 0.9148. Identity is exact. These new data
-remain separate from the historical 7,963-sequence off-layer benchmark; cohort
-and target-mask differences prevent a paired historical/corrected comparison.
-
-Sprint 2 results and execution logs are under `results/20261209/sprint2/`, and
-its eight figure sets/manifests are under `figures/20261209/sprint2/`.
-The cumulative daily report contains the complete gate decisions and limitations.
-The atlas was reproduced on its original sample and expanded to 640 additional
-cluster-disjoint sequences. This is internal observational validation, not new
-independent biological confirmation. Causal promotion remains blocked.
-
-Executed entry points (use new output paths when rerunning completed benchmarks):
-
-```bash
-python -m scripts.corrected_fidelity_benchmark --n-sequences 39
-python -m analysis.reconstruction_residuals
-python -m analysis.scoring_validation
-python -m analysis.atlas_stability
-python -m analysis.dictionary_structure
-python -m analysis.representation_baselines
-python -m analysis.architecture_decision
-python -m analysis.sprint2_figures
-python -m pytest tests -q
-```
-
-The initial PCA reconstruction pilot fitted residue-only training states;
-its all-CLM reconstruction scope therefore differs from its fit distribution.
-A supplementary matched-token-scope run stopped at a strict cross-process
-baseline-repeatability check (NLL difference 0.00032115 versus tolerance 1e-6).
-Its failure is preserved; do not treat that supplementary comparison as completed.
-All paired conditions in the primary benchmark use their own same-run baseline,
-and its identity tests passed exactly.
