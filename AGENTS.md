@@ -407,3 +407,249 @@ If an experiment was not actually run, explicitly say so.
 
 Do not claim that a scientific gate has passed unless the required analysis was
 successfully executed and its result supports that conclusion.
+
+## Permanent Repository Organization and Hygiene Conventions
+
+These permanent conventions apply to all future development, analysis,
+experimentation, and documentation in this repository. They supplement and
+never weaken the scientific invariants, statistical standards, or historical
+protections defined above.
+
+### Scientific Naming Conventions
+
+- The sprint-based organizational convention is permanently retired for new
+  development. Do not name new source files, experiment directories, tests,
+  figures, or scientific summary directories using sprint identifiers,
+  arbitrary experiment numbers, or development dates as the primary convention.
+- Avoid ambiguous or session-bound names such as `sprint7d_analysis.py`,
+  `sprint8_training.py`, `sprint9_results/`, `experiment_1.py`,
+  `new_analysis.py`, `final_results_v2.csv`, `updated_results.py`,
+  `latest_final.py`, or `analysis_new_final.ipynb`.
+- Use descriptive scientific `snake_case` names communicating purpose (e.g.,
+  `behavioral_fidelity.py`, `reconstruction_error_distribution.py`,
+  `dictionary_utilization.py`, `cross_seed_correspondence.py`,
+  `effective_dictionary_diversity.py`, `checkpoint_reliability.py`,
+  `qualification_gaps.png`).
+- Meaningful numerical identifiers are acceptable when scientifically grounded
+  (model dimensions, training token budgets, checkpoint identities, figure
+  ordering, or replication seeds).
+- Chronological research history belongs in `project_reports/`. Dates remain
+  appropriate for local runtime directories, execution logs, immutable
+  historical records, and artifact provenance.
+- Preserve existing historical references and necessary compatibility aliases;
+  do not rename historical artifacts solely to match the new naming convention.
+
+### Directory Responsibilities
+
+Maintain the consolidated functional layout and prefer extending an existing
+appropriate directory over creating new top-level directories or parallel
+hierarchies without clear architectural justification:
+
+- `analysis/`: reusable analytical library organized by function:
+  - `analysis/fidelity/`: reconstruction and predictive-fidelity metrics.
+  - `analysis/dictionary/`: dictionary utilization, correspondence, and
+    effective representation diversity.
+  - `analysis/interpretability/`: observational feature interpretation methods.
+  - `analysis/statistics/`: statistical inference, uncertainty estimation, and
+    reproducibility utilities.
+  - `analysis/visualization/`: reusable publication-quality plotting modules.
+- `experiments/`: experiment-specific execution scripts, protocols, and
+  workflows organized by scientific purpose.
+- `topk_sae/`: reusable SAE models, datasets, training, evaluation, and
+  architecture-screening infrastructure.
+- `scripts/`: user-facing executable utilities and CLI entry points.
+- `figures/`: final presentation-quality PNG figures organized by scientific
+  topic (plus organizational metadata such as `figure_manifest.csv`).
+- `results/summaries/`: compact canonical numerical results, statistical
+  summaries, experiment manifests, and reproducibility metadata.
+- `results/`: local Git-ignored runtime outputs, dated runs, checkpoints,
+  caches, and intermediate computational artifacts.
+- `data/`: source datasets, processed datasets, and data utilities.
+- `tests/`: unit, integration, regression, and scientific-invariant tests.
+- `docs/`: maintained project documentation (methodology, reproducibility,
+  research status, results index, repository layout).
+- `project_reports/`: append-only chronological scientific research history.
+- `dashboard/`: dashboard implementation and application-specific assets.
+- `progen3/`: protected upstream Git submodule.
+
+### Avoiding File Proliferation
+
+- Inspect existing modules before creating a new Python file; prefer extending
+  shared reusable functions and parameterized, configuration-driven utilities
+  over creating near-duplicate implementations.
+- Do not create a separate Python script for every minor analysis, diagnostic,
+  plot, hyperparameter variation, configuration, research session, or temporary
+  verification check.
+- Keep reusable analytical code separate from experiment-specific
+  orchestration.
+- Avoid one-off scripts in the repository root, temporary debugging scripts
+  inside tracked source trees, unnecessary compatibility wrappers, duplicate
+  notebooks, and speculative infrastructure.
+- Before deleting historically relevant obsolete code, identify all
+  dependencies and obtain explicit approval.
+
+### Figure Generation and Storage
+
+- Generate all new research figures as **PNG only** at **≥300 DPI** unless the
+  user explicitly requests another format. Do not export PDF, SVG, EPS, or
+  redundant alternative formats by default for research figures. (This
+  restriction does not apply to `dashboard/` assets, external documents,
+  manuscripts, or presentations.)
+- Organize figures by scientific topic using descriptive `snake_case`
+  filenames, consistent typography and color conventions, readable axes/units,
+  explicit uncertainty representations, reproducible plotting code, and direct
+  links to canonical numerical sources.
+- Never place CSVs, JSONs, notebooks, checkpoints, raw plotting data, or
+  temporary arrays under `figures/`. Only organizational metadata (such as
+  `figures/figure_manifest.csv` or a topic README) is permitted alongside PNGs.
+- Update `figures/figure_manifest.csv` whenever adding, replacing, relocating,
+  or retiring figures.
+- Preserve historically significant figures, avoid redundant variants lacking
+  distinct scientific purpose, do not silently overwrite figures from different
+  experimental conditions, and prefer updating an existing figure script over
+  creating a parallel one when extending a figure safely.
+
+### Canonical Numerical Results
+
+- Maintain one authoritative numerical source per scientific result under
+  `results/summaries/<descriptive_research_topic>/`.
+- Do not duplicate result CSVs into `figures/` or separate `plot_data/`
+  directories; plotting code should read directly from canonical summaries, and
+  shared results should be referenced rather than copied.
+- Preserve column names, definitions, units, experimental conditions,
+  model/checkpoint identities, random seeds, dataset provenance, evaluation
+  cohort identities, statistical methodology, uncertainty estimates, producing
+  code/commands, and source artifact fingerprints where applicable.
+- Distinguish historical and new outputs with scientifically meaningful
+  identifiers rather than ambiguous suffixes (`_final`, `_final2`, `_new`,
+  `_updated`, `_latest`, `_copy`).
+- Never silently overwrite canonical numerical evidence or alter historical
+  numerical values to accommodate layout or formatting changes.
+
+### Git Tracking and Artifact Management
+
+- Track source code, tests, maintained documentation, scientific research
+  reports, publication-quality PNG figures, compact numerical summaries, small
+  configs, reproducibility manifests, and figure metadata.
+- Keep model weights, checkpoints, optimizer states, raw activation tensors,
+  embedding caches, memory-mapped arrays, large intermediate numerical arrays,
+  SQLite/Optuna databases, runtime logs, temporary outputs, virtual
+  environments, Python caches, `node_modules/`, dashboard build artifacts,
+  machine-specific runtime directories, and all credentials/keys/secrets local
+  and Git-ignored unless explicitly authorized.
+- When adding a new compact summary directory under `results/summaries/`, add
+  narrow, explicit `.gitignore` exceptions rather than broadly unignoring
+  `results/` or `data/`.
+- Verify tracking state with `git status`, `git ls-files <path>`, and
+  `git check-ignore -v` before claiming artifacts are committed; do not
+  automatically force-add ignored files or delete historical artifacts without
+  explicit approval.
+- Ensure tracked numerical summaries suffice to reproduce published figures
+  whenever feasible.
+
+### Scientific Research Reporting
+
+- Maintain one append-only daily report per calendar day at
+  `project_reports/PROJECT_UPDATE_MMDDYY.md`; never create separate reports for
+  individual experiments, sessions, maintenance tasks, phases, or debugging.
+- Use descriptive scientific section headings instead of sprint identifiers.
+- For substantive scientific experiments, document: (1) scientific motivation,
+  (2) hypothesis, (3) experimental methodology, (4) models and datasets,
+  (5) controls and comparison conditions, (6) actual quantitative results,
+  (7) statistical interpretation, (8) generated artifact paths,
+  (9) computational resources where relevant, (10) limitations, (11) negative
+  or inconclusive findings, (12) scientific conclusions, and (13) recommended
+  next steps.
+- Explicitly distinguish `COMPLETE`, `PARTIAL`, `BLOCKED`, `NOT RUN`, and
+  `EXPLORATORY`; never represent proposed or unexecuted experiments as
+  completed results.
+- Preserve all historical reports untouched. Do not log routine repository
+  housekeeping, formatting, reorganization, or dependency administration in
+  scientific reports unless scientific state materially changes.
+
+### Documentation Maintenance
+
+- Maintain the existing hierarchy: `README.md` plus
+  `docs/{methodology,reproducibility,research_status,results_index,repository_layout}.md`.
+  Update existing documents when scientific developments materially change them
+  rather than creating redundant documentation files.
+- Keep `README.md` concise and clear for external researchers (motivation,
+  objectives, principal findings, reference-model comparison, repository
+  navigation, reproducibility, current limitations). Keep chronological detail
+  in `project_reports/`, methodological detail in `docs/`, numerical tables in
+  `results/summaries/`, and figures in `figures/`.
+- Ensure active Markdown links resolve to existing files and do not duplicate
+  full research reports inside `README.md`.
+
+### Backward Compatibility and Reproducibility
+
+- Preserve historically frozen source fingerprints, manifests, and evaluation
+  definitions; do not casually rename or relocate files referenced by frozen
+  experimental contracts.
+- When refactoring existing code: (1) identify imports and dependents,
+  (2) identify CLI entry points, (3) identify referenced configs, (4) identify
+  affected historical manifests, (5) update active internal references,
+  (6) preserve minimal necessary backward compatibility without accumulating
+  wrappers, (7) run regression tests, and (8) verify numerical equivalence.
+- Never rewrite historical reports or numerical artifacts to accommodate
+  directory changes, weaken tests solely to pass a refactor, or conflate
+  technical execution success with scientific validation.
+
+### Computational Resource Hygiene
+
+- Before any GPU workload: verify hostname, inspect GPUs and UUIDs, check
+  memory utilization and active compute processes, verify scheduler and
+  allocation policies, respect `CUDA_VISIBLE_DEVICES`, confirm explicit device
+  authorization, and recheck availability immediately before launch.
+- Never assume a GPU used in an earlier session remains available or
+  authorized, never terminate another user's processes, and never modify
+  historical hardware configurations to bypass restrictions.
+- Use CPU execution when GPU acceleration is unnecessary, avoid redundant
+  computation when valid verified artifacts already exist, and preserve the
+  existing environment and dependency versions unless a change is necessary and
+  authorized.
+
+### Testing and Validation
+
+- Maintain focused regression coverage and prefer extending relevant existing
+  test modules over creating separate files for trivial variations.
+- Before completing substantive changes, run targeted tests and the broader
+  regression suite where appropriate, verify active imports and entry points,
+  check numerical/scientific invariants, and report actual pass, fail, skip,
+  and warning counts.
+- Never suppress warnings without documented justification, weaken assertions,
+  add artificial skip conditions to hide failures, or claim unexecuted tests
+  passed. Clearly distinguish missing external prerequisites from code defects.
+
+### End-of-Task Hygiene and Maintenance Discipline
+
+Before completing any substantive development task (proportional to change
+scope):
+
+1. Inspect `git status` and review all new/modified files.
+2. Confirm appropriate directory placement and no accidentally duplicated
+   artifacts.
+3. Verify generated research figures comply with PNG-only conventions.
+4. Confirm publication-relevant summaries are tracked or explicitly noted as
+   local.
+5. Check for accidentally exposed credentials or machine-specific runtime
+   artifacts.
+6. Run relevant tests and `git diff --check`.
+7. Verify protected files remain unchanged unless explicitly authorized.
+8. Update the daily scientific report only when scientific state changed.
+
+Maintain hygiene continuously rather than initiating unrequested repository
+cleanup campaigns, repeated audits of unchanged evidence, redundant scripts or
+figures, or extra organizational layers. Prioritize meaningful new scientific
+results while keeping the repository clean and reproducible.
+
+### Git Commit and Publication Discipline
+
+- Never automatically commit, merge, or push changes unless explicitly
+  authorized by the user.
+- When authorized: use descriptive commit messages, keep unrelated changes in
+  separate commits, review staged files, verify intended scientific artifacts
+  are included and large runtime/intermediate artifacts are excluded, and
+  verify the remote HEAD after pushing.
+- Never force-push, rewrite history, delete branches, or discard uncommitted
+  user changes without explicit authorization.
