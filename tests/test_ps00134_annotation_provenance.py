@@ -1,6 +1,6 @@
 import pandas as pd
 
-from analysis.ps00134_annotation_provenance import (
+from analysis.interpretability.ps00134_annotation_provenance import (
     audit_dataset,
     coordinate_like_columns,
     ps00134_from_prosite_ids,

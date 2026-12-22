@@ -11,8 +11,8 @@ import pandas as pd
 import torch
 from scripts.corrected_fidelity_benchmark import fit_linear_baselines, summarize, DEFAULT_CHECKPOINT
 from scripts.evaluate_reconstruction import ProGen3BatchPreparer, ProGen3ForCausalLM, get_hidden_state_by_index, forward_with_replaced_hidden_index
-from analysis.autoregressive_metrics import clm_residue_mask
-from analysis.fidelity_metrics import behavior_metrics, representation_metrics
+from analysis.fidelity.autoregressive_metrics import clm_residue_mask
+from analysis.fidelity.fidelity_metrics import behavior_metrics, representation_metrics
 
 
 def main():

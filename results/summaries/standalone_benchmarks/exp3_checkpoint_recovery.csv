@@ -1,0 +1,4 @@
+mode,model_max_abs_diff,optimizer_max_abs_diff,rng_state_exact,batch_order_exact,kl_abs_diff,ev_abs_diff,nll_abs_diff,status
+in_process_interrupt_and_restore_60_plus_60,0.0,0.0,True,True,0.0,0.0,0.0,PASS
+fresh_subprocess_restore_60_plus_60,0.0,0.0,True,True,0.0,0.0,0.0,PASS
+serialization_deserialization_roundtrip,0.0,0.0,True,True,0.0,0.0,0.0,PASS

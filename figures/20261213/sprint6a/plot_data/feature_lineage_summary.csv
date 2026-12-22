@@ -1,6 +1,0 @@
-trial_number,width,persistent_inactive_all7,persistent_supported_all7,persistent_active_all7,repeated_state_changes_ge2,reactivated_67_to268,recovered_rare_final,recovered_supported_final,recovered_active201,supported134_201_268_after_inactive67,reactivated134_lost268,previously_active33_or50,newly_observed_active_final,rare67_supported_final
-140,32768,245,18036,19305,10902,6593,148,6445,5826,3946,398,4782,124,2680
-150,32768,222,23928,24966,5966,3498,60,3438,3165,2235,177,2265,81,1606
-40,16384,0,13424,14428,1973,907,6,901,851,540,16,843,4,928
-38,8192,0,7605,7815,188,80,0,80,79,76,0,61,0,34
-118,4096,0,4094,4094,1,0,0,0,0,0,0,0,0,0

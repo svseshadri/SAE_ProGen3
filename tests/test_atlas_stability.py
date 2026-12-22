@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 import pytest
-from analysis.atlas_stability import disjoint_cluster_samples, summary_from_arrays
+from analysis.interpretability.atlas_stability import disjoint_cluster_samples, summary_from_arrays
 
 
 def test_sampling_excludes_clusters_and_uses_original_noncontiguous_ids():
@@ -30,7 +30,7 @@ def test_feature_summary_sparsity_entropy_constant_and_undefined_metrics():
 
 
 def test_direction_similarity_normalization_and_effective_rank():
-    from analysis.dictionary_structure import normalize_directions, effective_dimension
+    from analysis.dictionary.dictionary_structure import normalize_directions, effective_dimension
     directions = np.array([[2., 0.], [0., 3.], [0., 0.]])
     normalized, norms = normalize_directions(directions)
     assert np.allclose(norms, [2, 3, 0])

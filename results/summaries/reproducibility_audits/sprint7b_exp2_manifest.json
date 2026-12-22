@@ -1,0 +1,19 @@
+{
+  "experiment": "Sprint 7B Experiment 2 \u2014 Behavioral Error Reproducibility and Variance Decomposition",
+  "status": "COMPLETE",
+  "compute": "CPU_ONLY",
+  "n_proteins": 256,
+  "n_configs": 2,
+  "n_seeds_per_config": 3,
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 42,
+  "wall_seconds": 31.22,
+  "outputs": {
+    "pairwise": "results/summaries/sprint7b_quantitative_characterization/exp2_error_reproducibility_pairwise.csv",
+    "preference": "results/summaries/sprint7b_quantitative_characterization/exp2_configuration_preference_consistency.csv",
+    "variance_decomp": "results/summaries/sprint7b_quantitative_characterization/exp2_variance_decomposition_exploratory.csv",
+    "within_variance": "results/summaries/sprint7b_quantitative_characterization/exp2_within_config_variance_summary.csv",
+    "tail_membership": "results/summaries/sprint7b_quantitative_characterization/exp2_upper_tail_membership_consistency.csv",
+    "manifest": "results/20261222/sprint7b/manifests/exp2_manifest.json"
+  }
+}

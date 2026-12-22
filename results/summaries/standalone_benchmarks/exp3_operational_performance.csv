@@ -1,0 +1,4 @@
+benchmark,steps,samples_processed,wall_seconds,steps_per_sec,samples_per_sec,peak_python_heap_mib,process_max_rss_mib,checkpoint_bytes,checkpoint_save_ms,checkpoint_load_ms
+train_mse_only_k8_200steps,200,51200,0.4618,433.06,110863.2,0.064,629.08,420893,8.396,1.628
+train_mse_plus_kl_k8_200steps,200,51200,0.7647,261.54,66954.5,0.063,629.08,420893,8.396,1.628
+checkpoint_io_scaled_d4096_k32,1,64,0.0185,,,,629.08,6360861,13.82,4.646

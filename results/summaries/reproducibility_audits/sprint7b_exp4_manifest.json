@@ -1,0 +1,18 @@
+{
+  "experiment": "Sprint 7B Experiment 4 \u2014 Cross-Seed Correspondence and Assessment Coverage",
+  "status": "COMPLETE",
+  "compute": "CPU_ONLY",
+  "reconciliation_max_abs_diff": 0.0,
+  "assessment_panel_proteins": 32,
+  "assessment_panel_residues": 8471,
+  "development_panel_proteins": 32,
+  "development_panel_residues": 8502,
+  "wall_seconds": 0.207,
+  "outputs": {
+    "coverage_summary": "results/summaries/sprint7b_quantitative_characterization/exp4_coverage_adjusted_correspondence.csv",
+    "config_summary": "results/summaries/sprint7b_quantitative_characterization/exp4_correspondence_by_configuration.csv",
+    "cosine_bins": "results/summaries/sprint7b_quantitative_characterization/exp4_cosine_bin_coverage_and_correspondence.csv",
+    "support_sensitivity": "results/summaries/sprint7b_quantitative_characterization/exp4_support_threshold_sensitivity.csv",
+    "manifest": "results/20261222/sprint7b/manifests/exp4_manifest.json"
+  }
+}

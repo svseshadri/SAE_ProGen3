@@ -1,0 +1,32 @@
+{
+  "experiment": "Sprint 7C Experiment 3 \u2014 Production Software Reliability",
+  "status": "COMPLETE",
+  "compute": "CPU_ONLY",
+  "environment": {
+    "hostname": "coltrane.egr.duke.edu",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+    "cpu_count": 64,
+    "torch_num_threads": 4,
+    "python": "3.10.20",
+    "torch": "2.5.1+cu124",
+    "numpy": "2.0.2"
+  },
+  "subprocess_restore_wall_seconds": 3.748,
+  "prototype_defects_identified": [
+    "nonfinite_input_nan",
+    "invalid_sparsity_k0",
+    "invalid_sparsity_k_gt_dsae"
+  ],
+  "hardened_checks_passed": 12,
+  "hardened_checks_total": 12,
+  "recovery_all_exact_zero": true,
+  "wall_seconds": 9.586,
+  "outputs": {
+    "recovery": "results/summaries/sprint7c_standalone_experiments/exp3_checkpoint_recovery.csv",
+    "inference": "results/summaries/sprint7c_standalone_experiments/exp3_inference_consistency.csv",
+    "performance": "results/summaries/sprint7c_standalone_experiments/exp3_operational_performance.csv",
+    "failure_handling": "results/summaries/sprint7c_standalone_experiments/exp3_failure_handling_audit.csv",
+    "reliability_matrix": "results/summaries/sprint7c_standalone_experiments/exp3_reliability_matrix.csv",
+    "manifest": "results/20261222/sprint7c/manifests/exp3_reliability_manifest.json"
+  }
+}

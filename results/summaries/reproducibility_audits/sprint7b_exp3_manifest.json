@@ -1,0 +1,18 @@
+{
+  "experiment": "Sprint 7B Experiment 3 \u2014 Dictionary Utilization vs Effective Feature Diversity",
+  "status": "COMPLETE",
+  "compute": "CPU_ONLY",
+  "reconciliation_vs_sprint6b": {
+    "max_abs_diff_effective_mass_features": 2.2737367544323206e-13,
+    "max_abs_diff_raw_utilization": 0.0,
+    "max_abs_diff_top1pct_mass_share": 8.326672684688674e-17
+  },
+  "n_trajectory_rows": 49,
+  "wall_seconds": 0.245,
+  "outputs": {
+    "trajectory": "results/summaries/sprint7b_quantitative_characterization/exp3_dictionary_diversity_trajectories.csv",
+    "seed_summary": "results/summaries/sprint7b_quantitative_characterization/exp3_dictionary_diversity_seed_summary.csv",
+    "window_deltas": "results/summaries/sprint7b_quantitative_characterization/exp3_utilization_vs_diversity_deltas.csv",
+    "manifest": "results/20261222/sprint7b/manifests/exp3_manifest.json"
+  }
+}

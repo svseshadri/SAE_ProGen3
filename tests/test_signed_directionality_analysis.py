@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from analysis.signed_directionality_analysis import (
+from analysis.statistics.signed_directionality_analysis import (
     audit_metric_definition,
     create_figures,
     load_causal_data,

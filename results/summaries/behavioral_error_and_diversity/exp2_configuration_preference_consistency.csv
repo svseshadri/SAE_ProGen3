@@ -1,0 +1,4 @@
+metric,n_proteins,matched_140_better_all3_n,matched_140_better_all3_frac,matched_40_better_all3_n,matched_40_better_all3_frac,matched_mixed_across_seeds_n,matched_mixed_across_seeds_frac,strict_all9_140_better_n,strict_all9_140_better_frac,strict_all9_40_better_n,strict_all9_40_better_frac,strict_all9_overlapping_n,strict_all9_overlapping_frac,mean3_140_better_n,mean3_140_better_frac
+relative_nll_degradation_pct,256,91,0.35546875,10,0.0390625,155,0.60546875,59,0.23046875,2,0.0078125,195,0.76171875,192,0.75
+delta_nll,256,91,0.35546875,10,0.0390625,155,0.60546875,59,0.23046875,2,0.0078125,195,0.76171875,192,0.75
+kl_base_to_patched,256,83,0.32421875,16,0.0625,157,0.61328125,53,0.20703125,5,0.01953125,198,0.7734375,171,0.66796875

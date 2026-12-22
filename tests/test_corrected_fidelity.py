@@ -4,9 +4,9 @@ import pandas as pd
 import pytest
 import torch
 from torch import nn
-from analysis.autoregressive_metrics import next_token_signed_deltas
-from analysis.fidelity_metrics import behavior_metrics, matched_error_controls, representation_metrics, signed_response_summary
-from analysis.representation_validation import audit_boundaries, capture_boundaries, hidden_index_mapping
+from analysis.fidelity.autoregressive_metrics import next_token_signed_deltas
+from analysis.fidelity.fidelity_metrics import behavior_metrics, matched_error_controls, representation_metrics, signed_response_summary
+from analysis.fidelity.representation_validation import audit_boundaries, capture_boundaries, hidden_index_mapping
 from scripts.corrected_fidelity_benchmark import select_references, summarize
 
 
@@ -111,7 +111,7 @@ def test_reference_selection_is_cluster_aware_and_excludes_proteases():
 
 
 def test_summary_distinguishes_sequence_and_token_estimands(tmp_path):
-    from analysis.fidelity_metrics import behavior_metrics, representation_metrics
+    from analysis.fidelity.fidelity_metrics import behavior_metrics, representation_metrics
     rows = []
     for sid, length in [(0, 2), (1, 4)]:
         logit = torch.zeros(1, length + 2, 5)

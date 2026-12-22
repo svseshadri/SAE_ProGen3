@@ -1,0 +1,38 @@
+{
+  "experiment": "Sprint 7C Experiment 2 \u2014 Public Non-Biological Benchmark (sklearn load_digits)",
+  "status": "COMPLETE",
+  "compute": "CPU_ONLY",
+  "selected_lambda_from_dev": 1.0,
+  "n_splits": 5,
+  "n_init_seeds_per_split": 3,
+  "new_classifiers_trained": 5,
+  "new_sae_models_trained": 52,
+  "native_accuracy_mean": 0.9744444489479065,
+  "mse_only_k6_summary": {
+    "accuracy_mean": 0.9675925890604654,
+    "kl_mean": 0.39216071168581645,
+    "ev_mean": 0.7376030890948664
+  },
+  "mse_plus_kl_k6_summary": {
+    "accuracy_mean": 0.9659259200096131,
+    "kl_mean": 0.3927324030548334,
+    "ev_mean": 0.7100212126122969,
+    "kl_rel_reduction_pct_mean": -19.066206467506074,
+    "splits_kl_improved": "2/5"
+  },
+  "dense_k16_summary": {
+    "accuracy_mean": 0.9707407395044962,
+    "kl_mean": 0.1090311460507413,
+    "ev_mean": 0.8169082299276436
+  },
+  "wall_seconds": 56.265,
+  "outputs": {
+    "protocol": "results/20261222/sprint7c/manifests/exp2_public_benchmark_protocol.json",
+    "dev_grid": "results/summaries/sprint7c_standalone_experiments/exp2_digits_dev_lambda_grid.csv",
+    "classifiers": "results/summaries/sprint7c_standalone_experiments/exp2_digits_classifiers.csv",
+    "individual_runs": "results/summaries/sprint7c_standalone_experiments/exp2_digits_assessment_runs.csv",
+    "split_paired": "results/summaries/sprint7c_standalone_experiments/exp2_digits_split_paired_summary.csv",
+    "aggregate_summary": "results/summaries/sprint7c_standalone_experiments/exp2_digits_aggregate_summary.csv",
+    "manifest": "results/20261222/sprint7c/manifests/exp2_public_benchmark_manifest.json"
+  }
+}

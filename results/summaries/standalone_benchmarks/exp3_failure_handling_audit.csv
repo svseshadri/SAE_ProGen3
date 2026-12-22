@@ -1,0 +1,17 @@
+check,implementation,expected,observed,status,detail
+nonfinite_input_nan,sprint7b_prototype,explicit_error,SILENTLY_ACCEPTED,FAIL_DEFECT,
+invalid_sparsity_k0,sprint7b_prototype,explicit_error,SILENTLY_ACCEPTED,FAIL_DEFECT,
+invalid_sparsity_k_gt_dsae,sprint7b_prototype,explicit_error,SILENTLY_ACCEPTED,FAIL_DEFECT,
+wrong_input_dim,sprint7b_prototype,explicit_error,RAISED_RuntimeError,PASS,mat1 and mat2 shapes cannot be multiplied (16x32 and 64x256)
+nonfinite_input_nan,sprint7c_hardened,explicit_error,RAISED_ValueError,PASS,Nonfinite values (NaN or Inf) detected in SAE input tensor
+nonfinite_input_inf,sprint7c_hardened,explicit_error,RAISED_ValueError,PASS,Nonfinite values (NaN or Inf) detected in SAE input tensor
+invalid_sparsity_k0,sprint7c_hardened,explicit_error,RAISED_ValueError,PASS,Invalid sparsity k=0; must satisfy 1 <= k <= d_sae (256)
+invalid_sparsity_k_gt_dsae,sprint7c_hardened,explicit_error,RAISED_ValueError,PASS,Invalid sparsity k=300; must satisfy 1 <= k <= d_sae (256)
+wrong_input_dim,sprint7c_hardened,explicit_error,RAISED_ValueError,PASS,Input feature dimension 32 != expected d_in=64
+wrong_input_rank_1d,sprint7c_hardened,explicit_error,RAISED_ValueError,PASS,"Expected 2D input [batch, d_in], got shape (64,)"
+missing_checkpoint_fields,sprint7c_hardened,explicit_error,RAISED_ValueError,PASS,"Missing required checkpoint fields: ['config', 'model_state_dict', 'optimizer_state_dict', 'normalization', 'rng_state', 'batch_indices_sha2"
+corrupted_checkpoint_file,sprint7c_hardened,explicit_error,RAISED_ValueError,PASS,Corrupted or unreadable checkpoint /tmp/tmp6hnmuor6/corrupt.pt: pickle data was truncated
+incompatible_norm_shape,sprint7c_hardened,explicit_error,RAISED_ValueError,PASS,"Incompatible normalization shapes mean=(32,), std=(32,) for d_in=64"
+incompatible_norm_zero_std,sprint7c_hardened,explicit_error,RAISED_ValueError,PASS,Normalization std must be strictly positive in all dimensions
+incompatible_checkpoint_d_in,sprint7c_hardened,explicit_error,RAISED_ValueError,PASS,Checkpoint d_in=64 does not match expected 128
+interrupted_output_write_preserves_prior_file,sprint7c_hardened,crash_raised_and_prior_file_byte_identical_no_tmp_leftover,"crash=True, hash_preserved=True, leftover_tmp=0",PASS,

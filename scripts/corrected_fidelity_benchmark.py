@@ -12,9 +12,9 @@ import numpy as np
 import pandas as pd
 import torch
 
-from analysis.autoregressive_metrics import clm_residue_mask
-from analysis.fidelity_metrics import behavior_metrics, matched_error_controls, representation_metrics
-from analysis.representation_validation import audit_boundaries, capture_boundaries, compare_tensors, hidden_index_mapping
+from analysis.fidelity.autoregressive_metrics import clm_residue_mask
+from analysis.fidelity.fidelity_metrics import behavior_metrics, matched_error_controls, representation_metrics
+from analysis.fidelity.representation_validation import audit_boundaries, capture_boundaries, compare_tensors, hidden_index_mapping
 from scripts.evaluate_reconstruction import (
     ProGen3BatchPreparer, ProGen3ForCausalLM, forward_with_replaced_hidden_index,
     get_hidden_state_by_index, load_sae_checkpoint, sae_reconstruct_hidden,

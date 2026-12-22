@@ -1,0 +1,22 @@
+{
+  "experiment": "Sprint 7B Experiment 1 \u2014 Behavioral Error Distribution and Tail Concentration",
+  "status": "COMPLETE",
+  "compute": "CPU_ONLY",
+  "tokens": 268435456,
+  "n_proteins": 256,
+  "n_clusters": 256,
+  "n_valid_residue_tokens": 67783,
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 42,
+  "canonical_mean_reconciliation_max_abs_diff": 0.0,
+  "wall_seconds": 28.884,
+  "outputs": {
+    "distribution": "results/summaries/sprint7b_quantitative_characterization/exp1_behavioral_error_distribution.csv",
+    "tail_contribution": "results/summaries/sprint7b_quantitative_characterization/exp1_tail_contribution.csv",
+    "mean_sensitivity": "results/summaries/sprint7b_quantitative_characterization/exp1_mean_sensitivity.csv",
+    "cumulative_curve": "results/summaries/sprint7b_quantitative_characterization/exp1_cumulative_positive_contribution.csv",
+    "rel_vs_abs": "results/summaries/sprint7b_quantitative_characterization/exp1_relative_vs_absolute_sensitivity.csv",
+    "matched_observations": "results/summaries/sprint7b_quantitative_characterization/exp1_matched_per_protein_observations.csv",
+    "manifest": "results/20261222/sprint7b/manifests/exp1_manifest.json"
+  }
+}

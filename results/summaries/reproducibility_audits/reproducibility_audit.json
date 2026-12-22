@@ -1,0 +1,633 @@
+{
+  "timestamp_utc": "2026-12-22T19:55:55Z",
+  "mode": "CPU_ONLY_READ_ONLY",
+  "data_dir_files": [
+    "all_source_resource_inventory.csv",
+    "approved_functional_families.csv",
+    "available_eligible_source_support.csv",
+    "budget_development_cohort.csv",
+    "cache_probe_cohort.csv",
+    "cache_reuse_summary.json",
+    "data_expansion_plan.json",
+    "data_manifest.json",
+    "dataset_diversity.csv",
+    "dataset_support_and_shortfall.json",
+    "development_cluster_distribution.csv",
+    "development_cohort.csv",
+    "development_family_diversity.csv",
+    "development_index.csv",
+    "eligibility_decisions.csv",
+    "eligibility_policy.json",
+    "eligible_source_pool.csv",
+    "exclusion_reason_support.csv",
+    "existing_dataset_inventory.csv",
+    "existing_embedding_cache_inventory.csv",
+    "expanded_eligible_sequence_manifest.csv",
+    "final_cluster_distribution.csv",
+    "final_cohort.csv",
+    "final_family_diversity.csv",
+    "final_index.csv",
+    "normalization.pt",
+    "pilot_dataset_filtering_audit.csv",
+    "tpe_smoke_cohort.csv",
+    "train_cluster_distribution.csv",
+    "train_cohort.csv",
+    "train_family_diversity.csv",
+    "train_index.csv",
+    "validation_cluster_distribution.csv",
+    "validation_cohort.csv",
+    "validation_family_diversity.csv",
+    "validation_index.csv"
+  ],
+  "partitions": {
+    "train": {
+      "expected": {
+        "n_sequences": 5136,
+        "n_clusters": 2620,
+        "residue_tokens": 1361206,
+        "activation_tokens": 1381750,
+        "cohort_sha256": "18d7eaabf86f174d4884bccd47cdf1542f6df0acadf00a478b406748d5e29f08",
+        "index_sha256": "18d7eaabf86f174d4884bccd47cdf1542f6df0acadf00a478b406748d5e29f08"
+      },
+      "cohort": {
+        "path": "results/20261210/sprint4/data/train_cohort.csv",
+        "exists": true,
+        "bytes": 4687580,
+        "actual_sha256": "18d7eaabf86f174d4884bccd47cdf1542f6df0acadf00a478b406748d5e29f08",
+        "expected_sha256": "18d7eaabf86f174d4884bccd47cdf1542f6df0acadf00a478b406748d5e29f08",
+        "match": true
+      },
+      "index": {
+        "path": "results/20261210/sprint4/data/train_index.csv",
+        "exists": true,
+        "bytes": 4687580,
+        "actual_sha256": "18d7eaabf86f174d4884bccd47cdf1542f6df0acadf00a478b406748d5e29f08",
+        "expected_sha256": "18d7eaabf86f174d4884bccd47cdf1542f6df0acadf00a478b406748d5e29f08",
+        "match": true
+      },
+      "cohort_row_count": 5136,
+      "cohort_cluster_count": 2620,
+      "cohort_residue_tokens": 1361206,
+      "counts_match_manifest": true,
+      "index_row_count": 5136,
+      "index_residue_sum": 1361206,
+      "index_token_sum": null
+    },
+    "development": {
+      "expected": {
+        "n_sequences": 183,
+        "n_clusters": 183,
+        "residue_tokens": 47947,
+        "activation_tokens": 48679,
+        "cohort_sha256": "63d715885fe9651725db3893eb8e5b32821767cc8df8e90262f8fc73738e9d8b",
+        "index_sha256": "63d715885fe9651725db3893eb8e5b32821767cc8df8e90262f8fc73738e9d8b"
+      },
+      "cohort": {
+        "path": "results/20261210/sprint4/data/development_cohort.csv",
+        "exists": true,
+        "bytes": 165419,
+        "actual_sha256": "63d715885fe9651725db3893eb8e5b32821767cc8df8e90262f8fc73738e9d8b",
+        "expected_sha256": "63d715885fe9651725db3893eb8e5b32821767cc8df8e90262f8fc73738e9d8b",
+        "match": true
+      },
+      "index": {
+        "path": "results/20261210/sprint4/data/development_index.csv",
+        "exists": true,
+        "bytes": 165419,
+        "actual_sha256": "63d715885fe9651725db3893eb8e5b32821767cc8df8e90262f8fc73738e9d8b",
+        "expected_sha256": "63d715885fe9651725db3893eb8e5b32821767cc8df8e90262f8fc73738e9d8b",
+        "match": true
+      },
+      "cohort_row_count": 183,
+      "cohort_cluster_count": 183,
+      "cohort_residue_tokens": 47947,
+      "counts_match_manifest": true,
+      "index_row_count": 183,
+      "index_residue_sum": 47947,
+      "index_token_sum": null
+    },
+    "validation": {
+      "expected": {
+        "n_sequences": 256,
+        "n_clusters": 256,
+        "residue_tokens": 67783,
+        "activation_tokens": 68807,
+        "cohort_sha256": "67675f1be6a0831854492f1bed3889141dbfcde8a1f5ed3d34f1ea97e5df2341",
+        "index_sha256": "67675f1be6a0831854492f1bed3889141dbfcde8a1f5ed3d34f1ea97e5df2341"
+      },
+      "cohort": {
+        "path": "results/20261210/sprint4/data/validation_cohort.csv",
+        "exists": true,
+        "bytes": 233249,
+        "actual_sha256": "67675f1be6a0831854492f1bed3889141dbfcde8a1f5ed3d34f1ea97e5df2341",
+        "expected_sha256": "67675f1be6a0831854492f1bed3889141dbfcde8a1f5ed3d34f1ea97e5df2341",
+        "match": true
+      },
+      "index": {
+        "path": "results/20261210/sprint4/data/validation_index.csv",
+        "exists": true,
+        "bytes": 233249,
+        "actual_sha256": "67675f1be6a0831854492f1bed3889141dbfcde8a1f5ed3d34f1ea97e5df2341",
+        "expected_sha256": "67675f1be6a0831854492f1bed3889141dbfcde8a1f5ed3d34f1ea97e5df2341",
+        "match": true
+      },
+      "cohort_row_count": 256,
+      "cohort_cluster_count": 256,
+      "cohort_residue_tokens": 67783,
+      "counts_match_manifest": true,
+      "index_row_count": 256,
+      "index_residue_sum": 67783,
+      "index_token_sum": null
+    },
+    "final": {
+      "expected": {
+        "n_sequences": 368,
+        "n_clusters": 368,
+        "residue_tokens": 96996,
+        "activation_tokens": 98468,
+        "cohort_sha256": "c9affbf1832117b72f1e712347b0b39c57b4931b8223c1b5076bea01c78123f5",
+        "index_sha256": "c9affbf1832117b72f1e712347b0b39c57b4931b8223c1b5076bea01c78123f5"
+      },
+      "cohort": {
+        "path": "results/20261210/sprint4/data/final_cohort.csv",
+        "exists": true,
+        "bytes": 333761,
+        "actual_sha256": "c9affbf1832117b72f1e712347b0b39c57b4931b8223c1b5076bea01c78123f5",
+        "expected_sha256": "c9affbf1832117b72f1e712347b0b39c57b4931b8223c1b5076bea01c78123f5",
+        "match": true
+      },
+      "index": {
+        "path": "results/20261210/sprint4/data/final_index.csv",
+        "exists": true,
+        "bytes": 333761,
+        "actual_sha256": "c9affbf1832117b72f1e712347b0b39c57b4931b8223c1b5076bea01c78123f5",
+        "expected_sha256": "c9affbf1832117b72f1e712347b0b39c57b4931b8223c1b5076bea01c78123f5",
+        "match": true
+      },
+      "cohort_row_count": 368,
+      "cohort_cluster_count": 368,
+      "cohort_residue_tokens": 96996,
+      "counts_match_manifest": true,
+      "index_row_count": 368,
+      "index_residue_sum": 96996,
+      "index_token_sum": null
+    }
+  },
+  "policy_sha256": {
+    "expected": "8026ac6484af18b53e58b2a2fa6a6f5e49ba64843f5ae7e8cd462410bb1d5a8a",
+    "matched_file": "results/20261210/sprint4/data/eligibility_policy.json",
+    "match": true
+  },
+  "eligibility_catalog": {
+    "path": "results/20261210/sprint4/interpro_entry_list.tsv",
+    "exists": true,
+    "expected_sha256": "5b01a29076944d7f56565951e27c70a15c8d623b67b5c21c5d10d70d9e5b70a0",
+    "actual_sha256": "5b01a29076944d7f56565951e27c70a15c8d623b67b5c21c5d10d70d9e5b70a0",
+    "match": true
+  },
+  "cache_fingerprints": [
+    {
+      "path": "data/embeddings/s1a70_train_layer6_raw.pt",
+      "exists": true,
+      "bytes_expected": 8053005152,
+      "bytes_actual": 8053005152,
+      "bytes_match": true,
+      "mtime_ns_expected": 1775339210214617219,
+      "mtime_ns_actual": 1775339210214617219,
+      "mtime_ns_match": true,
+      "integrity_mode": "size_and_mtime_only_per_manifest"
+    },
+    {
+      "path": "data/embeddings_memmap/layer6/s1a70_train_acts.f16.bin",
+      "exists": true,
+      "bytes_expected": 7888355328,
+      "bytes_actual": 7888355328,
+      "bytes_match": true,
+      "mtime_ns_expected": 1775504335165519479,
+      "mtime_ns_actual": 1775504335165519479,
+      "mtime_ns_match": true,
+      "integrity_mode": "size_and_mtime_only_per_manifest"
+    },
+    {
+      "path": "data/embeddings/s1a70_val_layer6_raw.pt",
+      "exists": true,
+      "bytes_expected": 1755211448,
+      "bytes_actual": 1755211448,
+      "bytes_match": true,
+      "mtime_ns_expected": 1775339238147435907,
+      "mtime_ns_actual": 1775339238147435907,
+      "mtime_ns_match": true,
+      "integrity_mode": "size_and_mtime_only_per_manifest"
+    },
+    {
+      "path": "data/embeddings_memmap/layer6/s1a70_val_acts.f16.bin",
+      "exists": true,
+      "bytes_expected": 1719323136,
+      "bytes_actual": 1719323136,
+      "bytes_match": true,
+      "mtime_ns_expected": 1775504342617471719,
+      "mtime_ns_actual": 1775504342617471719,
+      "mtime_ns_match": true,
+      "integrity_mode": "size_and_mtime_only_per_manifest"
+    },
+    {
+      "path": "data/embeddings/s1a70_test_layer6_raw.pt",
+      "exists": true,
+      "bytes_expected": 1673536000,
+      "bytes_actual": 1673536000,
+      "bytes_match": true,
+      "mtime_ns_expected": 1775339264150267146,
+      "mtime_ns_actual": 1775339264150267146,
+      "mtime_ns_match": true,
+      "integrity_mode": "size_and_mtime_only_per_manifest"
+    },
+    {
+      "path": "data/embeddings_memmap/layer6/s1a70_test_acts.f16.bin",
+      "exists": true,
+      "bytes_expected": 1639317504,
+      "bytes_actual": 1639317504,
+      "bytes_match": true,
+      "mtime_ns_expected": 1775504349191429599,
+      "mtime_ns_actual": 1775504349191429599,
+      "mtime_ns_match": true,
+      "integrity_mode": "size_and_mtime_only_per_manifest"
+    },
+    {
+      "path": "data/embeddings_memmap/layer6/s1a70_val_acts.meta.json",
+      "exists": true,
+      "bytes_expected": 278,
+      "bytes_actual": 278,
+      "bytes_match": true,
+      "mtime_ns_expected": 1775504343742464510,
+      "mtime_ns_actual": 1775504343742464510,
+      "mtime_ns_match": true,
+      "sha256_expected": "a43ca7ded526e73aec25f0c022ea270c53e6f663452f0f8405ef27e441fc44b9",
+      "sha256_actual": "a43ca7ded526e73aec25f0c022ea270c53e6f663452f0f8405ef27e441fc44b9",
+      "sha256_match": true,
+      "meta_contents": {
+        "split": "val",
+        "shape": [
+          2238702,
+          384
+        ],
+        "dtype": "float16",
+        "order": "C",
+        "source_pt": "data/embeddings/s1a70_val_layer6_raw.pt",
+        "hidden_index": 6,
+        "model_name": "Profluent-Bio/progen3-112m",
+        "sequence_column": "sequence",
+        "split_name": "val"
+      }
+    },
+    {
+      "path": "data/embeddings_memmap/layer6/s1a70_train_acts.meta.json",
+      "exists": true,
+      "bytes_expected": 285,
+      "bytes_actual": 285,
+      "bytes_match": true,
+      "mtime_ns_expected": 1775504336528510743,
+      "mtime_ns_actual": 1775504336528510743,
+      "mtime_ns_match": true,
+      "sha256_expected": "06e7ad53de705ac00f1519435e6e7340657d7bc4e80b80560c99fbb81ca8f5f0",
+      "sha256_actual": "06e7ad53de705ac00f1519435e6e7340657d7bc4e80b80560c99fbb81ca8f5f0",
+      "sha256_match": true,
+      "meta_contents": {
+        "split": "train",
+        "shape": [
+          10271296,
+          384
+        ],
+        "dtype": "float16",
+        "order": "C",
+        "source_pt": "data/embeddings/s1a70_train_layer6_raw.pt",
+        "hidden_index": 6,
+        "model_name": "Profluent-Bio/progen3-112m",
+        "sequence_column": "sequence",
+        "split_name": "train"
+      }
+    },
+    {
+      "path": "data/embeddings_memmap/layer6/s1a70_test_acts.meta.json",
+      "exists": true,
+      "bytes_expected": 281,
+      "bytes_actual": 281,
+      "bytes_match": true,
+      "mtime_ns_expected": 1775504350428421675,
+      "mtime_ns_actual": 1775504350428421675,
+      "mtime_ns_match": true,
+      "sha256_expected": "a5d93fcb263075cad4f484de2188727ca08e5a8be4b368fa290861c4d371d117",
+      "sha256_actual": "a5d93fcb263075cad4f484de2188727ca08e5a8be4b368fa290861c4d371d117",
+      "sha256_match": true,
+      "meta_contents": {
+        "split": "test",
+        "shape": [
+          2134528,
+          384
+        ],
+        "dtype": "float16",
+        "order": "C",
+        "source_pt": "data/embeddings/s1a70_test_layer6_raw.pt",
+        "hidden_index": 6,
+        "model_name": "Profluent-Bio/progen3-112m",
+        "sequence_column": "sequence",
+        "split_name": "test"
+      }
+    }
+  ],
+  "normalization_contents": {
+    "input_mean": {
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32",
+      "finite": true,
+      "min": -55.443790435791016,
+      "max": 11.488697052001953,
+      "mean": -0.18974755704402924
+    },
+    "input_std": {
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32",
+      "finite": true,
+      "min": 2.188643217086792,
+      "max": 525.739990234375,
+      "mean": 5.216182708740234
+    },
+    "n_tokens": 1381750,
+    "fit_partition": "train",
+    "index_sha256": "18d7eaabf86f174d4884bccd47cdf1542f6df0acadf00a478b406748d5e29f08"
+  },
+  "frozen_source_reconciliation": {
+    "match": 21,
+    "mismatch": 1,
+    "missing": 0,
+    "differences": [
+      {
+        "path": "topk_sae/sweeps/independent_replication.py",
+        "status": "DIFFERS",
+        "expected": "790de88db9299071ba8eb2e9bf5362a20beff7f83c5cf6a417c117f89405821e",
+        "actual": "468d92cb648531b1185c3777dca5089081a5cde6e456a6b8f5a61ddeb2f7fbf5"
+      }
+    ]
+  },
+  "frozen_replication_manifest": {
+    "expected_sha256": "311c7cb73af92dbcc3b83eef69912aa260776eaab5e3f37f8ae33d72fa573c12",
+    "matched_file": null,
+    "match": true,
+    "matched_files": [
+      "results/20261213/sprint6a/replication_preparation/replication_manifest.json",
+      "results/summaries/sprint6a_conventional_final/replication_manifest.json"
+    ]
+  },
+  "historical_evaluation_consistency": {
+    "final_vs_checkpoint_268m_max_abs_diff": {
+      "relative_delta_nll_pct": 0.0,
+      "kl_base_to_patched": 0.0,
+      "top1_agreement": 0.0,
+      "explained_variance": 0.0,
+      "mean_l0": 0.0,
+      "final_training_corpus_dictionary_utilization": 0.0
+    },
+    "dense150_manifest_vs_sprint6a_csv_max_abs_diff": {
+      "relative_delta_nll_pct": 0.0,
+      "kl_base_to_patched": 0.0,
+      "top1_agreement": 0.0,
+      "explained_variance": 0.0,
+      "mean_l0": 0.0,
+      "final_training_corpus_dictionary_utilization": 0.0
+    },
+    "production_qualification_mismatches": [],
+    "between_seed_268m_mismatches": [],
+    "all_consistent": true
+  },
+  "sprint6b_figures_check": [
+    {
+      "figure_number": 1,
+      "title": "reproducible_behavioral_convergence",
+      "status": "COMPLETE",
+      "outputs": [
+        {
+          "path": "figures/20261213/sprint6b/01_reproducible_behavioral_convergence.pdf",
+          "exists": true,
+          "bytes": 28680
+        },
+        {
+          "path": "figures/20261213/sprint6b/01_reproducible_behavioral_convergence.png",
+          "exists": true,
+          "bytes": 407472
+        }
+      ],
+      "sources_all_exist": true
+    },
+    {
+      "figure_number": 2,
+      "title": "reproducible_dictionary_formation",
+      "status": "COMPLETE",
+      "outputs": [
+        {
+          "path": "figures/20261213/sprint6b/02_reproducible_dictionary_formation.pdf",
+          "exists": true,
+          "bytes": 36107
+        },
+        {
+          "path": "figures/20261213/sprint6b/02_reproducible_dictionary_formation.png",
+          "exists": true,
+          "bytes": 725545
+        }
+      ],
+      "sources_all_exist": true
+    },
+    {
+      "figure_number": 3,
+      "title": "fidelity_dictionary_tradeoff",
+      "status": "COMPLETE",
+      "outputs": [
+        {
+          "path": "figures/20261213/sprint6b/03_fidelity_dictionary_tradeoff.pdf",
+          "exists": true,
+          "bytes": 24657
+        },
+        {
+          "path": "figures/20261213/sprint6b/03_fidelity_dictionary_tradeoff.png",
+          "exists": true,
+          "bytes": 235288
+        }
+      ],
+      "sources_all_exist": true
+    },
+    {
+      "figure_number": 4,
+      "title": "cross_seed_geometric_correspondence",
+      "status": "COMPLETE",
+      "outputs": [
+        {
+          "path": "figures/20261213/sprint6b/04_cross_seed_geometric_correspondence.pdf",
+          "exists": true,
+          "bytes": 39630
+        },
+        {
+          "path": "figures/20261213/sprint6b/04_cross_seed_geometric_correspondence.png",
+          "exists": true,
+          "bytes": 368218
+        }
+      ],
+      "sources_all_exist": true
+    },
+    {
+      "figure_number": 5,
+      "title": "heldout_activation_correspondence",
+      "status": "COMPLETE",
+      "outputs": [
+        {
+          "path": "figures/20261213/sprint6b/05_heldout_activation_correspondence.pdf",
+          "exists": true,
+          "bytes": 158547
+        },
+        {
+          "path": "figures/20261213/sprint6b/05_heldout_activation_correspondence.png",
+          "exists": true,
+          "bytes": 644427
+        }
+      ],
+      "sources_all_exist": true
+    },
+    {
+      "figure_number": 6,
+      "title": "sequence_behavioral_reproducibility",
+      "status": "COMPLETE",
+      "outputs": [
+        {
+          "path": "figures/20261213/sprint6b/06_sequence_behavioral_reproducibility.pdf",
+          "exists": true,
+          "bytes": 34617
+        },
+        {
+          "path": "figures/20261213/sprint6b/06_sequence_behavioral_reproducibility.png",
+          "exists": true,
+          "bytes": 374905
+        }
+      ],
+      "sources_all_exist": true
+    }
+  ],
+  "wall_seconds": 0.207,
+  "indexed_cache_cpu_spotcheck_non_final": {
+    "train": {
+      "n_sequences": 5136,
+      "total_tokens": 1381750,
+      "first_seq_shape": [
+        188,
+        384
+      ],
+      "first_seq_finite": true,
+      "last_seq_shape": [
+        320,
+        384
+      ],
+      "last_seq_finite": true
+    },
+    "development": {
+      "n_sequences": 183,
+      "total_tokens": 48679,
+      "first_seq_shape": [
+        181,
+        384
+      ],
+      "first_seq_finite": true,
+      "last_seq_shape": [
+        320,
+        384
+      ],
+      "last_seq_finite": true
+    },
+    "validation": {
+      "n_sequences": 256,
+      "total_tokens": 68807,
+      "first_seq_shape": [
+        308,
+        384
+      ],
+      "first_seq_finite": true,
+      "last_seq_shape": [
+        251,
+        384
+      ],
+      "last_seq_finite": true
+    }
+  },
+  "memmap_meta_contents": {
+    "train": {
+      "split": "train",
+      "shape": [
+        10271296,
+        384
+      ],
+      "dtype": "float16",
+      "order": "C",
+      "source_pt": "data/embeddings/s1a70_train_layer6_raw.pt",
+      "hidden_index": 6,
+      "model_name": "Profluent-Bio/progen3-112m",
+      "sequence_column": "sequence",
+      "split_name": "train"
+    },
+    "val": {
+      "split": "val",
+      "shape": [
+        2238702,
+        384
+      ],
+      "dtype": "float16",
+      "order": "C",
+      "source_pt": "data/embeddings/s1a70_val_layer6_raw.pt",
+      "hidden_index": 6,
+      "model_name": "Profluent-Bio/progen3-112m",
+      "sequence_column": "sequence",
+      "split_name": "val"
+    },
+    "test": {
+      "split": "test",
+      "shape": [
+        2134528,
+        384
+      ],
+      "dtype": "float16",
+      "order": "C",
+      "source_pt": "data/embeddings/s1a70_test_layer6_raw.pt",
+      "hidden_index": 6,
+      "model_name": "Profluent-Bio/progen3-112m",
+      "sequence_column": "sequence",
+      "split_name": "test"
+    }
+  },
+  "tests_gpu_keyword_lines": {
+    "test_sprint6b.py": [
+      86
+    ]
+  },
+  "pytest_cpu_summary": {
+    "command": "CUDA_VISIBLE_DEVICES=\"\" PYTHONPATH=\"$PWD/results/20261210/sprint4/runtime_packages\" /home/svs25/.conda/envs/sae/bin/python -m pytest tests -v --tb=short -ra",
+    "passed": 161,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 23,
+    "wall_seconds": 19.95,
+    "gpu_used": false
+  },
+  "gpu_authorization_discrepancy": {
+    "host": "coltrane.egr.duke.edu",
+    "scheduler_env": "none (direct execution)",
+    "currently_exposed_cuda_visible_devices": "5 (GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615, NVIDIA L40S, idle 0 MiB / 46068 MiB)",
+    "hardware_helper_default_approved_uuid": "4 (GPU-b7d60129-3c7c-be12-1d8b-000380b07136, NVIDIA L40S, idle 0 MiB / 46068 MiB)",
+    "sprint6a_6b_historical_authorized_uuid": "7 (GPU-5fbc02bc-7a1b-5150-fbef-222b4714867c, NVIDIA L40S, idle 0 MiB / 46068 MiB)",
+    "other_idle_gpu": "6 (GPU-f0a0519-5a36-4550-2515-da48df1cf6df, idle)",
+    "occupied_gpus": "0, 1, 2, 3 (VLLM::EngineCore, VLLM::Worker_TP0/TP1, devant)",
+    "resolution": "CPU-only execution maintained; historical hardware.py left unmodified; live-activation check remains PARTIAL pending explicit GPU UUID authorization"
+  },
+  "remaining_gpu_dependent_milestone1_prerequisites": [
+    "Load frozen ProGen-3 112M backbone (revision 006a4f9bde532c0813d7b7d52838b24f9f3adfb1, local_files_only=True, bf16) on an explicitly authorized idle GPU and verify backbone_fingerprint == 88fa87ffbca6a5da6975f0dc424da661d4251733339f6b247711617437a02162.",
+    "Run live hidden-state extraction at tuple index 6 (block 5 out / block 6 in, d=384) on a bounded non-final reference subset (e.g. cache_probe_cohort.csv / development subset) and verify numerical equivalence against cached memmap activations.",
+    "Verify live identity patch (max_abs_logit_diff == 0.0) and hook-equivalence check for a loaded locked checkpoint on the authorized GPU without accessing reserved final (368-protein) outcomes."
+  ]
+}

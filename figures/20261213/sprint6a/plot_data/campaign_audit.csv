@@ -1,6 +1,0 @@
-trial_number,status,tokens,steps,source_history_rows,continued_history_rows,latest_CPU_restore_exact,sampler_all_batches_exact,milestones,no_reserved_outcomes
-140,PASS,268435456,65536,65,57344,True,True,6,True
-150,PASS,268435456,65536,65,57344,True,True,6,True
-40,PASS,268435456,32768,33,28672,True,True,6,True
-38,PASS,268435456,65536,33,57344,True,True,6,True
-118,PASS,268435456,262144,33,229376,True,True,6,True

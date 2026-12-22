@@ -2,7 +2,7 @@ import warnings
 
 import pandas as pd
 
-from analysis.feature_enrichment import compute_feature_enrichment
+from analysis.interpretability.feature_enrichment import compute_feature_enrichment
 
 
 def test_compute_feature_enrichment_skips_constant_activation_warning():

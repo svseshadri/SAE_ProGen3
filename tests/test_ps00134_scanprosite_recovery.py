@@ -2,7 +2,7 @@ import json
 
 import pandas as pd
 
-from analysis.ps00134_scanprosite_recovery import (
+from analysis.interpretability.ps00134_scanprosite_recovery import (
     PS00134_REGEX,
     expand_position_rows,
     fasta_for_cohort,

@@ -1,0 +1,64 @@
+{
+  "status": "COMPLETE",
+  "compute": "CPU_ONLY",
+  "protocol": {
+    "benchmark": "Sprint 7B Standalone Non-Biological Behavior-Preservation Benchmark",
+    "domain_isolation": "100% synthetic non-biological sparse-factor MLP classification; zero ProGen-3 or protein data loaded",
+    "hypotheses": {
+      "H1_divergence": "High-variance nuisance factors vs lower-variance predictive factors cause MSE-only TopK SAE (k=8) to achieve strong numerical EV while incurring substantial downstream KL/NLL degradation.",
+      "H2_kl_alignment": "Augmenting MSE with aligned KL(native||reconstructed) at matched sparsity (k=8), post-step unit-norm + tangent decoder gradient projection, and identical seed/data order reduces held-out KL and relative NLL degradation relative to matched MSE-only across 5 independent seeds."
+    },
+    "prespecified_dev_lambda_grid": [
+      0.0,
+      0.05,
+      0.2,
+      0.5,
+      1.0
+    ],
+    "selection_rule": "Select lambda minimizing development KL subject to dev explained_variance >= 0.85 and dev utilization >= 0.90; evaluate frozen lambda once on untouched assessment split across 5 seeds.",
+    "controls": [
+      "Untouched frozen predictive head + exact identity patch (max_abs_logit_diff == 0.0)",
+      "Matched MSE-only TopK SAE (k=8, lambda=0.0) across all 5 seeds",
+      "Dense MSE-only diagnostic (k=16, lambda=0.0) across all 5 seeds"
+    ],
+    "stopping_criteria": "Abort if identity_max_abs_logit_diff > 0, non-finite gradients, resume_max_diff > 0, or backbone fingerprint drift.",
+    "transfer_limitation": "Results test algorithmic behavior-preservation mechanics on synthetic non-biological data only and do NOT establish ProGen-3 efficacy."
+  },
+  "dataset_properties": {
+    "n_train": 8192,
+    "n_dev": 2048,
+    "n_assess": 4096,
+    "d_in": 64,
+    "n_classes": 16,
+    "nuisance_var_fraction": 0.9525831645264436,
+    "predictive_var_fraction": 0.045121240454033824
+  },
+  "invariants": {
+    "frozen_head_fingerprint": "02eb4b9a92c7b5fde9496c24772819b8bb2a7428f6e82f742cbc9b6162a8dc72",
+    "frozen_head_preserved": true,
+    "resume_max_state_diff": 0.0,
+    "max_identity_logit_diff": 0.0,
+    "max_decoder_unit_norm_err": 2.384185791015625e-07
+  },
+  "selected_lambda_from_dev": 0.05,
+  "paired_seed_comparison_k8": {
+    "n_seeds": 5,
+    "selected_lambda": 0.05,
+    "kl_diff_mean": -0.2121567726135254,
+    "kl_diff_sd": 0.027668160329191768,
+    "kl_relative_reduction_pct": 29.500085357470105,
+    "rel_nll_diff_pp_mean": -14.974834590298453,
+    "rel_nll_diff_pp_sd": 2.6296601433704163,
+    "top1_diff_pp_mean": 5.2783203125,
+    "ev_diff_pp_mean": -1.4073844093404397,
+    "kl_improved_all_seeds": true,
+    "rel_nll_improved_all_seeds": true
+  },
+  "wall_seconds": 37.745,
+  "outputs": {
+    "dev_grid": "results/summaries/sprint7b_quantitative_characterization/exp5_standalone_dev_lambda_grid.csv",
+    "assessment_seeds": "results/summaries/sprint7b_quantitative_characterization/exp5_standalone_assessment_seeds.csv",
+    "assessment_summary": "results/summaries/sprint7b_quantitative_characterization/exp5_standalone_assessment_summary.csv",
+    "manifest": "results/20261222/sprint7b/manifests/exp5_standalone_benchmark_manifest.json"
+  }
+}

@@ -3,7 +3,7 @@ import hashlib
 import numpy as np
 import pandas as pd
 
-from analysis.confirmatory_causal_statistics import (
+from analysis.statistics.confirmatory_causal_statistics import (
     apply_bh_fdr,
     bootstrap_sequence_interactions,
     fit_clustered_interaction,

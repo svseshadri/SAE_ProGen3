@@ -5,6 +5,12 @@ data/embeddings_memmap/
 results/
 
 # =========================
+# Research figures: PNG-only policy (prevent tracking PDF/SVG under figures/)
+# =========================
+figures/**/*.pdf
+figures/**/*.svg
+
+# =========================
 # Python
 # =========================
 __pycache__/
@@ -22,47 +28,76 @@ __pycache__/
 .venv/
 .env
 
-# Compact, explicitly selected scientific summaries may be tracked normally.
+# =========================
+# Compact canonical scientific summaries (narrow exceptions only;
+# raw runtime outputs, checkpoints, activation tensors, and caches stay ignored)
+# =========================
 !results/
 results/*
 !results/summaries/
 results/summaries/*
-!results/summaries/optuna_20261210_large_corpus/
-results/summaries/optuna_20261210_large_corpus/*
-!results/summaries/optuna_20261210_large_corpus/*.csv
-!results/summaries/optuna_20261210_large_corpus/best_configurations.json
-!results/summaries/optuna_20261210_large_corpus/README.md
 
-# Compact finalist-convergence summaries; runtime/checkpoint paths stay ignored.
-!results/summaries/sprint5_finalist_convergence/
-results/summaries/sprint5_finalist_convergence/*
-!results/summaries/sprint5_finalist_convergence/*.csv
-!results/summaries/sprint5_finalist_convergence/candidate_configurations.json
-!results/summaries/sprint5_finalist_convergence/README.md
+!results/summaries/architecture_screening/
+results/summaries/architecture_screening/*
+!results/summaries/architecture_screening/*.csv
+!results/summaries/architecture_screening/best_configurations.json
+!results/summaries/architecture_screening/README.md
+!results/summaries/architecture_screening/pilot_data/
+!results/summaries/architecture_screening/pilot_data/*.csv
+!results/summaries/architecture_screening/sweep_data/
+!results/summaries/architecture_screening/sweep_data/*.csv
 
-# Versioned134M finalist scientific summaries; no runtime payloads.
-!results/summaries/sprint5_finalist_convergence_134m/
-results/summaries/sprint5_finalist_convergence_134m/*
-!results/summaries/sprint5_finalist_convergence_134m/*.csv
-!results/summaries/sprint5_finalist_convergence_134m/candidate_configurations.json
-!results/summaries/sprint5_finalist_convergence_134m/continuation_decision.json
-!results/summaries/sprint5_finalist_convergence_134m/README.md
+!results/summaries/training_convergence_67m/
+results/summaries/training_convergence_67m/*
+!results/summaries/training_convergence_67m/*.csv
+!results/summaries/training_convergence_67m/candidate_configurations.json
+!results/summaries/training_convergence_67m/README.md
 
-# Sprint6A compact scientific tables/protocols only; never checkpoints or caches.
-!results/summaries/sprint6a_conventional_final/
-results/summaries/sprint6a_conventional_final/*
-!results/summaries/sprint6a_conventional_final/*.csv
-!results/summaries/sprint6a_conventional_final/*.json
-!results/summaries/sprint6a_conventional_final/README.md
-!results/summaries/sprint6a_methodological_validation/
-results/summaries/sprint6a_methodological_validation/*
-!results/summaries/sprint6a_methodological_validation/*.csv
-!results/summaries/sprint6a_methodological_validation/*.json
-!results/summaries/sprint6a_methodological_validation/README.md
+!results/summaries/training_convergence_134m/
+results/summaries/training_convergence_134m/*
+!results/summaries/training_convergence_134m/*.csv
+!results/summaries/training_convergence_134m/candidate_configurations.json
+!results/summaries/training_convergence_134m/continuation_decision.json
+!results/summaries/training_convergence_134m/README.md
+!results/summaries/training_convergence_134m/extra_plot_data/
+!results/summaries/training_convergence_134m/extra_plot_data/*.csv
 
-# Sprint6B: one canonical compact summary; no raw matching arrays/checkpoints.
-!results/summaries/sprint6b_independent_replication/
-results/summaries/sprint6b_independent_replication/*
-!results/summaries/sprint6b_independent_replication/*.csv
-!results/summaries/sprint6b_independent_replication/*.json
-!results/summaries/sprint6b_independent_replication/README.md
+!results/summaries/training_convergence_268m/
+results/summaries/training_convergence_268m/*
+!results/summaries/training_convergence_268m/*.csv
+!results/summaries/training_convergence_268m/*.json
+!results/summaries/training_convergence_268m/README.md
+
+!results/summaries/behavior_aware_methodology/
+results/summaries/behavior_aware_methodology/*
+!results/summaries/behavior_aware_methodology/*.csv
+!results/summaries/behavior_aware_methodology/*.json
+!results/summaries/behavior_aware_methodology/README.md
+
+!results/summaries/independent_replication/
+results/summaries/independent_replication/*
+!results/summaries/independent_replication/*.csv
+!results/summaries/independent_replication/*.json
+!results/summaries/independent_replication/README.md
+
+!results/summaries/behavioral_error_and_diversity/
+results/summaries/behavioral_error_and_diversity/*
+!results/summaries/behavioral_error_and_diversity/*.csv
+!results/summaries/behavioral_error_and_diversity/README.md
+
+!results/summaries/standalone_benchmarks/
+results/summaries/standalone_benchmarks/*
+!results/summaries/standalone_benchmarks/*.csv
+!results/summaries/standalone_benchmarks/README.md
+
+!results/summaries/reproducibility_audits/
+results/summaries/reproducibility_audits/*
+!results/summaries/reproducibility_audits/*.json
+
+!results/summaries/historical_baselines/
+results/summaries/historical_baselines/*
+!results/summaries/historical_baselines/*.csv
+
+!results/summaries/corrected_fidelity_benchmark/
+results/summaries/corrected_fidelity_benchmark/*
+!results/summaries/corrected_fidelity_benchmark/*.csv

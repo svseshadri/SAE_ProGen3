@@ -1,0 +1,28 @@
+category,check,implementation,status,measured_value
+6.1_checkpoint_recovery,in_process_interrupt_and_restore_60_plus_60,sprint7c_hardened,PASS,"model_diff=0.0e+00, opt_diff=0.0e+00, rng=True, order=True"
+6.1_checkpoint_recovery,fresh_subprocess_restore_60_plus_60,sprint7c_hardened,PASS,"model_diff=0.0e+00, opt_diff=0.0e+00, rng=True, order=True"
+6.1_checkpoint_recovery,serialization_deserialization_roundtrip,sprint7c_hardened,PASS,"model_diff=0.0e+00, opt_diff=0.0e+00, rng=True, order=True"
+6.2_inference_consistency,repeat_5x_fp32_bs4096,sprint7c_hardened,MEASURED,"logit_diff=0.00e+00, kl_diff=0.00e+00"
+6.2_inference_consistency,layout_fp32_serial_bs1,sprint7c_hardened,MEASURED,"logit_diff=7.63e-06, kl_diff=1.19e-07"
+6.2_inference_consistency,layout_fp32_bs16,sprint7c_hardened,MEASURED,"logit_diff=0.00e+00, kl_diff=0.00e+00"
+6.2_inference_consistency,layout_fp32_bs256,sprint7c_hardened,MEASURED,"logit_diff=0.00e+00, kl_diff=0.00e+00"
+6.2_inference_consistency,precision_fp64_bs4096,sprint7c_hardened,MEASURED,"logit_diff=6.68e-06, kl_diff=3.58e-07"
+6.2_inference_consistency,precision_bf16_bs4096,sprint7c_hardened,MEASURED,"logit_diff=3.72e+00, kl_diff=4.13e-04"
+6.2_inference_consistency,precision_bf16_serial_bs1,sprint7c_hardened,MEASURED,"logit_diff=3.72e+00, kl_diff=4.13e-04"
+6.4_failure_handling,nonfinite_input_nan,sprint7b_prototype,FAIL_DEFECT,SILENTLY_ACCEPTED
+6.4_failure_handling,invalid_sparsity_k0,sprint7b_prototype,FAIL_DEFECT,SILENTLY_ACCEPTED
+6.4_failure_handling,invalid_sparsity_k_gt_dsae,sprint7b_prototype,FAIL_DEFECT,SILENTLY_ACCEPTED
+6.4_failure_handling,wrong_input_dim,sprint7b_prototype,PASS,RAISED_RuntimeError
+6.4_failure_handling,nonfinite_input_nan,sprint7c_hardened,PASS,RAISED_ValueError
+6.4_failure_handling,nonfinite_input_inf,sprint7c_hardened,PASS,RAISED_ValueError
+6.4_failure_handling,invalid_sparsity_k0,sprint7c_hardened,PASS,RAISED_ValueError
+6.4_failure_handling,invalid_sparsity_k_gt_dsae,sprint7c_hardened,PASS,RAISED_ValueError
+6.4_failure_handling,wrong_input_dim,sprint7c_hardened,PASS,RAISED_ValueError
+6.4_failure_handling,wrong_input_rank_1d,sprint7c_hardened,PASS,RAISED_ValueError
+6.4_failure_handling,missing_checkpoint_fields,sprint7c_hardened,PASS,RAISED_ValueError
+6.4_failure_handling,corrupted_checkpoint_file,sprint7c_hardened,PASS,RAISED_ValueError
+6.4_failure_handling,incompatible_norm_shape,sprint7c_hardened,PASS,RAISED_ValueError
+6.4_failure_handling,incompatible_norm_zero_std,sprint7c_hardened,PASS,RAISED_ValueError
+6.4_failure_handling,incompatible_checkpoint_d_in,sprint7c_hardened,PASS,RAISED_ValueError
+6.4_failure_handling,interrupted_output_write_preserves_prior_file,sprint7c_hardened,PASS,"crash=True, hash_preserved=True, leftover_tmp=0"
+untested_scope,gpu_cuda_and_progen3_bf16_cross_process_recovery,out_of_scope_cpu_session,UNTESTED,No GPU allocated in Sprint 7C; standalone benchmark isolated from ProGen-3

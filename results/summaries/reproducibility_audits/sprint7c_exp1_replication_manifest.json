@@ -1,0 +1,35 @@
+{
+  "experiment": "Sprint 7C Experiment 1 \u2014 Independent Synthetic Dataset Replication",
+  "status": "COMPLETE",
+  "compute": "CPU_ONLY",
+  "decision": "REPRODUCED_ACROSS_INDEPENDENT_SYNTHETIC_DATASETS",
+  "n_independent_datasets": 8,
+  "n_init_seeds_per_dataset": 3,
+  "new_sae_models_trained": 72,
+  "new_frozen_heads_trained": 8,
+  "total_numerical_failures": 0,
+  "primary_paired_kl_diff_nats": {
+    "mean": -0.19764099145929018,
+    "median": -0.19863390922546387,
+    "sd": 0.08288902361443518,
+    "t_ci95": [
+      -0.26693794937441717,
+      -0.12834403354416318
+    ],
+    "boot_ci95": [
+      -0.2502975227932135,
+      -0.14458152403434116
+    ],
+    "datasets_improved": "8/8",
+    "mean_rel_kl_reduction_pct": 28.828009583922388
+  },
+  "wall_seconds": 134.714,
+  "outputs": {
+    "protocol": "results/20261222/sprint7c/manifests/exp1_replication_protocol.json",
+    "dataset_metadata": "results/summaries/sprint7c_standalone_experiments/exp1_synthetic_dataset_metadata.csv",
+    "individual_runs": "results/summaries/sprint7c_standalone_experiments/exp1_synthetic_replication_runs.csv",
+    "dataset_paired": "results/summaries/sprint7c_standalone_experiments/exp1_synthetic_dataset_paired_summary.csv",
+    "aggregate_summary": "results/summaries/sprint7c_standalone_experiments/exp1_synthetic_aggregate_summary.csv",
+    "manifest": "results/20261222/sprint7c/manifests/exp1_replication_manifest.json"
+  }
+}

@@ -1,28 +1,44 @@
-# Scientific results and supplementary figures
+# Scientific Results and Figure Index
 
-The three primary replication figures are:
+All research figures are exported as **300-DPI PNG only** and indexed in [`figures/figure_manifest.csv`](../figures/figure_manifest.csv) (89 research PNGs total). Canonical numerical tables live under [`results/summaries/`](../results/summaries/).
 
-1. [Reproducible behavioral convergence](../figures/20261213/sprint6b/01_reproducible_behavioral_convergence.png).
-2. [Reproducible dictionary formation](../figures/20261213/sprint6b/02_reproducible_dictionary_formation.png).
-3. [Fidelity–dictionary trade-off](../figures/20261213/sprint6b/03_fidelity_dictionary_tradeoff.png).
+## 1. Behavioral Fidelity & Qualification
 
-The focused supplementary evidence is:
+- [`01_reproducible_behavioral_convergence.png`](../figures/behavioral_fidelity/01_reproducible_behavioral_convergence.png) — Validation NLL and KL convergence across three initialization seeds (`33M–268M` tokens).
+- [`02_sequence_behavioral_reproducibility.png`](../figures/behavioral_fidelity/02_sequence_behavioral_reproducibility.png) — Per-protein seed variability and paired Trial 140 vs Trial 40 shifts across all 256 validation proteins.
+- [`03_remaining_scientific_qualification_gaps.png`](../figures/behavioral_fidelity/03_remaining_scientific_qualification_gaps.png) — Per-seed production target gaps (NLL, KL, Top-1, L0, utilization, EV) separating 3-seed sparse references from single-seed Dense 150, plus Gate V–F readiness.
+- [`04_behavioral_error_distribution_and_concentration.png`](../figures/behavioral_fidelity/04_behavioral_error_distribution_and_concentration.png) — Full-cohort right skew, top-k% positive degradation concentration, relative-vs-absolute NLL sensitivity, and descriptive tail trimming.
+- [`05_behavioral_error_reproducibility.png`](../figures/behavioral_fidelity/05_behavioral_error_reproducibility.png) — Pairwise seed correlations, paired 140-vs-40 observations, preference consistency, and exploratory nested ANOVA variance decomposition.
+- Historical diagnostics: [`figures/behavioral_fidelity/historical_baselines/`](../figures/behavioral_fidelity/historical_baselines/) (7 PNGs) and [`figures/behavioral_fidelity/corrected_benchmark/`](../figures/behavioral_fidelity/corrected_benchmark/) (8 PNGs).
 
-4. [Cross-seed geometric correspondence](../figures/20261213/sprint6b/04_cross_seed_geometric_correspondence.png): exact signed matching with width-matched nulls, reciprocity and ambiguity.
-5. [Held-out activation correspondence](../figures/20261213/sprint6b/05_heldout_activation_correspondence.png): a bounded reused-internal-panel pilot, common-support prevalence controls and explicit unassessable matches.
-6. [Sequence-level reproducibility](../figures/20261213/sprint6b/06_sequence_behavioral_reproducibility.png): all 256 proteins, seed variability, configuration effects and tails.
+## 2. Dictionary Quality & Effective Diversity
 
-Each has a vector PDF and 300-DPI PNG, without redundant SVG or copied plot-data tables. The single [canonical figure manifest](../results/summaries/sprint6b_independent_replication/figure_manifest.csv) records source tables, reproduction command and limitations. Reproduce with `python -m analysis.sprint6b_figures`.
+- [`01_reproducible_dictionary_formation.png`](../figures/dictionary_quality/01_reproducible_dictionary_formation.png) — Nonmonotonic utilization decline and recovery, gross reactivations, and activation-mass concentration across 7 milestones.
+- [`02_fidelity_dictionary_tradeoff.png`](../figures/dictionary_quality/02_fidelity_dictionary_tradeoff.png) — All six primary sparse seeds plus Dense 150 diagnostic across fidelity, utilization, NMSE, EV, and L0.
+- [`03_dictionary_utilization_vs_effective_diversity.png`](../figures/dictionary_quality/03_dictionary_utilization_vs_effective_diversity.png) — Divergence between rising raw/supported utilization and declining inverse-Simpson effective dictionary size (`67M → 268M`).
 
-## Canonical summaries
+## 3. Feature Reproducibility & Cross-Seed Correspondence
 
-- [Independent replication and dictionary characterization](../results/summaries/sprint6b_independent_replication/README.md)
-- [Original final268M conventional study](../results/summaries/sprint6a_conventional_final/README.md)
-- [Bounded Sprint6A methodology](../results/summaries/sprint6a_methodological_validation/README.md)
-- [134M convergence](../results/summaries/sprint5_finalist_convergence_134m/README.md)
-- [67M convergence](../results/summaries/sprint5_finalist_convergence/README.md)
-- [Expanded architecture screening](../results/summaries/optuna_20261210_large_corpus/README.md)
+- [`01_cross_seed_geometric_correspondence.png`](../figures/feature_reproducibility/01_cross_seed_geometric_correspondence.png) — Exact signed blockwise decoder matching vs isotropic, Gram-rotated, and exploratory moment-matched nulls.
+- [`02_heldout_activation_correspondence.png`](../figures/feature_reproducibility/02_heldout_activation_correspondence.png) — Bounded 32-protein cached activation correspondence vs development-prevalence controls.
+- [`03_cross_seed_correspondence_and_coverage.png`](../figures/feature_reproducibility/03_cross_seed_correspondence_and_coverage.png) — Dictionary-wide coverage breakdown (70.8–87.2% unassessable), cosine-bin coverage vs conditional `r`, and minimum-support sensitivity.
 
-The complete [15-figure Sprint6A suite](../figures/20261213/sprint6a/figure_manifest.csv) and [Sprint5C](../figures/20261211/sprint5c/figure_manifest.csv), [Sprint5B](../figures/20261211/sprint5b/figure_manifest.csv), [Sprint5](../figures/20261211/sprint5/figure_manifest.csv), [Sprint4](../figures/20261210/sprint4/figure_manifest.csv), [Sprint2](../figures/20261209/sprint2/figure_manifest.csv) and [December9](../figures/20261209/figure_manifest.csv) manifests remain historical evidence. Earlier endpoints/cohorts are not interchangeable with the new replication results. NOT RUN entries and negative findings remain preserved.
+## 4. Standalone Non-Biological Benchmarks & Reliability
 
-The unmerged cleanup branch has a detailed historical figure index and dependency-aware migration proposal; see [handoff](consolidation_handoff.md). Its files have not been overwritten or automatically merged.
+- [`01_standalone_nonbio_behavior_benchmark.png`](../figures/standalone_benchmarks/01_standalone_nonbio_behavior_benchmark.png) — Synthetic 64-D MLP `λ`-sweep and 5-seed held-out divergence between numerical EV and predictive KL.
+- [`02_independent_replication_behavioral_fidelity.png`](../figures/standalone_benchmarks/02_independent_replication_behavioral_fidelity.png) — Independent replication across 8 newly generated synthetic datasets (`72` new SAEs; `8/8` improved KL, `-28.8%`).
+- [`03_reconstruction_vs_predictive_fidelity_across_tasks.png`](../figures/standalone_benchmarks/03_reconstruction_vs_predictive_fidelity_across_tasks.png) — Cross-task comparison contrasting synthetic replication (`8/8`) with negative generalization on `sklearn load_digits` (`2/5`, `8.1×` gradient imbalance).
+- [`04_operational_reliability_and_repeatability.png`](../figures/standalone_benchmarks/04_operational_reliability_and_repeatability.png) — Exact-zero checkpoint/subprocess recovery, layout/precision inference deviations (including bf16 Top-K amplification), CPU throughput, and failure-handling audit.
+
+## 5. Architecture Screening & Training Convergence Archives
+
+- Architecture screening: [`figures/architecture_screening/pilot/`](../figures/architecture_screening/pilot/) (10 PNGs) and [`figures/architecture_screening/finalist_selection/`](../figures/architecture_screening/finalist_selection/) (8 PNGs).
+- Training convergence stages: [`figures/training_convergence/stage_67m/`](../figures/training_convergence/stage_67m/) (11 PNGs), [`stage_134m/`](../figures/training_convergence/stage_134m/) (15 PNGs), and [`stage_268m/`](../figures/training_convergence/stage_268m/) (15 PNGs).
+
+## Canonical Numerical Summaries
+
+- [`results/summaries/independent_replication/`](../results/summaries/independent_replication/) — 6-seed replication metrics, geometry, activation correspondence, qualification & gate tables, and frozen reference manifest.
+- [`results/summaries/behavioral_error_and_diversity/`](../results/summaries/behavioral_error_and_diversity/) — Error distribution, tail concentration, variance decomposition, multi-metric dictionary diversity, and coverage sensitivity tables.
+- [`results/summaries/standalone_benchmarks/`](../results/summaries/standalone_benchmarks/) — Independent synthetic replication, public `sklearn load_digits`, and production software reliability tables.
+- [`results/summaries/reproducibility_audits/`](../results/summaries/reproducibility_audits/) — Checkpoint SHA-256 integrity, dataset/cache audit, and standalone experimental manifests.
+- [`results/summaries/architecture_screening/`](../results/summaries/architecture_screening/), [`training_convergence_67m/`](../results/summaries/training_convergence_67m/), [`training_convergence_134m/`](../results/summaries/training_convergence_134m/), [`training_convergence_268m/`](../results/summaries/training_convergence_268m/), [`behavior_aware_methodology/`](../results/summaries/behavior_aware_methodology/), [`historical_baselines/`](../results/summaries/historical_baselines/), and [`corrected_fidelity_benchmark/`](../results/summaries/corrected_fidelity_benchmark/).
