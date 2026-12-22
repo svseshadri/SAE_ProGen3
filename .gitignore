@@ -101,3 +101,9 @@ results/summaries/historical_baselines/*
 !results/summaries/corrected_fidelity_benchmark/
 results/summaries/corrected_fidelity_benchmark/*
 !results/summaries/corrected_fidelity_benchmark/*.csv
+
+!results/summaries/trial_140_feature_discovery/
+results/summaries/trial_140_feature_discovery/*
+!results/summaries/trial_140_feature_discovery/*.csv
+!results/summaries/trial_140_feature_discovery/*.json
+!results/summaries/trial_140_feature_discovery/*.md

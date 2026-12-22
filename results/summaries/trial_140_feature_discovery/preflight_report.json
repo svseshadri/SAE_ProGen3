@@ -1,0 +1,91 @@
+{
+  "timestamp_utc": "2026-12-22T22:25:06.235119+00:00",
+  "mode": "FULL",
+  "git_commit": "b762eddb3157fa25348fbb39c3e86a2127cdd80e",
+  "checkpoint": {
+    "checkpoint_path": "results/20261211/sprint5/convergence/trial_0140/milestone_268435456.pt",
+    "checkpoint_sha256": "abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15",
+    "architecture": "topk",
+    "d_in": 384,
+    "d_sae": 32768,
+    "k": 32,
+    "seed": 42,
+    "data_seed": 42,
+    "tokens_processed": 268435456,
+    "step": 65536,
+    "backbone_fingerprint": "88fa87ffbca6a5da6975f0dc424da661d4251733339f6b247711617437a02162",
+    "protocol_hash": "438bc5a58cabbd5246ad6c34026f7c5e1d7d94866ec3ce968816405a1f98be7e",
+    "normalization_path": "results/20261210/sprint4/data/normalization.pt",
+    "normalization_sha256": "6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5",
+    "normalization_matches_checkpoint": true,
+    "historical_4k_separation_note": "Historical 4,096-D SAE features (1, 727, 1644, 2942, 3228, 3256) are NOT transferable to the 32,768-D Trial 140 dictionary and are excluded from all candidate lists."
+  },
+  "alignment": {
+    "n_sequences_total": 8354,
+    "n_total_tokens_with_specials": 2238702,
+    "n_residue_tokens_total": 2205286,
+    "n_special_tokens_excluded_total": 33416,
+    "hidden_index": 6,
+    "model_name": "Profluent-Bio/progen3-112m",
+    "token_contract": "forward CLM [BOS, 1, AA_0..AA_{L-1}, 2, EOS]; retain [2, L+2)",
+    "boundary_verification_passed": true,
+    "memmap_byte_identical_to_raw_pt": true,
+    "memmap_preserves_boundaries_alone": false,
+    "boundary_source": "data/embeddings/s1a70_val_layer6_raw.pt",
+    "memmap_meta": {
+      "split": "val",
+      "shape": [
+        2238702,
+        384
+      ],
+      "dtype": "float16",
+      "order": "C",
+      "source_pt": "data/embeddings/s1a70_val_layer6_raw.pt",
+      "hidden_index": 6,
+      "model_name": "Profluent-Bio/progen3-112m",
+      "sequence_column": "sequence",
+      "split_name": "val"
+    }
+  },
+  "cohort_exclusion": {
+    "n_total_val_sequences": 8354,
+    "n_total_val_clusters": 3800,
+    "n_reserved_matched_by_accession": 368,
+    "n_reserved_matched_by_sequence": 368,
+    "n_reserved_matched_by_cluster": 726,
+    "n_reserved_excluded_sequences": 726,
+    "n_reserved_excluded_clusters": 368,
+    "n_eligible_sequences": 7628,
+    "n_eligible_clusters": 3432,
+    "n_eligible_s1a_sequences": 3059,
+    "n_eligible_s1a_clusters": 686,
+    "n_eligible_bg_sequences": 4569,
+    "n_eligible_bg_clusters": 2746,
+    "n_benign_development_overlap_sequences": 340,
+    "n_benign_development_overlap_clusters": 183,
+    "reserved_leakage_verified_zero": true
+  },
+  "streaming_reference_validation": {
+    "n_reference_sequences": 8,
+    "passed": true,
+    "max_act_max_abs_diff": 0.0,
+    "mean_act_max_abs_diff": 5.960464477539063e-08,
+    "active_count_max_abs_diff": 0.0,
+    "mean_nonzero_max_abs_diff": 4.76837158203125e-07,
+    "top3_mean_max_abs_diff": 9.5367431640625e-07,
+    "argmax_exact_match": true,
+    "global_count_exact_match": true,
+    "global_mass_max_abs_diff": 0.0
+  },
+  "dataset_csv_sha256": "2947150b62ce780176dfe4621f8d3d1f48c3a61b6000a26d86ba9f6ed62bd93a",
+  "reserved_cohort_sha256": "c9affbf1832117b72f1e712347b0b39c57b4931b8223c1b5076bea01c78123f5",
+  "cache_reuse_provenance": {
+    "sequences": 5575,
+    "activation_tokens": 1499236,
+    "newly_extracted_sequences": 0,
+    "newly_extracted_activation_tokens": 0,
+    "reserved_final_cached_tokens_not_used_for_training_or_outcome_evaluation": 98468
+  },
+  "cached_vs_live_equivalence_note": "Trial 140 was trained directly on cached s1a70_train_layer6_raw.pt activations (cache_reuse_summary.json: newly_extracted_sequences=0) using the same ProGen-3 112M layer-6 extraction pipeline as s1a70_val_layer6_raw.pt (BG all-token mean cosine=0.9961, max_std=524.40 vs 525.74). Live GPU re-extraction verification against ProGen-3 112M remains PARTIAL awaiting explicit GPU authorization and is not silently bypassed.",
+  "s1a_training_exposure_note": "Trial 140 was trained strictly on benign non-S1A proteins (train_cohort.csv, 0 S1A sequences, 0 overlap with s1a70_val). Discovering S1A-associated features in Trial 140 therefore tests out-of-distribution biological generalization."
+}

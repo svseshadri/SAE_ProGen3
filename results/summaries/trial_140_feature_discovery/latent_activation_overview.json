@@ -1,0 +1,34 @@
+{
+  "device": "cpu",
+  "num_threads": 32,
+  "token_batch_size": 16384,
+  "n_sequences_screened": 7628,
+  "n_clusters_screened": 3432,
+  "n_residue_tokens_screened": 2010985,
+  "n_latents_total": 32768,
+  "n_active_latents": 30319,
+  "n_dead_latents": 2449,
+  "n_constant_latents": 2449,
+  "sparse_nnz_seq_latent": 24575298,
+  "wall_seconds": 137.126,
+  "tokens_per_second": 14665.2,
+  "peak_rss_mb": 10002.68,
+  "token_freq_quantiles_active": [
+    5.867771266319773e-07,
+    5.9672250165963446e-05,
+    0.00019294027553661515,
+    0.0003565416947416316,
+    0.0007568430396049697,
+    0.0031290636180777045,
+    0.01109764617836532
+  ],
+  "seq_freq_quantiles_active": [
+    0.00013109596224436288,
+    0.011274252753015208,
+    0.03093864708966964,
+    0.0565023597273204,
+    0.12375458835867856,
+    0.3842422653382276,
+    0.6293209229155741
+  ]
+}

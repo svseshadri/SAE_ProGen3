@@ -1,0 +1,57 @@
+{
+  "experiment": "trial_140_observational_biological_feature_discovery",
+  "mode": "FULL",
+  "timestamp_utc": "2026-12-22T22:40:45.218005+00:00",
+  "git_commit": "b762eddb3157fa25348fbb39c3e86a2127cdd80e",
+  "seed": 42,
+  "n_permutations": 1000,
+  "n_bootstraps": 1000,
+  "software": {
+    "python": "3.10.20",
+    "torch": "2.5.1+cu124",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3"
+  },
+  "checkpoint": {
+    "checkpoint_path": "results/20261211/sprint5/convergence/trial_0140/milestone_268435456.pt",
+    "checkpoint_sha256": "abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15",
+    "architecture": "topk",
+    "d_in": 384,
+    "d_sae": 32768,
+    "k": 32,
+    "seed": 42,
+    "data_seed": 42,
+    "tokens_processed": 268435456,
+    "step": 65536,
+    "backbone_fingerprint": "88fa87ffbca6a5da6975f0dc424da661d4251733339f6b247711617437a02162",
+    "protocol_hash": "438bc5a58cabbd5246ad6c34026f7c5e1d7d94866ec3ce968816405a1f98be7e",
+    "normalization_path": "results/20261210/sprint4/data/normalization.pt",
+    "normalization_sha256": "6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5",
+    "normalization_matches_checkpoint": true,
+    "historical_4k_separation_note": "Historical 4,096-D SAE features (1, 727, 1644, 2942, 3228, 3256) are NOT transferable to the 32,768-D Trial 140 dictionary and are excluded from all candidate lists."
+  },
+  "extraction_runtime": {
+    "device": "cpu",
+    "num_threads": 32,
+    "token_batch_size": 16384,
+    "n_sequences_screened": 7628,
+    "n_clusters_screened": 3432,
+    "n_residue_tokens_screened": 2010985,
+    "n_latents_total": 32768,
+    "n_active_latents": 30319,
+    "n_dead_latents": 2449,
+    "n_constant_latents": 2449,
+    "sparse_nnz_seq_latent": 24575298,
+    "wall_seconds": 137.126,
+    "tokens_per_second": 14665.2,
+    "peak_rss_mb": 10002.68
+  },
+  "total_wall_seconds": 948.28,
+  "historical_4k_separation_note": "Historical 4,096-D SAE features (1, 727, 1644, 2942, 3228, 3256) are NOT transferable to the 32,768-D Trial 140 dictionary and are excluded from all candidate lists.",
+  "reserved_confirmation_untouched": true,
+  "test_set_untouched": true,
+  "outputs": {
+    "output_dir": "results/20261222/trial_140_feature_discovery",
+    "summary_dir": "results/summaries/trial_140_feature_discovery"
+  }
+}

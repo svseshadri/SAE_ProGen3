@@ -1,0 +1,17 @@
+concept_id,broad_family_associated,dead_or_constant,high_specificity,low_prevalence_specialized,negative_association,null_or_unassociated,requires_additional_evidence,within_family_annotation_associated
+bg_ipr013785,15,2564,41,155,328,27029,2636,0
+bg_ipr027417,33,2564,172,2088,205,21414,6292,0
+bg_ipr029063,201,2564,189,531,44,25072,4167,0
+bg_ipr036291,123,2564,500,1833,601,22488,4659,0
+both_prosite_motifs_vs_verified_bg,568,2489,161,323,4199,7400,17628,0
+ipr001314,488,2449,157,363,5292,6473,17546,0
+ps00134_vs_verified_bg,540,2470,157,347,4968,6732,17554,0
+ps00135_vs_verified_bg,543,2476,162,330,4337,7158,17762,0
+s1a_class_label,488,2449,157,363,5292,6464,17555,0
+s1a_reviewed_only,558,2549,135,355,485,26571,2115,0
+within_s1a_both_motifs,0,4110,0,0,165,27682,207,604
+within_s1a_ipr050127,0,4110,0,11,48,28052,103,444
+within_s1a_ipr050430,0,4110,0,19,6,28102,152,379
+within_s1a_ipr051487,0,4110,0,0,2,28530,26,100
+within_s1a_ps00134,0,4110,0,12,213,27192,160,1081
+within_s1a_ps00135,0,4110,0,3,32,28211,41,371
