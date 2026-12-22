@@ -383,3 +383,93 @@ Recorded 2026-12-22T15:21-05:00 (session window ~15:08–15:23 EST, ~15 minutes 
   - Manifests (6 files): `results/20261222/sprint7b/manifests/{exp1_manifest,exp2_manifest,exp3_manifest,exp4_manifest,exp5_standalone_benchmark_manifest}.json`, `figure_manifest.csv`
   - Figures (5 vector PDFs + 5 300-DPI PNGs): `figures/20261222/sprint7b/01_behavioral_error_distribution_and_concentration.{pdf,png}` through `05_standalone_nonbio_behavior_benchmark.{pdf,png}`
 - **Historical & Sprint 7A preservation:** All 14 locked checkpoints, `topk_sae/sweeps/hardware.py`, historical reports, Sprint 6B/7A figures, and reserved 368-protein confirmation outcomes remain completely untouched. No git commit, merge, or push performed.
+
+
+---
+
+## Sprint 7C — Experimental SAE Development and Production Reliability
+
+Recorded 2026-12-22T15:41-05:00 (session window ~15:31–15:43 EST, ~12 minutes wall time). At entry, `main` and `origin/main` pointed to `e7edffd` (`sprint 7b analysis`) with a clean working tree. All Sprint 7C experiments executed strictly on **CPU** (`CUDA_VISIBLE_DEVICES=""`) in `/home/svs25/.conda/envs/sae/bin/python` (Python 3.10.20, PyTorch `2.5.1+cu124`, NumPy `2.0.2`, scikit-learn `1.7.2`, pytest `9.1.1`) on `coltrane.egr.duke.edu` (64 CPUs, 4 Torch threads per run, `torch.use_deterministic_algorithms(True)`). **0 GPUs allocated; 0 MiB GPU memory used.** All experiments remained strictly isolated from ProGen-3, protein data, feature steering, and biological design. No historical checkpoints, hardware configs, historical reports, or reserved 368-protein confirmation outcomes were modified.
+
+### Sprint 7C Execution Summary
+
+| Investigation | Status | New Models Trained | Independent Datasets / Splits | Wall Time (CPU) | Outcome |
+|---|---|---:|---:|---:|---|
+| Experiment 1 — Independent Synthetic Dataset Replication | **COMPLETE** | 72 SAEs + 8 frozen heads | 8 datasets (`3001–3008`) × 3 init seeds | `134.7s` | **REPRODUCED** (`8/8` datasets, `24/24` seeds; `-28.8%` KL, `p = 2.66e-4`) |
+| Experiment 2 — Public Non-Biological Benchmark (`sklearn load_digits`) | **COMPLETE** | 52 SAEs + 5 frozen classifiers | 5 stratified splits (`501–505`) × 3 init seeds | `56.3s` | **DID NOT GENERALIZE** (`2/5` splits; `+0.0006` nats KL, `p = 0.994`, `λ=1.0` fallback `8.1×` grad ratio) |
+| Experiment 3 — Production Software Reliability | **COMPLETE** (GPU scope `UNTESTED`) | 6 SAE runs + 1 head (incl. fresh subprocess) | 1 synthetic dataset (`4001`) | `9.6s` | `3/3` exact-zero (`0.0`) recovery; `3/4` Sprint 7B prototype defects found & fixed (`12/12` hardened PASS) |
+| Figures 1–3 (`figures/20261222/sprint7c/`) | **COMPLETE** | — | — | `~6s` | Vector PDF + 300-DPI PNG, visually verified |
+| Regression Tests (`tests/test_sprint7c_standalone.py` & full CPU suite) | **COMPLETE** | — | — | `7.3s` / `32.9s` | Focused `4/4 PASS`; full CPU suite **`174 passed, 0 failed, 0 skipped, 23 warnings`** |
+
+---
+
+### Experiment 1 — Independent Replication Across 8 Synthetic Datasets (`COMPLETE`)
+
+- **Hypothesis:** Sprint 7B's standalone behavior-aware KL reduction (`-29.5%` on 1 dataset) reproduces across 8 independently generated synthetic datasets (new subspaces, readout maps, frozen heads, and data orders) using locked `λ = 0.05` without retuning.
+- **Experimental conditions:** Locked conditions from Sprint 7B: `MSE_only_k8` (`d_sae=256, k=8, λ=0.0`), `MSE_plus_KL_k8_lam0.05` (`k=8, λ=0.05`), and `Dense_MSE_only_k16` (`k=16, λ=0.0`). Post-step decoder unit-norm + tangent gradient projection; `AdamW lr=1e-3, wd=0`, `600` steps (`batch_size=256`).
+- **Training and assessment data:** 8 independent previously unused dataset seeds (`3001–3008`), each generating `8,192` train / `2,048` dev / `4,096` untouched assessment samples (`d_in=64`, 16 classes), distinct head seed (`dataset_seed + 1000`), distinct training-order seed (`dataset_seed + 500`), and 3 matched init seeds (`101, 102, 103`). Zero pooling of init seeds as independent datasets.
+- **Primary & secondary outcomes:** Primary = within-dataset paired held-out `KL(native || recon)` (`MSE+0.05·KL − MSE-only`), averaged over the 3 init seeds per dataset before computing across-dataset (`n=8`) statistics. Secondary = relative NLL degradation (%), Top-1 agreement, EV, NMSE, L0, utilization, effective mass features, training time, and numerical failure rate.
+- **Prespecified success criteria:** `REPRODUCED` if `>=7/8` datasets improve (`KL diff < 0`), across-dataset 95% t-CI `< 0`, mean relative KL reduction `>= 10%`, and `0` numerical failures.
+- **Computational budget & actual time:** CPU-only (4 threads); actual wall time **`134.71s`** (`~1.87s` per SAE run; **72 new SAEs + 8 new frozen heads**; 0 numerical failures).
+- **Results and uncertainty (across `n = 8` independent datasets):**
+  - **Primary paired KL change:** mean **`-0.1976 nats`**, median `-0.1986`, SD `0.0829`, range `[-0.2886, -0.0899]`, 95% t-CI **`[-0.2669, -0.1283]`**, 5,000-draw bootstrap 95% CI **`[-0.2503, -0.1446]`**, paired `t-test p = 0.000266`, exact Wilcoxon `p = 0.00781`. Improved in **`8/8` independent datasets** and **`24/24` individual initialization pairs**.
+  - **Relative KL reduction:** mean **`28.83% ± 8.79%`** (median `29.74%`, range `15.85%–38.83%`, 95% t-CI `[21.48%, 36.18%]`), closely matching Sprint 7B (`29.50%`).
+  - **Secondary paired outcomes (8/8 datasets consistent in direction):** Relative NLL degradation **`-13.96 ± 6.39 pp`** (`p = 4.55e-4`), Top-1 agreement **`+6.42 ± 3.26 pp`** (`p = 8.41e-4`), effective mass features **`+5.87 ± 1.43`** (`p = 8.0e-6`), and Explained Variance trade-off **`-1.24 ± 0.31 pp`** (`p = 1.0e-5`). Dense `k=16` averaged `KL = 0.362` (vs `0.466` for `MSE+0.05·KL k=8` and `0.663` for `MSE-only k=8`).
+- **Decision:** **`REPRODUCED_ACROSS_INDEPENDENT_SYNTHETIC_DATASETS`**.
+- **Negative findings & limitations:** Every dataset still pays a consistent `-0.78 to -1.72 pp` Euclidean EV cost, and `MSE+0.05·KL` at `k=8` remains behind Dense `k=16` (`KL 0.466 vs 0.362`). All 8 datasets share the synthetic nuisance-vs-predictive family structure and do **not** establish ProGen-3 qualification.
+- **Artifacts & visualization:** `analysis/sprint7c_standalone_replication.py`; `results/20261222/sprint7c/manifests/{exp1_replication_protocol,exp1_replication_manifest}.json`; `results/summaries/sprint7c_standalone_experiments/exp1_synthetic_{dataset_metadata,replication_runs,dataset_paired_summary,aggregate_summary}.csv`; [`01_independent_replication_behavioral_fidelity.{pdf,png}`](../figures/20261222/sprint7c/01_independent_replication_behavioral_fidelity.png).
+
+---
+
+### Experiment 2 — Independent Public Non-Biological Benchmark (`sklearn load_digits`) (`COMPLETE` — Negative Generalization Preserved)
+
+- **Hypothesis:** On a real public classification task without synthetic nuisance-factor separation, sparse TopK SAE reconstruction of an intermediate MLP hidden layer (`d=64 → d_sae=256, k=6`) exhibits measurable predictive KL degradation relative to dense `k=16`, and dev-selected `MSE + λ·KL` improves held-out KL and accuracy at `k=6`.
+- **Experimental conditions:** Standalone `DigitsMLP` (`64 → 128 → 64 [SAE layer] → 64 → 10`, frozen after training). Train-only hidden-state standardization. Dev-only `λ` sweep on split `501` (`λ ∈ {0.0, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0}`, `500` steps, `bs=128`) selecting min dev KL subject to `EV >= 0.80` and `util >= 0.85` (fallback: min dev KL). Frozen `λ` evaluated on 5 independent stratified 60/20/20 splits (`501–505`) × 3 init seeds (`201–203`) comparing `Sparse_MSE_only_k6`, `Sparse_MSE_plus_KL_k6`, and `Dense_MSE_only_k16`.
+- **Training and assessment data:** `sklearn.datasets.load_digits` (`1,797` images, 64 pixels, 10 classes; `1,078` train / `359` dev / `360` untouched assessment per split).
+- **Computational budget & actual time:** CPU-only; actual wall time **`56.27s`** (**52 new SAEs + 5 new frozen classifiers**).
+- **Results and uncertainty (across `n = 5` stratified splits):**
+  - **Native frozen classifier baseline:** mean held-out accuracy **`97.44%`** (`96.39–97.78%`).
+  - **Dev `λ`-selection (split 501):** All 7 dev runs had low dictionary utilization (`23.0%–28.9% < 85%` gate, reflecting low intrinsic dimensionality of 1,078 digit images in a 256-slot SAE), triggering the fallback to minimum dev KL (`0.0150` at **`λ = 1.0`**), where **`||λ·g_KL|| / ||g_MSE|| = 8.1×`** (`1.197` vs `0.148`).
+  - **Held-out untouched assessment (5 splits × 3 seeds):**
+    - `Sparse_MSE_only_k6`: acc `96.76%`, KL `0.392`, EV `73.76%`.
+    - `Sparse_MSE_plus_KL_k6_lam1.0`: acc **`96.59%`** (`-0.17 pp`, 95% CI `[-0.83, +0.50]`), KL **`0.393`** (paired diff **`+0.00057 nats`**, 95% t-CI **`[-0.1959, +0.1971]`**, `p = 0.994`, only **`2/5` splits improved**), EV **`71.00%`** (`-2.76 pp`).
+    - `Dense_MSE_only_k16`: acc **`97.07%`**, KL **`0.109`** (**`-72.2%`** vs sparse `k=6`), EV **`81.69%`**.
+- **Negative finding (preserved without post-hoc retuning):** The behavior-aware KL advantage **did NOT generalize** to `sklearn load_digits` under the prespecified protocol. Two measurable mechanisms drove this failure: (1) unconstrained dev-KL fallback selected an imbalanced `λ = 1.0` (`8.1×` KL-to-MSE gradient ratio, reproducing the Sprint 7B high-`λ` destabilization regime) on an overparameterized 256-slot SAE (`23–29%` utilization), and (2) severe split-to-split outlier sensitivity on small 360-image assessment splits (`KL = 0.025–0.042` on clean splits 501/504 vs `0.885–0.915` on outlier splits 502/505 despite `96.0–96.9%` accuracy). Notably, numerical EV and predictive KL still decoupled sharply across splits (e.g., split 502 `EV=0.594, KL=0.885` vs split 503 `EV=0.650, KL=0.093`).
+- **Limitations:** Small dataset (`1,797` samples); low utilization on 256 slots; single dev-split `λ` selection without a gradient-ratio guard. Does not inform ProGen-3 directly except as a concrete cautionary rule: **never select `λ` without an explicit `||λ·g_KL|| / ||g_MSE||` ceiling**.
+- **Artifacts & visualization:** `analysis/sprint7c_public_benchmark.py`; `results/20261222/sprint7c/manifests/{exp2_public_benchmark_protocol,exp2_public_benchmark_manifest}.json`; `results/summaries/sprint7c_standalone_experiments/exp2_digits_{dev_lambda_grid,classifiers,assessment_runs,split_paired_summary,aggregate_summary}.csv`; [`02_reconstruction_vs_predictive_fidelity_across_tasks.{pdf,png}`](../figures/20261222/sprint7c/02_reconstruction_vs_predictive_fidelity_across_tasks.png).
+
+---
+
+### Experiment 3 — Production Software Reliability (`COMPLETE` on CPU; GPU scope `UNTESTED`)
+
+- **Hypothesis:** Hardening the standalone SAE runtime with explicit input/config/schema validation and atomic checkpointing enables bit-exact restoration across fresh Python processes and fail-closed rejection of all malformed inputs/checkpoints while quantifying real layout/precision drift.
+- **Experimental conditions & actual time:** `analysis/sprint7c_reliability.py` on CPU (`9.59s` total wall time, including `3.75s` for fresh-subprocess spawn + 60-step resume).
+- **Results:**
+  - **6.1 Checkpoint & Restoration (`3/3 EXACT ZERO`):** Uninterrupted (`120` steps) vs in-process restore (`60+60`), **fresh Python subprocess restore** (`60+60` in new OS process with scrambled initial RNGs), and serialization round-trip all yielded **`model_max_abs_diff = 0.0`**, **`optimizer_max_abs_diff = 0.0`**, exact Python/NumPy/Torch RNG restoration, `120/120` exact batch-index SHA-256 hashes, and `0.0` KL/EV/NLL diffs.
+  - **6.2 Inference Consistency (4,096 assessment samples vs FP32 full-batch reference):**
+    - `5× repeat (fp32, bs=4096)`: exact `0.0` across all tensors and metrics (`11.4 ms`, `359,973` samples/s).
+    - `fp32 bs=16` & `bs=256`: exact `0.0` vs `bs=4096`.
+    - `fp32 serial bs=1`: `xhat_diff = 1.91e-6`, `logit_diff = 7.63e-6` (`8.1e-6`), `kl_diff = 1.19e-7`, `nll_diff = 0.0` (expected BLAS GEMV vs GEMM rounding).
+    - `fp64 bs=4096`: `xhat_diff = 9.54e-7`, `logit_diff = 6.68e-6`, `kl_diff = 3.58e-7`.
+    - **`bf16 bs=4096` & `bf16 serial bs=1`:** `native_logit_diff = 0.128`, **amplified ~29× through Top-K support flips to `xhat_diff = 1.030` and `patched_logit_diff = 3.719`** (aggregate `kl_diff = 4.13e-4`, `nll_diff = 1.25e-3`, `top1_diff = 7.3e-4`)—independently reproducing the bf16 Top-K amplification mechanism observed in ProGen-3!
+  - **6.3 Operational Performance (CPU, 4 threads, `d=64, d_sae=256`):**
+    - Training: `MSE-only = 110,863 samples/s (433 steps/s)`; `MSE+KL = 66,955 samples/s (262 steps/s)` (`1.66×` KL overhead).
+    - Inference: `4.1k/s` (`bs=1`) → `43.3k/s` (`bs=16`) → `196.0k/s` (`bs=256`) → `360.0k/s` (`bs=4096`); `bf16 bs=4096` = `19.4k/s` on CPU.
+    - Memory & I/O: Process max RSS `629 MiB`; peak traced Python heap `0.064 MiB`. Checkpoint `d_sae=256` = `421 KB` (`save 8.4 ms, load 1.6 ms`); scaled `d_sae=4096` = `6.36 MB` (`save 13.8 ms, load 4.6 ms`).
+  - **6.4 Failure-Handling Audit (Genuine Defects Found & Fixed):**
+    - **3 defects found in Sprint 7B prototype (`StandaloneTopKSAE`):** silently accepted `NaN` inputs, `k = 0`, and `k = 300 > d_sae = 256` without raising.
+    - **Hardened Sprint 7C runtime (`HardenedStandaloneTopKSAE` + `load_validated_checkpoint` + `atomic_save_checkpoint` + `validate_normalization`):** **`12/12 PASS`** (fail-closed `ValueError` on NaN/Inf inputs, `k=0`, `k>d_sae`, wrong dim, wrong rank, missing checkpoint keys, truncated/corrupt file, bad norm shape, zero norm std, incompatible `d_in`; simulated crash during atomic write preserved prior valid file byte-for-byte with 0 leftover temp files).
+    - **Untested condition (explicit):** GPU CUDA & ProGen-3 bf16 cross-process recovery (`UNTESTED` in this CPU session).
+- **Artifacts & visualization:** `analysis/sprint7c_reliability.py`; `results/20261222/sprint7c/manifests/exp3_reliability_manifest.json`; `results/summaries/sprint7c_standalone_experiments/exp3_{checkpoint_recovery,inference_consistency,operational_performance,failure_handling_audit,reliability_matrix}.csv`; [`03_operational_reliability_and_repeatability.{pdf,png}`](../figures/20261222/sprint7c/03_operational_reliability_and_repeatability.png).
+
+---
+
+### Sprint 7C Verification, Git Ignore Accounting & Artifact Manifest
+
+- **Tests executed (CPU-only, `CUDA_VISIBLE_DEVICES=""`):**
+  - Focused Sprint 7C tests (`tests/test_sprint7c_standalone.py`): **4 passed, 0 failed, 0 skipped, 0 warnings in 7.27s**.
+  - Full CPU regression suite (`CUDA_VISIBLE_DEVICES="" PYTHONPATH="$PWD/results/20261210/sprint4/runtime_packages" /home/svs25/.conda/envs/sae/bin/python -m pytest tests -q -ra`): **174 passed, 0 failed, 0 skipped, 23 unsuppressed warnings in 32.93s**.
+- **Git tracking vs ignore status (verified via `git check-ignore`, no commit/force-add performed):**
+  - Trackable (not ignored): `analysis/sprint7c_{standalone_replication,public_benchmark,reliability,figures}.py`, `tests/test_sprint7c_standalone.py`, `figures/20261222/sprint7c/*.{pdf,png}`, `project_reports/PROJECT_UPDATE_122226.md`.
+  - Ignored by `.gitignore` (preserved locally on disk, not force-added): `results/20261222/sprint7c/manifests/*` (`.gitignore:27`) and `results/summaries/sprint7c_standalone_experiments/*` (`.gitignore:29`).
+- **ProGen-3 qualification boundary:** All Sprint 7C evidence is from isolated non-biological CPU benchmarks. ProGen-3 production qualification (Gate Q), independent confirmation (Gate W, 368 reserved proteins untouched), and causal promotion (Gate F) remain unchanged (`BLOCKED` / `NOT RUN` / `BLOCKED`).
