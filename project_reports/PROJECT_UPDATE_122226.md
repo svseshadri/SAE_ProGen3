@@ -522,3 +522,69 @@ Following repository consolidation and locking of the 268.4M-token Trial 140 ref
 - **Publication figures (300-DPI PNG tracked + PDF/SVG local):** `figures/biological_feature_discovery/{dictionary_biological_association_landscape,biological_feature_atlas,representative_latent_activation_profiles,representation_baseline_comparison}.png` (indexed in `figures/figure_manifest.csv`, captions in `figures/biological_feature_discovery/README.md`).
 - **Limitations:** Observational only (no causal or biochemical claims); within-S1A motif comparators lack verified biological negatives; exact catalytic residue localization cannot be inferred from sequence-level cross-references; single-direction S1A family AUROC is already saturated in ProGen-3 layer 6; live GPU re-extraction check remains `PARTIAL`.
 - **Recommended next experiment:** Coordinate-level PROSITE/Walker-A motif scanning on eligible `s1a70_val` to establish explicit residue-level positive/negative contracts, followed by cross-seed correspondence (seeds 42/43/44) and out-of-sample replication on `s1a70_test`.
+
+---
+
+## Trial 140 Incremental Interpretability — Phase 0: Repository and Evidence Readiness
+
+### Research question
+Does the existing repository state, canonical summary inventory, baseline comparison design, annotation metadata, and statistical methodology support a scientifically valid assessment of whether the frozen Trial 140 SAE (`32,768` latents, `TopK=32`) provides measurable incremental interpretability, representational specificity, or explanatory value beyond native ProGen-3 hidden representations, PCA, and untrained random Top-K projections?
+
+### Motivation
+Preceding observational discovery on non-reserved `s1a70_val` identified `488` broad S1A-associated latents (`AUROC >= 0.85`, cluster-robust `q < 0.01`), yet preliminary single-direction 5-fold cluster-CV baselines showed Trial 140 (`AUROC 0.9890`, `AUPRC 0.9774`) trailing untrained width-matched Random 32K TopK-32 (`0.9915 / 0.9913`), native ProGen-3 max (`0.9947 / 0.9943`), and PCA-384 mean (`0.9971 / 0.9963`). Before conducting deeper multi-phase evaluation of incremental SAE value (Phases 1–4), a bounded readiness audit is required to verify repository integrity, identify baseline fairness asymmetries, audit annotation/ascertainment confounding, and bound the validity of existing uncertainty estimates.
+
+### Experimental or analytical methodology
+- **Scope:** Strictly read-only CPU inspection of committed Git state, documentation (`AGENTS.md`, `README.md`, `docs/*.md`), chronological logs (`project_reports/PROJECT_UPDATE_121326.md`, `project_reports/PROJECT_UPDATE_122226.md`), and canonical summaries under `results/summaries/independent_replication/`, `results/summaries/behavioral_error_and_diversity/`, and `results/summaries/trial_140_feature_discovery/`. No new model forwards, retraining, GPU workloads, external downloads, or reserved-data reads were executed.
+- **Model provenance:** Frozen Trial 140 reference (`results/20261211/sprint5/convergence/trial_0140/milestone_268435456.pt`, SHA-256 `abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15`; ProGen-3 112M tuple index 6, `d_in=384`, `d_sae=32,768`, `k=32`, seed `42`, `268,435,456` benign training tokens).
+- **Protected-data boundary:** Exclusion of the 368-protein reserved Gate W confirmation cohort (`726` sequences / `368` clusters excluded from `s1a70_val`) was verified exclusively via committed manifests (`preflight_report.json`, `annotation_support.csv`) without opening reserved outcome-bearing files.
+- **Audit dimensions:** (1) Git/documentation state, (2) aggregate evidence reconciliation against canonical CSVs, (3) 10-axis baseline fairness audit, (4) annotation/ascertainment metadata audit on non-reserved `eligible_sequences.csv`, (5) statistical validity and post-selection CI audit, and (6) 9-claim evidence-standard table.
+
+### Results
+- **Repository state (newly verified):** Branch `main`, local `HEAD` and remote `origin/main` both match expected starting commit `c339c2b0c7a3f306eebcc6622cb213c212509d05` (`0` intervening commits), `progen3` submodule clean at `5c8c88c`, working tree clean prior to this log update. Minor doc drift noted: `README.md`, `docs/results_index.md`, and `docs/research_status.md` still cite pre-`c339c2b` counts (89 figures, 174 tests) versus current `93` PNG figures and `180` CPU tests; two local git-ignored legacy summary folders (`sprint7b_quantitative_characterization/`, `sprint7c_standalone_experiments/`) remain on disk.
+- **Reconciliation of previously reported metrics against canonical summaries (verified exact):**
+  - Replication (`results/summaries/independent_replication/final_seed_metrics.csv`, `exp3_dictionary_diversity_seed_summary.csv`, `n=3` seeds `42/43/44` at `268.4M` tokens): Trial 140 mean relative NLL degradation `5.618%` (SD `0.055 pp`), KL `0.13350`, training utilization `91.44%` (validation utilization `90.76%`), inverse-Simpson effective size `1,238.0` mass / `1,506.3` freq, top-1% mass share `35.74%`; Trial 40 `6.612%` (SD `0.037 pp`), KL `0.14048`, training utilization `99.13%`.
+  - Cross-seed coverage (`exp4_coverage_adjusted_correspondence.csv`, 32-protein internal assessment panel): `87.2–87.3%` of Trial 140 slots (`28,598–28,600/32,768`) unassessable (`<10` firings); assessable mean activation `r ≈ 0.546` vs `0.002–0.003` controls.
+  - Observational discovery (`results/summaries/trial_140_feature_discovery/`): `7,628` non-reserved sequences across `3,432` clusters (`3,059` S1A / `686` clusters; `4,569` verified reviewed BG / `2,746` clusters; `340` BG seqs / `183` clusters overlapping `development_cohort.csv`; `726` seqs / `368` reserved Gate W clusters excluded). Preliminary 5-fold cluster-CV OOF AUROC / AUPRC verified exact: Trial 140 `0.9890 / 0.9774`, Random 32K TopK-32 `0.9915 / 0.9913`, Native ProGen-3 max `0.9947 / 0.9943`, PCA-384 mean `0.9971 / 0.9963`.
+- **Newly identified baseline fairness asymmetries (critical):**
+  1. *Training-corpus S1A exposure asymmetry:* PCA (`384`/`32`) and Historical 4K SAE were fit on `s1a70_train` (which **included S1A proteases**; PCA PC #1 alone separates S1A at `0.9971`), whereas Trial 140 was trained strictly on benign non-S1A proteins (`train_cohort.csv`, `0` S1A sequences).
+  2. *Pooling asymmetry:* Native and PCA-384 were evaluated under both `max` and `mean` pooling in `preliminary_baseline_comparison.csv`, whereas Trial 140 and Random 32K TopK-32 were evaluated under `max` pooling only (despite `multi_summary_sensitivity.csv` showing Trial 140 `mean_act_incl_zeros` descriptive AUROC `0.9941` vs `0.9894` for `max_act`).
+  3. *Signed vs non-negative search & pre-filtering:* Native/PCA/Random-384 allowed signed directions (`±1`, 2× effective directions) and used top-64 `|r|` pre-filtering before exact AUROC, whereas SAE/Random-TopK used non-negative `+1` exact full-width search across `32,768` or `4,096` directions.
+  4. *Single-seed variance:* Only 1 seed per model (Trial 140 seed `42`; 1 draw per random projection) was evaluated in baselines.
+- **Annotation/ascertainment audit (newly quantified on eligible `7,628` sequences):**
+  - Background: `4,569/4,569` (`100.00%`) reviewed Swiss-Prot, `2,746` clusters (`1.66` seq/cluster), length mean `265.2` / median `267.0` (IQR `240–295`), `1,178` taxa.
+  - S1A positive: `140/3,059` (`4.58%`) reviewed Swiss-Prot across **only `27` clusters** (`2,919` unreviewed TrEMBL across `677` clusters), `686` total clusters (`4.46` seq/cluster, max `322`), length mean `261.4` / median `259.0` (IQR `247–273`), `773` taxa.
+  - Missing metadata: No Pfam column (`PF00089` = `0` positives), no ScanProsite/InterProScan residue coordinates, and no explicit negative catalog for within-S1A unannotated entries.
+- **Statistical validity audit (newly identified):** Paired cluster-level bootstrap CIs (`B=1,000`) in `preliminary_baseline_comparison.csv` resample **already-selected OOF score vectors** rather than re-running inner fold selection inside each bootstrap replicate; they therefore capture evaluation-cluster variance conditional on fixed selected directions and omit selection/initialization variance and multiple-baseline multiplicity.
+
+### Interpretation
+The repository IS ready for structured aggregate evaluation of incremental SAE value (Phases 1–4), **provided** that existing predictive baseline comparisons are explicitly treated as confounded and incomplete rather than definitive. Specifically, while the existing evidence clearly does **not** demonstrate incremental predictive benefit for Trial 140 over simpler representations, it also cannot yet conclude a clean negative without accounting for the `s1a70_train` S1A-exposure advantage given to PCA/4K-SAE, the omitted `mean`-pooling Trial 140 baseline, the severe reviewed-vs-unreviewed ascertainment imbalance (`27` reviewed S1A clusters), and post-selection CI conditioning.
+
+### Limitations and potential confounders
+- Bounded read-only readiness audit (no new computational experiments or re-fitted baselines executed in Phase 0).
+- Live GPU cached-vs-live ProGen-3 activation equivalence remains `PARTIAL`.
+- `340` eligible background sequences (`183` clusters) overlap `development_cohort.csv` used during Trial 140 Optuna screening.
+- Repeated exploratory use of `s1a70_val` precludes treating any `s1a70_val` result as independent confirmation.
+
+### Generated artifacts
+- No new code, CSVs, or figures were generated during Phase 0 (bounded readiness assessment only).
+- Canonical references verified:
+  - [`results/summaries/trial_140_feature_discovery/preflight_report.json`](../results/summaries/trial_140_feature_discovery/preflight_report.json)
+  - [`results/summaries/trial_140_feature_discovery/experiment_manifest.json`](../results/summaries/trial_140_feature_discovery/experiment_manifest.json)
+  - [`results/summaries/trial_140_feature_discovery/preliminary_baseline_comparison.csv`](../results/summaries/trial_140_feature_discovery/preliminary_baseline_comparison.csv)
+  - [`results/summaries/trial_140_feature_discovery/annotation_support.csv`](../results/summaries/trial_140_feature_discovery/annotation_support.csv)
+  - [`results/summaries/trial_140_feature_discovery/statistical_analysis_report.md`](../results/summaries/trial_140_feature_discovery/statistical_analysis_report.md)
+  - [`results/summaries/independent_replication/final_seed_metrics.csv`](../results/summaries/independent_replication/final_seed_metrics.csv)
+  - [`results/summaries/behavioral_error_and_diversity/exp3_dictionary_diversity_seed_summary.csv`](../results/summaries/behavioral_error_and_diversity/exp3_dictionary_diversity_seed_summary.csv)
+  - [`results/summaries/behavioral_error_and_diversity/exp4_coverage_adjusted_correspondence.csv`](../results/summaries/behavioral_error_and_diversity/exp4_coverage_adjusted_correspondence.csv)
+
+### Computational resources
+- **Host:** `coltrane.egr.duke.edu`
+- **Python environment:** `/home/svs25/.conda/envs/sae/bin/python` (Python `3.10.20`)
+- **Compute:** CPU-only read-only inspection (`0` GPU usage; `<5s` total runtime; negligible RAM).
+- **Commands executed:** `git branch --show-current`, `git rev-parse HEAD`, `git rev-parse origin/main`, `git log -n 8 --oneline --decorate`, `git submodule status`, `git status -sb`, read-only Python pandas verification of committed canonical CSVs, and `git diff --check`.
+
+### Scientific status
+`COMPLETE` (Phase 0 bounded repository and evidence readiness assessment).
+
+### Recommended next step
+Proceed to **Phase 1 (Evaluate the Robustness of Existing Predictive Claims)** upon user approval, focusing on quantifying effective cluster sample sizes, review-status/length/cluster-size imbalance, paired aggregate AUROC/AUPRC differences, and baseline comparability limits before assessing non-AUROC representational quality in Phase 2.
