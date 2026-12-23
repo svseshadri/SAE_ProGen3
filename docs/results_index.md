@@ -1,6 +1,6 @@
 # Scientific Results and Figure Index
 
-All research figures are exported as **300-DPI PNG only** and indexed in [`figures/figure_manifest.csv`](../figures/figure_manifest.csv) (89 research PNGs total). Canonical numerical tables live under [`results/summaries/`](../results/summaries/).
+All research figures are exported as **300-DPI PNG only** and indexed in [`figures/figure_manifest.csv`](../figures/figure_manifest.csv) (96 research PNGs total). Canonical numerical tables live under [`results/summaries/`](../results/summaries/).
 
 ## 1. Behavioral Fidelity & Qualification
 
@@ -30,13 +30,25 @@ All research figures are exported as **300-DPI PNG only** and indexed in [`figur
 - [`03_reconstruction_vs_predictive_fidelity_across_tasks.png`](../figures/standalone_benchmarks/03_reconstruction_vs_predictive_fidelity_across_tasks.png) — Cross-task comparison contrasting synthetic replication (`8/8`) with negative generalization on `sklearn load_digits` (`2/5`, `8.1×` gradient imbalance).
 - [`04_operational_reliability_and_repeatability.png`](../figures/standalone_benchmarks/04_operational_reliability_and_repeatability.png) — Exact-zero checkpoint/subprocess recovery, layout/precision inference deviations (including bf16 Top-K amplification), CPU throughput, and failure-handling audit.
 
-## 5. Architecture Screening & Training Convergence Archives
+## 5. Trial 140 Observational Feature Discovery & Incremental Interpretability
+
+- [`dictionary_biological_association_landscape.png`](../figures/biological_feature_discovery/dictionary_biological_association_landscape.png) — Dictionary-wide (`32,768` latents) S1A association landscape, activity spectrum, and full-vs-reviewed consistency.
+- [`biological_feature_atlas.png`](../figures/biological_feature_discovery/biological_feature_atlas.png) — Multi-concept observational feature atlas across S1A family, within-S1A motifs, and reviewed background domains.
+- [`representative_latent_activation_profiles.png`](../figures/biological_feature_discovery/representative_latent_activation_profiles.png) — Residue-level positional activation profiles and motif windows for representative Trial 140 latents.
+- [`representation_baseline_comparison.png`](../figures/biological_feature_discovery/representation_baseline_comparison.png) — Exploratory preliminary 5-fold cluster-CV representation baselines on `s1a70_val`.
+- [`01_cohort_ascertainment_and_effective_sample_size.png`](../figures/trial_140_incremental_value/01_cohort_ascertainment_and_effective_sample_size.png) — Review-status ascertainment imbalance, nominal vs Kish effective cluster sample sizes ($G_{\mathrm{eff}}$), and exact sequence-/cluster-weighted no-skill AUPRC references across all four Stage 1 cohorts.
+- [`02_equalized_baselines_original_vs_curation_matched.png`](../figures/trial_140_incremental_value/02_equalized_baselines_original_vs_curation_matched.png) — Equalized `max` and `mean` pooling single-direction baselines (Trial 140, 5-seed Random 32K TopK-32, Native ProGen-3, corpus-matched benign-only PCA, and segregated non-equivalent `s1a70_train` PCA) on Original Eligible vs Curation-Matched cohorts.
+- [`03_hard_negative_s8_subtilisin_comparison.png`](../figures/trial_140_incremental_value/03_hard_negative_s8_subtilisin_comparison.png) — Convergent-triad hard-negative comparison separating S1A chymotrypsin-fold serine proteases from S8 subtilisins (`IPR000209`) under equalized `max` and `mean` pooling.
+
+## 6. Architecture Screening & Training Convergence Archives
 
 - Architecture screening: [`figures/architecture_screening/pilot/`](../figures/architecture_screening/pilot/) (10 PNGs) and [`figures/architecture_screening/finalist_selection/`](../figures/architecture_screening/finalist_selection/) (8 PNGs).
 - Training convergence stages: [`figures/training_convergence/stage_67m/`](../figures/training_convergence/stage_67m/) (11 PNGs), [`stage_134m/`](../figures/training_convergence/stage_134m/) (15 PNGs), and [`stage_268m/`](../figures/training_convergence/stage_268m/) (15 PNGs).
 
 ## Canonical Numerical Summaries
 
+- [`results/summaries/trial_140_incremental_value/`](../results/summaries/trial_140_incremental_value/) — Stage 1 cohort composition, Kish effective sample sizes, curation-matched & S8 hard-negative equalized baselines, 5-seed Random 32K variance, UniProtKB/MMseqs2 provenance, and experiment manifest.
+- [`results/summaries/trial_140_feature_discovery/`](../results/summaries/trial_140_feature_discovery/) — Dictionary-wide Trial 140 observational feature discovery summaries, annotation support, ranked candidates, and preflight report.
 - [`results/summaries/independent_replication/`](../results/summaries/independent_replication/) — 6-seed replication metrics, geometry, activation correspondence, qualification & gate tables, and frozen reference manifest.
 - [`results/summaries/behavioral_error_and_diversity/`](../results/summaries/behavioral_error_and_diversity/) — Error distribution, tail concentration, variance decomposition, multi-metric dictionary diversity, and coverage sensitivity tables.
 - [`results/summaries/standalone_benchmarks/`](../results/summaries/standalone_benchmarks/) — Independent synthetic replication, public `sklearn load_digits`, and production software reliability tables.

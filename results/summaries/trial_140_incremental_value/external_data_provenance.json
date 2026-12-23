@@ -1,0 +1,244 @@
+{
+  "timestamp_utc": "2026-12-22T23:33:13.000175+00:00",
+  "policy": "Strictly vetted authoritative UniProtKB REST API only; anti-contamination & anti-leakage verified via MMseqs2",
+  "anti_leakage_reference_superset": {
+    "datasets": [
+      "data/processed/s1a70/s1a70_train.csv",
+      "data/processed/s1a70/s1a70_val.csv",
+      "data/processed/s1a70/s1a70_test.csv"
+    ],
+    "n_reference_sequences": 54635,
+    "covers_trial_140_train_corpus": true,
+    "covers_reserved_368_confirmation_cohort_without_opening_reserved_files": true
+  },
+  "trembl_background": {
+    "uniprot_bin_fetches": [
+      {
+        "database": "UniProtKB REST API",
+        "release": "2026_04",
+        "release_date": "04-November-2026",
+        "exact_query": "reviewed:false AND length:[180 TO 199] AND xref:InterPro-* NOT xref:InterPro-IPR001314 NOT xref:InterPro-IPR001254 NOT xref:InterPro-IPR009003 NOT xref:InterPro-IPR043504 NOT xref:PROSITE-PS00134 NOT xref:PROSITE-PS00135 NOT xref:Pfam-PF00089",
+        "request_url": "https://rest.uniprot.org/uniprotkb/search?query=reviewed%3Afalse+AND+length%3A%5B180+TO+199%5D+AND+xref%3AInterPro-%2A+NOT+xref%3AInterPro-IPR001314+NOT+xref%3AInterPro-IPR001254+NOT+xref%3AInterPro-IPR009003+NOT+xref%3AInterPro-IPR043504+NOT+xref%3APROSITE-PS00134+NOT+xref%3APROSITE-PS00135+NOT+xref%3APfam-PF00089&format=tsv&fields=accession%2Cid%2Creviewed%2Corganism_name%2Corganism_id%2Clength%2Csequence%2Cxref_interpro%2Cxref_prosite%2Cxref_pfam&size=500",
+        "total_matching_in_uniprot": 4691177,
+        "downloaded_utc": "2026-12-22T23:29:32.492807+00:00",
+        "raw_tsv_path": "results/20261222/trial_140_incremental_value/external_data/uniprot_trembl_bg_180_199.tsv",
+        "raw_tsv_sha256": "b9f89cdda45248a1380f086983d419ee1ff47469a2051331016c470433a21cca",
+        "n_raw_fetched": 900,
+        "n_after_aa_dedup_and_xref_screen": 833,
+        "n_removed_by_local_xref_screen": 0
+      },
+      {
+        "database": "UniProtKB REST API",
+        "release": "2026_04",
+        "release_date": "04-November-2026",
+        "exact_query": "reviewed:false AND length:[200 TO 219] AND xref:InterPro-* NOT xref:InterPro-IPR001314 NOT xref:InterPro-IPR001254 NOT xref:InterPro-IPR009003 NOT xref:InterPro-IPR043504 NOT xref:PROSITE-PS00134 NOT xref:PROSITE-PS00135 NOT xref:Pfam-PF00089",
+        "request_url": "https://rest.uniprot.org/uniprotkb/search?query=reviewed%3Afalse+AND+length%3A%5B200+TO+219%5D+AND+xref%3AInterPro-%2A+NOT+xref%3AInterPro-IPR001314+NOT+xref%3AInterPro-IPR001254+NOT+xref%3AInterPro-IPR009003+NOT+xref%3AInterPro-IPR043504+NOT+xref%3APROSITE-PS00134+NOT+xref%3APROSITE-PS00135+NOT+xref%3APfam-PF00089&format=tsv&fields=accession%2Cid%2Creviewed%2Corganism_name%2Corganism_id%2Clength%2Csequence%2Cxref_interpro%2Cxref_prosite%2Cxref_pfam&size=500",
+        "total_matching_in_uniprot": 5034127,
+        "downloaded_utc": "2026-12-22T23:29:50.419673+00:00",
+        "raw_tsv_path": "results/20261222/trial_140_incremental_value/external_data/uniprot_trembl_bg_200_219.tsv",
+        "raw_tsv_sha256": "b9297f623e6df4aaf7be02a9a4e8397e9b6cc1a07c8cb6f84fc6526da3527a63",
+        "n_raw_fetched": 900,
+        "n_after_aa_dedup_and_xref_screen": 846,
+        "n_removed_by_local_xref_screen": 0
+      },
+      {
+        "database": "UniProtKB REST API",
+        "release": "2026_04",
+        "release_date": "04-November-2026",
+        "exact_query": "reviewed:false AND length:[220 TO 239] AND xref:InterPro-* NOT xref:InterPro-IPR001314 NOT xref:InterPro-IPR001254 NOT xref:InterPro-IPR009003 NOT xref:InterPro-IPR043504 NOT xref:PROSITE-PS00134 NOT xref:PROSITE-PS00135 NOT xref:Pfam-PF00089",
+        "request_url": "https://rest.uniprot.org/uniprotkb/search?query=reviewed%3Afalse+AND+length%3A%5B220+TO+239%5D+AND+xref%3AInterPro-%2A+NOT+xref%3AInterPro-IPR001314+NOT+xref%3AInterPro-IPR001254+NOT+xref%3AInterPro-IPR009003+NOT+xref%3AInterPro-IPR043504+NOT+xref%3APROSITE-PS00134+NOT+xref%3APROSITE-PS00135+NOT+xref%3APfam-PF00089&format=tsv&fields=accession%2Cid%2Creviewed%2Corganism_name%2Corganism_id%2Clength%2Csequence%2Cxref_interpro%2Cxref_prosite%2Cxref_pfam&size=500",
+        "total_matching_in_uniprot": 4887408,
+        "downloaded_utc": "2026-12-22T23:30:01.984817+00:00",
+        "raw_tsv_path": "results/20261222/trial_140_incremental_value/external_data/uniprot_trembl_bg_220_239.tsv",
+        "raw_tsv_sha256": "41b5bfbd97bd1704ea61c36b25fb88ab8f4663d945d8db8f3f06597421c13d82",
+        "n_raw_fetched": 900,
+        "n_after_aa_dedup_and_xref_screen": 845,
+        "n_removed_by_local_xref_screen": 0
+      },
+      {
+        "database": "UniProtKB REST API",
+        "release": "2026_04",
+        "release_date": "04-November-2026",
+        "exact_query": "reviewed:false AND length:[240 TO 259] AND xref:InterPro-* NOT xref:InterPro-IPR001314 NOT xref:InterPro-IPR001254 NOT xref:InterPro-IPR009003 NOT xref:InterPro-IPR043504 NOT xref:PROSITE-PS00134 NOT xref:PROSITE-PS00135 NOT xref:Pfam-PF00089",
+        "request_url": "https://rest.uniprot.org/uniprotkb/search?query=reviewed%3Afalse+AND+length%3A%5B240+TO+259%5D+AND+xref%3AInterPro-%2A+NOT+xref%3AInterPro-IPR001314+NOT+xref%3AInterPro-IPR001254+NOT+xref%3AInterPro-IPR009003+NOT+xref%3AInterPro-IPR043504+NOT+xref%3APROSITE-PS00134+NOT+xref%3APROSITE-PS00135+NOT+xref%3APfam-PF00089&format=tsv&fields=accession%2Cid%2Creviewed%2Corganism_name%2Corganism_id%2Clength%2Csequence%2Cxref_interpro%2Cxref_prosite%2Cxref_pfam&size=500",
+        "total_matching_in_uniprot": 5203982,
+        "downloaded_utc": "2026-12-22T23:30:13.018303+00:00",
+        "raw_tsv_path": "results/20261222/trial_140_incremental_value/external_data/uniprot_trembl_bg_240_259.tsv",
+        "raw_tsv_sha256": "073bcd1d63f2aff4d6eaa0d118d2e487e749733915108b70cda3dae6d074e7c7",
+        "n_raw_fetched": 900,
+        "n_after_aa_dedup_and_xref_screen": 854,
+        "n_removed_by_local_xref_screen": 0
+      },
+      {
+        "database": "UniProtKB REST API",
+        "release": "2026_04",
+        "release_date": "04-November-2026",
+        "exact_query": "reviewed:false AND length:[260 TO 279] AND xref:InterPro-* NOT xref:InterPro-IPR001314 NOT xref:InterPro-IPR001254 NOT xref:InterPro-IPR009003 NOT xref:InterPro-IPR043504 NOT xref:PROSITE-PS00134 NOT xref:PROSITE-PS00135 NOT xref:Pfam-PF00089",
+        "request_url": "https://rest.uniprot.org/uniprotkb/search?query=reviewed%3Afalse+AND+length%3A%5B260+TO+279%5D+AND+xref%3AInterPro-%2A+NOT+xref%3AInterPro-IPR001314+NOT+xref%3AInterPro-IPR001254+NOT+xref%3AInterPro-IPR009003+NOT+xref%3AInterPro-IPR043504+NOT+xref%3APROSITE-PS00134+NOT+xref%3APROSITE-PS00135+NOT+xref%3APfam-PF00089&format=tsv&fields=accession%2Cid%2Creviewed%2Corganism_name%2Corganism_id%2Clength%2Csequence%2Cxref_interpro%2Cxref_prosite%2Cxref_pfam&size=500",
+        "total_matching_in_uniprot": 4987393,
+        "downloaded_utc": "2026-12-22T23:30:25.863632+00:00",
+        "raw_tsv_path": "results/20261222/trial_140_incremental_value/external_data/uniprot_trembl_bg_260_279.tsv",
+        "raw_tsv_sha256": "260d14c1c69899129d0c4d485dede75ee879d820b681522231657cb2a6f2e1f1",
+        "n_raw_fetched": 900,
+        "n_after_aa_dedup_and_xref_screen": 852,
+        "n_removed_by_local_xref_screen": 0
+      },
+      {
+        "database": "UniProtKB REST API",
+        "release": "2026_04",
+        "release_date": "04-November-2026",
+        "exact_query": "reviewed:false AND length:[280 TO 299] AND xref:InterPro-* NOT xref:InterPro-IPR001314 NOT xref:InterPro-IPR001254 NOT xref:InterPro-IPR009003 NOT xref:InterPro-IPR043504 NOT xref:PROSITE-PS00134 NOT xref:PROSITE-PS00135 NOT xref:Pfam-PF00089",
+        "request_url": "https://rest.uniprot.org/uniprotkb/search?query=reviewed%3Afalse+AND+length%3A%5B280+TO+299%5D+AND+xref%3AInterPro-%2A+NOT+xref%3AInterPro-IPR001314+NOT+xref%3AInterPro-IPR001254+NOT+xref%3AInterPro-IPR009003+NOT+xref%3AInterPro-IPR043504+NOT+xref%3APROSITE-PS00134+NOT+xref%3APROSITE-PS00135+NOT+xref%3APfam-PF00089&format=tsv&fields=accession%2Cid%2Creviewed%2Corganism_name%2Corganism_id%2Clength%2Csequence%2Cxref_interpro%2Cxref_prosite%2Cxref_pfam&size=500",
+        "total_matching_in_uniprot": 5095538,
+        "downloaded_utc": "2026-12-22T23:30:38.805739+00:00",
+        "raw_tsv_path": "results/20261222/trial_140_incremental_value/external_data/uniprot_trembl_bg_280_299.tsv",
+        "raw_tsv_sha256": "637b9fb24039c34eeda0333de0fa7f0097734fa890efd1e4d644e643b576710e",
+        "n_raw_fetched": 900,
+        "n_after_aa_dedup_and_xref_screen": 861,
+        "n_removed_by_local_xref_screen": 0
+      },
+      {
+        "database": "UniProtKB REST API",
+        "release": "2026_04",
+        "release_date": "04-November-2026",
+        "exact_query": "reviewed:false AND length:[300 TO 320] AND xref:InterPro-* NOT xref:InterPro-IPR001314 NOT xref:InterPro-IPR001254 NOT xref:InterPro-IPR009003 NOT xref:InterPro-IPR043504 NOT xref:PROSITE-PS00134 NOT xref:PROSITE-PS00135 NOT xref:Pfam-PF00089",
+        "request_url": "https://rest.uniprot.org/uniprotkb/search?query=reviewed%3Afalse+AND+length%3A%5B300+TO+320%5D+AND+xref%3AInterPro-%2A+NOT+xref%3AInterPro-IPR001314+NOT+xref%3AInterPro-IPR001254+NOT+xref%3AInterPro-IPR009003+NOT+xref%3AInterPro-IPR043504+NOT+xref%3APROSITE-PS00134+NOT+xref%3APROSITE-PS00135+NOT+xref%3APfam-PF00089&format=tsv&fields=accession%2Cid%2Creviewed%2Corganism_name%2Corganism_id%2Clength%2Csequence%2Cxref_interpro%2Cxref_prosite%2Cxref_pfam&size=500",
+        "total_matching_in_uniprot": 5441723,
+        "downloaded_utc": "2026-12-22T23:30:52.272289+00:00",
+        "raw_tsv_path": "results/20261222/trial_140_incremental_value/external_data/uniprot_trembl_bg_300_320.tsv",
+        "raw_tsv_sha256": "1f3b9bc6a65efac35fe65d05ed2fc35ad4c331d86228c045d5e69c03efac378d",
+        "n_raw_fetched": 900,
+        "n_after_aa_dedup_and_xref_screen": 844,
+        "n_removed_by_local_xref_screen": 0
+      }
+    ],
+    "mmseqs_screening": {
+      "n_input_candidates": 5935,
+      "n_removed_exact_acc_or_seq": 264,
+      "n_removed_remote_s1a_homologs": 0,
+      "n_removed_70pct_overlap_s1a70": 2702,
+      "n_removed_mmseqs_union": 2702,
+      "n_retained_sequences": 2969,
+      "n_retained_clusters": 2183,
+      "post_filter_70pct_hits_vs_s1a70_all": 0,
+      "anti_leakage_covers_trial140_train_and_reserved368": true,
+      "s1a_contam_params": "min_seq_id=0.3, cov=0.5, e=1e-3",
+      "leakage_params": "min_seq_id=0.7, cov=0.8"
+    },
+    "n_selected_for_curation_matched": 2969
+  },
+  "s8_subtilisin_hard_negatives": {
+    "uniprot_fetch": {
+      "database": "UniProtKB REST API",
+      "release": "2026_04",
+      "release_date": "04-November-2026",
+      "exact_query": "xref:InterPro-IPR000209 AND length:[180 TO 320] NOT xref:InterPro-IPR001314 NOT xref:InterPro-IPR001254 NOT xref:InterPro-IPR009003 NOT xref:InterPro-IPR043504 NOT xref:PROSITE-PS00134 NOT xref:PROSITE-PS00135 NOT xref:Pfam-PF00089",
+      "request_url": "https://rest.uniprot.org/uniprotkb/search?query=xref%3AInterPro-IPR000209+AND+length%3A%5B180+TO+320%5D+NOT+xref%3AInterPro-IPR001314+NOT+xref%3AInterPro-IPR001254+NOT+xref%3AInterPro-IPR009003+NOT+xref%3AInterPro-IPR043504+NOT+xref%3APROSITE-PS00134+NOT+xref%3APROSITE-PS00135+NOT+xref%3APfam-PF00089&format=tsv&fields=accession%2Cid%2Creviewed%2Corganism_name%2Corganism_id%2Clength%2Csequence%2Cxref_interpro%2Cxref_prosite%2Cxref_pfam&size=500",
+      "total_matching_in_uniprot": 5988,
+      "downloaded_utc": "2026-12-22T23:31:26.589616+00:00",
+      "raw_tsv_path": "results/20261222/trial_140_incremental_value/external_data/uniprot_s8_subtilisin.tsv",
+      "raw_tsv_sha256": "e29f5231ae345f52ff721be826a67c5e4bf033cc456fd53c1b8ed9fc2938c118",
+      "n_raw_fetched": 2000,
+      "n_after_aa_dedup_and_xref_screen": 1975,
+      "n_removed_by_local_xref_screen": 0
+    },
+    "mmseqs_screening": {
+      "n_input_candidates": 1975,
+      "n_removed_exact_acc_or_seq": 6,
+      "n_removed_remote_s1a_homologs": 0,
+      "n_removed_70pct_overlap_s1a70": 7,
+      "n_removed_mmseqs_union": 7,
+      "n_retained_sequences": 1962,
+      "n_retained_clusters": 1671,
+      "post_filter_70pct_hits_vs_s1a70_all": 0,
+      "anti_leakage_covers_trial140_train_and_reserved368": true,
+      "s1a_contam_params": "min_seq_id=0.3, cov=0.5, e=1e-3",
+      "leakage_params": "min_seq_id=0.7, cov=0.8"
+    },
+    "n_selected_for_hard_negative": 1962
+  },
+  "curation_matched_construction": {
+    "n_total": 6170,
+    "n_s1a": 3059,
+    "n_bg_total": 3111,
+    "n_bg_reviewed": 142,
+    "n_bg_trembl": 2969,
+    "s1a_prevalence": 0.495786,
+    "s1a_reviewed_frac": 0.045767,
+    "bg_reviewed_frac": 0.045644,
+    "n_clusters_total": 3003,
+    "n_s1a_clusters": 686,
+    "n_bg_clusters": 2317,
+    "seed": 42
+  },
+  "progen3_extraction": {
+    "output_pt_path": "results/20261222/trial_140_incremental_value/activations/stage1_external_layer6_raw.pt",
+    "n_sequences": 4931,
+    "n_total_tokens_with_specials": 1262401,
+    "n_residue_tokens": 1242677,
+    "backbone_fingerprint": "88fa87ffbca6a5da6975f0dc424da661d4251733339f6b247711617437a02162",
+    "live_vs_cached_checks_passed": true,
+    "live_vs_cached_max_rel_l2": 0.002253109123557806,
+    "live_vs_cached_min_cosine": 0.9998546242713928,
+    "live_vs_cached_samples": [
+      {
+        "accession": "P49863",
+        "source_row_id": 0,
+        "relative_l2_error": 0.0014209162909537554,
+        "mean_cosine": 0.9999447464942932
+      },
+      {
+        "accession": "Q9UNI1",
+        "source_row_id": 1,
+        "relative_l2_error": 0.002253109123557806,
+        "mean_cosine": 0.9998546242713928
+      },
+      {
+        "accession": "Q9Y337",
+        "source_row_id": 2,
+        "relative_l2_error": 0.0016891241539269686,
+        "mean_cosine": 0.9999253749847412
+      },
+      {
+        "accession": "P24158",
+        "source_row_id": 3,
+        "relative_l2_error": 0.0018619307084009051,
+        "mean_cosine": 0.9998924732208252
+      },
+      {
+        "accession": "P00758",
+        "source_row_id": 4,
+        "relative_l2_error": 0.0013571018353104591,
+        "mean_cosine": 0.9999563694000244
+      },
+      {
+        "accession": "P07146",
+        "source_row_id": 5,
+        "relative_l2_error": 0.0012434629024937749,
+        "mean_cosine": 0.9999614953994751
+      },
+      {
+        "accession": "P07647",
+        "source_row_id": 6,
+        "relative_l2_error": 0.0013741588918492198,
+        "mean_cosine": 0.9999582171440125
+      },
+      {
+        "accession": "Q28153",
+        "source_row_id": 7,
+        "relative_l2_error": 0.0019341433653607965,
+        "mean_cosine": 0.9998705387115479
+      }
+    ],
+    "extraction_wall_seconds": 89.25
+  },
+  "gpu_verification": {
+    "hostname": "coltrane.egr.duke.edu",
+    "requested_device": "cuda:0",
+    "cuda_visible_devices": "5",
+    "cuda_available": true,
+    "exposed_gpu_smi": "5, GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615, NVIDIA L40S, 3 MiB, 46068 MiB, 0 %",
+    "active_compute_apps": "none",
+    "torch_device_name": "NVIDIA L40S"
+  }
+}

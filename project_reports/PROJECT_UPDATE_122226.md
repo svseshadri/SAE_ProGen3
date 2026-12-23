@@ -588,3 +588,131 @@ The repository IS ready for structured aggregate evaluation of incremental SAE v
 
 ### Recommended next step
 Proceed to **Phase 1 (Evaluate the Robustness of Existing Predictive Claims)** upon user approval, focusing on quantifying effective cluster sample sizes, review-status/length/cluster-size imbalance, paired aggregate AUROC/AUPRC differences, and baseline comparability limits before assessing non-AUROC representational quality in Phase 2.
+
+
+---
+
+## Comparative Representation Interpretability and Specificity
+
+### Stage 1 — Resolve Common-Support Confounding and Equalize Baseline Fairness
+
+#### 1. Scientific Question & Hypothesis
+- **Research question:** Does the apparent single-direction predictive parity or advantage of simpler representations (native ProGen-3 layer-6 activations, PCA, and untrained random Top-K projections) over the frozen Trial 140 SAE (`32,768` latents, `TopK=32`, seed `42`, `268,435,456` benign tokens) persist once (a) review-status ascertainment confounding (`100%` reviewed Swiss-Prot background vs `4.58%` reviewed S1A) is quantified and controlled via a curation-matched TrEMBL background cohort, (b) a convergent-triad hard-negative cohort of non-S1A serine proteases (S8 subtilisins, `IPR000209`) is evaluated, and (c) baseline fairness is equalized across training-corpus exposure (benign-only PCA fit on Trial 140's exact non-S1A training corpus), pooling modes (`max` and `mean`), sequence- vs cluster-level weighting, and multi-seed random projection initialization variance (`5` independent seeds)?
+- **Hypotheses (kept open to positive, negative, and inconclusive outcomes):**
+  - *H1 (Ascertainment sensitivity):* Removing the severe Swiss-Prot-vs-TrEMBL curation contrast (`SMD = -6.46`) will test whether S1A separation reflects biological fold/family structure or curation artifacts, while Kish effective cluster analysis will reveal how severely cluster-size skew inflates nominal precision.
+  - *H2 (Baseline fairness equalization):* Refitting PCA on Trial 140's benign-only training corpus (`0` S1A sequences) and adding `mean`-pooled Trial 140 will eliminate the artificial advantage of `s1a70_train`-fit PCA, exposing the true relative standing of learned Trial 140 vs native ProGen-3, corpus-matched PCA, and multi-seed untrained Random 32K TopK-32.
+  - *H3 (Hard-negative discrimination):* Separating S1A chymotrypsin-fold serine proteases from convergent-triad S8 subtilisins (`IPR000209`) will test whether Trial 140's learned sparse dictionary improves fold-specific single-direction discrimination over simpler representations.
+
+#### 2. Experimental Population, External Data Provenance, and Anti-Leakage Verification
+- **Frozen models (untouched):** ProGen-3 112M (`revision 006a4f9bde532c0813d7b7d52838b24f9f3adfb1`, verified `backbone_fingerprint = 88fa87ffbca6a5da6975f0dc424da661d4251733339f6b247711617437a02162`, hidden tuple index `6`, `d_in=384`); Trial 140 SAE (`results/20261211/sprint5/convergence/trial_0140/milestone_268435456.pt`, SHA-256 `abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15`; normalization SHA-256 `6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5`).
+- **Protected reserved confirmation cohort:** Completely untouched (`reserved_368_confirmation_untouched: true`). The 726 excluded sequences across 368 reserved Gate W clusters were never loaded or opened. Anti-leakage screening was performed against the complete `s1a70_{train,val,test}.csv` superset (`54,635` reference sequences), which strictly covers both Trial 140's training corpus (`train_cohort.csv`) and the 368-protein reserved cohort (`final_cohort.csv`) without opening any reserved file.
+- **Live-vs-cached ProGen-3 activation equivalence (newly verified on GPU 5):** Evaluated on `8` non-reserved `s1a70_val` proteins (`P49863`, `Q9UNI1`, `Q9Y337`, `P24158`, `P00758`, `P07146`, `P07647`, `Q28153`), passing with `max relative L2 error = 0.002253` and `min mean cosine = 0.999855` (resolving the prior `PARTIAL` live-vs-cached equivalence check for ProGen-3 layer-6 extraction).
+- **Strictly vetted external UniProtKB fetches (`release 2026_04`, `04-November-2026`; logged in [`external_data_provenance.json`](../results/summaries/trial_140_incremental_value/external_data_provenance.json)):**
+  1. *Unreviewed TrEMBL background:* Fetched across 7 length bins (`[180, 320]` AA, `reviewed:false AND xref:InterPro-*` excluding S1A/trypsin InterPro/PROSITE/Pfam IDs `IPR001314`, `IPR001254`, `IPR009003`, `IPR043504`, `PS00134`, `PS00135`, `PF00089`), yielding `5,935` deduplicated candidates (`2026-12-22T23:29:32Z–23:30:52Z`). MMseqs2 screening removed `264` exact accession/sequence duplicates, `0` remote S1A homologs (`min_seq_id=0.30, cov=0.50, e=1e-3`), and `2,702` sequences at `>=70%` identity / `>=80%` coverage against `s1a70_{train,val,test}`, retaining **`2,969` clean TrEMBL background sequences across `2,183` 70%-ID clusters** with verified **`0` post-filter 70%-ID hits** against `s1a70_{train,val,test}`. Combined with `142` reviewed Swiss-Prot background sequences (`seed=42`) and all `3,059` S1A sequences to form the curation-matched cohort (`4.58%` vs `4.56%` reviewed).
+  2. *S8 subtilisin convergent-triad hard negatives:* Fetched from UniProtKB (`xref:InterPro-IPR000209 AND length:[180 TO 320]` excluding all S1A/trypsin xrefs; `5,988` total matching in UniProt, `2,000` fetched at `2026-12-22T23:31:26Z`, `1,975` unique canonical sequences). MMseqs2 removed `6` exact duplicates, `0` remote S1A homologs, and `7` 70%-ID hits against `s1a70_{train,val,test}`, retaining **`1,962` clean S8 subtilisin sequences across `1,671` 70%-ID clusters** (`1,174` taxa; verified **`0` post-filter 70%-ID hits** against `s1a70_{train,val,test}`).
+  3. ProGen-3 112M layer-6 hidden states were extracted for all `4,931` newly fetched sequences (`1,242,677` residue tokens) in `89.25s` on verified idle GPU 5 (`NVIDIA L40S`, `GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615`).
+
+#### 3. Statistical Methodology & Equalized Baseline Design
+- **Corpus-matched PCA (`pca_384_corpus_matched`, `pca_32_corpus_matched`):** Fit exclusively on `400,000` residue tokens sampled (`seed=42`) from `1,506` sequences in Trial 140's exact benign-only training corpus (`results/20261210/sprint4/data/train_index.csv`, `5,136` total sequences, **`0` S1A sequences**; top-32 EVR `43.22%`). Non-equivalent `s1a70_train` PCA (`pca_384_s1a70_train_non_equiv`, which included S1A proteases during PCA fitting) was explicitly segregated as a non-equivalent contrast.
+- **Multi-seed width-matched Random 32K TopK-32:** `5` independent random seeds (`1001, 1002, 1003, 1004, 1005`), reporting initialization `mean ± SD` across seeds alongside conditional cluster-bootstrap CIs.
+- **Equalized pooling, weighting, and CV:** All representations evaluated under **both `max` and `mean` residue pooling** using 5-fold cluster-stratified CV (`seed=42`, full inner-fold direction search, training-fold z-score calibration across folds) with `B=1,000` paired cluster-level bootstrap 95% CIs (explicitly tagged `conditional_on_fixed_5fold_oof_predictions`). Every cohort reports both **sequence-weighted** and **cluster-weighted** (`w_i = 1 / cluster_size`) OOF AUROC, OOF AUPRC, paired `Δ` vs pooling-matched Trial 140, and exact **no-skill AUPRC reference levels** (positive prevalence under each weighting).
+
+#### 4. Quantitative Results
+
+##### 4.1 Population Composition, Ascertainment Imbalance, and Kish Effective Sample Size
+From [`population_composition.csv`](../results/summaries/trial_140_incremental_value/population_composition.csv) and [`effective_sample_size.csv`](../results/summaries/trial_140_incremental_value/effective_sample_size.csv):
+
+| Cohort | Seq ($N_{\text{pos}} / N_{\text{neg}}$) | Clusters ($G_{\text{pos}} / G_{\text{neg}}$) | Pos / Neg Reviewed (%) | `SMD_rev` | Pos / Neg Mean Len (`SMD_len`) | Pos / Neg Kish $G_{\text{eff}}$ | No-Skill AUPRC (Seq / CW) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `original_eligible` | `7,628` (`3,059 / 4,569`) | `3,432` (`686 / 2,746`) | `4.58% / 100.0%` | `-6.457` | `261.4 / 265.2` (`-0.128`) | `31.5 / 1,158.2` | `0.401 / 0.200` |
+| `reviewed_only_original` | `4,709` (`140 / 4,569`) | `2,773` (`27 / 2,746`) | `100.0% / 100.0%` | `0.000` | `257.7 / 265.2` (`-0.275`) | **`2.74`** `/ 1,158.2` | `0.030 / 0.010` |
+| `curation_matched` | `6,170` (`3,059 / 3,111`) | `3,003` (`686 / 2,317`) | `4.58% / 4.56%` | `+0.001` | `261.4 / 246.8` (`+0.435`) | `31.5 / 1,430.7` | `0.496 / 0.228` |
+| `hard_negative_s8` | `5,021` (`3,059 / 1,962`) | `2,357` (`686 / 1,671`) | `4.58% / 0.10%` | `+0.299` | `261.4 / 260.9` (`+0.015`) | `31.5 / 1,187.4` | `0.609 / 0.291` |
+
+- **Critical effective sample-size finding:** Under sequence weighting, the `3,059` S1A sequences (`686` clusters, max cluster `322`, top-10 clusters `45.1%` of S1A sequences) yield only **`31.46` Kish effective clusters** (`design effect = 97.25`), while `reviewed_only_original` (`140` S1A seqs / `27` clusters, max cluster `83` = `59.3%`) yields only **`2.74` Kish effective positive clusters** (`design effect = 51.03`), explaining the massive uncertainty of reviewed-only AUPRC estimates.
+
+##### 4.2 Equalized Single-Direction Baselines Across Cohorts
+From [`curation_matched_baselines.csv`](../results/summaries/trial_140_incremental_value/curation_matched_baselines.csv), [`hard_negative_baselines.csv`](../results/summaries/trial_140_incremental_value/hard_negative_baselines.csv), and [`multi_seed_random_variance.csv`](../results/summaries/trial_140_incremental_value/multi_seed_random_variance.csv) (all `Δ` are `Representation − Trial 140` matched by pooling):
+
+| Cohort | Representation | Pool | Seq AUROC [95% CI] | Seq AUPRC | CW AUROC [95% CI] | CW AUPRC | CW ΔAUROC vs T140 [95% CI] | CW ΔAUPRC vs T140 [95% CI] |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| `original_eligible` | **Trial 140 SAE (32K)** | `max` | `0.9890` [`0.9833, 0.9933`] | `0.9774` | `0.9812` [`0.9762, 0.9858`] | `0.9255` | `ref` | `ref` |
+| `original_eligible` | Native ProGen-3 (384) | `max` | `0.9947` [`0.9916, 0.9970`] | `0.9943` | `0.9876` [`0.9818, 0.9923`] | `0.9757` | `+0.0064` [`+0.0015, +0.0113`] | `+0.0502` [`+0.0256, +0.0738`] |
+| `original_eligible` | Corpus-Matched PCA-384 | `max` | `0.9902` [`0.9852, 0.9938`] | `0.9768` | `0.9791` [`0.9717, 0.9860`] | `0.9414` | `-0.0021` [`-0.0082, +0.0040`] | `+0.0159` [`-0.0182, +0.0461`] |
+| `original_eligible` | Random 32K TopK (5-seed) | `max` | `0.9903 ± 0.0032` | `0.9906` | `0.9788 ± 0.0059` | `0.9646` | `-0.0024` (`2/5` > T140) | `+0.0390` (`5/5` > T140) |
+| `original_eligible` | **Trial 140 SAE (32K)** | `mean` | `0.9923` [`0.9874, 0.9958`] | `0.9921` | `0.9810` [`0.9728, 0.9888`] | `0.9707` | `ref` | `ref` |
+| `original_eligible` | Native ProGen-3 (384) | `mean` | `0.9830` [`0.9759, 0.9888`] | `0.9431` | `0.9770` [`0.9719, 0.9816`] | `0.8748` | `-0.0040` [`-0.0111, +0.0030`] | `-0.0958` [`-0.1274, -0.0622`] |
+| `original_eligible` | Corpus-Matched PCA-384 | `mean` | `0.9902` [`0.9865, 0.9931`] | `0.9689` | `0.9812` [`0.9767, 0.9853`] | `0.8822` | `+0.0002` [`-0.0072, +0.0071`] | `-0.0885` [`-0.1194, -0.0546`] |
+| `original_eligible` | Random 32K TopK (5-seed) | `mean` | `0.9963 ± 0.0018` | `0.9946` | `0.9915 ± 0.0036` | `0.9762` | `+0.0106` (`5/5` > T140) | `+0.0056` (`4/5` > T140) |
+| `original_eligible` | *Non-equiv `s1a70_train` PCA-384** | `mean` | `0.9971` [`0.9955, 0.9982`] | `0.9963` | `0.9936` [`0.9914, 0.9957`] | `0.9822` | `+0.0126` [`+0.0060, +0.0195`] | `+0.0116` [`+0.0025, +0.0213`] |
+| `curation_matched` | **Trial 140 SAE (32K)** | `max` | `0.9914` [`0.9872, 0.9946`] | `0.9890` | `0.9846` [`0.9775, 0.9909`] | `0.9578` | `ref` | `ref` |
+| `curation_matched` | Native ProGen-3 (384) | `max` | `0.9938` [`0.9903, 0.9961`] | `0.9942` | `0.9874` [`0.9820, 0.9919`] | `0.9721` | `+0.0028` [`-0.0020, +0.0083`] | `+0.0142` [`-0.0047, +0.0365`] |
+| `curation_matched` | Corpus-Matched PCA-384 | `max` | `0.9916` [`0.9877, 0.9944`] | `0.9931` | `0.9795` [`0.9718, 0.9864`] | `0.9655` | `-0.0051` [`-0.0120, +0.0017`] | `+0.0077` [`-0.0122, +0.0293`] |
+| `curation_matched` | Random 32K TopK (5-seed) | `max` | `0.9897 ± 0.0040` | `0.9895` | `0.9790 ± 0.0059` | `0.9623` | `-0.0056` (`1/5` > T140) | `+0.0044` (`3/5` > T140) |
+| `curation_matched` | **Trial 140 SAE (32K)** | `mean` | `0.9907` [`0.9851, 0.9948`] | `0.9909` | `0.9795` [`0.9714, 0.9874`] | `0.9653` | `ref` | `ref` |
+| `curation_matched` | Native ProGen-3 (384) | `mean` | `0.9839` [`0.9782, 0.9880`] | `0.9657` | `0.9760` [`0.9704, 0.9812`] | `0.8868` | `-0.0036` [`-0.0110, +0.0044`] | `-0.0785` [`-0.1146, -0.0455`] |
+| `curation_matched` | Corpus-Matched PCA-384 | `mean` | `0.9878` [`0.9814, 0.9924`] | `0.9739` | `0.9815` [`0.9760, 0.9864`] | `0.9221` | `+0.0020` [`-0.0052, +0.0085`] | `-0.0433` [`-0.0753, -0.0118`] |
+| `curation_matched` | Random 32K TopK (5-seed) | `mean` | `0.9943 ± 0.0016` | `0.9941` | `0.9883 ± 0.0041` | `0.9767` | `+0.0088` (`5/5` > T140) | `+0.0113` (`5/5` > T140) |
+| `hard_negative_s8` | **Trial 140 SAE (32K)** | `max` | `0.9931` [`0.9889, 0.9958`] | `0.9963` | `0.9834` [`0.9779, 0.9885`] | `0.9764` | `ref` | `ref` |
+| `hard_negative_s8` | Native ProGen-3 (384) | `max` | `0.9976` [`0.9957, 0.9989`] | `0.9987` | `0.9937` [`0.9888, 0.9975`] | `0.9914` | `+0.0103` [`+0.0037, +0.0166`] | `+0.0150` [`+0.0072, +0.0224`] |
+| `hard_negative_s8` | Corpus-Matched PCA-384 | `max` | `0.9957` [`0.9923, 0.9979`] | `0.9955` | `0.9915` [`0.9870, 0.9955`] | `0.9797` | `+0.0082` [`+0.0024, +0.0136`] | `+0.0032` [`-0.0139, +0.0176`] |
+| `hard_negative_s8` | Random 32K TopK (5-seed) | `max` | `0.9904 ± 0.0036` | `0.9914` | `0.9814 ± 0.0059` | `0.9607` | `-0.0020` (`2/5` > T140) | `-0.0157` (`1/5` > T140) |
+| `hard_negative_s8` | **Trial 140 SAE (32K)** | `mean` | `0.9918` [`0.9874, 0.9949`] | `0.9951` | `0.9782` [`0.9700, 0.9855`] | `0.9695` | `ref` | `ref` |
+| `hard_negative_s8` | Native ProGen-3 (384) | `mean` | `0.9982` [`0.9971, 0.9990`] | `0.9989` | `0.9956` [`0.9940, 0.9972`] | `0.9910` | `+0.0175` [`+0.0105, +0.0254`] | `+0.0215` [`+0.0125, +0.0320`] |
+| `hard_negative_s8` | Corpus-Matched PCA-384 | `mean` | `0.9970` [`0.9949, 0.9986`] | `0.9982` | `0.9938` [`0.9901, 0.9967`] | `0.9889` | `+0.0157` [`+0.0078, +0.0242`] | `+0.0194` [`+0.0089, +0.0304`] |
+| `hard_negative_s8` | Random 32K TopK (5-seed) | `mean` | `0.9950 ± 0.0031` | `0.9974` | `0.9893 ± 0.0059` | `0.9862` | `+0.0112` (`5/5` > T140) | `+0.0167` (`5/5` > T140) |
+| `hard_negative_s8` | *Non-equiv `s1a70_train` PCA-384** | `mean` | `0.9783` [`0.9687, 0.9853`] | `0.9869` | `0.9584` [`0.9481, 0.9688`] | `0.9374` | `-0.0197` [`-0.0303, -0.0088`] | `-0.0321` [`-0.0526, -0.0143`] |
+
+#### 5. Scientific Interpretation (Balanced & Open to Negative Findings)
+1. **Family-level S1A separation is genuine, not merely a Swiss-Prot curation artifact:** Matching reviewed proportion to `4.58%` vs `4.56%` (`SMD = +0.0006`) preserved high cluster-weighted AUROC (`0.976–0.988`) across all representations, and S1A vs convergent-triad S8 subtilisin separation remained `0.978–0.996` cluster-weighted AUROC.
+2. **Equalizing corpus exposure and pooling exposed real artifacts in earlier baselines — but did NOT establish an overall single-direction predictive advantage for Trial 140:**
+   - Removing S1A sequences from the PCA fit caused PCA-384 `mean` cluster-weighted AUPRC to drop by `-0.1000` on `original_eligible` (`0.9822 → 0.8822`), confirming Phase 0's concern about unequal training-corpus exposure. Under `mean` pooling on general background cohorts (`original_eligible`, `reviewed_only_original`, `curation_matched`), Trial 140 decisively beats both Native `mean` and benign-only PCA-384 `mean` on cluster-weighted AUPRC (`+0.043` to `+0.096`).
+   - **However, the decisive negative finding stands:** Across **all four cohorts**, simpler or untrained representations match or outperform Trial 140 on single-direction family/fold prediction:
+     - **Untrained 5-seed Random 32K TopK-32 `mean`** beats Trial 140 `mean` on **`5/5` seeds** on cluster-weighted AUROC in `original_eligible` (`+0.0106`), `curation_matched` (`+0.0088`), and `hard_negative_s8` (`+0.0112`), and on **`5/5` seeds** on cluster-weighted AUPRC in `curation_matched` (`+0.0113`) and `hard_negative_s8` (`+0.0167`).
+     - **Native ProGen-3 layer-6 (`384` dims, zero SAE training)** beats Trial 140 across `original_eligible` (`max`: `+0.0502` CW AUPRC) and decisively beats Trial 140 on the **S1A vs S8 subtilisin convergent-triad hard-negative cohort** under **both `max` (`+0.0103` CW AUROC, `+0.0150` CW AUPRC) and `mean` (`+0.0175` CW AUROC, `+0.0215` CW AUPRC)**, as does benign-only Corpus-Matched PCA-384 (`mean`: `+0.0157` CW AUROC, `+0.0194` CW AUPRC).
+     - Interestingly, under `max` pooling specifically, Trial 140 outperformed `4/5` Random 32K seeds on `curation_matched` CW AUROC (`0.9846` vs `0.9790±0.0059`) and `4/5` seeds on `hard_negative_s8` CW AUPRC (`0.9764` vs `0.9607±0.0187`), demonstrating why multi-seed variance matters and showing that the single-direction gap depends strongly on pooling geometry (`max` vs `mean`).
+3. **Stage 1 Scientific Gate Decision:** **Single-direction family-level S1A prediction (even under curation matching and S8 hard negatives) does NOT justify the complexity of the learned Trial 140 SAE** — ProGen-3 layer 6 already encodes S1A fold identity linearly and cleanly in its native 384-D space, and random high-dimensional Top-K projections exploit that linear separability under `mean` pooling at least as well as Trial 140. Therefore, **any genuine scientific value of Trial 140 must lie beyond coarse family-level AUROC** — specifically in **Stage 2** dimensions: residue-level localization to curated catalytic/structural motifs, clean selectivity/monosemanticity (low background firing / false-positive rate), cross-seed reproducibility, and sparse feature decomposition.
+
+#### 6. Limitations and Remaining Confounders
+- **Residual taxonomic & length imbalance in `curation_matched`:** Because default UniProtKB REST search ordering returns dense groups of closely related TrEMBL entries and MMseqs2 70%-ID screening removed `2,702` sequences disproportionately from Swiss-Prot-overlapping length ranges, the retained `2,969` TrEMBL background sequences span `86` taxa (vs `773` in S1A) and a shorter mean length (`246.8` vs `261.4` AA, `SMD_length = +0.435`). By contrast, `hard_negative_s8` is tightly balanced on both length (`260.9` vs `261.4` AA, `SMD_length = +0.015`) and taxonomic breadth (`1,174` vs `773` taxa), making it a cleaner complementary stress test.
+- **Conditional bootstrap CIs:** As documented in `ci_scope`, 95% cluster-bootstrap CIs resample fixed 5-fold OOF score vectors conditional on inner-fold direction selection; they quantify cluster-sampling uncertainty conditional on selected directions rather than full nested selection variance.
+- **Residual `development_cohort.csv` overlap:** `340` reviewed background sequences (`183` clusters) in `original_eligible` remain in the discovery pool (not present in the `2,969` newly fetched TrEMBL or `1,962` S8 sequences, which were screened to `0` 70%-ID hits against all of `s1a70_{train,val,test}`).
+- **Observational scope:** No causal interventions, steering, or protein generation were performed.
+
+#### 7. Generated Artifacts
+- **Code & tests:**
+  - [`analysis/interpretability/incremental_value.py`](../analysis/interpretability/incremental_value.py)
+  - [`experiments/incremental_interpretability/run_stage1_curation_and_baselines.py`](../experiments/incremental_interpretability/run_stage1_curation_and_baselines.py)
+  - [`analysis/visualization/incremental_value_stage1_figures.py`](../analysis/visualization/incremental_value_stage1_figures.py)
+  - [`tests/test_trial_140_incremental_value.py`](../tests/test_trial_140_incremental_value.py)
+- **Canonical numerical summaries (`results/summaries/trial_140_incremental_value/`):**
+  - [`population_composition.csv`](../results/summaries/trial_140_incremental_value/population_composition.csv)
+  - [`effective_sample_size.csv`](../results/summaries/trial_140_incremental_value/effective_sample_size.csv)
+  - [`curation_matched_baselines.csv`](../results/summaries/trial_140_incremental_value/curation_matched_baselines.csv)
+  - [`hard_negative_baselines.csv`](../results/summaries/trial_140_incremental_value/hard_negative_baselines.csv)
+  - [`multi_seed_random_variance.csv`](../results/summaries/trial_140_incremental_value/multi_seed_random_variance.csv)
+  - [`external_data_provenance.json`](../results/summaries/trial_140_incremental_value/external_data_provenance.json)
+  - [`experiment_manifest.json`](../results/summaries/trial_140_incremental_value/experiment_manifest.json)
+  - [`README.md`](../results/summaries/trial_140_incremental_value/README.md)
+- **Publication figures (300-DPI PNG only, registered in [`figures/figure_manifest.csv`](../figures/figure_manifest.csv) and [`docs/results_index.md`](../docs/results_index.md)):**
+  - [`figures/trial_140_incremental_value/01_cohort_ascertainment_and_effective_sample_size.png`](../figures/trial_140_incremental_value/01_cohort_ascertainment_and_effective_sample_size.png)
+  - [`figures/trial_140_incremental_value/02_equalized_baselines_original_vs_curation_matched.png`](../figures/trial_140_incremental_value/02_equalized_baselines_original_vs_curation_matched.png)
+  - [`figures/trial_140_incremental_value/03_hard_negative_s8_subtilisin_comparison.png`](../figures/trial_140_incremental_value/03_hard_negative_s8_subtilisin_comparison.png)
+- **Local Git-ignored runtime artifacts:** `results/20261222/trial_140_incremental_value/` (raw UniProt TSVs, MMseqs2 logs, and extracted ProGen-3 `stage1_external_layer6_raw.pt`).
+
+#### 8. Computational Resources & Executed Commands
+- **Host:** `coltrane.egr.duke.edu`
+- **Python environment:** `/home/svs25/.conda/envs/sae/bin/python` (Python `3.10.20`, PyTorch `2.5.1+cu124`, NumPy `2.0.2`, pandas `2.3.3`)
+- **GPU used (verified idle immediately before launch):** `CUDA_VISIBLE_DEVICES=5` (`GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615`, `NVIDIA L40S`, `0 MiB` used, `0` active compute apps) for ProGen-3 layer-6 extraction (`89.25s`) and equalized SAE/Random/PCA representation extraction (`157.6s`).
+- **Total wall runtime & memory:** `3,229.85s` (`53m56s`), peak RSS `16,990.06 MiB` (`~16.6 GiB`).
+- **Exact commands executed:**
+  - `/home/svs25/.conda/envs/sae/bin/python -m experiments.incremental_interpretability.run_stage1_curation_and_baselines --device cuda:0 --n-boot 1000 --seed 42`
+  - `CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.incremental_value_stage1_figures`
+  - `CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m pytest tests/test_trial_140_incremental_value.py -v -ra`
+  - `CUDA_VISIBLE_DEVICES="" PYTHONPATH="/home/svs25/SAE/results/20261210/sprint4/runtime_packages" /home/svs25/.conda/envs/sae/bin/python -m pytest tests -q -ra`
+
+#### 9. Scientific Status
+`COMPLETE` — Stage 1 executed end-to-end with verified external provenance, zero anti-leakage hits, live-vs-cached ProGen-3 verification, equalized baselines across all four cohorts, PNG-only 300-DPI figures, and full CPU regression tests.
+
+#### 10. Recommended Next Step
+Await explicit user approval before launching **Stage 2 — Non-AUROC Mechanistic Interpretability & Specificity (The Crucial Test)** to evaluate whether Trial 140 provides measurable incremental value over Native ProGen-3, Corpus-Matched PCA, and 5-seed Random 32K TopK-32 on **residue-level motif localization** (exact PROSITE/UniProt active-site/catalytic-triad coordinates), **feature selectivity / firing sparsity** (background firing rate at high recall), **effective dictionary utilization**, and **cross-seed feature stability** (seeds 42/43/44).

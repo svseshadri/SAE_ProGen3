@@ -1,0 +1,79 @@
+{
+  "experiment": "trial_140_incremental_value_stage1",
+  "timestamp_utc": "2026-12-23T00:23:21.638430+00:00",
+  "git_head": "6acca2cfd4cd852ead2c3126c25edbbc008bf832",
+  "working_tree_clean": false,
+  "source_snapshot_id": "abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15",
+  "checkpoint": {
+    "checkpoint_path": "results/20261211/sprint5/convergence/trial_0140/milestone_268435456.pt",
+    "checkpoint_sha256": "abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15",
+    "architecture": "topk",
+    "d_in": 384,
+    "d_sae": 32768,
+    "k": 32,
+    "seed": 42,
+    "data_seed": 42,
+    "tokens_processed": 268435456,
+    "step": 65536,
+    "backbone_fingerprint": "88fa87ffbca6a5da6975f0dc424da661d4251733339f6b247711617437a02162",
+    "protocol_hash": "438bc5a58cabbd5246ad6c34026f7c5e1d7d94866ec3ce968816405a1f98be7e",
+    "normalization_path": "results/20261210/sprint4/data/normalization.pt",
+    "normalization_sha256": "6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5",
+    "normalization_matches_checkpoint": true,
+    "historical_4k_separation_note": "Historical 4,096-D SAE features (1, 727, 1644, 2942, 3228, 3256) are NOT transferable to the 32,768-D Trial 140 dictionary and are excluded from all candidate lists."
+  },
+  "corpus_matched_pca_fit": {
+    "train_index_csv": "results/20261210/sprint4/data/train_index.csv",
+    "n_sequences_total_in_corpus": 5136,
+    "n_sequences_sampled": 1506,
+    "n_residue_tokens_fit": 400000,
+    "s1a_sequences_in_fit_corpus": 0,
+    "top32_explained_variance_ratio": 0.43223,
+    "seed": 42
+  },
+  "seeds": {
+    "cv_and_bootstrap_seed": 42,
+    "random_32k_seeds": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005
+    ]
+  },
+  "n_folds": 5,
+  "n_bootstraps": 1000,
+  "software": {
+    "python": "3.10.20",
+    "torch": "2.5.1+cu124",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3"
+  },
+  "gpu_verification": {
+    "hostname": "coltrane.egr.duke.edu",
+    "requested_device": "cuda:0",
+    "cuda_visible_devices": "5",
+    "cuda_available": true,
+    "exposed_gpu_smi": "5, GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615, NVIDIA L40S, 3 MiB, 46068 MiB, 0 %",
+    "active_compute_apps": "none",
+    "torch_device_name": "NVIDIA L40S"
+  },
+  "cli_invocation": "python -m experiments.incremental_interpretability.run_stage1_curation_and_baselines",
+  "total_wall_seconds": 3229.85,
+  "representation_extraction_seconds": 157.6,
+  "peak_rss_mb": 16990.06,
+  "reserved_368_confirmation_untouched": true,
+  "outputs": {
+    "summary_dir": "results/summaries/trial_140_incremental_value",
+    "local_dir": "results/20261222/trial_140_incremental_value",
+    "files": [
+      "population_composition.csv",
+      "effective_sample_size.csv",
+      "curation_matched_baselines.csv",
+      "hard_negative_baselines.csv",
+      "multi_seed_random_variance.csv",
+      "external_data_provenance.json",
+      "experiment_manifest.json"
+    ]
+  }
+}

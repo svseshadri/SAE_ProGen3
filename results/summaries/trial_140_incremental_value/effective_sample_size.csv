@@ -1,0 +1,13 @@
+cohort,subgroup,n_sequences,n_clusters,mean_cluster_size,median_cluster_size,iqr_cluster_size,max_cluster_size,singleton_cluster_frac,kish_effective_clusters,kish_design_effect,top10_clusters_seq_share,top1pct_clusters_seq_share
+original_eligible,all,7628,3432,2.2226,1.0,1.0,322,0.704,184.42,41.3613,0.1807,0.2537
+original_eligible,positive_s1a,3059,686,4.4592,1.0,1.0,322,0.5875,31.46,97.2471,0.4505,0.4008
+original_eligible,negative_comp,4569,2746,1.6639,1.0,1.0,39,0.7331,1158.16,3.9451,0.0503,0.0917
+reviewed_only_original,all,4709,2773,1.6982,1.0,1.0,83,0.731,881.03,5.3449,0.0637,0.1049
+reviewed_only_original,positive_s1a,140,27,5.1852,1.0,1.0,83,0.5185,2.74,51.0286,0.8571,0.5929
+reviewed_only_original,negative_comp,4569,2746,1.6639,1.0,1.0,39,0.7331,1158.16,3.9451,0.0503,0.0917
+curation_matched,all,6170,3003,2.0546,1.0,0.0,322,0.7636,125.13,49.3102,0.2233,0.2898
+curation_matched,positive_s1a,3059,686,4.4592,1.0,1.0,322,0.5875,31.46,97.2471,0.4505,0.4008
+curation_matched,negative_comp,3111,2317,1.3427,1.0,0.0,21,0.8157,1430.65,2.1745,0.0347,0.0656
+hard_negative_s8,all,5021,2357,2.1303,1.0,0.0,322,0.815,83.83,59.8927,0.2744,0.337
+hard_negative_s8,positive_s1a,3059,686,4.4592,1.0,1.0,322,0.5875,31.46,97.2471,0.4505,0.4008
+hard_negative_s8,negative_comp,1962,1671,1.1741,1.0,0.0,11,0.9084,1187.37,1.6524,0.0418,0.0601

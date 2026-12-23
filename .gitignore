@@ -107,3 +107,9 @@ results/summaries/trial_140_feature_discovery/*
 !results/summaries/trial_140_feature_discovery/*.csv
 !results/summaries/trial_140_feature_discovery/*.json
 !results/summaries/trial_140_feature_discovery/*.md
+
+!results/summaries/trial_140_incremental_value/
+results/summaries/trial_140_incremental_value/*
+!results/summaries/trial_140_incremental_value/*.csv
+!results/summaries/trial_140_incremental_value/*.json
+!results/summaries/trial_140_incremental_value/*.md
