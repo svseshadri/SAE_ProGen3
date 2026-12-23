@@ -1,0 +1,135 @@
+{
+  "experiment": "trial_140_incremental_value_stage2",
+  "timestamp_utc": "2026-12-23T01:49:42.998431+00:00",
+  "git_head": "0d971cdc7dcc1bc2bbdb01d0672e2b72aaeac9f4",
+  "working_tree_clean": false,
+  "source_snapshot_id": "abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15",
+  "checkpoint": {
+    "checkpoint_path": "results/20261211/sprint5/convergence/trial_0140/milestone_268435456.pt",
+    "checkpoint_sha256": "abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15",
+    "architecture": "topk",
+    "d_in": 384,
+    "d_sae": 32768,
+    "k": 32,
+    "seed": 42,
+    "data_seed": 42,
+    "tokens_processed": 268435456,
+    "step": 65536,
+    "backbone_fingerprint": "88fa87ffbca6a5da6975f0dc424da661d4251733339f6b247711617437a02162",
+    "protocol_hash": "438bc5a58cabbd5246ad6c34026f7c5e1d7d94866ec3ce968816405a1f98be7e",
+    "normalization_path": "results/20261210/sprint4/data/normalization.pt",
+    "normalization_sha256": "6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5",
+    "normalization_matches_checkpoint": true,
+    "historical_4k_separation_note": "Historical 4,096-D SAE features (1, 727, 1644, 2942, 3228, 3256) are NOT transferable to the 32,768-D Trial 140 dictionary and are excluded from all candidate lists."
+  },
+  "corpus_matched_pca_fit": {
+    "train_index_csv": "results/20261210/sprint4/data/train_index.csv",
+    "n_sequences_total_in_corpus": 5136,
+    "n_sequences_sampled": 1506,
+    "n_residue_tokens_fit": 400000,
+    "s1a_sequences_in_fit_corpus": 0,
+    "top32_explained_variance_ratio": 0.43223,
+    "seed": 42
+  },
+  "seeds": {
+    "cv_and_bootstrap_seed": 42,
+    "random_32k_seeds": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005
+    ]
+  },
+  "n_folds": 5,
+  "n_bootstraps": 1000,
+  "pooling_mechanism_summary": {
+    "n_top50_max": 50,
+    "n_top50_mean": 50,
+    "n_overlap_both": 34,
+    "n_max_only": 16,
+    "n_mean_only": 16,
+    "mean_active_tokens_per_firing_s1a": {
+      "max_only_median": 7.068,
+      "mean_only_median": 12.4484,
+      "spearman_rho_vs_max_minus_mean": -0.47542,
+      "spearman_p": 5.4843455605933504e-05,
+      "mannwhitney_u": 35.0,
+      "mannwhitney_p": 0.0004898889212725091
+    },
+    "mean_active_token_frac_in_firing_s1a": {
+      "max_only_median": 0.02712,
+      "mean_only_median": 0.048038,
+      "spearman_rho_vs_max_minus_mean": -0.475337,
+      "spearman_p": 5.503236388517867e-05,
+      "mannwhitney_u": 35.0,
+      "mannwhitney_p": 0.0004898889212725091
+    },
+    "mean_normalized_positional_entropy": {
+      "max_only_median": 0.308161,
+      "mean_only_median": 0.430516,
+      "spearman_rho_vs_max_minus_mean": -0.495293,
+      "spearman_p": 2.3574768577755206e-05,
+      "mannwhitney_u": 34.0,
+      "mannwhitney_p": 0.00042522249541554924
+    },
+    "best_prosite_motif_token_auprc": {
+      "max_only_median": 0.05016,
+      "mean_only_median": 0.03521,
+      "spearman_rho_vs_max_minus_mean": 0.410551,
+      "spearman_p": 0.0006173040137245428,
+      "mannwhitney_u": 194.5,
+      "mannwhitney_p": 0.01282438602388973
+    },
+    "frac_activation_mass_in_prosite_motifs": {
+      "max_only_median": 0.110542,
+      "mean_only_median": 0.02405,
+      "spearman_rho_vs_max_minus_mean": 0.291921,
+      "spearman_p": 0.017391822963919043,
+      "mannwhitney_u": 148.0,
+      "mannwhitney_p": 0.46221559545391144
+    },
+    "curation_matched_bg_firing_rate": {
+      "max_only_median": 0.064931,
+      "mean_only_median": 0.24349,
+      "spearman_rho_vs_max_minus_mean": -0.380424,
+      "spearman_p": 0.001627652007757438,
+      "mannwhitney_u": 65.0,
+      "mannwhitney_p": 0.018494940419589944
+    }
+  },
+  "software": {
+    "python": "3.10.20",
+    "torch": "2.5.1+cu124",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3"
+  },
+  "gpu_verification": {
+    "hostname": "coltrane.egr.duke.edu",
+    "requested_device": "cuda:0",
+    "cuda_visible_devices": "5",
+    "cuda_available": true,
+    "exposed_gpu_smi": "5, GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615, NVIDIA L40S, 3 MiB, 46068 MiB, 0 %",
+    "active_compute_apps": "GPU-e7a5247a-864a-337b-1f11-33e482c61251, 2440842, /home/jk661/.conda/envs/boltz/bin/python3.11, 3708 MiB\nGPU-12d758f1-1450-3f1c-e472-a3c2df5db730, 2443643, /home/jk661/.conda/envs/esmfold2/bin/python, 21526 MiB\nGPU-dc395a35-e747-5621-ad20-1d7110f7d6fd, 2443644, /home/jk661/.conda/envs/esmfold2/bin/python, 21526 MiB\nGPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, 2443645, /home/jk661/.conda/envs/esmfold2/bin/python, 19886 MiB\nGPU-b7d60129-3c7c-be12-1d8b-000380b07136, 2443646, /home/jk661/.conda/envs/esmfold2/bin/python, 21526 MiB\nGPU-5fbc02bc-7a1b-5150-fbef-222b4714867c, 2424211, /home/jk661/.conda/envs/esmfold2/bin/python, 44538 MiB",
+    "torch_device_name": "NVIDIA L40S"
+  },
+  "cli_invocation": "python -m experiments.incremental_interpretability.run_stage2_interpretability",
+  "total_wall_seconds": 3545.54,
+  "representation_extraction_seconds": 80.25,
+  "peak_rss_mb": 11603.96,
+  "reserved_368_confirmation_untouched": true,
+  "outputs": {
+    "summary_dir": "results/summaries/trial_140_incremental_value",
+    "files": [
+      "sparse_specificity.csv",
+      "sparse_specificity_random_seeds.csv",
+      "residue_localization.csv",
+      "residue_localization_random_seeds.csv",
+      "pooling_mechanism_test.csv",
+      "within_family_baselines.csv",
+      "within_family_random_seeds.csv",
+      "stage2_external_provenance.json",
+      "experiment_manifest_stage2.json"
+    ]
+  }
+}

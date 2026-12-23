@@ -1,0 +1,361 @@
+{
+  "timestamp_utc": "2026-12-23T00:41:44.768457+00:00",
+  "uniprot_s1a_annotations": {
+    "database": "UniProtKB REST API",
+    "release": "2026_04",
+    "release_date": "04-November-2026",
+    "fields": "accession,reviewed,ec,protein_name,ft_act_site,xref_merops,xref_prosite,sequence",
+    "query_template": "https://rest.uniprot.org/uniprotkb/search?query=accession:<batch_100>&format=tsv&fields=accession,reviewed,ec,protein_name,ft_act_site,xref_merops,xref_prosite,sequence",
+    "n_queried_accessions": 3059,
+    "n_returned_rows": 3059,
+    "n_exact_sequence_matches": 2728,
+    "n_with_verified_act_site": 2561,
+    "n_with_verified_act_site_his": 2498,
+    "n_with_verified_act_site_ser": 2438,
+    "act_site_his_vs_ps00134_exact_agreement": "2381/2381",
+    "act_site_ser_vs_ps00135_exact_agreement": "2102/2102",
+    "raw_tsv_path": "results/20261222/trial_140_incremental_value/external_data/uniprot_s1a_active_site_ec_merops.tsv",
+    "raw_tsv_sha256": "ec78863353fa3d88e6a6a7751d01da593cd9f64c22bed07e46c2655bbebd2776"
+  },
+  "ebi_interpro_prosite_coordinate_verification": {
+    "api_template": "https://www.ebi.ac.uk/interpro/api/entry/prosite/{PS00134,PS00135}/protein/uniprot/{accession}?format=json",
+    "ps00134_pattern": "[LIVM]-[ST]-A-[STAG]-H-C",
+    "ps00135_pattern": "[DNSTAGC]-[GSTAPIMVQH]-x(2)-G-[DE]-S-G-[GS]-[SAPHV]-[LIVMFYWH]-[LIVMFYSTANQH]",
+    "n_checked_proteins": 10,
+    "all_exact_coordinate_matches": true,
+    "ps00134_full_cohort_xref_agreement": "3059/3059 (100.0%)",
+    "ps00135_full_cohort_xref_agreement": "3059/3059 (100.0%)",
+    "samples": [
+      {
+        "accession": "P49863",
+        "PS00134": {
+          "ebi_spans": [
+            [
+              63,
+              68
+            ]
+          ],
+          "regex_spans": [
+            [
+              63,
+              68
+            ]
+          ],
+          "exact_match": true
+        },
+        "PS00135": {
+          "ebi_spans": [
+            [
+              208,
+              219
+            ]
+          ],
+          "regex_spans": [
+            [
+              208,
+              219
+            ]
+          ],
+          "exact_match": true
+        }
+      },
+      {
+        "accession": "Q9UNI1",
+        "PS00134": {
+          "ebi_spans": [
+            [
+              59,
+              64
+            ]
+          ],
+          "regex_spans": [
+            [
+              59,
+              64
+            ]
+          ],
+          "exact_match": true
+        },
+        "PS00135": {
+          "ebi_spans": [
+            [
+              200,
+              211
+            ]
+          ],
+          "regex_spans": [
+            [
+              200,
+              211
+            ]
+          ],
+          "exact_match": true
+        }
+      },
+      {
+        "accession": "Q9Y337",
+        "PS00134": {
+          "ebi_spans": [
+            [
+              104,
+              109
+            ]
+          ],
+          "regex_spans": [
+            [
+              104,
+              109
+            ]
+          ],
+          "exact_match": true
+        },
+        "PS00135": {
+          "ebi_spans": [
+            [
+              239,
+              250
+            ]
+          ],
+          "regex_spans": [
+            [
+              239,
+              250
+            ]
+          ],
+          "exact_match": true
+        }
+      },
+      {
+        "accession": "P24158",
+        "PS00134": {
+          "ebi_spans": [
+            [
+              67,
+              72
+            ]
+          ],
+          "regex_spans": [
+            [
+              67,
+              72
+            ]
+          ],
+          "exact_match": true
+        },
+        "PS00135": {
+          "ebi_spans": [
+            [
+              197,
+              208
+            ]
+          ],
+          "regex_spans": [
+            [
+              197,
+              208
+            ]
+          ],
+          "exact_match": true
+        }
+      },
+      {
+        "accession": "P00758",
+        "PS00134": {
+          "ebi_spans": [
+            [
+              61,
+              66
+            ]
+          ],
+          "regex_spans": [
+            [
+              61,
+              66
+            ]
+          ],
+          "exact_match": true
+        },
+        "PS00135": {
+          "ebi_spans": [
+            [
+              207,
+              218
+            ]
+          ],
+          "regex_spans": [
+            [
+              207,
+              218
+            ]
+          ],
+          "exact_match": true
+        }
+      },
+      {
+        "accession": "P07146",
+        "PS00134": {
+          "ebi_spans": [
+            [
+              59,
+              64
+            ]
+          ],
+          "regex_spans": [
+            [
+              59,
+              64
+            ]
+          ],
+          "exact_match": true
+        },
+        "PS00135": {
+          "ebi_spans": [
+            [
+              194,
+              205
+            ]
+          ],
+          "regex_spans": [
+            [
+              194,
+              205
+            ]
+          ],
+          "exact_match": true
+        }
+      },
+      {
+        "accession": "P07647",
+        "PS00134": {
+          "ebi_spans": [
+            [
+              59,
+              64
+            ]
+          ],
+          "regex_spans": [
+            [
+              59,
+              64
+            ]
+          ],
+          "exact_match": true
+        },
+        "PS00135": {
+          "ebi_spans": [
+            [
+              205,
+              216
+            ]
+          ],
+          "regex_spans": [
+            [
+              205,
+              216
+            ]
+          ],
+          "exact_match": true
+        }
+      },
+      {
+        "accession": "Q28153",
+        "PS00134": {
+          "ebi_spans": [
+            [
+              67,
+              72
+            ]
+          ],
+          "regex_spans": [
+            [
+              67,
+              72
+            ]
+          ],
+          "exact_match": true
+        },
+        "PS00135": {
+          "ebi_spans": [
+            [
+              208,
+              219
+            ]
+          ],
+          "regex_spans": [
+            [
+              208,
+              219
+            ]
+          ],
+          "exact_match": true
+        }
+      },
+      {
+        "accession": "O35205",
+        "PS00134": {
+          "ebi_spans": [
+            [
+              62,
+              67
+            ]
+          ],
+          "regex_spans": [
+            [
+              62,
+              67
+            ]
+          ],
+          "exact_match": true
+        },
+        "PS00135": {
+          "ebi_spans": [
+            [
+              207,
+              218
+            ]
+          ],
+          "regex_spans": [
+            [
+              207,
+              218
+            ]
+          ],
+          "exact_match": true
+        }
+      },
+      {
+        "accession": "P00759",
+        "PS00134": {
+          "ebi_spans": [
+            [
+              59,
+              64
+            ]
+          ],
+          "regex_spans": [
+            [
+              59,
+              64
+            ]
+          ],
+          "exact_match": true
+        },
+        "PS00135": {
+          "ebi_spans": [
+            [
+              205,
+              216
+            ]
+          ],
+          "regex_spans": [
+            [
+              205,
+              216
+            ]
+          ],
+          "exact_match": true
+        }
+      }
+    ]
+  }
+}

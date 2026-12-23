@@ -1,6 +1,6 @@
 # Scientific Results and Figure Index
 
-All research figures are exported as **300-DPI PNG only** and indexed in [`figures/figure_manifest.csv`](../figures/figure_manifest.csv) (96 research PNGs total). Canonical numerical tables live under [`results/summaries/`](../results/summaries/).
+All research figures are exported as **300-DPI PNG only** and indexed in [`figures/figure_manifest.csv`](../figures/figure_manifest.csv) (99 research PNGs total). Canonical numerical tables live under [`results/summaries/`](../results/summaries/).
 
 ## 1. Behavioral Fidelity & Qualification
 
@@ -39,6 +39,9 @@ All research figures are exported as **300-DPI PNG only** and indexed in [`figur
 - [`01_cohort_ascertainment_and_effective_sample_size.png`](../figures/trial_140_incremental_value/01_cohort_ascertainment_and_effective_sample_size.png) — Review-status ascertainment imbalance, nominal vs Kish effective cluster sample sizes ($G_{\mathrm{eff}}$), and exact sequence-/cluster-weighted no-skill AUPRC references across all four Stage 1 cohorts.
 - [`02_equalized_baselines_original_vs_curation_matched.png`](../figures/trial_140_incremental_value/02_equalized_baselines_original_vs_curation_matched.png) — Equalized `max` and `mean` pooling single-direction baselines (Trial 140, 5-seed Random 32K TopK-32, Native ProGen-3, corpus-matched benign-only PCA, and segregated non-equivalent `s1a70_train` PCA) on Original Eligible vs Curation-Matched cohorts.
 - [`03_hard_negative_s8_subtilisin_comparison.png`](../figures/trial_140_incremental_value/03_hard_negative_s8_subtilisin_comparison.png) — Convergent-triad hard-negative comparison separating S1A chymotrypsin-fold serine proteases from S8 subtilisins (`IPR000209`) under equalized `max` and `mean` pooling.
+- [`04_sparse_specificity_curation_and_hard_negatives.png`](../figures/trial_140_incremental_value/04_sparse_specificity_curation_and_hard_negatives.png) — Stage 2 sparse specificity under `<5%` and `<1%` background firing ceilings on both `curation_matched` and `hard_negative_s8`, separating natural zero-threshold (`z > 0`) firing from 1-parameter OOF threshold calibration.
+- [`05_residue_level_motif_localization_and_pooling.png`](../figures/trial_140_incremental_value/05_residue_level_motif_localization_and_pooling.png) — Stage 2 token-level localization (`PS00134` 6-AA, `PS00135` 12-AA, and UniProt `ACT_SITE` 1-AA catalytic His/Ser) across representations plus neutral `max`-vs-`mean` Trial 140 pooling mechanism test.
+- [`06_within_family_s1a_discrimination.png`](../figures/trial_140_incremental_value/06_within_family_s1a_discrimination.png) — Stage 2 head-to-head within-S1A discrimination for `PS00134`, `PS00135`, and authoritative UniProt EC S1-pocket specificity (`3.4.21.4` vs `3.4.21.1` and `3.4.21.4/35` vs `3.4.21.1/36`).
 
 ## 6. Architecture Screening & Training Convergence Archives
 
