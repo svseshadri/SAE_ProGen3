@@ -113,3 +113,9 @@ results/summaries/trial_140_incremental_value/*
 !results/summaries/trial_140_incremental_value/*.csv
 !results/summaries/trial_140_incremental_value/*.json
 !results/summaries/trial_140_incremental_value/*.md
+
+!results/summaries/path_b_id_protease_sae/
+results/summaries/path_b_id_protease_sae/*
+!results/summaries/path_b_id_protease_sae/*.csv
+!results/summaries/path_b_id_protease_sae/*.json
+!results/summaries/path_b_id_protease_sae/*.md

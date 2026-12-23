@@ -1,0 +1,167 @@
+{
+  "memmap_layer_index": 6,
+  "splits": {
+    "train": {
+      "csv_path": "data/processed/s1a70/s1a70_train.csv",
+      "memmap_path": "data/embeddings_memmap/layer6/s1a70_train_acts.f16.bin",
+      "meta_path": "data/embeddings_memmap/layer6/s1a70_train_acts.meta.json",
+      "source_pt_path": "data/embeddings/s1a70_train_layer6_raw.pt",
+      "hidden_index": 6,
+      "model_name": "Profluent-Bio/progen3-112m",
+      "dtype": "float16",
+      "shape_with_specials": [
+        10271296,
+        384
+      ],
+      "raw_pt_shape": [
+        10271296,
+        384
+      ],
+      "memmap_size_bytes": 7888355328,
+      "memmap_size_exact_match": true,
+      "head_and_tail_byte_identical_to_raw_pt": true,
+      "n_sequences": 38318,
+      "n_clusters": 17516,
+      "n_s1a_sequences": 13586,
+      "n_bg_sequences": 24732,
+      "s1a_seq_fraction": 0.354559,
+      "n_s1a_clusters": 3190,
+      "n_bg_clusters": 14326,
+      "s1a_cluster_fraction": 0.182119,
+      "s1a_reviewed_frac": 0.018917,
+      "bg_reviewed_frac": 1.0,
+      "n_total_tokens_with_specials": 10271296,
+      "n_special_tokens": 153272,
+      "n_residue_tokens": 10118024,
+      "residue_token_count_matches_csv_seq_len": true,
+      "memmap_preserves_boundaries_alone": false
+    },
+    "val": {
+      "csv_path": "data/processed/s1a70/s1a70_val.csv",
+      "memmap_path": "data/embeddings_memmap/layer6/s1a70_val_acts.f16.bin",
+      "meta_path": "data/embeddings_memmap/layer6/s1a70_val_acts.meta.json",
+      "source_pt_path": "data/embeddings/s1a70_val_layer6_raw.pt",
+      "hidden_index": 6,
+      "model_name": "Profluent-Bio/progen3-112m",
+      "dtype": "float16",
+      "shape_with_specials": [
+        2238702,
+        384
+      ],
+      "raw_pt_shape": [
+        2238702,
+        384
+      ],
+      "memmap_size_bytes": 1719323136,
+      "memmap_size_exact_match": true,
+      "head_and_tail_byte_identical_to_raw_pt": true,
+      "n_sequences": 8354,
+      "n_clusters": 3800,
+      "n_s1a_sequences": 3059,
+      "n_bg_sequences": 5295,
+      "s1a_seq_fraction": 0.366172,
+      "n_s1a_clusters": 686,
+      "n_bg_clusters": 3114,
+      "s1a_cluster_fraction": 0.180526,
+      "s1a_reviewed_frac": 0.045767,
+      "bg_reviewed_frac": 1.0,
+      "n_total_tokens_with_specials": 2238702,
+      "n_special_tokens": 33416,
+      "n_residue_tokens": 2205286,
+      "residue_token_count_matches_csv_seq_len": true,
+      "memmap_preserves_boundaries_alone": false
+    },
+    "test": {
+      "csv_path": "data/processed/s1a70/s1a70_test.csv",
+      "memmap_path": "data/embeddings_memmap/layer6/s1a70_test_acts.f16.bin",
+      "meta_path": "data/embeddings_memmap/layer6/s1a70_test_acts.meta.json",
+      "source_pt_path": "data/embeddings/s1a70_test_layer6_raw.pt",
+      "hidden_index": 6,
+      "model_name": "Profluent-Bio/progen3-112m",
+      "dtype": "float16",
+      "shape_with_specials": [
+        2134528,
+        384
+      ],
+      "raw_pt_shape": [
+        2134528,
+        384
+      ],
+      "memmap_size_bytes": 1639317504,
+      "memmap_size_exact_match": true,
+      "head_and_tail_byte_identical_to_raw_pt": true,
+      "n_sequences": 7963,
+      "n_clusters": 3772,
+      "n_s1a_sequences": 2693,
+      "n_bg_sequences": 5270,
+      "s1a_seq_fraction": 0.338189,
+      "n_s1a_clusters": 689,
+      "n_bg_clusters": 3083,
+      "s1a_cluster_fraction": 0.182662,
+      "s1a_reviewed_frac": 0.021537,
+      "bg_reviewed_frac": 1.0,
+      "n_total_tokens_with_specials": 2134528,
+      "n_special_tokens": 31852,
+      "n_residue_tokens": 2102676,
+      "residue_token_count_matches_csv_seq_len": true,
+      "memmap_preserves_boundaries_alone": false
+    }
+  },
+  "anti_leakage": {
+    "reserved_368_files_opened": false,
+    "reserved_cohort_verified_subset_of_s1a70_val": true,
+    "reserved_clusters_in_s1a70_val_from_preflight": 368,
+    "reserved_sequences_in_s1a70_val_from_preflight": 726,
+    "raw_s1a70_val_memmap_contains_reserved_sequences": true,
+    "raw_s1a70_val_safe_for_unfiltered_use": false,
+    "safe_val_filter_note": "Any validation on s1a70_val MUST strictly restrict to the 7,628 non-reserved sequences in eligible_sequences.csv (excluding all 726 reserved sequences / 368 clusters).",
+    "s1a70_train_vs_s1a70_val": {
+      "accession_overlap": 0,
+      "exact_sequence_overlap": 0,
+      "cluster_id_overlap": 0,
+      "zero_overlap_with_reserved_368_guaranteed": true
+    },
+    "s1a70_test_vs_s1a70_val": {
+      "accession_overlap": 0,
+      "exact_sequence_overlap": 0,
+      "cluster_id_overlap": 0,
+      "zero_overlap_with_reserved_368_guaranteed": true
+    }
+  },
+  "discovery_cohort_overlaps": {
+    "curation_matched": {
+      "train": {
+        "accession_overlap": 0,
+        "cluster_overlap": 0
+      },
+      "val": {
+        "accession_overlap": 3201,
+        "cluster_overlap": 820
+      },
+      "test": {
+        "accession_overlap": 0,
+        "cluster_overlap": 0
+      }
+    },
+    "hard_negative_s8": {
+      "train": {
+        "accession_overlap": 0,
+        "cluster_overlap": 0
+      },
+      "val": {
+        "accession_overlap": 3059,
+        "cluster_overlap": 686
+      },
+      "test": {
+        "accession_overlap": 0,
+        "cluster_overlap": 0
+      }
+    }
+  },
+  "normalization_inventory": {
+    "existing_benign_only_normalization_path": "results/20261210/sprint4/data/normalization.pt",
+    "existing_benign_only_normalization_sha256": "6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5",
+    "mixed_s1a70_train_normalization_exists": false,
+    "normalization_note": "Only the benign-only Trial 140 normalization tensor exists; Stage 2 mixed-corpus SAE training must compute a dedicated new normalization tensor strictly on residue tokens [2:-2] of s1a70_train without modifying results/20261210/sprint4/data/normalization.pt."
+  }
+}

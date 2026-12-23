@@ -1,0 +1,78 @@
+{
+  "experiment": "path_b_stage1_memmap_audit_and_multilayer_scan",
+  "timestamp_utc": "2026-12-23T20:02:32.463342+00:00",
+  "git_head": "ac2500e1480dda2efd451b2957ba8e1388d8ee29",
+  "working_tree_clean": false,
+  "model_name": "Profluent-Bio/progen3-112m",
+  "backbone_revision": "006a4f9bde532c0813d7b7d52838b24f9f3adfb1",
+  "backbone_fingerprint": "88fa87ffbca6a5da6975f0dc424da661d4251733339f6b247711617437a02162",
+  "n_layers_scanned": 11,
+  "hidden_size": 384,
+  "live_vs_cached_layer6_passed": true,
+  "live_vs_cached_layer6_max_rel_l2": 0.0019352213712409139,
+  "live_vs_cached_layer6_min_cosine": 0.9998706579208374,
+  "seed": 42,
+  "n_folds": 5,
+  "n_bootstraps": 1000,
+  "peak_layer_summary": {
+    "trypsin_vs_chymotrypsin_probe_mean": {
+      "best_layer": 4,
+      "best_value": 0.832165,
+      "layer6_value": 0.768535,
+      "gain_over_layer6": 0.06363
+    },
+    "basic_vs_hydrophobic_probe_mean": {
+      "best_layer": 4,
+      "best_value": 0.853154,
+      "layer6_value": 0.794077,
+      "gain_over_layer6": 0.059077
+    },
+    "act_site_his_1aa_probe": {
+      "best_layer": 5,
+      "best_value": 0.993774,
+      "layer6_value": 0.99283,
+      "gain_over_layer6": 0.000944
+    },
+    "act_site_ser_1aa_probe": {
+      "best_layer": 2,
+      "best_value": 0.995845,
+      "layer6_value": 0.993404,
+      "gain_over_layer6": 0.002441
+    },
+    "hard_negative_s8_probe_mean": {
+      "best_layer": 6,
+      "best_value": 0.999989,
+      "layer6_value": 0.999989,
+      "gain_over_layer6": 0.0
+    }
+  },
+  "gpu_verification": {
+    "hostname": "coltrane.egr.duke.edu",
+    "requested_device": "cuda:0",
+    "cuda_visible_devices": "5",
+    "cuda_available": true,
+    "exposed_gpu_smi": "5, GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615, NVIDIA L40S, 3 MiB, 46068 MiB, 0 %",
+    "active_compute_apps": "GPU-e7a5247a-864a-337b-1f11-33e482c61251, 3319588, /home/jk661/.conda/envs/chai1/bin/python, 7810 MiB\nGPU-e7a5247a-864a-337b-1f11-33e482c61251, 3319836, /home/jk661/.conda/envs/chai1/bin/python, 7970 MiB\nGPU-12d758f1-1450-3f1c-e472-a3c2df5db730, 3319589, /home/jk661/.conda/envs/chai1/bin/python, 7970 MiB\nGPU-12d758f1-1450-3f1c-e472-a3c2df5db730, 3319837, /home/jk661/.conda/envs/chai1/bin/python, 7970 MiB\nGPU-dc395a35-e747-5621-ad20-1d7110f7d6fd, 3319590, /home/jk661/.conda/envs/chai1/bin/python, 6126 MiB\nGPU-dc395a35-e747-5621-ad20-1d7110f7d6fd, 3319838, /home/jk661/.conda/envs/chai1/bin/python, 15948 MiB\nGPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, 3319591, /home/jk661/.conda/envs/chai1/bin/python, 7970 MiB\nGPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, 3319839, /home/jk661/.conda/envs/chai1/bin/python, 16708 MiB\nGPU-f0a00519-5a36-4550-2515-da48df1cf6df, 3319592, /home/jk661/.conda/envs/chai1/bin/python, 16708 MiB\nGPU-f0a00519-5a36-4550-2515-da48df1cf6df, 3319840, /home/jk661/.conda/envs/chai1/bin/python, 7970 MiB\nGPU-5fbc02bc-7a1b-5150-fbef-222b4714867c, 3319593, /home/jk661/.conda/envs/chai1/bin/python, 7970 MiB\nGPU-5fbc02bc-7a1b-5150-fbef-222b4714867c, 3319841, /home/jk661/.conda/envs/chai1/bin/python, 15948 MiB",
+    "torch_device_name": "NVIDIA L40S"
+  },
+  "software": {
+    "python": "3.10.20",
+    "torch": "2.5.1+cu124",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3"
+  },
+  "cli_invocation": "python -m experiments.path_b_id_protease_sae.run_stage1_multilayer_scan",
+  "extraction_wall_seconds": 184.73,
+  "total_wall_seconds": 3004.47,
+  "peak_rss_mb": 8971.38,
+  "reserved_368_confirmation_untouched": true,
+  "trial_140_frozen_untouched": true,
+  "outputs": {
+    "summary_dir": "results/summaries/path_b_id_protease_sae",
+    "files": [
+      "mixed_memmap_audit.json",
+      "multilayer_probe_scan.csv",
+      "experiment_manifest_stage1.json"
+    ]
+  }
+}

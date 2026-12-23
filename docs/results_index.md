@@ -1,6 +1,6 @@
 # Scientific Results and Figure Index
 
-All research figures are exported as **300-DPI PNG only** and indexed in [`figures/figure_manifest.csv`](../figures/figure_manifest.csv) (101 research PNGs total). Canonical numerical tables live under [`results/summaries/`](../results/summaries/).
+All research figures are exported as **300-DPI PNG only** and indexed in [`figures/figure_manifest.csv`](../figures/figure_manifest.csv) (103 research PNGs total). Canonical numerical tables live under [`results/summaries/`](../results/summaries/).
 
 ## 1. Behavioral Fidelity & Qualification
 
@@ -45,14 +45,20 @@ All research figures are exported as **300-DPI PNG only** and indexed in [`figur
 - [`07_redundancy_and_effective_dimensionality.png`](../figures/trial_140_incremental_value/07_redundancy_and_effective_dimensionality.png) — Stage 3 data-driven UPGMA cluster sweep across similarity thresholds `[0.10–0.95]`, spectral effective dimensionality (PR & Shannon eRank), and decoder-geometry vs S1A-activation correlation decoupling.
 - [`08_comparative_evidence_synthesis_matrix.png`](../figures/trial_140_incremental_value/08_comparative_evidence_synthesis_matrix.png) — Stage 3 synthesis matrix comparing Trial 140 SAE, 5-seed Random 32K TopK-32, Native ProGen-3 (384), and Corpus-Matched PCA (`384`/`32`) across all Stage 1–3 empirical benchmarks.
 
-## 6. Architecture Screening & Training Convergence Archives
+## 6. Path B: Multi-Layer ProGen-3 Probing & In-Distribution Protease SAE
+
+- [`01_multilayer_s1_pocket_and_fold_emergence.png`](../figures/path_b_id_protease_sae/01_multilayer_s1_pocket_and_fold_emergence.png) — Layer-by-layer (`L0–L10`) emergence of within-S1A S1-pocket specificity (`EC 3.4.21.4` vs `3.4.21.1` and Basic vs Hydrophobic S1), convergent-triad S1A vs S8 fold separation, and S1A vs curation-matched background detection comparing L2 multi-feature linear probes against best single native neurons.
+- [`02_catalytic_localization_and_superposition_gap.png`](../figures/path_b_id_protease_sae/02_catalytic_localization_and_superposition_gap.png) — Exact 1-AA UniProtKB `ACT_SITE` catalytic His/Ser token-level localization across all 11 ProGen-3 112M layers and paired distributed representation gap (Linear Probe − Best Single Neuron with 95% cluster-bootstrap CIs).
+
+## 7. Architecture Screening & Training Convergence Archives
 
 - Architecture screening: [`figures/architecture_screening/pilot/`](../figures/architecture_screening/pilot/) (10 PNGs) and [`figures/architecture_screening/finalist_selection/`](../figures/architecture_screening/finalist_selection/) (8 PNGs).
 - Training convergence stages: [`figures/training_convergence/stage_67m/`](../figures/training_convergence/stage_67m/) (11 PNGs), [`stage_134m/`](../figures/training_convergence/stage_134m/) (15 PNGs), and [`stage_268m/`](../figures/training_convergence/stage_268m/) (15 PNGs).
 
 ## Canonical Numerical Summaries
 
-- [`results/summaries/trial_140_incremental_value/`](../results/summaries/trial_140_incremental_value/) — Stage 1 cohort composition, Kish effective sample sizes, curation-matched & S8 hard-negative equalized baselines, 5-seed Random 32K variance, UniProtKB/MMseqs2 provenance, and experiment manifest.
+- [`results/summaries/path_b_id_protease_sae/`](../results/summaries/path_b_id_protease_sae/) — Path B Stage 1 mixed memmap preflight & anti-leakage audit, 11-layer (`L0–L10`) ProGen-3 112M linear-probe vs single-neuron scan, and provenance manifest.
+- [`results/summaries/trial_140_incremental_value/`](../results/summaries/trial_140_incremental_value/) — Stage 1–3 cohort composition, Kish effective sample sizes, curation-matched & S8 hard-negative equalized baselines, sparse specificity, token-level localization, within-S1A EC benchmarks, UPGMA/spectral redundancy structure, and prospective confirmation protocol.
 - [`results/summaries/trial_140_feature_discovery/`](../results/summaries/trial_140_feature_discovery/) — Dictionary-wide Trial 140 observational feature discovery summaries, annotation support, ranked candidates, and preflight report.
 - [`results/summaries/independent_replication/`](../results/summaries/independent_replication/) — 6-seed replication metrics, geometry, activation correspondence, qualification & gate tables, and frozen reference manifest.
 - [`results/summaries/behavioral_error_and_diversity/`](../results/summaries/behavioral_error_and_diversity/) — Error distribution, tail concentration, variance decomposition, multi-metric dictionary diversity, and coverage sensitivity tables.
