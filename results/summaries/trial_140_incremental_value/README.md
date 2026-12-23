@@ -20,9 +20,18 @@ Canonical compact numerical outputs for **Stage 1: Resolve Common-Support Confou
 - [`within_family_baselines.csv`](within_family_baselines.csv) & [`within_family_random_seeds.csv`](within_family_random_seeds.csv) — Equalized 5-fold cluster-CV within-S1A discrimination (`PS00134`, `PS00135`, UniProt EC `3.4.21.4` vs `3.4.21.1`, and EC `3.4.21.4/35` vs `3.4.21.1/36`).
 - [`stage2_external_provenance.json`](stage2_external_provenance.json) & [`experiment_manifest_stage2.json`](experiment_manifest_stage2.json) — Authoritative UniProtKB `release 2026_04` `ft_act_site`/EC/MEROPS fetch provenance, EBI InterPro coordinate cross-check, and full Stage 2 execution manifest.
 
-## Reproducing Stage 1 & Stage 2 Figures
+## Stage 3 Files (Data-Driven Redundancy, Comparative Matrix, & Preregistration Framework)
+
+- [`redundancy_structure.csv`](redundancy_structure.csv) — Pairwise decoder cosine geometry, S1A cluster-averaged & sequence-level activation correlations, Participation Ratio (`PR`), Shannon `eRank`, cumulative variance PC counts, and geometry-vs-activation decoupling across Trial 140 candidate pools and matched Random 32K controls.
+- [`redundancy_threshold_sweep.csv`](redundancy_threshold_sweep.csv) — Full data-driven UPGMA hierarchical clustering and connected-component sweeps across similarity thresholds `τ ∈ [0.10, 0.95]` with no predetermined cluster count.
+- [`comparative_evidence_matrix.csv`](comparative_evidence_matrix.csv) — Cross-stage comparative synthesis matrix sourced strictly from committed canonical Stage 1–3 and historical replication/diversity summaries.
+- [`preregistration_framework.md`](preregistration_framework.md) — Prospective confirmation & preregistration protocol decoupling behavioral-fidelity confirmation (368-protein reserved split) from independent biological interpretability confirmation.
+- [`experiment_manifest_stage3.json`](experiment_manifest_stage3.json) — Full Stage 3 reproducibility manifest (`no_predetermined_cluster_count: true`, `reserved_368_confirmation_untouched: true`).
+
+## Reproducing Stage 1–3 Figures
 
 ```bash
 CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.incremental_value_stage1_figures
 CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.incremental_value_stage2_figures
+CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.incremental_value_stage3_figures
 ```

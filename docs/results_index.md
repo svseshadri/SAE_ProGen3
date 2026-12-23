@@ -1,6 +1,6 @@
 # Scientific Results and Figure Index
 
-All research figures are exported as **300-DPI PNG only** and indexed in [`figures/figure_manifest.csv`](../figures/figure_manifest.csv) (99 research PNGs total). Canonical numerical tables live under [`results/summaries/`](../results/summaries/).
+All research figures are exported as **300-DPI PNG only** and indexed in [`figures/figure_manifest.csv`](../figures/figure_manifest.csv) (101 research PNGs total). Canonical numerical tables live under [`results/summaries/`](../results/summaries/).
 
 ## 1. Behavioral Fidelity & Qualification
 
@@ -42,6 +42,8 @@ All research figures are exported as **300-DPI PNG only** and indexed in [`figur
 - [`04_sparse_specificity_curation_and_hard_negatives.png`](../figures/trial_140_incremental_value/04_sparse_specificity_curation_and_hard_negatives.png) — Stage 2 sparse specificity under `<5%` and `<1%` background firing ceilings on both `curation_matched` and `hard_negative_s8`, separating natural zero-threshold (`z > 0`) firing from 1-parameter OOF threshold calibration.
 - [`05_residue_level_motif_localization_and_pooling.png`](../figures/trial_140_incremental_value/05_residue_level_motif_localization_and_pooling.png) — Stage 2 token-level localization (`PS00134` 6-AA, `PS00135` 12-AA, and UniProt `ACT_SITE` 1-AA catalytic His/Ser) across representations plus neutral `max`-vs-`mean` Trial 140 pooling mechanism test.
 - [`06_within_family_s1a_discrimination.png`](../figures/trial_140_incremental_value/06_within_family_s1a_discrimination.png) — Stage 2 head-to-head within-S1A discrimination for `PS00134`, `PS00135`, and authoritative UniProt EC S1-pocket specificity (`3.4.21.4` vs `3.4.21.1` and `3.4.21.4/35` vs `3.4.21.1/36`).
+- [`07_redundancy_and_effective_dimensionality.png`](../figures/trial_140_incremental_value/07_redundancy_and_effective_dimensionality.png) — Stage 3 data-driven UPGMA cluster sweep across similarity thresholds `[0.10–0.95]`, spectral effective dimensionality (PR & Shannon eRank), and decoder-geometry vs S1A-activation correlation decoupling.
+- [`08_comparative_evidence_synthesis_matrix.png`](../figures/trial_140_incremental_value/08_comparative_evidence_synthesis_matrix.png) — Stage 3 synthesis matrix comparing Trial 140 SAE, 5-seed Random 32K TopK-32, Native ProGen-3 (384), and Corpus-Matched PCA (`384`/`32`) across all Stage 1–3 empirical benchmarks.
 
 ## 6. Architecture Screening & Training Convergence Archives
 

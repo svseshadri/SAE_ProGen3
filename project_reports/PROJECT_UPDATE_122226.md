@@ -844,3 +844,48 @@ From [`residue_localization.csv`](../results/summaries/trial_140_incremental_val
 
 #### 9. Recommended Next Step
 Await explicit user approval before proceeding to **Stage 3 — Data-Driven Redundancy Structure & Prospective Confirmation Framework** (`redundancy_structure.csv`, `comparative_evidence_matrix.csv`, `preregistration_framework.md`, and 1–2 synthesis PNG figures).
+
+
+---
+
+### Stage 3 — Data-Driven Redundancy Structure & Prospective Confirmation Framework
+
+#### 1. Scientific Question & Objective
+- **Research question:** How redundant are Trial 140's S1A-associated and within-S1A motif-associated latent candidate pools in decoder weight geometry ($W_{\text{dec}}$) versus functional S1A protein activations (`3,059` S1A sequences / `686` 70%-ID clusters), how do geometric similarity and functional co-activation decouple, and what prospective confirmatory evaluation framework is required to rigorously test incremental SAE interpretability without contaminating or repurposing the 368-protein behavioral-fidelity confirmation split?
+- **Methodological discipline:** No arbitrary or predetermined cluster count (such as forcing 10–20 clusters) was imposed; redundancy was characterized continuously via spectral effective dimensionality (Participation Ratio $\text{PR}$, Roy-Vetterli Shannon $\text{eRank}$, cumulative variance PC counts) and full UPGMA + connected-component sweeps across $\tau \in [0.10, 0.95]$.
+
+#### 2. Data-Driven Redundancy Results (`redundancy_structure.csv` & `redundancy_threshold_sweep.csv`)
+Computed strictly on CPU from frozen Trial 140 `decoder.weight` (`[384, 32768]`, SHA-256 `abe2278b...`) and cached non-reserved S1A activations (`3,059` sequences averaged across `686` independent S1A clusters so homology cluster-size skew does not inflate correlations), alongside matched untrained Random 32K TopK-32 (`seed 1001`) control pools:
+
+| Candidate Pool | $M$ | Dec Cos Max / Med | Dec PR (`eRank`) | S1A Clu-Avg $r$ Max / Med (NN Med) | S1A Clu-Avg PR (`eRank`) | UPGMA Clu @ `r>=0.3 / 0.5 / 0.7` | Geom-vs-Act Spearman $\rho$ | Pairs $r\ge 0.7$ w/ $|\cos|<0.3$ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `stage2_top66_pooling_pool` (T140) | `66` | `0.296 / 0.010` | `52.9` (`58.4`) | `0.960 / 0.408` (`0.666`) | **`4.87`** (`16.7`) | `7 / 22 / 56` | `0.042` | `45 / 45` (`100.0%`) |
+| `high_specificity_bg_lt1pct_pool` (T140 `<1%` BG, `>=15%` S1A) | `7` | `0.068 / 0.014` | `6.91` (`6.95`) | `0.335 / 0.032` (`0.135`) | **`6.61`** (`6.80`) | `6 / 7 / 7` | `0.044` | `0` pairs $\ge 0.7$ |
+| `broad_s1a_488_pool` (T140) | `488` | `0.407 / 0.008` | `178.1` (`227.2`) | `0.962 / 0.221` (`0.558`) | **`12.31`** (`81.5`) | `110 / 308 / 443` | `0.058` | `314 / 314` (`100.0%`) |
+| `within_s1a_motif_top100_pool` (T140) | `96` | `0.237 / 0.005` | `72.2` (`81.8`) | `0.949 / 0.292` (`0.669`) | **`6.58`** (`20.8`) | `2 / 32 / 73` | `0.055` | `157 / 157` (`100.0%`) |
+| `random_32k_seed1001_top66_pool` (Control) | `66` | `0.192 / 0.016` | `55.3` (`60.0`) | `0.986 / 0.511` (`0.792`) | `3.06` (`9.57`) | `2 / 14 / 32` | `-0.024` | `564 / 564` (`100.0%`) |
+| `random_32k_seed1001_top488_pool` (Control) | `488` | `0.211 / 0.012` | `209.2` (`256.5`) | `0.986 / 0.272` (`0.622`) | `8.23` (`58.4`) | `77 / 246 / 394` | `0.074` | `2,610 / 2,610` (`100.0%`) |
+
+#### 3. Key Stage 3 Scientific Findings
+1. **Nominal discovery counts vastly overstate independent functional modes:** Trial 140's `488` broad S1A-associated features collapse in S1A cluster-averaged activation space to a **Participation Ratio of `12.3`** (Shannon `eRank = 81.5`, top-1 PC = `27.1%` of variance, `16` PCs for `50%` variance), and its top-`66` S1A features collapse to **`PR = 4.9`** (`eRank = 16.7`, top-1 PC = `44.2%` of variance). Hundreds of statistically significant univariate S1A associations therefore do **not** represent hundreds of independent biological mechanisms.
+2. **Complete empirical decoupling of decoder geometry vs functional co-activation:** Across every Trial 140 pool, decoder directions are nearly orthogonal (`max cos = 0.407`, `0` pairs $\ge 0.50$, `dec PR = 178.1` on `488` features), yet **`100.0%` of highly co-activated S1A pairs ($r \ge 0.70$: `314/314` in broad 488, `45/45` in top-66, `157/157` in motif-96) have $|\cos(w_i, w_j)| < 0.30$**, and rank correlation between pairwise decoder cosine and pairwise activation correlation is near zero (`Spearman ρ = 0.042–0.058`). This directly proves that geometric similarity, functional co-activation, univariate statistical association, and mechanistic equivalence are distinct quantities.
+3. **Nuanced learned-vs-random redundancy contrast & high-specificity decoupling:** Compared against the matched untrained Random 32K control (`seed 1001`), Trial 140 retains **`~1.5×` higher functional effective dimensionality** (`PR = 12.3` vs `8.2` on top-488; `PR = 4.9` vs `3.1` on top-66; `314` vs `2,610` high-coactivation pairs $r \ge 0.70$), and restricting Trial 140 to stringent `<1%` background-firing features (`n=7`, `>=15%` S1A recall) yields near-independent features in both geometry (`PR = 6.9`) and activation (`PR = 6.6`).
+
+#### 4. Comparative Evidence Synthesis & Prospective Confirmation Framework
+- **Comparative Evidence Matrix ([`comparative_evidence_matrix.csv`](../results/summaries/trial_140_incremental_value/comparative_evidence_matrix.csv)):** Consolidates all Stage 1–3 empirical benchmarks, historical 3-seed behavioral fidelity (`5.618% ± 0.055 pp` NLL degradation; `0.1335` KL; fails `<5%` gate), cross-seed correspondence (`87.2%` unassessable slots on 32-protein panel), dictionary utilization (`91.4%` raw vs `1,238` inv-Simpson), and computational cost across Trial 140, 5-seed Random 32K, Native ProGen-3, and Corpus-Matched PCA (`384`/`32`), keeping non-equivalent `s1a70_train` PCA segregated.
+- **Prospective Preregistration Framework ([`preregistration_framework.md`](../results/summaries/trial_140_incremental_value/preregistration_framework.md)):** Establishes primary/secondary hypotheses (H1–H3, S1–S3), 70%-ID cluster-weighted primary estimators with Kish $G_{\text{eff}}$, taxonomically stratified curation-matched cohort construction (explicitly addressing Stage 1's `86`-taxa TrEMBL sampling limitation), mandatory MMseqs2/HMMER anti-contamination & `0`-hit anti-leakage checks, Holm-Bonferroni primary / BH-FDR secondary multiplicity control, prespecified `SUPPORTED` / `PARTIALLY SUPPORTED` / `NO ADVANTAGE DEMONSTRATED` / `INCONCLUSIVE` decision thresholds, and strict decoupling between the **368-protein reserved behavioral-fidelity split** (untouched) and any future dedicated multi-family biological interpretability confirmation cohort.
+
+#### 5. Generated Artifacts, Compute, and Tests
+- **Code & tests:**
+  - [`analysis/interpretability/stage3_redundancy_and_synthesis.py`](../analysis/interpretability/stage3_redundancy_and_synthesis.py)
+  - [`experiments/incremental_interpretability/run_stage3_synthesis.py`](../experiments/incremental_interpretability/run_stage3_synthesis.py)
+  - [`analysis/visualization/incremental_value_stage3_figures.py`](../analysis/visualization/incremental_value_stage3_figures.py)
+  - [`tests/test_trial_140_stage3_synthesis.py`](../tests/test_trial_140_stage3_synthesis.py)
+- **Canonical summaries (`results/summaries/trial_140_incremental_value/`):** [`redundancy_structure.csv`](../results/summaries/trial_140_incremental_value/redundancy_structure.csv), [`redundancy_threshold_sweep.csv`](../results/summaries/trial_140_incremental_value/redundancy_threshold_sweep.csv), [`comparative_evidence_matrix.csv`](../results/summaries/trial_140_incremental_value/comparative_evidence_matrix.csv), [`preregistration_framework.md`](../results/summaries/trial_140_incremental_value/preregistration_framework.md), [`experiment_manifest_stage3.json`](../results/summaries/trial_140_incremental_value/experiment_manifest_stage3.json).
+- **Publication synthesis figures (300-DPI PNG only, registered in [`figures/figure_manifest.csv`](../figures/figure_manifest.csv) and [`docs/results_index.md`](../docs/results_index.md)):**
+  - [`figures/trial_140_incremental_value/07_redundancy_and_effective_dimensionality.png`](../figures/trial_140_incremental_value/07_redundancy_and_effective_dimensionality.png)
+  - [`figures/trial_140_incremental_value/08_comparative_evidence_synthesis_matrix.png`](../figures/trial_140_incremental_value/08_comparative_evidence_synthesis_matrix.png)
+- **Computational resources:** CPU-only (`CUDA_VISIBLE_DEVICES=""`) on `coltrane.egr.duke.edu`, Python `3.10.20`, wall time `97.62s`, peak RSS `6,729.86 MiB`.
+
+#### 6. Scientific Status & Final Cycle Conclusion
+`COMPLETE` — All three stages (Stage 1, Stage 2, Stage 3) of the Comparative Representation Interpretability and Specificity investigation are complete, verified, and documented. **Overall synthesis:** On frozen benign-trained Trial 140 (`32K, TopK=32`), incremental value over equalized baselines is **not demonstrated** on single-direction family prediction, multi-residue motif spans, 1-AA catalytic localization vs untrained Random 32K, or within-S1A discrimination, while **partially supported** on threshold-free natural zero-threshold specificity (`<1%` BG firing) and higher functional effective dimensionality relative to untrained Random 32K (`PR 12.3` vs `8.2`). Causal ablations and inference-time steering remain appropriately gated pending prospective confirmation and behavioral-fidelity resolution.

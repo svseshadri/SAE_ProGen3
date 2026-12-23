@@ -78,5 +78,8 @@
   },
   "stage2_manifest_path": "results/summaries/trial_140_incremental_value/experiment_manifest_stage2.json",
   "stage2_timestamp_utc": "2026-12-23T01:49:42.998431+00:00",
-  "stage2_total_wall_seconds": 3545.54
+  "stage2_total_wall_seconds": 3545.54,
+  "stage3_manifest_path": "results/summaries/trial_140_incremental_value/experiment_manifest_stage3.json",
+  "stage3_timestamp_utc": "2026-12-23T02:16:20.579018+00:00",
+  "stage3_total_wall_seconds": 97.62
 }
