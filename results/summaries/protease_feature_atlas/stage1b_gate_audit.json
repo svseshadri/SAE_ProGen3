@@ -1,0 +1,313 @@
+{
+  "experiment": "pre_milestone4_protease_feature_atlas_stage1b_multiscale",
+  "timestamp_utc": "2026-12-24T14:04:39.048209+00:00",
+  "git_head": "f11692d02dc979eb82a8c3d0d22c550ac6c760b8",
+  "gpu_verification": {
+    "hostname": "coltrane.egr.duke.edu",
+    "requested_device": "cuda:0",
+    "cuda_visible_devices": "5",
+    "cuda_available": true,
+    "torch_device_count": 1,
+    "torch_device_name": "NVIDIA L40S",
+    "nvidia_smi_summary": "0, GPU-e7a5247a-864a-337b-1f11-33e482c61251, NVIDIA L40S, 41349 MiB, 46068 MiB, 100 %\n1, GPU-12d758f1-1450-3f1c-e472-a3c2df5db730, NVIDIA L40S, 41349 MiB, 46068 MiB, 100 %\n2, GPU-dc395a35-e747-5621-ad20-1d7110f7d6fd, NVIDIA L40S, 15559 MiB, 46068 MiB, 0 %\n3, GPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, NVIDIA L40S, 2328 MiB, 46068 MiB, 0 %\n4, GPU-b7d60129-3c7c-be12-1d8b-000380b07136, NVIDIA L40S, 0 MiB, 46068 MiB, 0 %\n5, GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615, NVIDIA L40S, 3 MiB, 46068 MiB, 0 %\n6, GPU-f0a00519-5a36-4550-2515-da48df1cf6df, NVIDIA L40S, 0 MiB, 46068 MiB, 0 %\n7, GPU-5fbc02bc-7a1b-5150-fbef-222b4714867c, NVIDIA L40S, 0 MiB, 46068 MiB, 0 %",
+    "active_compute_apps": "GPU-e7a5247a-864a-337b-1f11-33e482c61251, 159662, VLLM::Worker_TP0, 41314 MiB\nGPU-12d758f1-1450-3f1c-e472-a3c2df5db730, 159663, VLLM::Worker_TP1, 41314 MiB\nGPU-dc395a35-e747-5621-ad20-1d7110f7d6fd, 159111, /home/jk661/.conda/envs/cope/bin/python, 15550 MiB\nGPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, 160549, /home/jk661/.conda/envs/chai1/bin/python, 1884 MiB\nGPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, 161580, /home/jk661/.conda/envs/devant/bin/python, 430 MiB"
+  },
+  "disjointness_audit": {
+    "reserved_368_confirmation_untouched": true,
+    "reserved_files_opened": false,
+    "discovery_n_sequences_before_m3b_filter": 8132,
+    "discovery_n_excluded_for_m3b_70id_disjointness": 110,
+    "discovery_n_sequences": 8022,
+    "discovery_n_clusters": 4619,
+    "m3b_heldout_n_sequences": 660,
+    "m3b_vs_discovery_accession_overlap": 0,
+    "m3b_vs_discovery_exact_sequence_overlap": 0,
+    "m3b_vs_discovery_mmseqs_70id_hits": 0,
+    "m3b_heldout_strictly_disjoint_70id": true,
+    "s1a70_val_total_rows_reference": 8354
+  },
+  "uniprot_provenance": {
+    "discovery_extra": {
+      "reused": true,
+      "path": "results/20261224/protease_feature_atlas/uniprot_discovery_multiscale_extra.tsv",
+      "sha256": "b81fe09f8aa9f127afa938154e35e2b70cbc9c99d70406aecdd49a01ca939249"
+    },
+    "m3b_heldout": {
+      "reused": true,
+      "path": "results/20261224/protease_feature_atlas/uniprot_m3b_660_multiscale.tsv",
+      "sha256": "d3da328be68020a935fffdf6e0a420f7b03dcdccb956935009a2a694cf471551"
+    }
+  },
+  "ontology_counts": {
+    "discovery_residue_concepts": 76,
+    "discovery_protein_concepts": 102,
+    "named_domains_selected": 29,
+    "interpro_ids_selected": 58,
+    "prosite_ids_selected": 35,
+    "m3b_heldout_residue_concepts": 51,
+    "m3b_heldout_protein_concepts": 67
+  },
+  "model_summaries": {
+    "m2a_s1a10_seed137": {
+      "model": "m2a_s1a10_seed137",
+      "total_nonclade_concepts_tested": 172,
+      "unique_nonclade_recovered_disc": 126,
+      "recovered_by_scale_disc": {
+        "residue": 13,
+        "motif": 35,
+        "domain": 73,
+        "protein_function": 5
+      },
+      "tested_by_scale": {
+        "residue": 32,
+        "motif": 45,
+        "domain": 90,
+        "protein_function": 5
+      },
+      "mean_best_cw_f1_nonclade": 0.5795,
+      "mean_best_cw_f1_z0_nonclade": 0.3236,
+      "quantile_gain_mean_f1": 0.256,
+      "heldout_evaluable_discovered": 83,
+      "heldout_confirmed_count": 52,
+      "heldout_mean_cw_f1": 0.6929,
+      "shuffled_null_sig_count": 0,
+      "shuffled_null_fdr": 0.0
+    },
+    "m2a_s1a10_seed256": {
+      "model": "m2a_s1a10_seed256",
+      "total_nonclade_concepts_tested": 172,
+      "unique_nonclade_recovered_disc": 125,
+      "recovered_by_scale_disc": {
+        "residue": 15,
+        "motif": 34,
+        "domain": 71,
+        "protein_function": 5
+      },
+      "tested_by_scale": {
+        "residue": 32,
+        "motif": 45,
+        "domain": 90,
+        "protein_function": 5
+      },
+      "mean_best_cw_f1_nonclade": 0.5743,
+      "mean_best_cw_f1_z0_nonclade": 0.3512,
+      "quantile_gain_mean_f1": 0.2231,
+      "heldout_evaluable_discovered": 85,
+      "heldout_confirmed_count": 60,
+      "heldout_mean_cw_f1": 0.6385,
+      "shuffled_null_sig_count": 0,
+      "shuffled_null_fdr": 0.0
+    },
+    "m2a_s1a10_seed42": {
+      "model": "m2a_s1a10_seed42",
+      "total_nonclade_concepts_tested": 172,
+      "unique_nonclade_recovered_disc": 127,
+      "recovered_by_scale_disc": {
+        "residue": 15,
+        "motif": 36,
+        "domain": 71,
+        "protein_function": 5
+      },
+      "tested_by_scale": {
+        "residue": 32,
+        "motif": 45,
+        "domain": 90,
+        "protein_function": 5
+      },
+      "mean_best_cw_f1_nonclade": 0.5719,
+      "mean_best_cw_f1_z0_nonclade": 0.342,
+      "quantile_gain_mean_f1": 0.2299,
+      "heldout_evaluable_discovered": 83,
+      "heldout_confirmed_count": 51,
+      "heldout_mean_cw_f1": 0.6689,
+      "shuffled_null_sig_count": 0,
+      "shuffled_null_fdr": 0.0
+    },
+    "random_32k_s1a10_norm_seed1001": {
+      "model": "random_32k_s1a10_norm_seed1001",
+      "total_nonclade_concepts_tested": 172,
+      "unique_nonclade_recovered_disc": 100,
+      "recovered_by_scale_disc": {
+        "residue": 12,
+        "motif": 31,
+        "domain": 52,
+        "protein_function": 5
+      },
+      "tested_by_scale": {
+        "residue": 32,
+        "motif": 45,
+        "domain": 90,
+        "protein_function": 5
+      },
+      "mean_best_cw_f1_nonclade": 0.4782,
+      "mean_best_cw_f1_z0_nonclade": 0.2397,
+      "quantile_gain_mean_f1": 0.2385,
+      "heldout_evaluable_discovered": 71,
+      "heldout_confirmed_count": 41,
+      "heldout_mean_cw_f1": 0.6641,
+      "shuffled_null_sig_count": 0,
+      "shuffled_null_fdr": 0.0
+    },
+    "trial_140_ood_benign": {
+      "model": "trial_140_ood_benign",
+      "total_nonclade_concepts_tested": 172,
+      "unique_nonclade_recovered_disc": 120,
+      "recovered_by_scale_disc": {
+        "residue": 14,
+        "motif": 33,
+        "domain": 68,
+        "protein_function": 5
+      },
+      "tested_by_scale": {
+        "residue": 32,
+        "motif": 45,
+        "domain": 90,
+        "protein_function": 5
+      },
+      "mean_best_cw_f1_nonclade": 0.5634,
+      "mean_best_cw_f1_z0_nonclade": 0.3484,
+      "quantile_gain_mean_f1": 0.215,
+      "heldout_evaluable_discovered": 83,
+      "heldout_confirmed_count": 53,
+      "heldout_mean_cw_f1": 0.6427,
+      "shuffled_null_sig_count": 0,
+      "shuffled_null_fdr": 0.0
+    }
+  },
+  "coverage_and_3seed_audit": {
+    "total_latents_with_specific_concept": 8936,
+    "total_latents_with_any_nonclade_concept": 9251,
+    "bg_dominant_total": 14780,
+    "bg_dominant_explained_specific": 4397,
+    "bg_dominant_explained_pct": 29.75,
+    "s1a_enriched_total": 175,
+    "s1a_enriched_explained_specific": 157,
+    "s8_enriched_total": 1122,
+    "s8_enriched_explained_specific": 945,
+    "repro_3seed_concepts_any_latent": 119,
+    "repro_3seed_concepts_partner_match": 75
+  },
+  "stage2_queue_summary": {
+    "positive_controls": 16,
+    "protease_unexplained": 190,
+    "background_unexplained_domain": 0,
+    "background_unexplained_motif": 90,
+    "background_unexplained_1aa": 135,
+    "all_queue_ids": 431
+  },
+  "preflight_gate": {
+    "shuffled_null_fdr_lt_001": true,
+    "seed137_gt_random32k_unique_concepts": true,
+    "secret_git_ignored_and_untracked": true,
+    "gemini_neon_model_resolved_live": true,
+    "resolved_gemini_model": {
+      "model_resource_name": "models/gemini-4-neon",
+      "model_id": "gemini-4-neon",
+      "display_name": "Gemini 4 Neon",
+      "input_token_limit": 1048576,
+      "output_token_limit": 65536,
+      "all_neon_matches": [
+        "models/gemini-4-neon"
+      ]
+    },
+    "stage1b_preflight_passed": true
+  },
+  "protected_artifacts_pre": {
+    "screening_sae_py_sha256": "a654f0ba63f80336caa9507141e4ff0a83441a9b119321c68b6ff1ee82145eec",
+    "screening_sae_py_untouched": true,
+    "trial_140_checkpoint_sha256": "abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15",
+    "trial_140_checkpoint_untouched": true,
+    "benign_normalization_sha256": "6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5",
+    "benign_normalization_untouched": true,
+    "stage2_id_sae_checkpoint_sha256": "be97a1c74b9ad2c447e98bc63799ce34f23e87a2e2dd4b844034a88cb3108a43",
+    "stage2_id_sae_checkpoint_untouched": true,
+    "stage2_id_normalization_sha256": "a3f17718cb29c4b290a692e21150d7fc0b70fdd96b59f12b5bcc7313d5a46995",
+    "stage2_id_normalization_untouched": true,
+    "m2a_s1a10_seed42_checkpoint_sha256": "08ef87cf064af4a946c4b1b0c8277d0ca6513d6dcdf0ef228729d71ca2a25f05",
+    "m2a_s1a10_seed42_checkpoint_untouched": true,
+    "m2a_s1a10_seed137_checkpoint_sha256": "0fb1535d3accf2827c942607554b140dc884f7bd297582d64946c19b9b15f72f",
+    "m2a_s1a10_seed137_checkpoint_untouched": true,
+    "m2a_s1a10_seed256_checkpoint_sha256": "5aaef789b6ccf3bad41f3b6d781fc643785145664f6feb14862922ea279e0d70",
+    "m2a_s1a10_seed256_checkpoint_untouched": true,
+    "m2a_s1a10_shared_norm_sha256": "42704da051ed7b002c8b237c0d8ac311c61ff0e368e6ff31efa9ad432bcd0682",
+    "m2a_s1a10_shared_norm_untouched": true
+  },
+  "protected_artifacts_post": {
+    "screening_sae_py_sha256": "a654f0ba63f80336caa9507141e4ff0a83441a9b119321c68b6ff1ee82145eec",
+    "screening_sae_py_untouched": true,
+    "trial_140_checkpoint_sha256": "abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15",
+    "trial_140_checkpoint_untouched": true,
+    "benign_normalization_sha256": "6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5",
+    "benign_normalization_untouched": true,
+    "stage2_id_sae_checkpoint_sha256": "be97a1c74b9ad2c447e98bc63799ce34f23e87a2e2dd4b844034a88cb3108a43",
+    "stage2_id_sae_checkpoint_untouched": true,
+    "stage2_id_normalization_sha256": "a3f17718cb29c4b290a692e21150d7fc0b70fdd96b59f12b5bcc7313d5a46995",
+    "stage2_id_normalization_untouched": true,
+    "m2a_s1a10_seed42_checkpoint_sha256": "08ef87cf064af4a946c4b1b0c8277d0ca6513d6dcdf0ef228729d71ca2a25f05",
+    "m2a_s1a10_seed42_checkpoint_untouched": true,
+    "m2a_s1a10_seed137_checkpoint_sha256": "0fb1535d3accf2827c942607554b140dc884f7bd297582d64946c19b9b15f72f",
+    "m2a_s1a10_seed137_checkpoint_untouched": true,
+    "m2a_s1a10_seed256_checkpoint_sha256": "5aaef789b6ccf3bad41f3b6d781fc643785145664f6feb14862922ea279e0d70",
+    "m2a_s1a10_seed256_checkpoint_untouched": true,
+    "m2a_s1a10_shared_norm_sha256": "42704da051ed7b002c8b237c0d8ac311c61ff0e368e6ff31efa9ad432bcd0682",
+    "m2a_s1a10_shared_norm_untouched": true
+  },
+  "wall_seconds": 35.31,
+  "peak_rss_mb": 5087.43,
+  "stage2_5latent_dry_run": {
+    "model_id": "gemini-4-neon",
+    "cost_per_latent_usd": 0.04364,
+    "full_queue_size": 431,
+    "projected_full_stage2_usd": 20.55,
+    "projected_under_circuit_breaker_45": true,
+    "dry_run_spend": {
+      "n_api_calls": 10,
+      "total_prompt_tokens": 12928,
+      "total_candidates_tokens": 1650,
+      "total_thoughts_tokens": 10739,
+      "input_usd_per_m_conservative": 2.5,
+      "output_usd_per_m_conservative": 15.0,
+      "estimated_total_usd": 0.2182,
+      "circuit_breaker_usd": 45.0,
+      "hard_cap_usd": 50.0,
+      "within_budget": true
+    },
+    "blinded_landmark_labels": [
+      {
+        "latent_id": 23839,
+        "true_concept": "s1a_catalytic_his57",
+        "llm_label": "S1A catalytic triad histidine (VLTAAHC)",
+        "heldout_r": 0.9958,
+        "heldout_f1": 1.0
+      },
+      {
+        "latent_id": 14459,
+        "true_concept": "s1a_catalytic_ser195",
+        "llm_label": "S1A catalytic serine nucleophile (GDSGGP)",
+        "heldout_r": 0.9985,
+        "heldout_f1": 1.0
+      },
+      {
+        "latent_id": 6413,
+        "true_concept": "s1a_pocket_val213",
+        "llm_label": "S1A protease S1-pocket Val213 (G[I/V]VSWG)",
+        "heldout_r": 0.2403,
+        "heldout_f1": 0.2857
+      },
+      {
+        "latent_id": 20560,
+        "true_concept": "unexplained_bg",
+        "llm_label": "Beta-strand C-terminal polar exit residue",
+        "heldout_r": 0.9824,
+        "heldout_f1": 1.0
+      },
+      {
+        "latent_id": 16332,
+        "true_concept": "unexplained_bg",
+        "llm_label": "TPR helix B conserved alanine (A20)",
+        "heldout_r": 0.9049,
+        "heldout_f1": 0.5
+      }
+    ]
+  }
+}

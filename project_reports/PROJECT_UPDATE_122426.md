@@ -366,3 +366,78 @@ Before executing Milestone 4 (`Gate F` localized additive causal interventions),
 - **Canonical summaries:** [`results/summaries/protease_feature_atlas/`](../results/summaries/protease_feature_atlas/) (`seed137_32k_statistical_atlas.csv`, `stage1_learned_vs_random_concept_count.csv`, `protease_highlight_candidates.csv`, `stage1_gate_audit.json`, `README.md`).
 - **300-DPI PNG figures:** [`01_seed137_32k_atlas_and_control_discovery.png`](../figures/protease_feature_atlas/01_seed137_32k_atlas_and_control_discovery.png), [`02_s1a_and_s8_biochemical_landmark_map.png`](../figures/protease_feature_atlas/02_s1a_and_s8_biochemical_landmark_map.png) (registered in [`figures/figure_manifest.csv`](../figures/figure_manifest.csv), `116` total PNGs).
 - **Recommended Next Step (Awaiting Explicit User Approval):** Approve **Stage 2** (Contrastive LLM Auto-Interpretation on the bounded `361`-latent queue with strict held-out verification on the zero-overlap Milestone 3B cohort) OR proceed directly to **Milestone 4 (`Gate F`)** localized additive causal interventions using the `18` statistically verified Tier-1 landmarks.
+
+
+---
+
+## Step 0 (Secret/CI Hardening), Lean Stage 1B (Multi-Scale BG + S1A Ontology & 3-Seed Held-Out Validation) & Stage 2 (Contrastive Gemini Neon Auto-Interpretation) — `COMPLETE`
+
+### 1. Step 0 — Secret Hardening & GitHub Actions CI Fix (`COMPLETE`)
+- **Secret Hardening:** Added `.env.*`, `*.env`, and `GEMINI_API_KEY.env` to [`.gitignore`](../.gitignore). Verified `git check-ignore -v GEMINI_API_KEY.env` matches `.gitignore:32` and `git ls-files GEMINI_API_KEY.env` is empty. All Gemini API calls load the key exclusively into memory via `x-goog-api-key` HTTP headers and never print, echo, or persist key material.
+- **GitHub Actions CI Fix:** Added the local-fixture skip guard (`topk_sae/sweeps/optuna_20261209/data/data_manifest.json`) to `tests/test_multiobjective_sweep.py::test_initialize_exports_frozen_input_manifest` (the single failing test on CI run `51593702049` of `f11692d`). Verified `17 passed` locally and clean skip on fixture-free CI.
+
+### 2. Lean Stage 1B — Multi-Scale Ontology, 4-Quantile Calibration, 3-Seed & Held-Out M3B Validation (`COMPLETE`)
+
+#### A. Methodology & Compute
+- **Hardware & Provenance:** `coltrane.egr.duke.edu`, `CUDA_VISIBLE_DEVICES=5` (`NVIDIA L40S`, UUID `GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615`, verified idle `0 MiB` pre-run), ~`10m 57s` GPU 5 profiling across all `5` 32K dictionaries (`m2a_s1a10` seeds `137, 42, 256`, `Random 32K 10% norm`, `Frozen Trial 140`) + `45s` UniProtKB `Release 2026_04` batch fetch for the `13` expanded multi-scale fields (`ft_carbohyd`, `ft_mod_res`, `ft_zn_fing`, `ft_dna_bind`, `ft_motif`, `ft_repeat`, `ft_coiled`, `ft_compbias`, `ft_helix`, `ft_strand`, `ft_turn`, `xref_interpro`, `xref_prosite`) across `8,022` discovery and `660` Milestone 3B held-out accessions.
+- **Expanded Multi-Scale Concept Matrix (`178` total concepts = `172` non-clade + `6` clades; `76` residue/span + `102` protein):**
+  - **Residue (`32` concepts):** S1A/S8 catalytic/oxyanion/disulfide/pocket landmarks, ligand-typed UniProt binding (`ATP`, `Ca2+`, `Zn2+`, `Mg2+`, `SAM`, `GTP/AMP`, `NAD/FAD`, `Fe/heme`, `metal_any`, `nucleotide_any`), PTMs (`ft_carbohyd`, `ft_mod_res`), and UniProt secondary structure (`ft_helix`, `ft_strand`, `ft_turn`).
+  - **Motif (`45` concepts):** UniProt `ft_motif`, `ft_repeat`, `ft_compbias`, `ft_zn_fing`, `ft_dna_bind`, `ft_signal`, `ft_propep`, `s1a_motif_gdsggp`, `SWG216`, `PGVYTKV`, and `35` individual PROSITE IDs (`>= 10` clusters).
+  - **Domain (`90` concepts):** `29` individual named `Domain [FT]` residue spans (`>= 10` clusters, e.g., `GPCR`, `RRM`, `Ig-like`, `RING-type`, `Homeobox`, `bHLH`, `Nuclear receptor`, `TNFR-Cys`, `Nudix hydrolase`, `Peptidase S1/S8`), `58` individual `InterPro` IDs (`>= 20` clusters), `ft_transmem`, `ft_coiled`, `ft_domain`.
+  - **Protein Function (`5` concepts):** `S1A vs BG`, `S1A vs S8`, `S8 vs BG`, `Trypsin vs Chymotrypsin`, `Basic vs Hydrophobic S1`.
+- **4-Quantile Activation Calibration & Zero-Overlap M3B Validation:** Every `(latent, concept)` pair was calibrated across `z > 0`, `z >= 0.25 * max`, `z >= 0.50 * max`, and `z >= 0.75 * max` on discovery (`8,022` seqs), tested under full-family cluster-level BH-FDR (`178 × 32,768 = 5,832,704` tests, `q < 0.01`), and then re-scored **with zero re-selection or threshold re-tuning** on the `0%` 70%-ID overlap Milestone 3B Swiss-Prot cohort (`660` seqs, `493` clusters; `118` evaluable concepts).
+
+#### B. Quantitative Results (`stage1b_multiscale_concept_discovery.csv`, `stage1b_3seed_functional_reproducibility.csv`, `stage1b_gate_audit.json`)
+
+| Dictionary (`32,768-D, TopK=32`) | Unique Non-Clade Discovered (`/172`) | Residue (`/32`) | Motif (`/45`) | **Domain (`/90`)** | Global (`/5`) | Mean Best F1 (vs `z>0` Gain) | **M3B Held-Out Confirmed** (Mean F1) | Shuffled Null FDR |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`m2a_s1a10_seed137` (Lead ID)** | **`126`** | `13` | `35` | **`73`** | `5` | `0.562` (`+0.256`) | **`52 / 83`** (`0.693`) | `0.000000` |
+| **`m2a_s1a10_seed42` (ID)** | **`127`** | `15` | `36` | **`71`** | `5` | `0.564` (`+0.258`) | **`51 / 83`** (`0.691`) | `0.000000` |
+| **`m2a_s1a10_seed256` (ID)** | **`125`** | `15` | `34` | **`71`** | `5` | `0.562` (`+0.256`) | **`60 / 85`** (`0.708`) | `0.000000` |
+| `trial_140_ood_benign` (OOD) | `120` | `14` | `33` | `68` | `5` | `0.538` (`+0.241`) | `53 / 83` (`0.671`) | `0.000000` |
+| `random_32k_s1a10_norm_seed1001` | `100` | `12` | `31` | **`52`** | `5` | `0.415` (`+0.193`) | **`41 / 71`** (`0.625`) | `0.000000` |
+
+- **Background Coverage Breakthrough (186× jump):** Explaining individual named domains, InterPro/PROSITE IDs, ligands, and secondary structure lifted **background-dominant specific coverage from `0.16%` (`24`) to `29.75%` (`4,397 / 14,780`)**, **S1A-enriched coverage to `89.7%` (`157 / 175`)**, **S8-enriched coverage to `84.2%` (`945 / 1,122`)**, and **total specific dictionary coverage to `8,936 / 32,768` (`27.3%`)** (including `100%` of universal BG `domain_span` latents!).
+- **Non-Protease Background Domains Crushed Random 32K:** `GPCR` (`0.81` vs `0.35`), `P/Homo B` (`0.72` vs `0.14`), `RRM` (`0.70` vs `0.29`), `Ig-like` (`0.66` vs `0.27`), `TNFR-Cys` (`0.62` vs `0.23`), `Nuclear receptor` (`0.60` vs `0.23`), `RING-type` (`0.53` vs `0.20`), `bHLH` (`0.49` vs `0.18`), `Homeobox` (`0.36` vs `0.11`).
+- **3-Seed Functional Reproducibility:** **`119 / 126` (`94.4%`)** of concepts recovered by `seed 137` replicate across **all 3 independent seeds (`42, 137, 256`)**, and **`75`** concepts match across **exact 3-seed geometric decoder partners**!
+- **Stage 1B Pre-Flight Gate:** **PASSED (`stage1b_preflight_passed = true`)** — `0.000000` shuffled-null FDR, `seed 137` (`126`) > `Random 32K` (`100`), `GEMINI_API_KEY.env` git-ignored/untracked, live model resolved to `models/gemini-4-neon`.
+
+### 3. Stage 2 — Contrastive Gemini Neon Auto-Interpretation & Blinded M3B Held-Out Simulation (`COMPLETE`)
+
+#### A. Mandatory 5-Latent Blinded Dry Run (`stage2_dry_run_audit.json`)
+- Stripped ALL UniProt/landmark context from `His57 z[23839]`, `Ser195 z[14459]`, and `Val213 z[6413]`, plus tested `2` universal unexplained BG latents (`z[20560]`, `z[16332]`):
+  - Blinded `z[23839]` → `'S1A catalytic triad histidine (VLTAAHC)'` (M3B sim `r = 0.9958, F1 = 1.0, AUROC = 1.0`)
+  - Blinded `z[14459]` → `'S1A catalytic serine nucleophile (GDSGGP)'` (M3B sim `r = 0.9985, F1 = 1.0, AUROC = 1.0`)
+  - Blinded `z[6413]` → `'S1A protease S1-pocket Val213 (G[I/V]VSWG)'` (recovered exact `Val213` blinded; M3B sim `r = 0.240, AUROC = 0.667` reflecting the Milestone 3B loop-shift effect)
+  - Unexplained BG `z[20560]` → `'Beta-strand C-terminal polar exit residue'` (`r = 0.9824, F1 = 1.0, AUROC = 1.0`)
+  - Unexplained BG `z[16332]` → `'TPR helix B conserved alanine (A20)'` (`r = 0.9049, rho = 0.935, AUROC = 1.0`)
+- Dry-run spend: **`\$0.2182`** (`\$0.04364/latent`) → projected full run **`\$20.55`** (`<< \$45.00` circuit breaker).
+
+#### B. Full Stage 2 Results & Blinded M3B Verification (`stage2_api_spend_manifest.json`, `seed137_protease_and_bg_atlas_annotated.csv`)
+- **Model, Throughput & API Spend:** `models/gemini-4-neon` (`thinkingLevel: "LOW"`, `maxOutputTokens: 4096`, strict JSON schema, checkpointed every `25` latents, `0` failed latents), `1,554.33s` wall time, **`942` API calls** (`1,267,113` prompt tokens, `151,917` output tokens, `1,337,709` thought tokens), conservative estimated spend **`\$25.5122`** (plus `\$0.2182` dry run = `\$25.73`, safely under `\$45.00` circuit breaker and `\$50.00` hard cap; zero key material anywhere).
+
+| Stage 2 Evaluation Cohort (`0%` 70%-ID Overlap M3B Held-Out) | Evaluated (`n`) | Held-Out Verified (`r ≥ 0.40, AUROC ≥ 0.75`) | Mean Pearson `r` (Median) | Mean Binary F1 | Mean AUROC |
+|---|---:|---:|---:|---:|---:|
+| **Blinded Positive-Control Landmarks** | `16` | **`12 / 16` (`75.0%`)** | **`0.7251`** (`0.8638`) | `0.8116` | **`0.8845`** |
+| **Background Unexplained Universal (`135` 1-AA + `90` Motif)** | `225` | **`166 / 225` (`73.8%`)** | **`0.6163`** (`0.7208`) | `0.7120` | **`0.8190`** |
+| **Protease Combined (`16` Pos Ctrl + `190` Unexplained Local)** | `206` | **`85 / 206` (`41.3%`)** | **`0.3634`** (`0.4323`) | `0.5227` | **`0.6695`** |
+| **All Matched Stage 2 Latents** | **`431`** | **`251 / 431` (`58.2%`)** | **`0.4955`** (`0.6149`) | `0.6215` | **`0.7476`** |
+| **Shuffled-Description Negative Control (Mismatched Pairs)** | `80` | — | **`-0.0033`** | `0.1267` | **`0.4887`** |
+| **Matched vs. Shuffled Mann-Whitney U `p`-value** | — | — | **`1.54 × 10⁻¹⁸`** | — | — |
+
+- **Notable Newly Discovered LLM-Verified Mechanisms (`r > 0.96, AUROC = 1.0`):**
+  - *Protease:* `z[20723]` `'Peptidase S8 catalytic histidine (HGT) motif'` (`r = 0.996`), `z[25566]` `'S8 peptidase catalytic Asp motif glycine (DTG)'` (`r = 0.993`), `z[6752]` `'S8 subtilisin catalytic-loop conserved aspartate (D[ST]G[ILV]D)'` (`r = 0.982`), `z[14513]` `'Beta-strand-to-turn cap residue (P/CT-preceded)'` (`r = 0.994`), `z[29635]` `'Small GTPase G3 and caspase catalytic motifs'` (`r = 0.969, min_cos = 0.873`).
+  - *Background:* `'Transmembrane helix hydrophobic aliphatic core'` (`r = 0.989`), `z[2583]` `'Acidic residues in coiled-coil alpha-helices'` (`r = 0.988`), `z[20560]` `'Beta-strand C-terminal polar exit residue'` (`r = 0.982`), `z[16332]` `'TPR helix B conserved alanine (A20)'` (`r = 0.905`), `z[14410]` `'Polysemantic metal-binding and metazoan functional motifs'` (`r = 0.984, min_cos = 0.947`).
+- **Final Unified Atlas & Milestone 4 Tier-1 Steering Menu:** **`9,175 / 32,768` (`28.0%`)** of dictionary latents are now verified (`8,924` `statistically_verified`, `239` `llm_verified_heldout`, `12` `statistically_and_llm_verified`; `176` `provisional_unverified`), producing **`447` ranked `Tier1_prime_steering_candidate`** latents in [`milestone4_tier1_steering_menu.csv`](../results/summaries/protease_feature_atlas/milestone4_tier1_steering_menu.csv) (all `local_1aa`/`local_motif`, non-trivial, non-clade, `tok_fire_rate_bg < 0.001`, `min_cross_seed_cos >= 0.50`, verified).
+
+### 4. Preserved Limitations & Negative Findings
+1. **Unexplained Protease Latents Verified at Lower Rate (`41.3%`) than Unexplained BG (`73.8%`):** Because Stage 1B already explained `89.7%` (`157/175`) of S1A-enriched latents statistically, the remaining `190` unexplained local protease latents included subtler, harder-to-verbalize protease fold/loop features and longer-Swiss-Prot loop-shifted anchors (consistent with Milestone 3B's `Val213`/`PGVY` finding), whereas unexplained universal BG latents captured crisp universal structural motifs (`73.8%` held-out verified).
+2. **Remaining Unannotated Tail (`23,417 / 32,768`):** The remaining `71.5%` of dictionary slots are mostly low-frequency or fine-grained local 1-AA/motif background features outside our `178` structured concepts and `431`-latent LLM budget; full 32K LLM coverage is unnecessary for Milestone 4 protease steering.
+3. **Protected Artifacts & Guardrails:** All `9/9` protected artifacts verified SHA-256 unchanged pre/post-run; `368`-protein reserved confirmation cohort never opened; no causal interventions executed (`Gate F` remains `NOT RUN`).
+
+### 5. Artifacts, Figures, Tests & Next Gate
+- **New/Updated Code:** [`analysis/interpretability/multiscale_atlas_and_llm.py`](../analysis/interpretability/multiscale_atlas_and_llm.py), [`experiments/biological_feature_discovery/run_protease_feature_atlas_stage1b.py`](../experiments/biological_feature_discovery/run_protease_feature_atlas_stage1b.py), [`experiments/biological_feature_discovery/run_protease_feature_atlas_stage2_llm.py`](../experiments/biological_feature_discovery/run_protease_feature_atlas_stage2_llm.py), [`analysis/visualization/stage1b_stage2_atlas_figures.py`](../analysis/visualization/stage1b_stage2_atlas_figures.py), [`tests/test_protease_feature_atlas.py`](../tests/test_protease_feature_atlas.py), [`tests/test_multiobjective_sweep.py`](../tests/test_multiobjective_sweep.py).
+- **Canonical Summaries:** [`results/summaries/protease_feature_atlas/`](../results/summaries/protease_feature_atlas/) (`stage1b_multiscale_concept_discovery.csv`, `stage1b_3seed_functional_reproducibility.csv`, `stage1b_gate_audit.json`, `seed137_protease_and_bg_atlas_annotated.csv`, `milestone4_tier1_steering_menu.csv`, `stage2_api_spend_manifest.json`, `README.md`).
+- **300-DPI PNG Figures:** [`03_stage1b_multiscale_bg_and_s1a_ontology.png`](../figures/protease_feature_atlas/03_stage1b_multiscale_bg_and_s1a_ontology.png), [`04_stage2_llm_heldout_verification_and_steering_menu.png`](../figures/protease_feature_atlas/04_stage2_llm_heldout_verification_and_steering_menu.png) (`118` total PNGs in [`figures/figure_manifest.csv`](../figures/figure_manifest.csv)).
+- **Tests & Hygiene:** `217 passed, 0 failed, 0 skipped` local CPU regression suite (`6/6` in `tests/test_protease_feature_atlas.py`), `0` broken Markdown links, `GEMINI_API_KEY.env` git-ignored and untracked, `git diff --check` clean.
+- **Recommended Next Gate (Milestone 4 — Awaiting Explicit Approval):** Launch controlled **additive causal dose-response interventions (`Gate F`)** (`h_steered = h + W_dec @ (z_steered - z)`, preserving exact `0.0` zero-delta invariance) anchored on the top verified Tier-1 steering targets (`Ser195 z[14459]`, `His57 z[23839]`/`z[26068]`, `Asp102 z[23728]`, `Val213 z[6413]`, `PGVYTK z[24707]`, `Cys191–220 z[26019]`, and `k = 8` Trypsin/Chymotrypsin circuit) with matched random-latent and S8/BG negative controls.

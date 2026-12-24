@@ -189,6 +189,8 @@ def test_completion_finalization_report_once(tmp_path,monkeypatch):
 def test_initialize_exports_frozen_input_manifest(tmp_path):
     import yaml,pandas as pd
     from topk_sae.sweeps.multiobjective import initialize
+    if not Path('topk_sae/sweeps/optuna_20261209/data/data_manifest.json').exists():
+        pytest.skip('Local frozen preflight data unavailable')
     config=yaml.safe_load(Path('topk_sae/sweeps/optuna_20261209/sweep_config.yaml').read_text())
     config.update(production=False,total_trials=2,study_name='isolated_init_test')
     (tmp_path/'sweep_config.yaml').write_text(yaml.safe_dump(config))

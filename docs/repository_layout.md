@@ -25,8 +25,8 @@ This repository is organized by scientific function and experiment purpose rathe
 │   └── exploratory_notebooks/
 ├── topk_sae/                  # SAE model architectures, ID training utils, indexed cache, frozen sweeps
 ├── scripts/                   # Standalone evaluation, reconstruction, and launch scripts
-├── tests/                     # CPU regression and scientific-invariant tests (214 tests)
-├── figures/                   # 116 300-DPI PNG-only figures organized by topic + figure_manifest.csv
+├── tests/                     # CPU regression and scientific-invariant tests (217 tests)
+├── figures/                   # 118 300-DPI PNG-only figures organized by topic + figure_manifest.csv
 ├── results/summaries/         # Compact canonical CSV/JSON summaries (raw runtime artifacts ignored)
 ├── docs/                      # Active scientific navigation and methodology docs
 ├── project_reports/           # Immutable chronological research log (untouched)

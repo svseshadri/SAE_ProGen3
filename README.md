@@ -49,7 +49,9 @@ In equalized 5-fold cluster-stratified benchmarks on curation-matched (`6,170` s
   - **One-shot `Gate W` (`368` reserved clusters / `726` sequences, `B = 2,000` cluster bootstraps):** `m2a_s1a10_fullseq_auxk` confirms **`5.954% ± 0.187 pp`** CW Rel ΔNLL (`6.007%` on `726` seqs) vs Frozen Trial 140's `6.293%` (`6.335%`), passing `3/3` pre-registered non-inferiority, `3/3` point-estimate superiority (`-0.339 pp`), `2/3` strict paired CI superiority (`seeds 42, 137`), special-token invariance (`max |full − res| = 0.0081 pp`), `99.993–100.00%` reserved utilization, and exact `0.0` identity/zero-delta invariants (strict `<5.0%` Gate Q target remains unmet).
   - **Prospective `0%` 70%-ID overlap biological confirmation (`ZERO` feature re-selection or probe refitting):** On newly fetched reviewed Swiss-Prot proteases (`159` S1A / `92` clu, `183` S8 / `88` clu, `318` length-matched BG / `|SMD_len| = 0.031`), frozen Milestone 2B latents confirm **`0.989 ± 0.015`** (His, `99.3%` exact peak AA, `100%` given firing) and **`0.816 ± 0.012`** (Ser, `91.0%` given firing) CW-AUPRC (crushing Trial 140 `0.618/0.306` and 5-seed Random `0.563/0.387`) and **`0.930 ± 0.038`** (vs BG) / **`0.939 ± 0.034`** (vs S8) `<1%` BG natural `z>0` CW-F1 (where Trial 140 and Random collapsed to `0.494`/`0.510` vs BG). On the segregated `IPR001314`-verified UniProtKB EC panel (`0%` 70%-ID overlap, `G_eff = 190.5–197.0`), discovery-frozen `k = 8` circuits reach **`0.741 ± 0.058`** (Tryp/Chym, `seed 137 = 0.756`, `seed 256 = 0.788`) and **`0.739 ± 0.023`** (Basic/Hyd), beating Trial 140 (`0.580`/`0.549`) on `3/3` seeds (`95%` CI `> 0`).
 
-- **Pre-Milestone 4 Protease Feature Atlas — Stage 1 (`COMPLETE`; Stage 2 LLM Auto-Interpretation strictly gated):** Profiled all `32,768` latents of `m2a_s1a10_seed137` against `36` structured UniProtKB `Release 2026_04` `ft_*`, S1A/S8 biochemical landmark, EC, and clade concepts over `8,022` non-reserved sequences (`4,619` clusters, verified `0%` 70%-ID overlap vs Milestone 3B held-out split; `0.0000` shuffled-label null FDR across `1.18M` tests). `seed 137` recovers **`23/30`** non-clade bio concepts (`19/25` residue concepts; mean best residue CW-AUPRC **`0.4299`** vs `0.2793` Random 32K [`+53.9%`] and `0.2963` Trial 140 [`+45.1%`]), spanning the full S1A catalytic triad (`His57`, `Asp102`, `Ser195`), oxyanion hole, all 3 conserved S1A disulfides, S1-pocket landmarks (`Asp189/Ser189`, `Val213`, `SWG216`, `PGVYTKV`), and convergent S8 subtilisin triad (`Asp32`, `His64`, `Ser221`), with a bounded **`361`-latent Stage 2 queue** (`146` verified + `215` unexplained local protease; `0` trivial) and `18` provisional Tier-1 steering candidates.
+- **Pre-Milestone 4 Protease & Background Feature Atlas — Stages 1, 1B & 2 (`COMPLETE`):**
+  - **Multi-Scale BG + S1A Statistical Atlas (Stages 1 & 1B):** Expanding from `36` protease-focused concepts to `178` multi-scale concepts (named `Domain [FT]`, `InterPro`, `PROSITE`, ligand-typed binding, secondary structure, PTMs, S1A/S8 landmarks) with 4-quantile activation calibration (`+0.256` mean F1 gain) across all `3` seeds (`42, 137, 256`) and controls jumped background-dominant specific coverage from `0.16%` to **`29.75%`** (`4,397/14,780`), S1A to **`89.7%`** (`157/175`), and S8 to **`84.2%`** (`945/1,122`) at **`0.000000`** shuffled-null FDR (`5.83M` tests). `seed 137` recovers **`126/172`** unique non-clade concepts (`119` in `3/3` seeds, `75` exact 3-seed partner matches; `52/83` confirmed out-of-sample on Milestone 3B) vs **`100/172`** (`41/71` confirmed) for `Random 32K (10% norm)`.
+  - **Contrastive Gemini Neon Auto-Interpretation & Blinded M3B Verification (Stage 2):** Annotated `431` non-trivial cross-seed-universal latents (`16` blinded positive-control landmarks, `190` unexplained local protease, `225` unexplained BG) using `gemini-4-neon` (`942` API calls, conservative spend `\$25.51 <= \$50.00`). Blinded Milestone 3B held-out simulation achieved mean **`r = 0.4955`** (blinded positive controls **`0.7251`**, unexplained BG **`0.6163`** [`73.8%` verified], protease **`0.3634`**) vs **`r = -0.0033`** for the `80`-pair shuffled-description negative control (**`MWU p = 1.54e-18`**), bringing total verified dictionary coverage to **`9,175 / 32,768` (`28.0%`)** and exporting a ranked **`447`-latent `milestone4_tier1_steering_menu.csv`**.
 
 ![Milestone 3B prospective bio confirmation](figures/independent_confirmation/02_prospective_bio_confirmation_frozen_latents.png)
 
@@ -75,9 +77,9 @@ Exact paths, SHA-256 hashes, and manifests are recorded in [`replicated_referenc
 - [`experiments/`](experiments/): Experiment orchestration pipelines organized by scientific purpose (`architecture_screening/`, `training_convergence/`, `behavioral_fidelity/`, `independent_replication/`, `biological_feature_discovery/`, `incremental_interpretability/`, `path_b_id_protease_sae/`, `standalone_benchmarks/`, `exploratory_notebooks/`).
 - [`topk_sae/`](topk_sae/): Top-K, BatchTopK, and JumpReLU SAE models, in-distribution training utilities, indexed activation cache, and frozen sweep runners.
 - [`scripts/`](scripts/): Standalone evaluation, reconstruction, and launch scripts.
-- [`figures/`](figures/): `116` 300-DPI PNG-only research figures organized by topic (`behavioral_fidelity/`, `dictionary_quality/`, `feature_reproducibility/`, `architecture_screening/`, `training_convergence/`, `standalone_benchmarks/`, `biological_feature_discovery/`, `trial_140_incremental_value/`, `path_b_id_protease_sae/`, `path_b_production_retraining/`, `independent_confirmation/`, `protease_feature_atlas/`), indexed in [`figures/figure_manifest.csv`](figures/figure_manifest.csv).
+- [`figures/`](figures/): `118` 300-DPI PNG-only research figures organized by topic (`behavioral_fidelity/`, `dictionary_quality/`, `feature_reproducibility/`, `architecture_screening/`, `training_convergence/`, `standalone_benchmarks/`, `biological_feature_discovery/`, `trial_140_incremental_value/`, `path_b_id_protease_sae/`, `path_b_production_retraining/`, `independent_confirmation/`, `protease_feature_atlas/`), indexed in [`figures/figure_manifest.csv`](figures/figure_manifest.csv).
 - [`results/summaries/`](results/summaries/): Compact canonical CSV/JSON summaries organized by scientific topic.
-- [`tests/`](tests/): CPU regression and scientific-invariant test suite (`214` tests).
+- [`tests/`](tests/): CPU regression and scientific-invariant test suite (`217` tests).
 - [`project_reports/`](project_reports/): Immutable chronological research log.
 
 ## Reproducibility
@@ -85,7 +87,7 @@ Exact paths, SHA-256 hashes, and manifests are recorded in [`replicated_referenc
 From the repository root using the verified Python environment:
 
 ```bash
-# Run full CPU regression & scientific-invariant suite (214 tests locally)
+# Run full CPU regression & scientific-invariant suite (217 tests locally)
 CUDA_VISIBLE_DEVICES="" PYTHONPATH="$PWD/results/20261210/sprint4/runtime_packages" \
     /home/svs25/.conda/envs/sae/bin/python -m pytest tests -q -ra
 
@@ -101,6 +103,7 @@ CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visua
 CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.path_b_milestone2b_figures
 CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.independent_confirmation_figures
 CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.protease_feature_atlas_figures
+CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.stage1b_stage2_atlas_figures
 ```
 
 Model checkpoints, activation memmaps, raw per-feature arrays, and SQLite sweep databases remain local and Git-ignored. See [`docs/reproducibility.md`](docs/reproducibility.md).
@@ -115,7 +118,7 @@ Model checkpoints, activation memmaps, raw per-feature arrays, and SQLite sweep 
 
 - [`docs/research_status.md`](docs/research_status.md) — Scientific gate statuses and chronological report index
 - [`docs/methodology.md`](docs/methodology.md) — Backbone, intervention, metric, and statistical definitions
-- [`docs/results_index.md`](docs/results_index.md) — Topic-organized figure and canonical summary index (`116` PNGs)
+- [`docs/results_index.md`](docs/results_index.md) — Topic-organized figure and canonical summary index (`118` PNGs)
 - [`docs/reproducibility.md`](docs/reproducibility.md) — Environment, reproduction commands, and provenance limits
 - [`docs/repository_layout.md`](docs/repository_layout.md) — Module map, file taxonomy, and compatibility exceptions
 
