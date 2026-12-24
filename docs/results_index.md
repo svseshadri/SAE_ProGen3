@@ -1,6 +1,6 @@
 # Scientific Results and Figure Index
 
-All research figures are exported as **300-DPI PNG only** and indexed in [`figures/figure_manifest.csv`](../figures/figure_manifest.csv) (105 research PNGs total). Canonical numerical tables live under [`results/summaries/`](../results/summaries/).
+All research figures are exported as **300-DPI PNG only** and indexed in [`figures/figure_manifest.csv`](../figures/figure_manifest.csv) (108 research PNGs total). Canonical numerical tables live under [`results/summaries/`](../results/summaries/).
 
 ## 1. Behavioral Fidelity & Qualification
 
@@ -51,6 +51,9 @@ All research figures are exported as **300-DPI PNG only** and indexed in [`figur
 - [`02_catalytic_localization_and_superposition_gap.png`](../figures/path_b_id_protease_sae/02_catalytic_localization_and_superposition_gap.png) — Exact 1-AA UniProtKB `ACT_SITE` catalytic His/Ser token-level localization across all 11 ProGen-3 112M layers and paired distributed representation gap (Linear Probe − Best Single Neuron with 95% cluster-bootstrap CIs).
 - [`03_stage2_id_sae_training_convergence.png`](../figures/path_b_id_protease_sae/03_stage2_id_sae_training_convergence.png) — Path B Stage 2 in-distribution (`s1a70_train`, Layer 6, `32K`, `TopK=32`, residue-only `[2:-2]`) SAE convergence trajectory (`33.6M–268.4M` tokens) and full `s1a70_test` (`2.10M` residues) dictionary utilization vs effective diversity comparison against frozen OOD Trial 140.
 - [`04_stage2_behavioral_fidelity_id_vs_ood.png`](../figures/path_b_id_protease_sae/04_stage2_behavioral_fidelity_id_vs_ood.png) — Path B Stage 2 paired behavioral fidelity (`benign_val_256` and `s1a_val_256` from `s1a70_test`) contrasting residue-only `[2:-2]` vs full-sequence `[0..L+3]` patching policies for the ID Mixed-Corpus SAE and frozen OOD Trial 140.
+- [`05_stage3_catalytic_localization_id_vs_ood.png`](../figures/path_b_id_protease_sae/05_stage3_catalytic_localization_id_vs_ood.png) — Path B Stage 3 exact 1-AA UniProtKB `ACT_SITE` catalytic His/Ser and PROSITE `PS00134`/`PS00135` span localization comparing `id_mixed_s1a70_l6_32k_k32`, frozen OOD Trial 140, dual-normalization 5-seed Random 32K TopK-32, corpus-matched `s1a70_train` PCA-384, and Native ProGen-3 against Stage 1's Layer 6 linear-probe ceiling.
+- [`06_stage3_s1_pocket_circuits_and_sparse_specificity.png`](../figures/path_b_id_protease_sae/06_stage3_s1_pocket_circuits_and_sparse_specificity.png) — Path B Stage 3 within-S1A S1-pocket `k`-sparse compositional circuit scaling (`k ∈ {1, 2, 4, 8}`) on Trypsin vs Chymotrypsin and Basic vs Hydrophobic S1 alongside `<1%` background sparse specificity (`natural z > 0` vs OOF-calibrated) on `curation_matched` and `hard_negative_s8`.
+- [`07_stage3_redundancy_and_pocket_localization.png`](../figures/path_b_id_protease_sae/07_stage3_redundancy_and_pocket_localization.png) — Path B Stage 3 functional dimensionality (`Top-66 S1A` vs `High-Spec <1% BG` Shannon eRank), data-driven UPGMA cluster sweep (`r ≥ 0.30/0.50/0.70`), and biochemical residue-offset localization of top ID SAE S1-pocket latents relative to catalytic `Ser195`.
 
 ## 7. Architecture Screening & Training Convergence Archives
 
@@ -59,7 +62,7 @@ All research figures are exported as **300-DPI PNG only** and indexed in [`figur
 
 ## Canonical Numerical Summaries
 
-- [`results/summaries/path_b_id_protease_sae/`](../results/summaries/path_b_id_protease_sae/) — Path B Stage 1 mixed memmap preflight & anti-leakage audit and 11-layer (`L0–L10`) ProGen-3 112M probe scan, plus Stage 2 in-distribution Layer 6 SAE training trajectory, normalization/dictionary comparison, paired behavioral fidelity tables, and provenance manifests.
+- [`results/summaries/path_b_id_protease_sae/`](../results/summaries/path_b_id_protease_sae/) — Path B Stage 1 mixed memmap preflight & anti-leakage audit and 11-layer (`L0–L10`) ProGen-3 112M probe scan; Stage 2 in-distribution Layer 6 SAE training trajectory, normalization/dictionary comparison, and paired behavioral fidelity tables; and Stage 3 head-to-head H2 interpretability benchmarks (1-AA catalytic localization, `k`-sparse S1-pocket circuits & biochemical inspection, dual-norm sparse specificity, and functional redundancy) with provenance manifests.
 - [`results/summaries/trial_140_incremental_value/`](../results/summaries/trial_140_incremental_value/) — Stage 1–3 cohort composition, Kish effective sample sizes, curation-matched & S8 hard-negative equalized baselines, sparse specificity, token-level localization, within-S1A EC benchmarks, UPGMA/spectral redundancy structure, and prospective confirmation protocol.
 - [`results/summaries/trial_140_feature_discovery/`](../results/summaries/trial_140_feature_discovery/) — Dictionary-wide Trial 140 observational feature discovery summaries, annotation support, ranked candidates, and preflight report.
 - [`results/summaries/independent_replication/`](../results/summaries/independent_replication/) — 6-seed replication metrics, geometry, activation correspondence, qualification & gate tables, and frozen reference manifest.

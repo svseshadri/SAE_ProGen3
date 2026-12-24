@@ -299,3 +299,173 @@ Crucially, both models were evaluated under **both reconstruction patching polic
 #### 6. Next Step (Paused for Approval)
 
 Stage 2 is `COMPLETE`. Despite benign fidelity regression (`+11.63%` vs `+5.64%`) and special-token sensitivity under full-sequence patching, the new Layer 6 in-distribution SAE achieved near-zero S1A protease NLL distortion (`-0.38%`, `KL = 0.0233`, `EV = 96.21%`) under its matched `[2:-2]` residue contract. Awaiting explicit approval to proceed to **Stage 3** (head-to-head H2 interpretability benchmark comparing `id_mixed_s1a70_l6_32k_k32` against frozen OOD Trial 140, 5-seed Random 32K TopK-32, Native ProGen-3, and PCA on 1-AA catalytic His/Ser localization, within-S1A S1-pocket specificity, sparse specificity on `curation_matched` and `hard_negative_s8`, and dictionary redundancy — keeping causal ablations and steering out of scope until Stage 3 validates clean features).
+
+---
+
+### Stage 3 — Head-to-Head H2 Interpretability Benchmark (ID SAE vs. OOD Trial 140 vs. Baselines) (`COMPLETE`)
+
+#### 1. Scientific Question, Hypothesis H2 & Equalized Protocol
+
+- **Central Scientific Question (Hypothesis H2):** Now that `id_mixed_s1a70_l6_32k_k32` (`Layer 6`, `32K`, `TopK=32`, `seed=42`, trained strictly on `10,118,024` `[2:-2]` `s1a70_train` residues) eliminated S1A behavioral degradation (`-0.38%` ΔNLL, `KL = 0.0233`, `Top-1 = 79.57%` under `[2:-2]` residue patching), does in-distribution protease training unlock measurable mechanistic interpretability beyond frozen OOD Trial 140, untrained dual-normalization 5-seed Random 32K TopK-32, corpus-matched `s1a70_train` PCA-384, and Native ProGen-3 (384)?
+- **Strict Contracts & Provenance Verification:**
+  - **Strict `[2:-2]` residue contract:** All `8,132` unique non-reserved evaluation sequences (`curation_matched`, `hard_negative_s8`, and verified S1A `ACT_SITE` subsets) were evaluated exclusively on `[2:-2]` amino-acid residues (`[BOS, 1, 2, EOS]` excluded).
+  - **Anti-leakage & frozen integrity:** Programmatically verified `0` accession, `0` exact-sequence, and `0` `70%`-ID cluster overlap across `s1a70_train`, `s1a70_val` (eligible), and `s1a70_test`; the **368-protein reserved confirmation cohort** (`726` sequences) remained completely unopened and untouched (`reserved_368_files_opened = false`). Pre- and post-run SHA-256 hashes confirmed frozen Trial 140 (`abe2278b...`) and frozen benign normalization (`6bf6d06c...`) untouched.
+  - **Canonical Trial 140 reconciliation:** Recomputed Trial 140 exact 1-AA localization matched canonical `results/summaries/trial_140_incremental_value/residue_localization.csv` to within binned precision (`His`: `0.6873` vs `0.6875`, `|Δ| = 0.000234`; `Ser`: `0.4270` vs `0.4283`, `|Δ| = 0.001371`).
+  - **Equalized competitors (all Layer 6, 5-fold cluster-stratified CV, `seed = 42`, `B = 1,000` paired cluster-bootstrap 95% CIs):**
+    1. `id_mixed_s1a70_l6_32k_k32` (`s1a70_train` residue norm; SHA-256 `be97a1c7...`).
+    2. `trial_140_ood_benign` (frozen OOD benign CLM norm; SHA-256 `abe2278b...`).
+    3. **Dual-Normalization 5-Seed Random 32K TopK-32 (`seeds 1001–1005`):** Evaluated under **both** `s1a70_train` residue norm (`random_32k_id_norm_5seed`) and benign norm (`random_32k_benign_norm_5seed`) to decouple normalization shift from dictionary learning.
+    4. `pca_384_s1a70_residues` (fitted strictly on `10,118,024` `[2:-2]` `s1a70_train` residues; `top32_var = 0.4571`).
+    5. `native_progen3_384` (Layer 6 native neurons).
+
+---
+
+#### 2. Quantitative Results Across All Four Benchmarks
+
+##### Benchmark 1 — Exact 1-AA Catalytic Active-Site & PROSITE Motif Localization (`id_vs_ood_localization.csv`)
+
+*All metrics are 5-fold cluster-stratified OOF token CW-AUPRC (primary) and token-weighted AUPRC (secondary) across verified S1A residues. Note on binned bootstrap CI: `id_mixed_s1a70_l6_32k_k32` exact unbinned CW-AUPRC on 1-AA His (`0.9536`) sits slightly above its 4,096-bin bootstrap upper bound (`0.9326`) due to conservative finite-bin discretization at the ultra-sharp top of `z[5959]`; paired `Δ` CIs cancel discretization bias.*
+
+| Target (N seqs / G clu / Kish $G_{\text{eff}}$ / No-Skill CW / L6 Probe) | Representation | CW-AUPRC [95% CI] | Token AUPRC | Δ CW vs Trial 140 | Δ CW vs ID SAE [95% CI] | Natural `z > 0` CW-F1 | % of L6 Probe Ceiling | Seed SD |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **`act_site_his_exact` (1-AA)** (`2,498` / `543` / `27.8` / `0.0038` / `0.9928`) | **`id_mixed_s1a70_l6_32k_k32`** (`z[5959]` 5/5) | **`0.9536`** `[0.886, 0.933]` | **`0.9541`** | **`+0.2663`** | `0.0000` (ref) | **`0.9657`** | **`96.05%`** | — |
+| | `trial_140_ood_benign` | `0.6873` `[0.580, 0.660]` | `0.6945` | `0.0000` | `-0.2663 [-0.330, -0.248]` | `0.7816` | `69.22%` | — |
+| | `random_32k_id_norm_5seed` | `0.6935` `[0.629, 0.709]` | `0.7759` | `+0.0063` | **`-0.2601 [-0.282, -0.199]`** | `0.7404` | `69.86%` | `0.0591` |
+| | `random_32k_benign_norm_5seed` | `0.7588` `[0.689, 0.763]` | `0.8228` | `+0.0715` | **`-0.1948 [-0.220, -0.146]`** | `0.7119` | `76.42%` | `0.0536` |
+| | `pca_384_s1a70_residues` | `0.7905` `[0.760, 0.818]` | `0.8589` | `+0.1032` | `-0.1631 [-0.155, -0.090]` | `0.0145` | `79.62%` | — |
+| | `native_progen3_384` | `0.3728` `[0.316, 0.383]` | `0.4250` | `-0.3145` | `-0.5808 [-0.596, -0.523]` | `0.0138` | `37.55%` | — |
+| **`act_site_ser_exact` (1-AA)** (`2,438` / `520` / `27.6` / `0.0038` / `0.9934`) | **`id_mixed_s1a70_l6_32k_k32`** (`z[16301]` 5/5) | **`0.8716`** `[0.821, 0.881]` | **`0.9263`** | **`+0.4446`** | `0.0000` (ref) | **`0.8185`** | **`87.74%`** | — |
+| | `trial_140_ood_benign` | `0.4270` `[0.366, 0.454]` | `0.5946` | `0.0000` | `-0.4446 [-0.489, -0.394]` | `0.5022` | `42.98%` | — |
+| | `random_32k_id_norm_5seed` | `0.5720` `[0.580, 0.666]` | `0.7352` | `+0.1450` | **`-0.2996 [-0.270, -0.185]`** | `0.6259` | `57.57%` | `0.1859` |
+| | `random_32k_benign_norm_5seed` | `0.5612` `[0.529, 0.610]` | `0.7337` | `+0.1343` | **`-0.3104 [-0.316, -0.245]`** | `0.5658` | `56.49%` | `0.1520` |
+| | `pca_384_s1a70_residues` | `0.0499` `[0.046, 0.055]` | `0.0762` | `-0.3770` | `-0.8217 [-0.831, -0.771]` | `0.0141` | `5.03%` | — |
+| | `native_progen3_384` | `0.1670` `[0.145, 0.195]` | `0.3352` | `-0.2600` | `-0.7046 [-0.715, -0.647]` | `0.0092` | `16.81%` | — |
+| **`ps00134_span` (6-AA)** (`3,059` / `686` / `31.5` / `0.0175`) | `id_mixed_s1a70_l6_32k_k32` | `0.5359` `[0.510, 0.559]` | `0.6017` | `+0.0700` | `0.0000` | **`0.5374`** | — | — |
+| | `trial_140_ood_benign` | `0.4659` `[0.441, 0.489]` | `0.5200` | `0.0000` | `-0.0700 [-0.075, -0.063]` | `0.3377` | — | — |
+| | `random_32k_id_norm_5seed` | `0.2873` `[0.258, 0.299]` | `0.3407` | `-0.1786` | `-0.2486` | `0.3037` | — | `0.0247` |
+| | `pca_384_s1a70_residues` / `native_384` | `0.5388` / **`0.5486`** | `0.6319` / `0.6061` | `+0.0729` / `+0.0827` | `+0.0029` / `+0.0128` | `0.035` / `0.034` | — | — |
+| **`ps00135_span` (12-AA)** (`3,059` / `686` / `31.5` / `0.0291`) | `id_mixed_s1a70_l6_32k_k32` | `0.1496` `[0.135, 0.168]` | `0.2073` | `+0.0140` | `0.0000` | `0.2367` | — | — |
+| | `trial_140_ood_benign` | `0.1356` `[0.123, 0.139]` | `0.1656` | `0.0000` | `-0.0140` | `0.2300` | — | — |
+| | `random_32k_id_norm_5seed` / `benign_norm` | `0.1361` / `0.1483` | `0.193` / `0.194` | `+0.0005` / `+0.0127` | `-0.0135` / `-0.0013` | `0.223` / `0.245` | — | `0.016` / `0.038` |
+| | **`pca_384_s1a70_residues`** / `native_384` | **`0.2383`** / `0.1828` | `0.313` / `0.220` | `+0.1027` / `+0.0472` | `+0.0887` / `+0.0332` | `0.056` / `0.057` | — | — |
+
+- **Benchmark 1 Key Conclusion:** **Unconfounded, decisive H2 breakthrough on 1-AA active-site monosemanticity.** A single ID SAE latent (`z[5959]` in `5/5` folds for His; `z[16301]` in `5/5` folds for Ser) recovers **`96.05%` (`0.9536` CW-AUPRC, `0.9657` zero-threshold CW-F1)** and **`87.74%` (`0.8716` CW-AUPRC, `0.8185` zero-threshold CW-F1)** of Stage 1's 384-D Layer 6 linear-probe ceiling (`0.993`), crushing 5-seed Random 32K under **both** normalizations by `+0.195` to `+0.310` CW-AUPRC (and proving the gain is genuinely learned, since switching Random 32K to `s1a70_train` norm did *not* improve His localization: `0.759 → 0.694`). Conversely, on broad multi-residue PROSITE spans (`6-AA` and `12-AA`), single SAE latents remain matched or outperformed by Native ProGen-3 (`0.549`) and Mixed PCA (`0.238`) because the learned SAE features specialize as **1-AA catalytic residue detectors** rather than 12-AA window detectors.
+
+##### Benchmark 2 — Within-S1A S1-Pocket Specificity, `k`-Sparse Circuits & Biochemical Inspection (`id_vs_ood_s1_pocket.csv`, `id_sae_s1_pocket_biochemical_inspection.csv`)
+
+| Task (N seqs / G clu / Kish $G_{\text{eff}}$ / L6 Probe Ceiling) | Pooling | Regime / `k` | `id_mixed_s1a70` CW-AUROC [95% CI] (SW) | `trial_140_ood` CW-AUROC | `random_32k_id_norm` (5s ± SD) | `pca_384_s1a70` | `native_384` |
+|---|---|---|---:|---:|---:|---:|---:|
+| **`within_s1a_ec_trypsin_vs_chymotrypsin`** (`1,088` / `207` / `8.8` / L6 probe `0.7685` mean, `0.7486` max) | `max` | Single (`k=1`) | `0.5549 [0.460, 0.653]` (`0.646`) | `0.5800` | `0.5964 ± 0.055` | **`0.6828`** | `0.5739` |
+| | `max` | `k=2` circuit | **`0.7576 [0.672, 0.836]`** (`0.850`) | `0.6437` | `0.6180 ± 0.060` | `0.5587` | `0.6870` |
+| | `max` | `k=4` circuit | **`0.8012 [0.722, 0.869]`** (`0.892`) | `0.6549` | `0.6720 ± 0.037` | `0.5924` | `0.6318` |
+| | `max` | **`k=8` circuit** | **`0.8214 [0.737, 0.888]`** (`0.911`) | `0.6840` | `0.6955 ± 0.040` | `0.6096` | `0.6286` |
+| | `mean` | Single (`k=1`) | `0.6117 [0.530, 0.700]` (`0.590`) | `0.6000` | `0.5973 ± 0.073` | `0.5709` | `0.6126` |
+| | `mean` | `k=4` circuit | **`0.7761 [0.697, 0.847]`** (`0.849`) | `0.7063` | `0.6693 ± 0.057` | `0.7107` | `0.6396` |
+| | `mean` | **`k=8` circuit** | **`0.8195 [0.742, 0.891]`** (`0.871`) | `0.7198` | `0.6815 ± 0.045` | `0.7065` | `0.6794` |
+| **`within_s1a_ec_basic_vs_hydrophobic_s1`** (`1,465` / `223` / `9.9` / L6 probe `0.7941` mean) | `max` | Single (`k=1`) | **`0.6642 [0.572, 0.747]`** (`0.900`) | `0.6001` | `0.6091 ± 0.046` | `0.4886` | `0.6308` |
+| | `mean` | Single (`k=1`) | **`0.6625 [0.560, 0.757]`** (`0.892`) | `0.5697` | `0.5771 ± 0.051` | `0.6140` | `0.5597` |
+| | `mean` | `k=4` circuit | `0.7116 [0.631, 0.795]` (`0.934`) | `0.6911` | `0.7201 ± 0.010` | `0.6711` | `0.6909` |
+| | `mean` | **`k=8` circuit** | **`0.7602 [0.681, 0.834]`** (`0.971`) | `0.7297` | `0.7281 ± 0.020` | `0.7144` | `0.7207` |
+| **`within_s1a_ps00134`** (`3,059` / `686` / `26.3`) | `max` | Single (`k=1`) | **`0.9389 [0.918, 0.956]`** (`z[18057]` 5/5) | `0.8840` | `0.9187 ± 0.017` | `0.7789` | `0.9240` |
+| **`within_s1a_ps00135`** (`3,059` / `686` / `23.4`) | `max` | Single (`k=1`) | **`0.8950 [0.868, 0.919]`** (`z[3942]` 5/5) | `0.8675` | `0.8810 ± 0.012` | `0.8877` | `0.8828` |
+
+- **Biochemical Residue Localization of Top ID SAE S1-Pocket Latents (vs Catalytic `Ser195`):**
+  - **`z[14657]`** (`Basic vs Hydrophobic`, full-task max `AUROC = 0.9325`, `98.2%` Basic vs `76.5%` Hyd): **`98.61%`** (`1,275/1,293`) peak at **offset `+19` (`IQR = 1.0 AA`)** — the canonical **`Ser214-Trp215-Gly216` (`VSWGNGCAKPD`) S1-pocket wall**!
+  - **`z[2024]`** (`Trypsin vs Chymotrypsin`, `AUROC = 0.8543`, `75.4%` Tryp vs `10.8%` Chym): **`97.48%`** (`736/755`) peak at **offset `+29` (`IQR = 0.0 AA`)** — the canonical **`Pro225-Gly226-Val227-Tyr228` (`NHPGVYGKVCM`) S1-pocket wall**!
+  - **`z[30942]`** (`Tryp/Chym`, `AUROC = 0.8589`, `1.21` tok/seq) & **`z[22407]`** (`Basic/Hyd`, `AUROC = 0.9293`, `1.09` tok/seq): peak at **exact offset `+14` (`IQR = 0.0 AA`, `ELQGVVSWGYG` / `TVYGIVSWGFD`, `Val213` S1-entry strand immediately preceding `Ser214-Trp215-Gly216`)**.
+  - **`z[13679]`** (`Tryp/Chym`, `AUROC = 0.8548`, `1.29` tok/seq): peaks at **exact offset `+12` (`IQR = 0.0 AA`, `Gly211` in `NGELQGIVSWG`)**.
+  - **`z[9809]`** (`Basic/Hyd`, hydrophobic/chymotrypsin-preferring `AUROC = 0.0591` / effective `0.9409`, `93.0%` Hyd vs `36.3%` Basic): peaks at **offset `-140` (`IQR = 6.0 AA`, `TAAHCVD...`, `Val60` immediately flanking catalytic `His57`)**.
+  - **Preserved Biochemical Nuance:** Across all 10 top S1-pocket latents, only **`0.0%–2.3%`** of peaks land directly on the bottom-of-pocket determinant **`Asp189/Ser189` (`offset = -6`)** — indicating the Layer 6 ID SAE encodes S1-pocket specificity compositionally via `k = 4–8` features targeting the **S1 wall (`216/226`) and S1-entry strand (`211–213`)** plus catalytic-flanking regions, rather than isolating a single `Asp189/Ser189` latent. Remarkably, an `8`-latent ID SAE circuit (`0.8214` max / `0.8195` mean CW-AUROC) **outperforms even the full 384-D Layer 6 linear probe (`0.7685` mean / `0.7486` max)** on Trypsin vs Chymotrypsin by exploiting nonlinear Top-K sparsity to avoid overfitting on small effective cluster counts ($G_{\text{eff}} = 8.8$).
+
+##### Benchmark 3 — Sparse Specificity (`<5%` and `<1%` BG Ceilings on `curation_matched` & `hard_negative_s8`) (`id_vs_ood_specificity.csv`)
+
+| Cohort (No-Skill CW-F1) | BG Ceiling | Regime (`max` pool) | `id_mixed_s1a70` CW-F1 (`n_qual` / BG FPR) | `trial_140_ood` CW-F1 (`n_qual`) | `random_32k_id_norm` 5s (`n_qual` ± SD) | `random_32k_benign_norm` 5s (`n_qual` ± SD) | `pca_384_s1a70` | `native_384` |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| **`curation_matched`** (`0.019` at 1%) | `<1%` | **Natural `z > 0`** | **`0.9507`** (`12,201` / `1.09%`) | `0.7339` (`4,088`) | `0.9281 ± 0.017` (`14`) | `0.4269 ± 0.289` (`71`) | N/A (`0`) | `0.2761` (`1`) |
+| | `<1%` | OOF calibrated | **`0.9607`** (`1.00%` BG) | `0.9530` | `0.9515 ± 0.005` | `0.9544 ± 0.003` | `0.9395` | `0.9489` |
+| | `<5%` | **Natural `z > 0`** | **`0.9464`** (`23,427` / `2.14%`) | `0.9327` (`15,885`) | `0.9404 ± 0.013` (`3,661`) | `0.9126 ± 0.010` (`7,504`) | N/A (`0`) | `0.2761` (`1`) |
+| **`hard_negative_s8`** (`0.019` at 1%) | `<1%` | **Natural `z > 0`** | **`0.9638`** (`16,166` / `0.90%`) | `0.9307` (`10,002`) | `0.9587 ± 0.008` (`534`) | `0.9179 ± 0.047` (`2,508`) | N/A (`0`) | `0.2831` (`1`) |
+| | `<1%` | OOF calibrated | `0.9630` (`1.37%` BG) | `0.9628` | `0.9616 ± 0.010` | `0.9588 ± 0.004` | `0.9668` | **`0.9749`** |
+| | `<5%` | **Natural `z > 0`** | **`0.9726`** (`22,320` / `1.05%`) | `0.9491` (`19,023`) | `0.9546 ± 0.011` (`7,054`) | `0.9401 ± 0.009` (`11,804`) | N/A (`0`) | `0.2831` (`1`) |
+
+- **Critical Confound Uncovered by the Dual-Normalization Control (Preserved Negative/Nuanced Finding):**
+  - Comparing `id_mixed_s1a70_l6_32k_k32` (`0.9507` CW-F1 on `curation_matched` `<1% BG` natural `z > 0`) directly against OOD Trial 140 (`0.7339`) initially looked like a massive `+0.217` learned jump. However, the dual-normalization control revealed that switching untrained 5-seed Random 32K from benign norm (`0.4269`) to `s1a70_train` residue norm **alone** raised Random 32K natural `z > 0` CW-F1 to **`0.9281`** (`curation_matched`) and **`0.9587`** (`hard_negative_s8`)!
+  - Thus, **most of the raw `<1% BG` natural `z > 0` F1 increase over Trial 140 is normalization-driven** (centering activations on the mixed S1A/BG distribution shifts S1A proteins cleanly into the positive Top-K orthant). Still, learned ID SAE training delivers two genuine advantages over normalization-matched Random 32K: (1) **`30×–870×` more qualifying `<1% BG` selective latents** (`12,201` vs `14` on `curation_matched`; `16,166` vs `534` on `hard_negative_s8`), and (2) consistent though modest CW-F1 leads (`0.9507` vs `0.9281`; `0.9726` vs `0.9546` at `<5% BG` S8). Under OOF-calibrated `max` pooling on `hard_negative_s8` `<1% BG`, Native ProGen-3 (`0.9749`) remains slightly ahead of ID SAE (`0.9630`).
+
+##### Benchmark 4 — Functional Redundancy & Geometry-vs-Activation Decoupling (`id_vs_ood_redundancy.csv`)
+
+| Candidate Pool | Representation | `n_feat` | Act. PR | Act. eRank | UPGMA `r ≥ 0.30 / 0.50 / 0.70` | Median Act. `r` | Geom-vs-Act Spearman $\rho$ |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **`Top-66 S1A`** (matched `n=66`) | `id_mixed_s1a70_l6_32k_k32` | `66` | `3.59` | `12.45` | `3 / 11 / 45` | `0.516` | `0.022` |
+| | `trial_140_ood_benign` | `66` | **`4.34`** | **`15.35`** | **`5 / 20 / 55`** | `0.459` | `0.030` |
+| | `random_32k_id_norm_seed1001` | `66` | `2.52` | `7.58` | `4 / 9 / 28` | `0.644` | `-0.001` |
+| **`High-Spec (<1% BG, ≥15% S1A)`** | **`id_mixed_s1a70_l6_32k_k32`** | **`127`** | **`35.67`** | **`67.99`** | **`61 / 100 / 123`** | `0.055` | `0.098` |
+| | `trial_140_ood_benign` | `17` | `14.91` | `15.99` | `16 / 17 / 17` | `0.048` | `0.187` |
+| | `random_32k_id_norm_seed1001` | `10` | `6.28` | `7.89` | `6 / 8 / 9` | `0.133` | `0.067` |
+| **`Top-50 S1-Pocket`** (matched `n=50`) | `id_mixed_s1a70_l6_32k_k32` | `50` | `13.94` | `28.24` | `18 / 37 / 45` | `0.171` | **`0.185`** |
+| | `trial_140_ood_benign` | `50` | `30.10` | `39.49` | `37 / 46 / 50` | `0.031` | `0.050` |
+| | `random_32k_id_norm_seed1001` | `50` | `21.50` | `34.21` | `31 / 42 / 50` | `0.071` | `0.092` |
+
+- **Benchmark 4 Interpretation:**
+  - **Massive expansion of non-redundant, high-specificity S1A repertoire:** Among genuinely selective features (`<1% BG`, `≥15% S1A` firing), ID SAE yields **`127` features** (`7.5×` Trial 140's `17`, `12.7×` Random 32K's `10`) with **`PR = 35.67`** (`2.39×` Trial 140, `5.68×` Random 32K), **`eRank = 67.99`** (`4.25×` Trial 140, `8.62×` Random 32K), and **`61` distinct functional clusters at `r ≥ 0.30`** (vs `16` and `6`).
+  - **Preserved Nuance on Matched-Size Pools:** On fixed-size `Top-66 S1A`, ID SAE beats Random 32K (`eRank 12.45` vs `7.58`, `1.64×`) but has slightly *higher* co-activation than OOD Trial 140 (`12.45` vs `15.35`, `3` vs `5` clusters at `r ≥ 0.30`) because many top ID SAE features fire cleanly across nearly all S1A homologs. On `Top-50 S1-Pocket`, ID SAE shows `3.7×` higher decoder-to-activation alignment ($\rho = 0.185$ vs `0.050`) and coherent S1-wall feature groupings (`median r = 0.171` vs Trial 140's noisy `0.031`). Overall, decoder geometry and S1A co-activation remain substantially decoupled ($\rho \le 0.185$).
+
+---
+
+#### 3. Explicit Verdict on Hypothesis H2 & Limitations
+
+- **Verdict on Hypothesis H2:** **`PARTIALLY SUPPORTED` overall — `STRONGLY SUPPORTED` for 1-AA catalytic active-site monosemanticity, compositional `k`-sparse S1-pocket wall circuits, and high-specificity repertoire diversity; `NOT SUPPORTED` for single-latent (`k=1`) S1-pocket separation, `Asp189/Ser189` isolation, multi-residue PROSITE spans, and normalization-independent `<1% BG` peak F1.**
+  - **What in-distribution training unambiguously unlocked (beyond normalization & random projections):**
+    1. Single-latent 1-AA catalytic **His (`0.9536` CW-AUPRC, `96.1%` of L6 probe, `0.966` natural `z > 0` F1)** and **Ser (`0.8716` CW-AUPRC, `87.7%` of L6 probe, `0.819` natural `z > 0` F1)** detectors (`z[5959]`, `z[16301]`), decisively defeating 5-seed Random 32K under both normalizations (`+0.195` to `+0.310`).
+    2. Compositional **`k = 4–8` S1-pocket circuits** reaching **`0.8214` max / `0.8195` mean CW-AUROC** on Trypsin vs Chymotrypsin (beating even Stage 1's 384-D Layer 6 linear probe `0.7685`, Trial 140 `0.7198`, and 5-seed Random 32K `0.6815`) driven by ultra-sharp, biochemically grounded **S1-pocket wall (`SWG216` at `+19`, `98.6%`; `PGVY228` at `+29`, `97.5%`)** and **S1-entry (`Val213` at `+14`; `Gly211` at `+12`)** latents.
+    3. A **`4.25×` expansion in high-specificity (`<1% BG`) non-redundant functional dimensionality** (`eRank = 67.99`, `61` UPGMA clusters at `r ≥ 0.30` vs Trial 140's `15.99` / `16` and Random 32K's `7.89` / `6`).
+  - **Preserved Limitations & Unresolved Deficits:**
+    1. Single initialization (`seed = 42`) for `id_mixed_s1a70_l6_32k_k32` — multi-seed replication has not yet been performed.
+    2. Stage 2's benign behavioral fidelity regression (`+11.63%` ΔNLL vs Trial 140's `+5.64%`) and severe `[BOS, 1, 2, EOS]` full-sequence patching fragility (`+33.66%` benign ΔNLL) remain unresolved.
+    3. Effective cluster sample sizes on EC S1-pocket tasks remain small (Kish $G_{\text{eff}} = 8.8$ and $9.9$), yielding wide cluster-bootstrap CIs (`±0.07–0.09`).
+    4. All Stage 3 results remain **exploratory observational discovery** on non-reserved cohorts; the 368-protein reserved cohort and any independent biological confirmation remain untouched, and causal ablations / steering remain out of scope.
+
+---
+
+#### 4. Artifacts, Figures, Compute Resources & Verification
+
+- **Canonical Compact Summaries (`results/summaries/path_b_id_protease_sae/`):**
+  - `id_vs_ood_localization.csv` (`24` rows)
+  - `id_vs_ood_s1_pocket.csv` (`128` rows)
+  - `id_sae_s1_pocket_biochemical_inspection.csv` (`10` rows)
+  - `id_vs_ood_specificity.csv` (`72` rows)
+  - `id_vs_ood_redundancy.csv` (`9` rows)
+  - `experiment_manifest_stage3.json`
+- **Local Intermediate Outputs (Git-ignored under `results/20261223/path_b_id_protease_sae/stage3_h2_benchmark/`):**
+  - `localization_random_seeds.csv`, `s1_pocket_peak_offsets.json`, `redundancy_threshold_sweep.csv`
+- **Publication-Quality PNG-Only Figures (`300 DPI`, visually inspected, `0` PDF/SVG, registered in `figures/figure_manifest.csv` [108 total] and `docs/results_index.md`):**
+  - `figures/path_b_id_protease_sae/05_stage3_catalytic_localization_id_vs_ood.png` (`450,053` bytes)
+  - `figures/path_b_id_protease_sae/06_stage3_s1_pocket_circuits_and_sparse_specificity.png` (`587,959` bytes)
+  - `figures/path_b_id_protease_sae/07_stage3_redundancy_and_pocket_localization.png` (`530,975` bytes)
+- **Code & Regression Tests:**
+  - `analysis/interpretability/path_b_stage3_benchmark.py`
+  - `experiments/path_b_id_protease_sae/run_stage3_h2_benchmark.py`
+  - `analysis/visualization/path_b_stage3_figures.py`
+  - `tests/test_path_b_stage3_benchmark.py`
+- **Compute Resources:**
+  - Host: `coltrane.egr.duke.edu`, Python `/home/svs25/.conda/envs/sae/bin/python` (`3.10.20`, PyTorch `2.5.1+cu124`, NumPy `2.0.2`, Pandas `2.3.3`)
+  - GPU: `CUDA_VISIBLE_DEVICES=5` (`GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615`, `NVIDIA L40S`, verified `0%` / `0–3 MiB` immediately before launch; other users' jobs on GPUs `0–3, 6–7` untouched)
+  - Wall time: `7,406.49s` combined (`7,156.0s` Benchmarks 1–3 including 14 two-pass GPU localization runs and 1,000-bootstrap CIs across all tasks + `250.49s` Benchmark 4 resume after fixing a column-key bug in the redundancy post-processor); peak RSS `16,587.09 MiB`.
+- **Exact Commands Executed:**
+  - `PYTHONPATH="/home/svs25/SAE:/home/svs25/SAE/progen3" /home/svs25/.conda/envs/sae/bin/python -m experiments.path_b_id_protease_sae.run_stage3_h2_benchmark --device cuda:0`
+  - `PYTHONPATH="/home/svs25/SAE:/home/svs25/SAE/progen3" /home/svs25/.conda/envs/sae/bin/python -m experiments.path_b_id_protease_sae.run_stage3_h2_benchmark --device cuda:0 --benchmark4-only`
+  - `CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.path_b_stage3_figures`
+  - `CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m pytest tests/test_path_b_stage3_benchmark.py -v -ra`
+  - `CUDA_VISIBLE_DEVICES="" PYTHONPATH="/home/svs25/SAE/results/20261210/sprint4/runtime_packages" /home/svs25/.conda/envs/sae/bin/python -m pytest tests -q -ra`
+
+---
+
+#### 5. Explicit Next-Branch Recommendation (Paused for Approval)
+
+- **Recommended Branch: `(a)` Controlled Production Retraining at Layer 6 (Priority 2) — NOT Layer 4 re-extraction (`(b)`) and NOT premature steering (`(c)`).**
+- **Rationale:**
+  1. **Why NOT `(b)` Layer 4 re-extraction:** Layer 6 in-distribution training already solved the Stage 1–2 interpretability bottleneck without any backbone re-extraction — recovering `96.1%` / `87.7%` of the Layer 6 linear-probe ceiling for 1-AA catalytic His/Ser in single latents (`z[5959]`, `z[16301]`), exceeding the Layer 6 linear probe (`0.821` vs `0.769`) with an 8-latent compositional S1-pocket circuit, and isolating sharp S1-wall features (`SWG216` `98.6%`, `PGVY228` `97.5%`).
+  2. **Why NOT immediate `(c)` causal ablations/steering on the current Stage 2 checkpoint:** `id_mixed_s1a70_l6_32k_k32` is a single-seed (`seed = 42`) exploratory checkpoint that regressed benign fidelity (`+11.63%` vs `+5.64%` ΔNLL) and exhibits severe `[BOS, 1, 2, EOS]` full-sequence fragility (`+33.66%` ΔNLL).
+  3. **Concrete Priority 2 Target (`Branch a`):** Run a controlled Layer 6 production-qualification retraining ablation isolating the four confounded Stage 2 factors — specifically: (i) **balanced corpus mix (`5–10%` S1A + `90–95%` benign CLM)** rather than `35%` S1A so benign fidelity stays `<5%` ΔNLL while preserving in-distribution S1A fidelity and 1-AA/S1-pocket interpretability, (ii) **including `[BOS, 1, 2, EOS]` tokens** (or explicit masked special-token bypass) to eliminate full-sequence fragility, and (iii) **3-seed replication (`seeds 42, 137, 256`)** at `268M–536M` tokens (optionally with AuxK dead-feature mitigation) before unlocking Gate-validated causal ablations on `z[5959]`, `z[16301]`, `z[14657]`, and `z[2024]` and completing Priority 4 (`README.md` / `docs/research_status.md` / CI sync).
+
+Stage 3 is `COMPLETE` and paused awaiting review and approval.
