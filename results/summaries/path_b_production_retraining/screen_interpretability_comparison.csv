@@ -1,0 +1,45 @@
+model,benchmark,task,pooling_or_regime,metric_name,primary_value,ci_low,ci_high,secondary_sw_value,natural_zero_cw_f1,delta_vs_trial140,extra_info
+trial_140_ood_benign,localization_1aa,act_site_his_exact,token_single_latent,cw_oof_auprc,0.687264,0.579565,0.660013,0.694471,0.781643,0.0,"frac_l6_probe=0.6922;fold_dirs=[(29627, 1), (22062, 1), (29627, 1), (22062, 1), (22062, 1)]"
+trial_140_ood_benign,localization_1aa,act_site_ser_exact,token_single_latent,cw_oof_auprc,0.426952,0.365596,0.454083,0.594615,0.502208,0.0,"frac_l6_probe=0.4298;fold_dirs=[(2207, 1), (2207, 1), (18168, 1), (18168, 1), (18168, 1)]"
+trial_140_ood_benign,s1_pocket_k8,within_s1a_ec_trypsin_vs_chymotrypsin,max_k8,cw_oof_auroc,0.683958,0.585423,0.775681,0.851793,,0.103931,n_unique_dirs=30
+trial_140_ood_benign,s1_pocket_k8,within_s1a_ec_trypsin_vs_chymotrypsin,mean_k8,cw_oof_auroc,0.719849,0.610057,0.817597,0.854455,,0.119816,n_unique_dirs=30
+trial_140_ood_benign,sparse_specificity_lt1pct,curation_matched,natural_zero_max,cw_f1,0.733888,0.703442,0.761298,0.81001,0.733888,0.0,n_qual=4088;bg_fpr=0.0108
+trial_140_ood_benign,sparse_specificity_lt1pct,hard_negative_s8,natural_zero_max,cw_f1,0.930679,0.917208,0.944277,0.96798,0.930679,0.0,n_qual=10002;bg_fpr=0.0114
+id_mixed_s1a70_l6_32k_k32,localization_1aa,act_site_his_exact,token_single_latent,cw_oof_auprc,0.953611,0.885822,0.932642,0.954067,0.965669,0.266348,"frac_l6_probe=0.9605;fold_dirs=[(5959, 1), (5959, 1), (5959, 1), (5959, 1), (5959, 1)]"
+id_mixed_s1a70_l6_32k_k32,localization_1aa,act_site_ser_exact,token_single_latent,cw_oof_auprc,0.871598,0.821286,0.88082,0.926337,0.818546,0.444645,"frac_l6_probe=0.8774;fold_dirs=[(16301, 1), (16301, 1), (16301, 1), (16301, 1), (16301, 1)]"
+id_mixed_s1a70_l6_32k_k32,s1_pocket_k8,within_s1a_ec_trypsin_vs_chymotrypsin,max_k8,cw_oof_auroc,0.821396,0.736994,0.888059,0.911001,,0.241369,n_unique_dirs=27
+id_mixed_s1a70_l6_32k_k32,s1_pocket_k8,within_s1a_ec_trypsin_vs_chymotrypsin,mean_k8,cw_oof_auroc,0.819531,0.742362,0.890919,0.870697,,0.219497,n_unique_dirs=25
+id_mixed_s1a70_l6_32k_k32,sparse_specificity_lt1pct,curation_matched,natural_zero_max,cw_f1,0.950712,0.938896,0.961349,0.979039,0.950712,0.216824,n_qual=12201;bg_fpr=0.0109
+id_mixed_s1a70_l6_32k_k32,sparse_specificity_lt1pct,hard_negative_s8,natural_zero_max,cw_f1,0.963818,0.953641,0.97319,0.983812,0.963818,0.033139,n_qual=16166;bg_fpr=0.0090
+random_32k_benign_norm_5seed,localization_1aa,act_site_his_exact,token_single_latent,cw_oof_auprc,0.75877,0.688979,0.762753,0.822802,0.711931,0.071506,"frac_l6_probe=0.7642;fold_dirs=[(4762, 1), (4762, 1), (4762, 1), (4762, 1), (4762, 1)]"
+random_32k_benign_norm_5seed,localization_1aa,act_site_ser_exact,token_single_latent,cw_oof_auprc,0.561203,0.529258,0.610033,0.733682,0.565766,0.134251,"frac_l6_probe=0.5649;fold_dirs=[(8253, 1), (8253, 1), (8253, 1), (8253, 1), (8253, 1)]"
+random_32k_benign_norm_5seed,sparse_specificity_lt1pct,curation_matched,natural_zero_max,cw_f1,0.426918,0.293475,0.369532,0.448514,0.426918,-0.30697,n_qual=71;bg_fpr=0.0116
+random_32k_benign_norm_5seed,sparse_specificity_lt1pct,hard_negative_s8,natural_zero_max,cw_f1,0.917867,0.92382,0.948994,0.955602,0.917867,-0.012812,n_qual=2508;bg_fpr=0.0099
+random_32k_m2a_s1a05_fullseq_auxk_norm_5seed,localization_1aa,act_site_his_exact,token_single_latent,cw_oof_auprc,0.75552,0.672884,0.74816,0.818728,0.712348,0.068256,seed_sd=0.0540;frac_l6_probe=0.7610
+random_32k_m2a_s1a05_fullseq_auxk_norm_5seed,localization_1aa,act_site_ser_exact,token_single_latent,cw_oof_auprc,0.571245,0.574902,0.651545,0.739929,0.572242,0.144293,seed_sd=0.1493;frac_l6_probe=0.5750
+m2a_s1a05_fullseq_auxk,localization_1aa,act_site_his_exact,token_single_latent,cw_oof_auprc,0.982405,0.967879,0.988316,0.990888,0.844103,0.295141,"frac_l6_probe=0.9895;fold_dirs=[(31293, 1), (31293, 1), (31293, 1), (31293, 1), (31293, 1)]"
+m2a_s1a05_fullseq_auxk,localization_1aa,act_site_ser_exact,token_single_latent,cw_oof_auprc,0.970248,0.947802,0.973966,0.983058,0.827457,0.543296,"frac_l6_probe=0.9767;fold_dirs=[(19704, 1), (19704, 1), (19704, 1), (19704, 1), (19704, 1)]"
+m2a_s1a05_fullseq_auxk,s1_pocket_k1,within_s1a_ec_trypsin_vs_chymotrypsin,max_k1,cw_oof_auroc,0.662705,0.567533,0.76801,0.614294,,0.03356,n_unique_dirs=3;fold0=[14999]
+m2a_s1a05_fullseq_auxk,s1_pocket_k2,within_s1a_ec_trypsin_vs_chymotrypsin,max_k2,cw_oof_auroc,0.713538,0.621612,0.806309,0.81943,,0.069819,"n_unique_dirs=6;fold0=[14999, 8896]"
+m2a_s1a05_fullseq_auxk,s1_pocket_k4,within_s1a_ec_trypsin_vs_chymotrypsin,max_k4,cw_oof_auroc,0.722575,0.630831,0.819978,0.813294,,0.06764,"n_unique_dirs=14;fold0=[14999, 8896, 6797, 27087]"
+m2a_s1a05_fullseq_auxk,s1_pocket_k8,within_s1a_ec_trypsin_vs_chymotrypsin,max_k8,cw_oof_auroc,0.688563,0.586822,0.785348,0.812407,,0.004605,"n_unique_dirs=31;fold0=[14999, 8896, 6797, 27087, 12957, 18396, 30322, 17608]"
+m2a_s1a05_fullseq_auxk,s1_pocket_k1,within_s1a_ec_trypsin_vs_chymotrypsin,mean_k1,cw_oof_auroc,0.609522,0.507676,0.716109,0.577547,,-0.059711,n_unique_dirs=4;fold0=[6956]
+m2a_s1a05_fullseq_auxk,s1_pocket_k2,within_s1a_ec_trypsin_vs_chymotrypsin,mean_k2,cw_oof_auroc,0.695932,0.598942,0.790283,0.801203,,-0.015215,"n_unique_dirs=7;fold0=[6956, 2013]"
+m2a_s1a05_fullseq_auxk,s1_pocket_k4,within_s1a_ec_trypsin_vs_chymotrypsin,mean_k4,cw_oof_auroc,0.697511,0.594961,0.797262,0.842259,,-0.008766,"n_unique_dirs=13;fold0=[6956, 2013, 6797, 29593]"
+m2a_s1a05_fullseq_auxk,s1_pocket_k8,within_s1a_ec_trypsin_vs_chymotrypsin,mean_k8,cw_oof_auroc,0.773733,0.686997,0.85286,0.863809,,0.053884,"n_unique_dirs=23;fold0=[6956, 2013, 6797, 29593, 696, 14999, 8896, 30921]"
+m2a_s1a05_fullseq_auxk,s1_pocket_k8,within_s1a_ec_basic_vs_hydrophobic_s1,mean_k8,cw_oof_auroc,0.781212,0.70479,0.855236,0.96016,,0.051463,n_unique_dirs=25
+m2a_s1a05_fullseq_auxk,sparse_specificity_lt1pct,curation_matched,natural_zero_max,cw_f1,0.42293,0.38298,0.457885,0.658937,0.42293,-0.310959,n_qual=607;bg_fpr=0.0026
+m2a_s1a05_fullseq_auxk,sparse_specificity_lt1pct,hard_negative_s8,natural_zero_max,cw_f1,0.936281,0.924066,0.948951,0.96865,0.936281,0.005602,n_qual=8124;bg_fpr=0.0087
+m2a_s1a10_fullseq_auxk,localization_1aa,act_site_his_exact,token_single_latent,cw_oof_auprc,0.973234,0.952958,0.979826,0.988073,0.864974,0.28597,"frac_l6_probe=0.9803;fold_dirs=[(31293, 1), (31293, 1), (31293, 1), (31293, 1), (31293, 1)]"
+m2a_s1a10_fullseq_auxk,localization_1aa,act_site_ser_exact,token_single_latent,cw_oof_auprc,0.978049,0.959074,0.980981,0.9872,0.757029,0.551096,"frac_l6_probe=0.9845;fold_dirs=[(10234, 1), (10234, 1), (10234, 1), (10234, 1), (10234, 1)]"
+m2a_s1a10_fullseq_auxk,s1_pocket_k1,within_s1a_ec_trypsin_vs_chymotrypsin,max_k1,cw_oof_auroc,0.764801,0.661288,0.859702,0.814685,,0.135656,n_unique_dirs=2;fold0=[28468]
+m2a_s1a10_fullseq_auxk,s1_pocket_k2,within_s1a_ec_trypsin_vs_chymotrypsin,max_k2,cw_oof_auroc,0.776551,0.679275,0.858028,0.900737,,0.132833,"n_unique_dirs=7;fold0=[28468, 1396]"
+m2a_s1a10_fullseq_auxk,s1_pocket_k4,within_s1a_ec_trypsin_vs_chymotrypsin,max_k4,cw_oof_auroc,0.771114,0.664309,0.857673,0.893781,,0.116179,"n_unique_dirs=13;fold0=[28468, 1396, 20051, 27786]"
+m2a_s1a10_fullseq_auxk,s1_pocket_k8,within_s1a_ec_trypsin_vs_chymotrypsin,max_k8,cw_oof_auroc,0.794003,0.693188,0.881925,0.913347,,0.110045,"n_unique_dirs=24;fold0=[28468, 1396, 20051, 27786, 15186, 14330, 18155, 9638]"
+m2a_s1a10_fullseq_auxk,s1_pocket_k1,within_s1a_ec_trypsin_vs_chymotrypsin,mean_k1,cw_oof_auroc,0.759494,0.659716,0.847319,0.795789,,0.090261,n_unique_dirs=2;fold0=[28468]
+m2a_s1a10_fullseq_auxk,s1_pocket_k2,within_s1a_ec_trypsin_vs_chymotrypsin,mean_k2,cw_oof_auroc,0.786124,0.687747,0.870153,0.871284,,0.074977,"n_unique_dirs=4;fold0=[28468, 1396]"
+m2a_s1a10_fullseq_auxk,s1_pocket_k4,within_s1a_ec_trypsin_vs_chymotrypsin,mean_k4,cw_oof_auroc,0.770995,0.670122,0.859567,0.881916,,0.064718,"n_unique_dirs=11;fold0=[28468, 1396, 3139, 9638]"
+m2a_s1a10_fullseq_auxk,s1_pocket_k8,within_s1a_ec_trypsin_vs_chymotrypsin,mean_k8,cw_oof_auroc,0.80724,0.722956,0.884937,0.904038,,0.087391,"n_unique_dirs=25;fold0=[28468, 1396, 3139, 9638, 29741, 31577, 21558, 27087]"
+m2a_s1a10_fullseq_auxk,s1_pocket_k8,within_s1a_ec_basic_vs_hydrophobic_s1,mean_k8,cw_oof_auroc,0.763231,0.680496,0.839321,0.960015,,0.033482,n_unique_dirs=25
+m2a_s1a10_fullseq_auxk,sparse_specificity_lt1pct,curation_matched,natural_zero_max,cw_f1,0.934744,0.921629,0.947757,0.96488,0.934744,0.200855,n_qual=650;bg_fpr=0.0069
+m2a_s1a10_fullseq_auxk,sparse_specificity_lt1pct,hard_negative_s8,natural_zero_max,cw_f1,0.967754,0.958542,0.976599,0.984253,0.967754,0.037076,n_qual=8183;bg_fpr=0.0030

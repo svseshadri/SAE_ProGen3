@@ -1,0 +1,230 @@
+{
+  "experiment": "path_b_milestone2a_production_retraining_screen",
+  "timestamp_utc": "2026-12-24T08:33:02.073652+00:00",
+  "git_head": "22f524d12eb06134ed90c5cd565f0b1448bb5ccd",
+  "working_tree_clean": false,
+  "seed": 42,
+  "token_budget_initial": 268435456,
+  "auxk_config": {
+    "k_aux": 512,
+    "alpha_aux": 0.03125,
+    "dead_token_threshold": 4194304,
+    "implemented_outside_frozen_screening_sae": true
+  },
+  "training_pools_meta": {
+    "benign_sequences": 5136,
+    "benign_clusters": 2620,
+    "benign_full_clm_tokens": 1381750,
+    "benign_residue_tokens": 1361206,
+    "s1a_sequences": 13586,
+    "s1a_clusters": 3190,
+    "s1a_full_clm_tokens": 3598224,
+    "s1a_residue_tokens": 3543880,
+    "token_scope": "full_sequence_[0..L+3]_including_BOS_1_2_EOS"
+  },
+  "test_meta": {
+    "pt_path": "data/embeddings/s1a70_test_layer6_raw.pt",
+    "csv_path": "data/processed/s1a70/s1a70_test.csv",
+    "hidden_index": 6,
+    "n_sequences": 7963,
+    "n_clusters": 3772,
+    "n_total_tokens_with_specials": 2134528,
+    "n_special_tokens_excluded": 31852,
+    "n_residue_tokens": 2102676,
+    "s1a_residue_tokens": 707189,
+    "bg_residue_tokens": 1395487,
+    "s1a_residue_fraction": 0.3363280885880659,
+    "token_slice": "[2:-2]"
+  },
+  "training_summaries": {
+    "m2a_s1a05_fullseq_auxk": {
+      "s1a_fraction": 0.05,
+      "tokens_processed": 268435456,
+      "optimizer_steps": 65536,
+      "clipped_steps": 0,
+      "gradient_clipping_fraction": 0.0,
+      "resident_on_gpu": true,
+      "training_wall_seconds": 3304.74,
+      "training_tokens_per_second": 81227.41,
+      "final_train_cumulative_utilization": 1.0,
+      "final_dead_latents_auxk": 0
+    },
+    "m2a_s1a10_fullseq_auxk": {
+      "s1a_fraction": 0.1,
+      "tokens_processed": 268435456,
+      "optimizer_steps": 65536,
+      "clipped_steps": 0,
+      "gradient_clipping_fraction": 0.0,
+      "resident_on_gpu": true,
+      "training_wall_seconds": 3336.154,
+      "training_tokens_per_second": 80462.56,
+      "final_train_cumulative_utilization": 1.0,
+      "final_dead_latents_auxk": 0
+    }
+  },
+  "checkpoint_provenance": {
+    "m2a_s1a05_fullseq_auxk": {
+      "checkpoint_path": "results/20261224/path_b_production_retraining/m2a_s1a05_fullseq_auxk_seed42/milestone_268435456.pt",
+      "checkpoint_sha256": "c333a0d432d355038acd6846b6765edf21ce0be30b180d8ff192f8bfa158ec9f",
+      "norm_path": "results/20261224/path_b_production_retraining/m2a_s1a05_fullseq_auxk_seed42/normalization_m2a_s1a05_fullseq_auxk.pt",
+      "norm_sha256": "7f7bd7e242c41fcd1cffb8c5eb1e40f65650440500848e54152fb382673cc164",
+      "norm_meta": {
+        "s1a_fraction": 0.05,
+        "benign_fraction": 0.95,
+        "benign_pool_tokens": 1381750,
+        "s1a_pool_tokens": 3598224,
+        "variance_floor": 1e-06,
+        "token_scope": "full_sequence_[0..L+3]_including_BOS_1_2_EOS",
+        "mean_l2_norm": 66.23164880039892,
+        "std_median": 2.8441407449197325
+      }
+    },
+    "m2a_s1a10_fullseq_auxk": {
+      "checkpoint_path": "results/20261224/path_b_production_retraining/m2a_s1a10_fullseq_auxk_seed42/milestone_268435456.pt",
+      "checkpoint_sha256": "08ef87cf064af4a946c4b1b0c8277d0ca6513d6dcdf0ef228729d71ca2a25f05",
+      "norm_path": "results/20261224/path_b_production_retraining/m2a_s1a10_fullseq_auxk_seed42/normalization_m2a_s1a10_fullseq_auxk.pt",
+      "norm_sha256": "42704da051ed7b002c8b237c0d8ac311c61ff0e368e6ff31efa9ad432bcd0682",
+      "norm_meta": {
+        "s1a_fraction": 0.1,
+        "benign_fraction": 0.9,
+        "benign_pool_tokens": 1381750,
+        "s1a_pool_tokens": 3598224,
+        "variance_floor": 1e-06,
+        "token_scope": "full_sequence_[0..L+3]_including_BOS_1_2_EOS",
+        "mean_l2_norm": 66.33162205145123,
+        "std_median": 2.829622805186457
+      }
+    }
+  },
+  "extension_536m_decision": {
+    "leader_at_268m": "m2a_s1a05_fullseq_auxk",
+    "leader_benign_fullseq_delta_nll_pct": 5.2287,
+    "candidate_benign_fullseq_delta_nll_pct": {
+      "m2a_s1a05_fullseq_auxk": 5.2287,
+      "m2a_s1a10_fullseq_auxk": 5.2824
+    },
+    "ev_rising_201m_to_268m": false,
+    "util_rising_201m_to_268m": false,
+    "extension_536m_triggered": false,
+    "trigger_rule": "5.0 <= benign_fullseq_delta_nll_pct <= 5.5 AND (ev_rising OR util_rising)"
+  },
+  "exit_gate_evaluation": {
+    "m2a_s1a05_fullseq_auxk": {
+      "benign_fullseq_delta_nll_pct": 5.2287,
+      "benign_fullseq_kl": 0.13075,
+      "pass_benign_nll_lt5": false,
+      "s1a_fullseq_delta_nll_pct": -0.2227,
+      "s1a_fullseq_kl": 0.03188,
+      "pass_s1a_nll_lt2_kl_le005": true,
+      "test_s1a70_utilization": 1.0,
+      "pass_util_ge90": true,
+      "his_1aa_cw_auprc": 0.9824,
+      "ser_1aa_cw_auprc": 0.9702,
+      "pass_his_ge090_ser_ge080": true,
+      "s1_pocket_k8_best_cw_auroc": 0.7737,
+      "pass_s1_pocket_k8_ge078": false,
+      "all_exit_gates_passed": false
+    },
+    "m2a_s1a10_fullseq_auxk": {
+      "benign_fullseq_delta_nll_pct": 5.2824,
+      "benign_fullseq_kl": 0.13071,
+      "pass_benign_nll_lt5": false,
+      "s1a_fullseq_delta_nll_pct": -0.3257,
+      "s1a_fullseq_kl": 0.02874,
+      "pass_s1a_nll_lt2_kl_le005": true,
+      "test_s1a70_utilization": 1.0,
+      "pass_util_ge90": true,
+      "his_1aa_cw_auprc": 0.9732,
+      "ser_1aa_cw_auprc": 0.978,
+      "pass_his_ge090_ser_ge080": true,
+      "s1_pocket_k8_best_cw_auroc": 0.8072,
+      "pass_s1_pocket_k8_ge078": true,
+      "all_exit_gates_passed": false
+    }
+  },
+  "scientific_invariants": {
+    "backbone_fingerprint": "88fa87ffbca6a5da6975f0dc424da661d4251733339f6b247711617437a02162",
+    "backbone_preserved": true,
+    "hook_boundary_equivalence_passed": true,
+    "identity_patch_max_abs_logit_diff": 0.0,
+    "additive_zero_delta_max_abs_hidden_diff": 0.0,
+    "additive_zero_delta_max_abs_logit_diff": 0.0
+  },
+  "anti_leakage": {
+    "reserved_368_files_opened": false,
+    "train_vs_val": {
+      "accession_overlap": 0,
+      "exact_sequence_overlap": 0,
+      "cluster_id_overlap": 0
+    },
+    "test_vs_val": {
+      "accession_overlap": 0,
+      "exact_sequence_overlap": 0,
+      "cluster_id_overlap": 0
+    },
+    "train_vs_test": {
+      "accession_overlap": 0,
+      "exact_sequence_overlap": 0,
+      "cluster_id_overlap": 0
+    },
+    "zero_reserved_overlap_guaranteed": true
+  },
+  "protected_artifacts_pre": {
+    "screening_sae_py_sha256": "a654f0ba63f80336caa9507141e4ff0a83441a9b119321c68b6ff1ee82145eec",
+    "screening_sae_py_untouched": true,
+    "trial_140_checkpoint_sha256": "abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15",
+    "trial_140_checkpoint_untouched": true,
+    "benign_normalization_sha256": "6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5",
+    "benign_normalization_untouched": true,
+    "stage2_id_sae_checkpoint_sha256": "be97a1c74b9ad2c447e98bc63799ce34f23e87a2e2dd4b844034a88cb3108a43",
+    "stage2_id_sae_checkpoint_untouched": true,
+    "stage2_id_normalization_sha256": "a3f17718cb29c4b290a692e21150d7fc0b70fdd96b59f12b5bcc7313d5a46995",
+    "stage2_id_normalization_untouched": true
+  },
+  "protected_artifacts_post": {
+    "screening_sae_py_sha256": "a654f0ba63f80336caa9507141e4ff0a83441a9b119321c68b6ff1ee82145eec",
+    "screening_sae_py_untouched": true,
+    "trial_140_checkpoint_sha256": "abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15",
+    "trial_140_checkpoint_untouched": true,
+    "benign_normalization_sha256": "6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5",
+    "benign_normalization_untouched": true,
+    "stage2_id_sae_checkpoint_sha256": "be97a1c74b9ad2c447e98bc63799ce34f23e87a2e2dd4b844034a88cb3108a43",
+    "stage2_id_sae_checkpoint_untouched": true,
+    "stage2_id_normalization_sha256": "a3f17718cb29c4b290a692e21150d7fc0b70fdd96b59f12b5bcc7313d5a46995",
+    "stage2_id_normalization_untouched": true
+  },
+  "reserved_368_confirmation_untouched": true,
+  "interp_meta": {
+    "kish_tc": 8.8
+  },
+  "gpu_verification": {
+    "hostname": "coltrane.egr.duke.edu",
+    "requested_device": "cuda:0",
+    "cuda_visible_devices": "5",
+    "cuda_available": true,
+    "torch_device_count": 1,
+    "torch_device_name": "NVIDIA L40S",
+    "nvidia_smi_summary": "0, GPU-e7a5247a-864a-337b-1f11-33e482c61251, NVIDIA L40S, 41349 MiB, 46068 MiB, 0 %\n1, GPU-12d758f1-1450-3f1c-e472-a3c2df5db730, NVIDIA L40S, 41349 MiB, 46068 MiB, 0 %\n2, GPU-dc395a35-e747-5621-ad20-1d7110f7d6fd, NVIDIA L40S, 15591 MiB, 46068 MiB, 0 %\n3, GPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, NVIDIA L40S, 2016 MiB, 46068 MiB, 4 %\n4, GPU-b7d60129-3c7c-be12-1d8b-000380b07136, NVIDIA L40S, 0 MiB, 46068 MiB, 0 %\n5, GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615, NVIDIA L40S, 3 MiB, 46068 MiB, 0 %\n6, GPU-f0a00519-5a36-4550-2515-da48df1cf6df, NVIDIA L40S, 18893 MiB, 46068 MiB, 100 %\n7, GPU-5fbc02bc-7a1b-5150-fbef-222b4714867c, NVIDIA L40S, 18893 MiB, 46068 MiB, 94 %",
+    "active_compute_apps": "GPU-e7a5247a-864a-337b-1f11-33e482c61251, 3856319, VLLM::Worker_TP0, 41314 MiB\nGPU-12d758f1-1450-3f1c-e472-a3c2df5db730, 3856320, VLLM::Worker_TP1, 41314 MiB\nGPU-dc395a35-e747-5621-ad20-1d7110f7d6fd, 3855861, /home/jk661/.conda/envs/cope/bin/python, 15582 MiB\nGPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, 3857447, /home/jk661/.conda/envs/chai1/bin/python, 1592 MiB\nGPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, 3857831, /home/jk661/.conda/envs/devant/bin/python, 430 MiB\nGPU-f0a00519-5a36-4550-2515-da48df1cf6df, 3924661, /home/jk661/.conda/envs/esmfold2/bin/python, 18884 MiB\nGPU-5fbc02bc-7a1b-5150-fbef-222b4714867c, 3925541, /home/jk661/.conda/envs/esmfold2/bin/python, 18884 MiB"
+  },
+  "software": {
+    "python": "3.10.20",
+    "torch": "2.5.1+cu124",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3"
+  },
+  "cli_invocation": "/home/svs25/SAE/experiments/path_b_id_protease_sae/run_milestone2a_production_screen.py --device cuda:0 --seed 42 --token-budget 268435456",
+  "total_wall_seconds": 7467.38,
+  "peak_rss_mb": 12121.15,
+  "outputs": {
+    "summary_dir": "results/summaries/path_b_production_retraining",
+    "files": [
+      "screen_fidelity_comparison.csv",
+      "screen_training_trajectory.csv",
+      "screen_dictionary_audit.csv",
+      "screen_interpretability_comparison.csv",
+      "screen_s1_pocket_biochemical_inspection.csv",
+      "experiment_manifest_m2a.json"
+    ]
+  }
+}

@@ -119,3 +119,9 @@ results/summaries/path_b_id_protease_sae/*
 !results/summaries/path_b_id_protease_sae/*.csv
 !results/summaries/path_b_id_protease_sae/*.json
 !results/summaries/path_b_id_protease_sae/*.md
+
+!results/summaries/path_b_production_retraining/
+results/summaries/path_b_production_retraining/*
+!results/summaries/path_b_production_retraining/*.csv
+!results/summaries/path_b_production_retraining/*.json
+!results/summaries/path_b_production_retraining/*.md
