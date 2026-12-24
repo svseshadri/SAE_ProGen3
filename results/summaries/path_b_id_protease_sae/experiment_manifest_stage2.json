@@ -1,0 +1,162 @@
+{
+  "experiment": "path_b_stage2_id_protease_sae_training_and_fidelity",
+  "timestamp_utc": "2026-12-24T03:01:47.633609+00:00",
+  "git_head": "63c5e38988dd8d11508e926de82ed953192c1e8f",
+  "working_tree_clean": false,
+  "config": {
+    "architecture": "topk",
+    "d_in": 384,
+    "d_sae": 32768,
+    "k": 32,
+    "lr": 0.0006428410581165242,
+    "batch_size": 4096,
+    "training_objective": "reconstruction",
+    "seed": 42,
+    "data_seed": 42,
+    "learning_rate_schedule": "constant",
+    "weight_decay": 1.0790824772585708e-05,
+    "expansion_ratio": 85.33333333333333,
+    "hidden_index": 6,
+    "token_processing_policy": "residue_only_[2:-2]"
+  },
+  "token_budget": 268435456,
+  "factor_comparison_matrix": {
+    "training_distribution": {
+      "id_mixed_s1a70_l6_32k_k32": "mixed s1a70_train (13,586 S1A / 24,732 BG seqs; 3,190 S1A / 14,326 BG clusters)",
+      "trial_140_ood_benign": "benign-only housekeeping/functional families (0 S1A)"
+    },
+    "unique_training_tokens": {
+      "id_mixed_s1a70_l6_32k_k32": 10118024,
+      "trial_140_ood_benign": 1381750
+    },
+    "epoch_equivalents_at_268M": {
+      "id_mixed_s1a70_l6_32k_k32": 26.53,
+      "trial_140_ood_benign": 194.27
+    },
+    "token_processing_policy": {
+      "id_mixed_s1a70_l6_32k_k32": "residue_only_[2:-2] (153,272 special tokens excluded)",
+      "trial_140_ood_benign": "all_nonpadding_CLM_tokens_[0..L+3] (special tokens included)"
+    },
+    "normalization": {
+      "id_mixed_s1a70_l6_32k_k32": "results/20261223/path_b_id_protease_sae/layer6_s1a70_train_32k_k32_seed42/normalization_s1a70_train_residues.pt",
+      "trial_140_ood_benign": "results/20261210/sprint4/data/normalization.pt"
+    },
+    "attribution_caveat": "ID SAE and Trial 140 differ simultaneously in training-distribution exposure, unique dataset size (7.32x), normalization statistics, and special-token policy; differences must not be attributed to a single factor without controlled ablations."
+  },
+  "train_data_provenance": {
+    "pt_path": "data/embeddings/s1a70_train_layer6_raw.pt",
+    "csv_path": "data/processed/s1a70/s1a70_train.csv",
+    "hidden_index": 6,
+    "n_sequences": 38318,
+    "n_clusters": 17516,
+    "n_total_tokens_with_specials": 10271296,
+    "n_special_tokens_excluded": 153272,
+    "n_residue_tokens": 10118024,
+    "s1a_residue_tokens": 3543880,
+    "bg_residue_tokens": 6574144,
+    "s1a_residue_fraction": 0.35025416029849304,
+    "token_slice": "[2:-2]"
+  },
+  "test_data_provenance": {
+    "pt_path": "data/embeddings/s1a70_test_layer6_raw.pt",
+    "csv_path": "data/processed/s1a70/s1a70_test.csv",
+    "hidden_index": 6,
+    "n_sequences": 7963,
+    "n_clusters": 3772,
+    "n_total_tokens_with_specials": 2134528,
+    "n_special_tokens_excluded": 31852,
+    "n_residue_tokens": 2102676,
+    "s1a_residue_tokens": 707189,
+    "bg_residue_tokens": 1395487,
+    "s1a_residue_fraction": 0.3363280885880659,
+    "token_slice": "[2:-2]"
+  },
+  "anti_leakage": {
+    "reserved_368_files_opened": false,
+    "train_vs_val": {
+      "accession_overlap": 0,
+      "exact_sequence_overlap": 0,
+      "cluster_id_overlap": 0
+    },
+    "test_vs_val": {
+      "accession_overlap": 0,
+      "exact_sequence_overlap": 0,
+      "cluster_id_overlap": 0
+    },
+    "train_vs_test": {
+      "accession_overlap": 0,
+      "exact_sequence_overlap": 0,
+      "cluster_id_overlap": 0
+    },
+    "zero_reserved_overlap_guaranteed": true
+  },
+  "frozen_artifacts_pre": {
+    "trial_140_checkpoint_sha256": "abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15",
+    "trial_140_untouched": true,
+    "benign_normalization_sha256": "6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5",
+    "benign_normalization_untouched": true
+  },
+  "frozen_artifacts_post": {
+    "trial_140_checkpoint_sha256": "abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15",
+    "trial_140_untouched": true,
+    "benign_normalization_sha256": "6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5",
+    "benign_normalization_untouched": true
+  },
+  "new_artifacts": {
+    "run_dir": "results/20261223/path_b_id_protease_sae/layer6_s1a70_train_32k_k32_seed42",
+    "final_checkpoint_path": "results/20261223/path_b_id_protease_sae/layer6_s1a70_train_32k_k32_seed42/milestone_268435456.pt",
+    "final_checkpoint_sha256": "be97a1c74b9ad2c447e98bc63799ce34f23e87a2e2dd4b844034a88cb3108a43",
+    "new_normalization_path": "results/20261223/path_b_id_protease_sae/layer6_s1a70_train_32k_k32_seed42/normalization_s1a70_train_residues.pt",
+    "new_normalization_sha256": "a3f17718cb29c4b290a692e21150d7fc0b70fdd96b59f12b5bcc7313d5a46995"
+  },
+  "training_summary": {
+    "tokens_processed": 268435456,
+    "optimizer_steps": 65536,
+    "unique_training_residue_tokens": 10118024,
+    "unique_tokens_encountered": 10118024,
+    "epoch_equivalents": 26.530422936336187,
+    "clipped_steps": 0,
+    "gradient_clipping_fraction": 0.0,
+    "resident_on_gpu": true,
+    "training_wall_seconds": 2340.009,
+    "training_tokens_per_second": 114715.58,
+    "final_train_cumulative_utilization": 1.0,
+    "final_train_cumulative_dead_fraction": 0.0
+  },
+  "scientific_invariants": {
+    "backbone_fingerprint": "88fa87ffbca6a5da6975f0dc424da661d4251733339f6b247711617437a02162",
+    "backbone_preserved": true,
+    "hook_boundary_equivalence_passed": true,
+    "identity_patch_max_abs_logit_diff": 0.0,
+    "additive_zero_delta_max_abs_hidden_diff": 0.0,
+    "additive_zero_delta_max_abs_logit_diff": 0.0
+  },
+  "gpu_verification": {
+    "hostname": "coltrane.egr.duke.edu",
+    "requested_device": "cuda:0",
+    "cuda_visible_devices": "5",
+    "cuda_available": true,
+    "torch_device_count": 1,
+    "torch_device_name": "NVIDIA L40S",
+    "nvidia_smi_summary": "0, GPU-e7a5247a-864a-337b-1f11-33e482c61251, NVIDIA L40S, 15950 MiB, 46068 MiB, 100 %\n1, GPU-12d758f1-1450-3f1c-e472-a3c2df5db730, NVIDIA L40S, 15794 MiB, 46068 MiB, 100 %\n2, GPU-dc395a35-e747-5621-ad20-1d7110f7d6fd, NVIDIA L40S, 15952 MiB, 46068 MiB, 100 %\n3, GPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, NVIDIA L40S, 15952 MiB, 46068 MiB, 100 %\n4, GPU-b7d60129-3c7c-be12-1d8b-000380b07136, NVIDIA L40S, 0 MiB, 46068 MiB, 0 %\n5, GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615, NVIDIA L40S, 3 MiB, 46068 MiB, 0 %\n6, GPU-f0a00519-5a36-4550-2515-da48df1cf6df, NVIDIA L40S, 15954 MiB, 46068 MiB, 100 %\n7, GPU-5fbc02bc-7a1b-5150-fbef-222b4714867c, NVIDIA L40S, 15952 MiB, 46068 MiB, 100 %",
+    "active_compute_apps": "GPU-e7a5247a-864a-337b-1f11-33e482c61251, 3673212, /home/jk661/.conda/envs/chai1/bin/python, 7968 MiB\nGPU-e7a5247a-864a-337b-1f11-33e482c61251, 3673291, /home/jk661/.conda/envs/chai1/bin/python, 7968 MiB\nGPU-12d758f1-1450-3f1c-e472-a3c2df5db730, 3673213, /home/jk661/.conda/envs/chai1/bin/python, 7810 MiB\nGPU-12d758f1-1450-3f1c-e472-a3c2df5db730, 3673292, /home/jk661/.conda/envs/chai1/bin/python, 7970 MiB\nGPU-dc395a35-e747-5621-ad20-1d7110f7d6fd, 3673214, /home/jk661/.conda/envs/chai1/bin/python, 7968 MiB\nGPU-dc395a35-e747-5621-ad20-1d7110f7d6fd, 3673293, /home/jk661/.conda/envs/chai1/bin/python, 7970 MiB\nGPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, 3673215, /home/jk661/.conda/envs/chai1/bin/python, 7968 MiB\nGPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, 3673294, /home/jk661/.conda/envs/chai1/bin/python, 7970 MiB\nGPU-f0a00519-5a36-4550-2515-da48df1cf6df, 3673216, /home/jk661/.conda/envs/chai1/bin/python, 7970 MiB\nGPU-f0a00519-5a36-4550-2515-da48df1cf6df, 3673295, /home/jk661/.conda/envs/chai1/bin/python, 7970 MiB\nGPU-5fbc02bc-7a1b-5150-fbef-222b4714867c, 3673217, /home/jk661/.conda/envs/chai1/bin/python, 7970 MiB\nGPU-5fbc02bc-7a1b-5150-fbef-222b4714867c, 3673296, /home/jk661/.conda/envs/chai1/bin/python, 7968 MiB"
+  },
+  "software": {
+    "python": "3.10.20",
+    "torch": "2.5.1+cu124",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3"
+  },
+  "cli_invocation": "/home/svs25/SAE/experiments/path_b_id_protease_sae/run_stage2_train_and_verify.py --device cuda:0 --token-budget 268435456 --seed 42",
+  "total_wall_seconds": 2515.65,
+  "peak_rss_mb": 15795.02,
+  "outputs": {
+    "summary_dir": "results/summaries/path_b_id_protease_sae",
+    "files": [
+      "stage2_training_trajectory.csv",
+      "stage2_dictionary_and_normalization_comparison.csv",
+      "stage2_behavioral_fidelity_comparison.csv",
+      "experiment_manifest_stage2.json"
+    ]
+  }
+}

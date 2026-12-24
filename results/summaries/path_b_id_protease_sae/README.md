@@ -10,12 +10,23 @@ Canonical compact numerical summaries for **Path B** (Multi-Layer ProGen-3 112M 
 | `multilayer_probe_scan.csv` | Complete 11-layer (`L0–L10`, `220` rows) 5-fold cluster-stratified CV scan of frozen ProGen-3 112M comparing L2-regularized multi-feature linear probes (mean/max/token) against best single native neurons across S1-pocket specificity (`within_s1a_ec_trypsin_vs_chymotrypsin`, `within_s1a_ec_basic_vs_hydrophobic_s1`), exact 1-AA catalytic active-site localization (`act_site_his_exact`, `act_site_ser_exact`), and fold/family separation (`hard_negative_s8`, `curation_matched`), with sequence/token-weighted and cluster-weighted metrics, Kish $G_{\mathrm{eff}}$, no-skill AUPRC baselines, and `B=1,000` cluster-bootstrap 95% CIs. |
 | `experiment_manifest_stage1.json` | Provenance manifest recording Git HEAD, backbone revision/fingerprint, GPU verification (`NVIDIA L40S`, `CUDA_VISIBLE_DEVICES=5`), live-vs-cached Layer 6 equivalence check (`max_rel_l2 = 0.001935`, `min_cosine = 0.999871`), peak-layer summary, software versions, CLI invocation, runtime (`3004.47s`), and peak RSS (`8971.38 MiB`). |
 
+## Stage 2 Artifacts (`COMPLETE`)
+
+| File | Description |
+|---|---|
+| `stage2_training_trajectory.csv` | Training & held-out `s1a70_test` (`16,384`-residue subset) convergence trajectory across `33.6M, 67.1M, 134.2M, 201.3M, 268.4M` residue tokens (`65,536` steps, `26.53` epochs, seed `42`). |
+| `stage2_dictionary_and_normalization_comparison.csv` | Normalization shift diagnostics (`s1a70_train` residue-only vs frozen benign CLM) and full `s1a70_test` (`2,102,676` residues; overall, S1A-only, BG-only) reconstruction fidelity, dictionary utilization, dead/rare fractions, Shannon entropy, inverse-Simpson $D_{\mathrm{eff}}$, and decoder nearest-neighbor cosine comparing the ID Mixed-Corpus SAE against frozen OOD Trial 140. |
+| `stage2_behavioral_fidelity_comparison.csv` | `2 × 2 × 2` paired behavioral fidelity comparison (`{ID Mixed-Corpus SAE, Frozen OOD Trial 140} × {benign_val_256, s1a_val_256 from s1a70_test} × {residue_only_patch [2:-2], full_sequence_patch [0..L+3]}`) with `B=2,000` cluster-bootstrap 95% CIs and paired `ID − OOD` deltas. |
+| `experiment_manifest_stage2.json` | Full Stage 2 provenance manifest including explicit 4-factor comparison matrix, anti-leakage checks (`0` overlap across all splits, reserved 368 untouched), pre/post SHA-256 verification of frozen Trial 140 and benign normalization, new checkpoint/normalization SHA-256 hashes, exact identity (`0.0`) & additive zero-delta (`0.0`) invariants, GPU verification, and runtime (`2,515.65s`). |
+
 ## Producing Code & Figures
 
-- Analysis library: [`analysis/interpretability/path_b_multilayer_probing.py`](../../../analysis/interpretability/path_b_multilayer_probing.py)
-- Stage 1 runner: [`experiments/path_b_id_protease_sae/run_stage1_multilayer_scan.py`](../../../experiments/path_b_id_protease_sae/run_stage1_multilayer_scan.py)
-- Figure generator: [`analysis/visualization/path_b_stage1_figures.py`](../../../analysis/visualization/path_b_stage1_figures.py)
-- Regression tests: [`tests/test_path_b_stage1_multilayer_probing.py`](../../../tests/test_path_b_stage1_multilayer_probing.py)
+- Stage 1 analysis & runner: [`analysis/interpretability/path_b_multilayer_probing.py`](../../../analysis/interpretability/path_b_multilayer_probing.py), [`experiments/path_b_id_protease_sae/run_stage1_multilayer_scan.py`](../../../experiments/path_b_id_protease_sae/run_stage1_multilayer_scan.py)
+- Stage 2 training/fidelity library & runner: [`topk_sae/models/in_distribution_training.py`](../../../topk_sae/models/in_distribution_training.py), [`experiments/path_b_id_protease_sae/run_stage2_train_and_verify.py`](../../../experiments/path_b_id_protease_sae/run_stage2_train_and_verify.py)
+- Figure generators: [`analysis/visualization/path_b_stage1_figures.py`](../../../analysis/visualization/path_b_stage1_figures.py), [`analysis/visualization/path_b_stage2_figures.py`](../../../analysis/visualization/path_b_stage2_figures.py)
+- Regression tests: [`tests/test_path_b_stage1_multilayer_probing.py`](../../../tests/test_path_b_stage1_multilayer_probing.py), [`tests/test_path_b_stage2_id_sae.py`](../../../tests/test_path_b_stage2_id_sae.py)
 - Figures (`300-DPI PNG only`):
   - [`figures/path_b_id_protease_sae/01_multilayer_s1_pocket_and_fold_emergence.png`](../../../figures/path_b_id_protease_sae/01_multilayer_s1_pocket_and_fold_emergence.png)
   - [`figures/path_b_id_protease_sae/02_catalytic_localization_and_superposition_gap.png`](../../../figures/path_b_id_protease_sae/02_catalytic_localization_and_superposition_gap.png)
+  - [`figures/path_b_id_protease_sae/03_stage2_id_sae_training_convergence.png`](../../../figures/path_b_id_protease_sae/03_stage2_id_sae_training_convergence.png)
+  - [`figures/path_b_id_protease_sae/04_stage2_behavioral_fidelity_id_vs_ood.png`](../../../figures/path_b_id_protease_sae/04_stage2_behavioral_fidelity_id_vs_ood.png)

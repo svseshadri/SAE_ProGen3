@@ -171,3 +171,131 @@ Inspection of `data/embeddings_memmap/layer6/s1a70_{train,val,test}_acts.f16.bin
 #### 8. Next Step (Paused for Approval)
 
 Stage 1 is `COMPLETE`. Awaiting explicit user approval to proceed to **Stage 2** (train an in-distribution `32,768-D, TopK=32` SAE, seed `42`, at **Layer 6** on residue tokens `[2:-2]` of `s1a70_train` with a dedicated new `s1a70_train` normalization tensor, and verify behavioral fidelity on non-reserved validation proteins).
+
+---
+
+### Stage 2 — In-Distribution (Mixed S1A/Background) Layer 6 SAE Training & Behavioral Fidelity Verification
+
+**Status:** `COMPLETE` (Stage 3 `NOT RUN` — paused awaiting explicit approval after review of Stage 2 behavioral fidelity, dictionary health, and multi-factor caveats)
+**Starting Git HEAD:** `63c5e38988dd8d11508e926de82ed953192c1e8f` (`Path B Stage 1`, branch `main`)
+**Guardrails Verified (Pre- and Post-Execution):**
+1. **Strict Residue-Only `[2:-2]` Slicing:** Loaded `10,118,024` residue tokens from `data/embeddings/s1a70_train_layer6_raw.pt` (excluding exactly `153,272` special tokens `[BOS, 1, 2, EOS]` verified against CSV lengths and `.pt` token positions) and `2,102,676` residue tokens from `data/embeddings/s1a70_test_layer6_raw.pt` (excluding `31,852` special tokens).
+2. **Dedicated New Residue-Only Normalization Tensor:** Computed in float64 with variance floor `1e-6` strictly on `s1a70_train` `[2:-2]` residues and saved to `results/20261223/path_b_id_protease_sae/layer6_s1a70_train_32k_k32_seed42/normalization_s1a70_train_residues.pt` (SHA-256 `a3f17718cb29c4b290a692e21150d7fc0b70fdd96b59f12b5bcc7313d5a46995`). Frozen benign normalization (`results/20261210/sprint4/data/normalization.pt`, SHA-256 `6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5`) and frozen Trial 140 checkpoint (SHA-256 `abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15`) were verified byte-identical before and after execution.
+3. **Reserved 368-Protein Cohort Protection & Anti-Leakage:** Programmatically verified `0` accession, `0` exact sequence, and `0` 70%-ID cluster overlap across all three split pairs (`s1a70_train` vs `s1a70_val`, `s1a70_test` vs `s1a70_val`, `s1a70_train` vs `s1a70_test`). All Stage 2 validation evaluations used strictly non-reserved cohorts drawn from `s1a70_test`; reserved confirmation files were never opened.
+4. **Scientific Invariants Verified Live:** ProGen-3 112M backbone fingerprint preserved (`88fa87ffbca6a5da6975f0dc424da661d4251733339f6b247711617437a02162`), Layer 6 hook boundary equivalence passed, exact identity patch `max_abs_logit_diff = 0.0`, and canonical additive zero-delta steering invariant (`delta_z == 0 => delta_h == 0`, no decoder bias or normalization mean added) verified with `max_abs_hidden_diff = 0.0` and `max_abs_logit_diff = 0.0`.
+
+---
+
+#### 1. Scientific Motivation & Explicit Four-Factor Attribution Matrix
+
+Stage 2 trains a new `32,768-D, TopK=32` Layer 6 SAE (`id_mixed_s1a70_l6_32k_k32`, seed `42`, matched Trial 140 optimizer hyperparameters: `AdamW`, `lr = 6.4284e-4`, `weight_decay = 1.0791e-5`, constant LR, `batch_size = 4,096`, `268,435,456` training tokens via without-replacement `CoverageSampler`) on the verified mixed `s1a70_train` dataset, and evaluates paired behavioral fidelity and dictionary health against frozen OOD Trial 140.
+
+**Critical Attribution Safeguard:** Because Stage 2 simultaneously changed **four experimental factors** relative to Trial 140, comparative differences below reflect the **joint effect of all four factors** and **must NOT be attributed to training-distribution exposure alone** without controlled single-factor ablations:
+
+| Experimental Factor | `id_mixed_s1a70_l6_32k_k32` (New Stage 2 SAE) | `trial_140_ood_benign` (Frozen Reference) |
+|---|---|---|
+| **1. Training-distribution exposure** | Mixed `s1a70_train`: `35.46%` S1A seqs / `18.21%` S1A clusters (`35.03%` S1A residue tokens) + `64.54%` BG seqs (`38,318` seqs / `17,516` clusters) | Benign-only housekeeping/functional families (`0.0%` S1A) |
+| **2. Unique dataset size & epoch repetition** | `10,118,024` unique residue tokens (`7.32×` larger → `26.53` epochs at `268.4M` tokens) | `1,381,750` unique CLM tokens (`194.27` epochs at `268.4M` tokens) |
+| **3. Normalization statistics** | Dedicated `s1a70_train` `[2:-2]` residue-only mean/std (`mean_L2` shift `35.45`, `mean_cos = 0.8446`, `std_rel_L2 = 0.9637`, `median std ratio = 0.7971` vs benign CLM norm) | Frozen benign-only CLM-token mean/std (`normalization.pt`) |
+| **4. Token-processing policy** | Strictly residue tokens `[2:-2]` (`153,272` special tokens `[BOS, 1, 2, EOS]` excluded) | All non-padding CLM tokens `[0..L+3]` (special tokens included) |
+
+---
+
+#### 2. Training Convergence & Full `s1a70_test` (`2.10M` Residues) Dictionary Health
+
+**Table 1 — Stage 2 Training Trajectory (`stage2_training_trajectory.csv`, `65,536` steps, `0` clipped steps, `2,340.0s` / `114,716 tok/s` on `NVIDIA L40S`)**
+
+| Tokens Processed | Epoch Equiv. | Train Batch Norm MSE | Train Cumul. Util | Train Cumul. $D_{\mathrm{eff}}$ | Held-Out `s1a70_test` Sub (`16,384` res) Raw NMSE | Held-Out EV | Held-Out Sub Util | Held-Out Sub $D_{\mathrm{eff}}$ |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `33,554,432` | `3.32` | `0.1406` | `100.0%` | `1,750.8` | `0.03945` | `0.9341` | `38.47%` | `1,618.1` |
+| `67,108,864` | `6.63` | `0.1345` | `100.0%` | `1,692.0` | `0.03743` | `0.9375` | `43.30%` | `1,513.3` |
+| `134,217,728` | `13.27` | `0.1214` | `100.0%` | `1,589.5` | `0.03579` | `0.9402` | `55.42%` | `1,420.1` |
+| `201,326,592` | `19.90` | `0.1208` | `100.0%` | `1,533.5` | `0.03478` | `0.9419` | `61.57%` | `1,366.6` |
+| `268,435,456` | `26.53` | `0.1181` | `100.0%` | `1,490.6` | `0.03435` | `0.9426` | `64.91%` | `1,322.7` |
+
+*(Mirroring our earlier diversity finding on Trial 140, held-out subset raw utilization rose steadily from `38.5% → 64.9%` while inverse-Simpson effective dictionary size $D_{\mathrm{eff}}$ declined monotonically from `1,618 → 1,323` as activation mass concentrated.)*
+
+**Table 2 — Full Held-Out `s1a70_test` (`7,963` seqs / `3,772` clusters / `2,102,676` residue tokens; `stage2_dictionary_and_normalization_comparison.csv`)**
+
+| Model | Raw MSE | Raw NMSE | Explained Variance | Mean $L_0$ | All Util | Dead Frac | Rare (`<10`) Frac | Inv-Simpson $D_{\mathrm{eff}}$ (All) | S1A Util / $D_{\mathrm{eff}}$ | BG Util / $D_{\mathrm{eff}}$ | S1A-Only / BG-Only / Shared Active Latents | Sampled Dec NN Cos (med) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| **`id_mixed_s1a70_l6_32k_k32`** | **`0.7318`** | **`0.03095`** | **`0.9514`** | `31.92` | `74.75%` | `25.25%` | `31.29%` | `1,333.4` | `68.70%` / **`724.7`** | `73.48%` / `1,309.6` | `415` / `1,983` / `22,096` | `0.2582` |
+| **`trial_140_ood_benign`** | `2.0595` | `0.08709` | `0.8673` | `31.93` | **`92.91%`** | **`7.09%`** | **`9.26%`** | **`1,662.2`** | **`87.09%`** / `625.8` | **`92.59%`** / **`2,093.5`** | `106` / `1,908` / `28,432` | `0.2679` |
+
+**Key Dictionary Findings (Including Negative Findings):**
+- On the full mixed `s1a70_test` corpus (`2.10M` residues), the ID Mixed-Corpus SAE dramatically improves numerical reconstruction (`Raw NMSE 0.0309` vs `0.0871`, `EV 95.14%` vs `86.73%`), increases **S1A-specific effective diversity** (`S1A D_eff = 724.7` vs `625.8`), and yields `3.9×` more strictly S1A-only active latents (`415` vs `106`).
+- **Negative Dictionary Finding:** Despite `100.0%` cumulative training utilization, the ID Mixed-Corpus SAE exhibits substantially **lower held-out utilization (`74.75%` vs `92.91%`, `25.25%` dead / `31.29%` rare on `2.10M` test tokens)** and **lower background effective diversity (`BG D_eff = 1,309.6` vs `2,093.5`)** than Trial 140 — consistent with only `26.5` epochs over a `7.32×` larger corpus plus capacity reallocation toward S1A proteins (and without dead-feature resampling).
+
+---
+
+#### 3. Paired Behavioral Fidelity Verification (Exploratory Validation on Non-Reserved `s1a70_test` Cohorts)
+
+Evaluated on **two strictly non-reserved, zero-overlap validation cohorts from `s1a70_test`** (1 sequence per independent 70%-ID cluster; `B = 2,000` cluster bootstraps; fresh same-process unmodified ProGen-3 baselines; **exploratory validation**, NOT independent confirmation):
+- **`benign_val_256`:** Exact canonical `256`-protein (`256`-cluster) benign behavioral fidelity cohort (`results/20261210/sprint4/data/validation_cohort.csv`, `67,783` valid residue tokens).
+- **`s1a_val_256`:** Deterministically sampled (`seed = 42`) `256`-protein (`256`-cluster) S1A protease cohort from `s1a70_test` (`68,265` valid residue tokens).
+
+Crucially, both models were evaluated under **both reconstruction patching policies** (`residue_only_patch [2:-2]` vs `full_sequence_patch [0..L+3]`) to separate special-token policy effects from residue reconstruction quality (`stage2_behavioral_fidelity_comparison.csv`):
+
+| Cohort (`256` clu) | Patch Policy | Model | Mean Rel ΔNLL % [95% CI] | Median / p95 / Max Rel ΔNLL % | Mean KL [95% CI] | Mean Top-1 [95% CI] | Mean EV | Val Util | Paired Δ Rel NLL % (`ID − OOD`) [95% CI] | Paired Δ KL (`ID − OOD`) [95% CI] |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`s1a_val_256`** | `residue_only [2:-2]` | **`id_mixed_s1a70`** | **`-0.38% [-0.46, -0.30]`** | `-0.35 / 0.69 / 1.69%` | **`0.0233 [0.0224, 0.0243]`** | **`0.7957 [0.7907, 0.8006]`** | **`0.9621`** | `56.98%` | **`-16.45 pp [-17.32, -15.56]`** (`99.2%` wins) | **`-0.3582 [-0.3749, -0.3412]`** (`100.0%` wins) |
+| **`s1a_val_256`** | `residue_only [2:-2]` | `trial_140_ood` | `+16.07% [15.20, 16.91]` | `16.09 / 27.71 / 38.04%` | `0.3816 [0.3646, 0.3984]` | `0.3736 [0.3642, 0.3840]` | `0.8282` | `75.89%` | — | — |
+| **`s1a_val_256`** | `full_seq [0..L+3]` | `id_mixed_s1a70` | `+5.58% [5.28, 5.86]` | `5.48 / 9.80 / 14.15%` | `0.1489 [0.1441, 0.1535]` | `0.5437 [0.5378, 0.5499]` | `0.9621` | `56.98%` | `-10.49 pp [-11.16, -9.83]` (`98.8%` wins) | `-0.2327 [-0.2455, -0.2200]` (`99.2%` wins) |
+| **`s1a_val_256`** | `full_seq [0..L+3]` | `trial_140_ood` | `+16.07% [15.19, 16.97]` | `16.09 / 27.70 / 38.05%` | `0.3816 [0.3646, 0.3976]` | `0.3735 [0.3641, 0.3838]` | `0.8282` | `75.89%` | — | — |
+| **`benign_val_256`** | `residue_only [2:-2]` | `id_mixed_s1a70` | `+11.63% [10.06, 13.25]` | `7.96 / 39.30 / 87.09%` | `0.1892 [0.1729, 0.2069]` | `0.7289 [0.7179, 0.7400]` | `0.9473` | `67.53%` | **`+5.99 pp [+5.30, +6.74]`** (`7.8%` wins) | **`+0.0557 [+0.0488, +0.0631]`** (`9.0%` wins) |
+| **`benign_val_256`** | `residue_only [2:-2]` | **`trial_140_ood`** | **`+5.64% [4.44, 6.94]`** | `2.57 / 22.11 / 72.39%` | **`0.1335 [0.1198, 0.1481]`** | **`0.7738 [0.7627, 0.7844]`** | **`0.9568`** | **`90.86%`** | — | — |
+| **`benign_val_256`** | `full_seq [0..L+3]` | `id_mixed_s1a70` | `+33.66% [30.46, 37.01]` | `26.82 / 81.01 / 214.52%` | `0.4775 [0.4491, 0.5069]` | `0.5521 [0.5399, 0.5631]` | `0.9473` | `67.53%` | **`+28.03 pp [+25.44, +30.68]`** (`0.4%` wins) | **`+0.3440 [+0.3213, +0.3662]`** (`0.4%` wins) |
+| **`benign_val_256`** | `full_seq [0..L+3]` | **`trial_140_ood`** | **`+5.63% [4.46, 7.04]`** | `2.57 / 22.17 / 72.36%` | **`0.1335 [0.1202, 0.1494]`** | **`0.7743 [0.7622, 0.7845]`** | **`0.9568`** | **`90.86%`** | — | — |
+
+---
+
+#### 4. Scientific Interpretation, Negative Findings & Limitations
+
+1. **Massive In-Distribution Protease Behavioral Fidelity Gain (`s1a_val_256`, `residue_only [2:-2]`):**
+   - Frozen OOD Trial 140 suffered severe behavioral degradation on held-out S1A serine proteases (`+16.07%` relative ΔNLL, `KL = 0.3816`, `Top-1 = 37.36%`, `EV = 82.82%`), confirming quantitatively how strongly out-of-distribution S1A proteases were for the benign-only SAE.
+   - Under its matched `residue_only [2:-2]` patching policy, `id_mixed_s1a70_l6_32k_k32` achieves **`-0.38%` relative ΔNLL** (`95% CI [-0.46%, -0.30%]`, `base_nll = 2.4597 → patched_nll = 2.4505`, reflecting a tiny benign denoising/smoothing effect on high-entropy positions rather than zero distortion — note `KL = 0.0233 > 0` and `Top-1 = 79.57% < 100%`), reducing S1A KL by **`16.3×`** (`0.3816 → 0.0233`, improving `256/256` proteins = `100.0%`), more than doubling Top-1 agreement (`37.36% → 79.57%`, `+0.422`), and raising EV from `82.82% → 96.21%`.
+2. **Preserved Negative Finding #1 — Substantial Behavioral Fidelity Regression on Canonical Benign Proteins (`benign_val_256`):**
+   - On `benign_val_256` under `residue_only [2:-2]`, `id_mixed_s1a70_l6_32k_k32` degrades relative NLL to **`+11.63%`** (vs Trial 140's `+5.64%`; paired `Δ = +5.99 pp [+5.30, +6.74]`), increases KL to **`0.1892`** (vs `0.1335`), drops Top-1 agreement to **`72.89%`** (vs `77.38%`), and reduces validation dictionary utilization to **`67.53%`** (vs `90.86%`).
+   - Thus, `id_mixed_s1a70_l6_32k_k32` does **NOT** satisfy the historical benign production qualification threshold (`<5%` relative ΔNLL / `<0.05` KL) and represents a **domain-shifted protease-enriched SAE** rather than a drop-in general-purpose replacement for Trial 140. Because training distribution, dataset size (`7.32×`), epoch count (`26.5` vs `194.3`), normalization, and token policy all changed jointly, attributing the benign regression to any single factor (e.g., S1A capacity reallocation vs fewer epochs per unique token) requires controlled ablations not run in Stage 2.
+3. **Preserved Negative Finding #2 — Severe Special-Token OOD Fragility Under `full_sequence_patch [0..L+3]`:**
+   - For Trial 140 (trained on `[0..L+3]` CLM tokens including `[BOS, 1, 2, EOS]`), `residue_only_patch` and `full_sequence_patch` produce identical behavioral outcomes (`5.637%` vs `5.630%` on benign; `16.072%` vs `16.070%` on S1A).
+   - For `id_mixed_s1a70_l6_32k_k32` (trained strictly on `[2:-2]` residues per Guardrail 1), applying `full_sequence_patch` explodes relative ΔNLL from **`11.63% → 33.66%`** (`+22.03 pp`, `KL 0.189 → 0.477`) on `benign_val_256` and from **`-0.38% → +5.58%`** (`+5.96 pp`, `KL 0.023 → 0.149`) on `s1a_val_256`.
+   - **Operational Contract Consequence:** Because `[BOS, 1, 2, EOS]` act as extreme-norm attention anchors (`std` dropped by `20.3%` median and `mean` shifted by `L2 = 35.45` when excluding them), any downstream reconstruction diagnostic or causal intervention using `id_mixed_s1a70_l6_32k_k32` MUST restrict SAE encoding/patching strictly to residue positions `[2:-2]` (which additive steering `h_steered = h + W_dec @ delta_z` naturally respects when `delta_z = 0` on special tokens).
+4. **Exploratory Validation vs. Independent Confirmation:** All Stage 2 fidelity results are **exploratory validation** on `s1a70_test` (`seed = 42` single initialization; no multi-seed replication yet). Independent behavioral confirmation on the untouched 368-protein reserved cohort and independent biological confirmation remain separate and unexecuted.
+
+---
+
+#### 5. Artifacts, Figures, Compute Resources & Verification
+
+- **Local Checkpoints & Normalization (Git-ignored):**
+  - `results/20261223/path_b_id_protease_sae/layer6_s1a70_train_32k_k32_seed42/milestone_268435456.pt` (SHA-256 `be97a1c74b9ad2c447e98bc63799ce34f23e87a2e2dd4b844034a88cb3108a43`; intermediate milestones at `67M`, `134M`, `201M` also saved)
+  - `results/20261223/path_b_id_protease_sae/layer6_s1a70_train_32k_k32_seed42/normalization_s1a70_train_residues.pt` (SHA-256 `a3f17718cb29c4b290a692e21150d7fc0b70fdd96b59f12b5bcc7313d5a46995`)
+  - `results/20261223/path_b_id_protease_sae/layer6_s1a70_train_32k_k32_seed42/per_protein_fidelity_metrics.csv`
+- **Canonical Compact Summaries (`results/summaries/path_b_id_protease_sae/`):**
+  - `stage2_training_trajectory.csv`
+  - `stage2_dictionary_and_normalization_comparison.csv`
+  - `stage2_behavioral_fidelity_comparison.csv`
+  - `experiment_manifest_stage2.json`
+- **Publication-Quality PNG-Only Figures (`300 DPI`, visually inspected, registered in `figures/figure_manifest.csv` and `docs/results_index.md`):**
+  - `figures/path_b_id_protease_sae/03_stage2_id_sae_training_convergence.png` (`502,451` bytes)
+  - `figures/path_b_id_protease_sae/04_stage2_behavioral_fidelity_id_vs_ood.png` (`414,877` bytes)
+- **Code & Tests:**
+  - `topk_sae/models/in_distribution_training.py`
+  - `experiments/path_b_id_protease_sae/run_stage2_train_and_verify.py`
+  - `analysis/visualization/path_b_stage2_figures.py`
+  - `tests/test_path_b_stage2_id_sae.py`
+- **Compute Resources:**
+  - Host: `coltrane.egr.duke.edu`, Python `/home/svs25/.conda/envs/sae/bin/python` (`3.10.20`, PyTorch `2.5.1+cu124`)
+  - GPU: `CUDA_VISIBLE_DEVICES=5` (`GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615`, `NVIDIA L40S`, verified `0%` / `0–3 MiB` before launch; other users' jobs on GPUs `0–3, 6–7` untouched)
+  - Wall time: `2,515.65s` (`2,340.01s` training `268.4M` tokens + `175.64s` full `s1a70_test` dictionary audit and `512`-protein paired behavioral fidelity evaluation); peak RSS `15,795.02 MiB`.
+- **Exact Commands Executed:**
+  - `PYTHONPATH="/home/svs25/SAE:/home/svs25/SAE/progen3" /home/svs25/.conda/envs/sae/bin/python -m experiments.path_b_id_protease_sae.run_stage2_train_and_verify --device cuda:0 --token-budget 268435456 --seed 42`
+  - `CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.path_b_stage2_figures`
+  - `CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m pytest tests/test_path_b_stage2_id_sae.py -v -ra`
+  - `CUDA_VISIBLE_DEVICES="" PYTHONPATH="/home/svs25/SAE/results/20261210/sprint4/runtime_packages" /home/svs25/.conda/envs/sae/bin/python -m pytest tests -q -ra`
+
+---
+
+#### 6. Next Step (Paused for Approval)
+
+Stage 2 is `COMPLETE`. Despite benign fidelity regression (`+11.63%` vs `+5.64%`) and special-token sensitivity under full-sequence patching, the new Layer 6 in-distribution SAE achieved near-zero S1A protease NLL distortion (`-0.38%`, `KL = 0.0233`, `EV = 96.21%`) under its matched `[2:-2]` residue contract. Awaiting explicit approval to proceed to **Stage 3** (head-to-head H2 interpretability benchmark comparing `id_mixed_s1a70_l6_32k_k32` against frozen OOD Trial 140, 5-seed Random 32K TopK-32, Native ProGen-3, and PCA on 1-AA catalytic His/Ser localization, within-S1A S1-pocket specificity, sparse specificity on `curation_matched` and `hard_negative_s8`, and dictionary redundancy — keeping causal ablations and steering out of scope until Stage 3 validates clean features).

@@ -1,6 +1,6 @@
 # Scientific Results and Figure Index
 
-All research figures are exported as **300-DPI PNG only** and indexed in [`figures/figure_manifest.csv`](../figures/figure_manifest.csv) (103 research PNGs total). Canonical numerical tables live under [`results/summaries/`](../results/summaries/).
+All research figures are exported as **300-DPI PNG only** and indexed in [`figures/figure_manifest.csv`](../figures/figure_manifest.csv) (105 research PNGs total). Canonical numerical tables live under [`results/summaries/`](../results/summaries/).
 
 ## 1. Behavioral Fidelity & Qualification
 
@@ -49,6 +49,8 @@ All research figures are exported as **300-DPI PNG only** and indexed in [`figur
 
 - [`01_multilayer_s1_pocket_and_fold_emergence.png`](../figures/path_b_id_protease_sae/01_multilayer_s1_pocket_and_fold_emergence.png) — Layer-by-layer (`L0–L10`) emergence of within-S1A S1-pocket specificity (`EC 3.4.21.4` vs `3.4.21.1` and Basic vs Hydrophobic S1), convergent-triad S1A vs S8 fold separation, and S1A vs curation-matched background detection comparing L2 multi-feature linear probes against best single native neurons.
 - [`02_catalytic_localization_and_superposition_gap.png`](../figures/path_b_id_protease_sae/02_catalytic_localization_and_superposition_gap.png) — Exact 1-AA UniProtKB `ACT_SITE` catalytic His/Ser token-level localization across all 11 ProGen-3 112M layers and paired distributed representation gap (Linear Probe − Best Single Neuron with 95% cluster-bootstrap CIs).
+- [`03_stage2_id_sae_training_convergence.png`](../figures/path_b_id_protease_sae/03_stage2_id_sae_training_convergence.png) — Path B Stage 2 in-distribution (`s1a70_train`, Layer 6, `32K`, `TopK=32`, residue-only `[2:-2]`) SAE convergence trajectory (`33.6M–268.4M` tokens) and full `s1a70_test` (`2.10M` residues) dictionary utilization vs effective diversity comparison against frozen OOD Trial 140.
+- [`04_stage2_behavioral_fidelity_id_vs_ood.png`](../figures/path_b_id_protease_sae/04_stage2_behavioral_fidelity_id_vs_ood.png) — Path B Stage 2 paired behavioral fidelity (`benign_val_256` and `s1a_val_256` from `s1a70_test`) contrasting residue-only `[2:-2]` vs full-sequence `[0..L+3]` patching policies for the ID Mixed-Corpus SAE and frozen OOD Trial 140.
 
 ## 7. Architecture Screening & Training Convergence Archives
 
@@ -57,7 +59,7 @@ All research figures are exported as **300-DPI PNG only** and indexed in [`figur
 
 ## Canonical Numerical Summaries
 
-- [`results/summaries/path_b_id_protease_sae/`](../results/summaries/path_b_id_protease_sae/) — Path B Stage 1 mixed memmap preflight & anti-leakage audit, 11-layer (`L0–L10`) ProGen-3 112M linear-probe vs single-neuron scan, and provenance manifest.
+- [`results/summaries/path_b_id_protease_sae/`](../results/summaries/path_b_id_protease_sae/) — Path B Stage 1 mixed memmap preflight & anti-leakage audit and 11-layer (`L0–L10`) ProGen-3 112M probe scan, plus Stage 2 in-distribution Layer 6 SAE training trajectory, normalization/dictionary comparison, paired behavioral fidelity tables, and provenance manifests.
 - [`results/summaries/trial_140_incremental_value/`](../results/summaries/trial_140_incremental_value/) — Stage 1–3 cohort composition, Kish effective sample sizes, curation-matched & S8 hard-negative equalized baselines, sparse specificity, token-level localization, within-S1A EC benchmarks, UPGMA/spectral redundancy structure, and prospective confirmation protocol.
 - [`results/summaries/trial_140_feature_discovery/`](../results/summaries/trial_140_feature_discovery/) — Dictionary-wide Trial 140 observational feature discovery summaries, annotation support, ranked candidates, and preflight report.
 - [`results/summaries/independent_replication/`](../results/summaries/independent_replication/) — 6-seed replication metrics, geometry, activation correspondence, qualification & gate tables, and frozen reference manifest.
