@@ -1,0 +1,26 @@
+{
+  "experiment": "pre_milestone4_tasks2_to_6_package",
+  "timestamp_utc": "2026-12-24T23:07:11.768042+00:00",
+  "checkpoint": "results/20261224/path_b_production_retraining/m2a_s1a10_fullseq_auxk_seed137/milestone_268435456.pt",
+  "checkpoint_seed": 137,
+  "gpu_verification": {
+    "hostname": "coltrane.egr.duke.edu",
+    "requested_device": "cuda:0",
+    "cuda_visible_devices": "5",
+    "cuda_available": true,
+    "torch_device_count": 1,
+    "torch_device_name": "NVIDIA L40S",
+    "nvidia_smi_summary": "0, GPU-e7a5247a-864a-337b-1f11-33e482c61251, NVIDIA L40S, 41349 MiB, 46068 MiB, 0 %\n1, GPU-12d758f1-1450-3f1c-e472-a3c2df5db730, NVIDIA L40S, 41349 MiB, 46068 MiB, 0 %\n2, GPU-dc395a35-e747-5621-ad20-1d7110f7d6fd, NVIDIA L40S, 10095 MiB, 46068 MiB, 0 %\n3, GPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, NVIDIA L40S, 2326 MiB, 46068 MiB, 0 %\n4, GPU-b7d60129-3c7c-be12-1d8b-000380b07136, NVIDIA L40S, 0 MiB, 46068 MiB, 0 %\n5, GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615, NVIDIA L40S, 3 MiB, 46068 MiB, 0 %\n6, GPU-f0a00519-5a36-4550-2515-da48df1cf6df, NVIDIA L40S, 6197 MiB, 46068 MiB, 100 %\n7, GPU-5fbc02bc-7a1b-5150-fbef-222b4714867c, NVIDIA L40S, 15753 MiB, 46068 MiB, 100 %",
+    "active_compute_apps": "GPU-e7a5247a-864a-337b-1f11-33e482c61251, 600808, VLLM::Worker_TP0, 41314 MiB\nGPU-12d758f1-1450-3f1c-e472-a3c2df5db730, 600809, VLLM::Worker_TP1, 41314 MiB\nGPU-dc395a35-e747-5621-ad20-1d7110f7d6fd, 600352, /home/jk661/.conda/envs/cope/bin/python, 10086 MiB\nGPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, 601605, /home/jk661/.conda/envs/chai1/bin/python, 1884 MiB\nGPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, 602440, /home/jk661/.conda/envs/devant/bin/python, 428 MiB\nGPU-f0a00519-5a36-4550-2515-da48df1cf6df, 876943, /home/jk661/projects/RFD4-Proteina/.venv/bin/python, 6188 MiB\nGPU-5fbc02bc-7a1b-5150-fbef-222b4714867c, 867868, /home/jk661/.conda/envs/chai1/bin/python, 15744 MiB"
+  },
+  "protected_artifacts_verified": true,
+  "reserved_368_cohort_untouched": true,
+  "wall_seconds": 24.1,
+  "summary_counts": {
+    "task2_panel_targets": 16,
+    "task3_all_invariants_passed": true,
+    "task4_impulse_rows": 160,
+    "task5_dms_rows": 348,
+    "task6_3d_mapping_rows": 54
+  }
+}

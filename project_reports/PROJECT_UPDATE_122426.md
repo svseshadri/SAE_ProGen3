@@ -441,3 +441,75 @@ Before executing Milestone 4 (`Gate F` localized additive causal interventions),
 - **300-DPI PNG Figures:** [`03_stage1b_multiscale_bg_and_s1a_ontology.png`](../figures/protease_feature_atlas/03_stage1b_multiscale_bg_and_s1a_ontology.png), [`04_stage2_llm_heldout_verification_and_steering_menu.png`](../figures/protease_feature_atlas/04_stage2_llm_heldout_verification_and_steering_menu.png) (`118` total PNGs in [`figures/figure_manifest.csv`](../figures/figure_manifest.csv)).
 - **Tests & Hygiene:** `217 passed, 0 failed, 0 skipped` local CPU regression suite (`6/6` in `tests/test_protease_feature_atlas.py`), `0` broken Markdown links, `GEMINI_API_KEY.env` git-ignored and untracked, `git diff --check` clean.
 - **Recommended Next Gate (Milestone 4 — Awaiting Explicit Approval):** Launch controlled **additive causal dose-response interventions (`Gate F`)** (`h_steered = h + W_dec @ (z_steered - z)`, preserving exact `0.0` zero-delta invariance) anchored on the top verified Tier-1 steering targets (`Ser195 z[14459]`, `His57 z[23839]`/`z[26068]`, `Asp102 z[23728]`, `Val213 z[6413]`, `PGVYTK z[24707]`, `Cys191–220 z[26019]`, and `k = 8` Trypsin/Chymotrypsin circuit) with matched random-latent and S8/BG negative controls.
+
+---
+
+## Pre-Milestone 4 High-Priority Package — Circuit Deep-Dive, Curated 16-Latent Panel, Autoregressive Hook Harness, Impulse Logit-Lens, In-Silico DMS & 3D PDB Mapping
+
+**Status:** **COMPLETE** (Tasks 1–6 executed on `coltrane.egr.duke.edu`, GPU 5 NVIDIA L40S `GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615`; `Gate F` dose-response causal steering remains **NOT RUN** pending review).
+
+### 1. Scientific Motivation & Hypotheses
+Before executing Milestone 4 (`Gate F` localized additive causal interventions), six mechanistic and engineering prerequisites remained:
+1. All `14` unique `seed 137` Trypsin/Chymotrypsin & Basic/Hydrophobic S1 circuit latents plus `Gly193 z[22583]` and `SWG216 W z[28803]` had been skipped in Stage 2 LLM annotation (including two `IPR000209`-flagged circuit members, `z[6045]` and `z[9406]`).
+2. The raw Tier-1 menu excluded `Asp189 z[4021]`, `Asp102 z[23728]`, and `Oxyanion Asp194 z[31870]` due to `tok_fire_rate_bg > 0.001` while admitting S8 cross-family confounders (`z[24678]`, `z[30789]`).
+3. Canonical additive steering (`h_steered = h + W_dec @ (z_steered - z)`, zero decoder bias, zero normalization mean reinsertion) required a verified reusable hook harness supporting ProGen-3's KV-cache autoregressive generation loop with exact zero-delta invariance (`AGENTS.md` Invariant #5).
+4. Both downstream causal sensitivity (`Layer 6 → 11` impulse logit-lens at `t+1, t+2, t+3`), upstream sequence-to-latent mutational sensitivity (in-silico DMS + Hedstrom/Craik `D189S`/S1-loop swap), and exact 3D structural proximity (`PDB 1S0Q` / `PDB 4CHA`) needed empirical characterization to guide Milestone 4 dosing and target prioritization.
+
+### 2. Models, Provenance & Computational Resources
+- **Frozen Reference Checkpoint:** `m2a_s1a10_fullseq_auxk` (`seed 137`, Layer 6, `32,768-D`, `TopK=32`, full `[0..L+3]`), `results/20261224/path_b_production_retraining/m2a_s1a10_fullseq_auxk_seed137/milestone_268435456.pt` (`SHA-256: 0fb1535d3accf2827c942607554b140dc884f7bd297582d64946c19b9b15f72f`) + shared `10%` S1A / `90%` benign normalization (`42704da0...`); all `9/9` protected artifacts verified SHA-256 unchanged pre/post-run.
+- **Backbone:** `Profluent-Bio/progen3-112m` (`bfloat16`, frozen).
+- **Reserved Cohort Protection:** `final_cohort.csv` / `368`-protein reserved confirmation cohort never opened (`reserved_368_cohort_untouched: true`).
+- **Compute & API Resources:** `CUDA_VISIBLE_DEVICES=5` (NVIDIA L40S, `0 MiB` pre-run). Task 1 wall time: `412.0s`, `gemini-4-neon` (`31` calls), conservative spend **`\$0.8334`** (`<< \$5.00` hard cap, `GEMINI_API_KEY.env` verified git-ignored/untracked). Tasks 2–6 GPU wall time: **`24.1s`**.
+
+### 3. Quantitative Findings by Task
+
+#### Task 1 — Circuit Deep-Dive (`circuit_deep_dive_annotations.csv`, `task1_circuit_deep_dive_manifest.json`)
+- Evaluated all **`16`** unique targets (`8` Tryp/Chym + `8` Basic/Hyd = `14` unique + `Gly193 z[22583]` + `SWG216 W z[28803]`) with discovery-only contrastive prompts and blinded Milestone 3B held-out simulation (`0` leakage): **`10/16` held-out verified**, mean M3B **`r = 0.7234`**, mean **AUROC = `0.8920`**.
+- **Headline verified latents:** `SWG216 W z[28803]` (`'S1A substrate-binding pocket Trp215 (SWG motif)'`, `r = 0.9973, F1 = 1.0, AUROC = 1.0`), `z[20077]` (`'S1A protease CAG[G/S][D/E/S/T] S1-flanking loop'`, `r = 0.9940, F1 = 1.0, AUROC = 1.0`), `Gly193 z[22583]` (`'GxxxCxG glycine in S1A and P450 loops'`, `r = 0.9753, F1 = 1.0, AUROC = 1.0`), `K188 z[13078]` (`'S1A pre-catalytic GGKDxC loop lysine (K188)'`, in BOTH circuits, `r = 0.9564, F1 = 1.0, AUROC = 1.0`), `z[29608]` (`'S1A peptidase conserved VxGWG motif valine'`, `r = 0.8274, F1 = 0.80, AUROC = 0.8889`), `z[21821]` (`'S1A protease CAG[Y/F]LEGGKD motif leucine'`, `r = 0.8096, F1 = 0.80, AUROC = 0.9028`), `z[17315]` (`'S1A NMFC motif and buried hydrophobic-aromatic sites'`, `r = 0.4364, F1 = 0.60, AUROC = 0.8333`).
+- **`IPR000209` Resolution Audit:**
+  - `z[6045]` (`off195 = -168`, `r = 0.8324, AUROC = 0.9583`) detects an **`S1A N-terminal PxG loop glycine`** (`s1a = 0.555, s8 = 0.552`); it matched `IPR000209` at protein level because `PxG` loops also occur in S8 subtilisins — a cross-family local loop glycine rather than an S8-specific catalytic feature.
+  - `z[9406]` (`s1a = 1.000, s8 = 1.000, bg = 0.998, tok_bg = 0.0527`) is a **`Broad globular fold and loop-boundary feature`** with zero silent negatives on Milestone 3B (`M3B r = NaN`), explaining its spurious protein-level `IPR000209` correlation.
+
+#### Task 2 — Locked Preregistered 16-Latent Causal Panel (`milestone4_curated_causal_panel.json`, `.csv`)
+- **16 primary targets locked:** Core anchors (`Ser195 z[14459]`, `His57 z[23839]`, `His57-selective z[26068]`, `Gly193 z[22583]`, `Val213 z[6413]`, `SWG216 W z[28803]`, `PGVYTK z[24707]`, `Cys42–58 z[6761]`, `Cys191–220 z[26019]`) + **3 rescued targets** (`Asp102 z[23728]`, `Asp189 z[4021]`, `Oxyanion Asp194 z[31870]`) + **top 4 verified Tryp/Chym circuit latents** (`K188 z[13078]`, `VxGWG z[29608]`, `Leu184 z[21821]`, `NMFC z[17315]`).
+- **Explicitly excluded S8 confounders:** `z[24678]` (`S8 subtilisin S1-binding strand`) and `z[30789]` (`S8 post-histidine hydrophobic/aromatic motif`).
+- **Pre-paired controls:** Every target paired with (1) a distinct matched-BG-rate non-S1A random latent from `seed 137` (`|cos| = 0.0005–0.1301`), (2) a deterministic norm-matched orthogonal raw-space decoder direction (`|cos| ≤ 2 × 10⁻⁸`), and (3) `P00780 + M3B S8 (183) + M3B BG (318)` off-target cohorts.
+
+#### Task 3 — Autoregressive Zero-Delta Steering Hook Harness (`analysis/steering/additive_hook.py`, `autoregressive_hook_invariants.json`)
+- **Hook boundary equivalence (`layers[5]` output vs. `hidden_states[6]`):** `max_abs_diff = 0.0`.
+- **Teacher-forced zero-delta (`delta_z == 0`, full `[0..L+3]`):** exact **`0.0`** max absolute logit diff on `P00760`, `P00766`, `P00780`, and reviewed benign control `O15318`.
+- **KV-cache autoregressive zero-delta (`use_cache=True`, prompt `P00760[:40]`, `64` new tokens, `64` hook calls, `step_offset = 105`):** **bit-identical token IDs (`exact_token_id_match = True`)** for BOTH greedy (`do_sample=False`) AND fixed-seed sampling (`do_sample=True, seed=42, T=0.8, top_p=0.95`).
+
+#### Task 4 — Causal-LM-Indexed Impulse Logit-Lens (`impulse_logit_lens_attribution.csv`)
+- Injected `ε ∈ {+1σ, +2σ}` at firing position `t` (or aligned S1A offset when silent on `P00766`) and measured exact next-token `Δlogit(AA)` at `t+1, t+2, t+3` vs. matched-norm orthogonal control.
+- **Positive upstream motif-initiator findings (`+2σ`, target vs. matched orthogonal cumulative WT `t+1 + t+2 + t+3` Δlogit):**
+  - **`Gly193 z[22583]` (`P00766` at `G193`):** causally upweights **`D-S-G`** (`t+1(D) = +0.750` [top #1], `t+2(S) = +0.438`, `t+3(G) = +0.500`, sum **`+1.688`**) vs. matched orthogonal **`-2.250`** (`-0.125 / -1.281 / -0.844`).
+  - **`Oxyanion Asp194 z[31870]` (`P00766` at `D194` & `P00760` at `D199`):** upweights **`S-G-G`** (`+0.281 / +0.062 / +0.062`, sum **`+0.406`** on `P00766`; **`+0.312`** on `P00760`) vs. orthogonal (`+0.156` / `-0.062`).
+  - **`Val213 z[6413]` (`P00760` at `V214`):** upweights **`S-W-G`** (`+0.062 / +0.188 / +0.188`, sum **`+0.438`**) vs. orthogonal (`+0.062`).
+  - **`Leu184 z[21821]` (`P00760` at `L189`):** upweights **`E-G-G`** (`+0.082 / +0.141 / +0.016`, sum **`+0.239`**) vs. orthogonal (`-0.028`).
+- **Important negative / boundary finding:** On already-saturated WT trypsin (`P00760`), single-token `+2σ` impulses on **`Ser195 z[14459]`** (`t+1(G) = -0.125, t+2(G) = -0.062, t+3(P) = 0.000`, `KL_t1 = 0.0000`), **`Asp189 z[4021]`** (`t+1(S) = +0.062` vs. orthogonal `+0.250`, `KL_t1 = 0.0075`), and **`K188 z[13078]`** (`t+1(D) = 0.000`, `t+2(S) = +0.156`, `KL_t1 = 0.0000`) are weak and comparable in overall magnitude to matched orthogonal impulses (aggregate `+2σ` median `KL_t1 = 0.00033` target vs. `0.00038` orthogonal). Additionally, in `bfloat16` ProGen-3 `dMoE`, impulses that flip MoE expert routing can introduce small grouped-GEMM rounding differences (`pre_t` mean `< 0.025`, logged transparently in CSV). **Design implication for Milestone 4:** single-token `+1σ/+2σ` kicks on saturated WT prompts are too gentle; Milestone 4 must sweep calibrated multi-`σ` doses, ablation/suppression, and multi-token/autoregressive steering—and include upstream motif initiators (`Gly193`, `Asp194`, `Val213`, `Leu184`) alongside `Ser195`/`Asp189`.
+
+#### Task 5 — In-Silico DMS + Hedstrom/Craik Specificity Swap (`insilico_dms_sensitivity.csv`)
+- **Razor-sharp diagonal site-to-latent sensitivity (`P00760`, 19 mutations/site):**
+  - `His57` → `z[23839]` mean `|Δz| = 1.067` (vs. `0.001–0.006` at other sites).
+  - `Asp102` → `z[23728]` mean `|Δz| = 1.995` (vs. `0.0004–0.107`).
+  - `Asp189` → `z[4021]` mean `|Δz| = 3.506` + causal downstream `Gly193 z[22583]` (`1.221`).
+  - `Gly193` → `z[22583]` mean `|Δz| = 3.516` + causal downstream cascade `Ser195 z[14459]` (`2.087`) → `Val213 z[6413]` (`1.221`) → `SWG216 z[28803]` (`1.341`).
+  - `Ser195` → `z[14459]` mean `|Δz| = 1.794` + downstream `Val213` (`1.061`) / `SWG216` (`1.227`), while upstream sites remain `≤ 0.0022`.
+  - `Val213` → `z[6413]` mean `|Δz| = 2.434` + `SWG216` (`1.269`), while upstream sites remain `≤ 0.0066`.
+  - **Distant solvent-exposed surface negative controls (`P00760 N120` at `27.25 Å`, `P00766 N204` at `28.84 Å`):** near-zero response (`panel_mean_abs_dz = 0.0327` on `P00760`, `0.0154` on `P00766`, **`10×–50×` below** active-site mutations).
+- **Hedstrom/Craik Specificity Swap on `P00760`:**
+  - `WT P00760` (`k=8` logit `+5.305`, `Asp189 z[4021] = 4.996`) → **`D189S` alone** drops `z[4021]` by `-2.418` (`2.578`) while leaving the **`k=8` Tryp/Chym circuit completely unchanged (`+5.305`, `Δ = 0.000`)**.
+  - **`D189S + Loop 1 (185–195)`** (`k=8` logit `+4.468`, `Δ = -0.837`; `z[4021] = 1.515`, `Δ = -3.481`) and **`D189S + Loops 1 & 2 (full Hedstrom/Craik swap)`** (`k=8` logit `+4.479`, `Δ = -0.826`; `z[4021] = 1.544`, `Δ = -3.452`) shift the circuit ~`17%` of the way toward `WT P00766` (`+0.334`), showing both local Loop-1 mechanistic coupling AND substantial dependence of the `k=8` linear probe on distal scaffold/clade latents.
+
+#### Task 6 — 3D Structural Mapping (`s1a_3d_structural_mapping.csv`)
+- Pairwise sequence-to-PDB alignment (`P00760 ↔ PDB 1S0Q` chain A `660..882`; `P00766 ↔ PDB 4CHA` chains A/B/C) confirmed tight 3D active-site concentration for the curated `16`-latent panel: median minimum heavy-atom distance **`5.90 Å`** to `Ser195 Oγ` (`10/16 < 10 Å`) and **`9.46 Å`** to `Asp189 Cγ` (`8/16 < 10 Å`) on `1S0Q`; **`5.38 Å`** to `Ser195 Oγ` (`9/13 < 10 Å`) on `4CHA`.
+- **3D Contact Audit of Sequence-Distant Circuit Latents (Honest Negative Finding):**
+  - `z[13078]` (`K188`, `seq_off = -7`) sits in direct S1-pocket contact at **`4.04 Å`** from `Asp189 Cγ`, and `z[21821]` (`L184`, `seq_off = -11`) sits at **`8.76 Å`** from `Asp189 Cγ`.
+  - In contrast, sequence-distant `k=8` latents **`z[6045]`** (`G44/G25`, `seq_off = -156/-170`) and **`z[16928]`** (`P36/P28`, `seq_off = -164/-167`) do **NOT** contact the S1 pocket or `Ile16–Asp194` activation salt bridge in 3D: `d(Ser195 Oγ) = 15.9–21.8 Å`, `d(pos 189) = 21.4–25.3 Å`, `d(Asp194 Cγ) = 15.3–17.4 Å`, and `d(Ile16 N) = 16.7–16.8 Å` on `4CHA`. Thus, the `k = 8` Tryp/Chym probe combines genuine S1-pocket contacts with distal N-terminal scaffold features — directly explaining why Task 5's Loop 1+2 swap shifted `k=8` by `-0.83` of `-4.97` logits.
+
+### 4. Artifacts, Figures, Tests & Next Gate
+- **New Code:** [`analysis/steering/additive_hook.py`](../analysis/steering/additive_hook.py), [`experiments/pre_milestone4/run_task1_circuit_deep_dive.py`](../experiments/pre_milestone4/run_task1_circuit_deep_dive.py), [`experiments/pre_milestone4/run_tasks2_to_6_pre_milestone4.py`](../experiments/pre_milestone4/run_tasks2_to_6_pre_milestone4.py), [`analysis/visualization/pre_milestone4_figures.py`](../analysis/visualization/pre_milestone4_figures.py), [`tests/test_pre_milestone4_package.py`](../tests/test_pre_milestone4_package.py).
+- **Canonical Summaries:** [`results/summaries/pre_milestone4/`](../results/summaries/pre_milestone4/) (`circuit_deep_dive_annotations.csv`, `task1_circuit_deep_dive_manifest.json`, `milestone4_curated_causal_panel.json`/`.csv`, `autoregressive_hook_invariants.json`, `impulse_logit_lens_attribution.csv`, `insilico_dms_sensitivity.csv`, `s1a_3d_structural_mapping.csv`, `pre_milestone4_manifest.json`, `README.md`).
+- **300-DPI PNG Figures:** [`01_s1a_3d_shell_and_circuit_mapping.png`](../figures/pre_milestone4/01_s1a_3d_shell_and_circuit_mapping.png), [`02_insilico_dms_and_impulse_logit_lens.png`](../figures/pre_milestone4/02_insilico_dms_and_impulse_logit_lens.png) (`120` total PNGs in [`figures/figure_manifest.csv`](../figures/figure_manifest.csv)).
+- **Next Gate (Milestone 4 `Gate F` — Awaiting Approval):** Launch localized additive dose-response causal steering and autoregressive continuation benchmarks on the locked 16-latent panel using `ProGen3AdditiveSteeringHook`, incorporating wider calibrated doses, multi-token/autoregressive steering, and upstream motif-initiator targets (`Gly193 z[22583]`, `Asp194 z[31870]`, `Val213 z[6413]`, `Leu184 z[21821]`, `K188 z[13078]`) alongside `Ser195`/`Asp189` and their pre-paired random, orthogonal, S8, and BG controls.

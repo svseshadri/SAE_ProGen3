@@ -1,0 +1,116 @@
+{
+  "experiment": "pre_milestone4_task1_circuit_deep_dive",
+  "timestamp_utc": "2026-12-24T23:02:09.152513+00:00",
+  "checkpoint": "results/20261224/path_b_production_retraining/m2a_s1a10_fullseq_auxk_seed137/milestone_268435456.pt",
+  "checkpoint_seed": 137,
+  "gemini_model_id": "gemini-4-neon",
+  "gemini_display_name": "Gemini 4 Neon",
+  "n_latents_evaluated": 16,
+  "n_llm_verified_heldout": 10,
+  "mean_heldout_pearson_r": 0.7234,
+  "mean_heldout_binary_f1": 0.7178,
+  "mean_heldout_auroc": 0.8944,
+  "ipr000209_resolution_audit": {
+    "6045": {
+      "latent_id": 6045,
+      "seq_fire_rate_s1a": 0.555083,
+      "seq_fire_rate_s8": 0.5516,
+      "seq_fire_rate_bg": 0.207603,
+      "tok_fire_rate_bg": 0.001499,
+      "spatial_scope": "local_1aa",
+      "s1a_median_offset_ser195": -168.0,
+      "tryp_chym_coef": -0.44479595871209116,
+      "top8_discovery_roles": [
+        "s1a",
+        "s1a",
+        "bg",
+        "s1a",
+        "s1a",
+        "s1a",
+        "s1a",
+        "s1a"
+      ],
+      "sample_discovery_windows": [
+        "KIINGAEAPEGALPYQASIRL",
+        "RIVGGQEAPPGSWPWQASLHL",
+        "IVVHCSAGIGRTGCFIATRIG",
+        "RIVGGQEAPEGAWPWQVSIQF"
+      ],
+      "llm_label": "S1A N-terminal PxG loop glycine",
+      "biochemical_mechanism": "This feature predominantly detects the conserved Gly25 (chymotrypsin numbering) located 10 residues downstream of the zymogen activation cleavage site (IVGG/IING) within the N-terminal [A/V]P-x-G loop of Peptidase S1A domains, as well as analogous tightly constrained catalytic/turn loops in other folds (such as the PTP P-loop HCxxGxxRTG in P3). Rather than being an S8-specific feature, its correlation with IPR000209 alongside S1A and background firing reflects a shared cross-family local loop/turn motif centered on a conformationally constrained glycine-adjacent position.",
+      "contrastive_distinction": "It fires strongly on the N-terminal [A/V]P-x-G loop glycine in S1A (P1, P2, P4-P8) and the glycine-rich PTP P-loop (P3), but remains silent on internal S1A glycines in different structural contexts such as the autolysis/specificity loops (SGWG, AYPG, DIGM) in N1-N5.",
+      "heldout_m3b_pearson_r": 0.8324,
+      "heldout_m3b_binary_f1": 0.5,
+      "heldout_m3b_auroc": 0.9583,
+      "llm_verified_heldout": false
+    },
+    "9406": {
+      "latent_id": 9406,
+      "seq_fire_rate_s1a": 1.0,
+      "seq_fire_rate_s8": 1.0,
+      "seq_fire_rate_bg": 0.998347,
+      "tok_fire_rate_bg": 0.052713,
+      "spatial_scope": "domain_span",
+      "s1a_median_offset_ser195": 6.0,
+      "tryp_chym_coef": 0.3386019642553648,
+      "top8_discovery_roles": [
+        "bg",
+        "bg",
+        "bg",
+        "bg",
+        "s8",
+        "bg",
+        "bg",
+        "bg"
+      ],
+      "sample_discovery_windows": [
+        "SLGITAIELAKGEPPNSDLHP",
+        "NIGIGGSDLGPLMVTEALKPY",
+        "SLGITLYELATGRFPYPKWNS",
+        "GSGKSNVIDSMLFVFGYRAQK"
+      ],
+      "llm_label": "Broad globular fold and loop-boundary feature",
+      "biochemical_mechanism": "This latent does not detect an S8-specific motif; instead, it fires ubiquitously (99.8-100% fire rate across S1A, S8, and background proteins) on chemically diverse peak residues (K, P, T, M, A, H, F, Y) across unrelated globular domains such as protein kinases, P-loop NTPases, tRNA synthetases, and oxidoreductases. Its activations frequently occur at secondary-structure transitions or adjacent to glycine-rich loops (e.g., G-X-G/GGG motifs in P2, P4, P5, P8) and helix-loop boundaries (e.g., kinase alpha-F/loop junctions in P1, P3), explaining its incidental correlation with alpha/beta-hydrolase-like S8 domains.",
+      "contrastive_distinction": "It activates on diverse globular loop-to-helix/strand junctions and glycine-rich structural contexts in P1-P8, while remaining silent on the cysteine-centered transmembrane, RING-finger, and beta-strand/coil segments in N1-N4.",
+      "heldout_m3b_pearson_r": NaN,
+      "heldout_m3b_binary_f1": NaN,
+      "heldout_m3b_auroc": NaN,
+      "llm_verified_heldout": false
+    }
+  },
+  "api_spend": {
+    "n_api_calls": 31,
+    "total_prompt_tokens": 44249,
+    "total_candidates_tokens": 5741,
+    "total_thoughts_tokens": 42447,
+    "input_usd_per_m_conservative": 2.5,
+    "output_usd_per_m_conservative": 15.0,
+    "estimated_total_usd": 0.8334,
+    "circuit_breaker_usd": 4.5,
+    "hard_cap_usd": 5.0,
+    "within_budget": true
+  },
+  "secret_audit": {
+    "secret_file": "GEMINI_API_KEY.env",
+    "git_check_ignore_matched": true,
+    "git_check_ignore_rule": ".gitignore:32:GEMINI_API_KEY.env\tGEMINI_API_KEY.env",
+    "git_ls_files_empty": true
+  },
+  "disjoint_audit": {
+    "reserved_368_confirmation_untouched": true,
+    "reserved_files_opened": false,
+    "discovery_n_sequences_before_m3b_filter": 8132,
+    "discovery_n_excluded_for_m3b_70id_disjointness": 110,
+    "discovery_n_sequences": 8022,
+    "discovery_n_clusters": 4619,
+    "m3b_heldout_n_sequences": 660,
+    "m3b_vs_discovery_accession_overlap": 0,
+    "m3b_vs_discovery_exact_sequence_overlap": 0,
+    "m3b_vs_discovery_mmseqs_70id_hits": 0,
+    "m3b_heldout_strictly_disjoint_70id": true,
+    "s1a70_val_total_rows_reference": 8354
+  },
+  "protected_artifacts_verified": true,
+  "wall_seconds": 412.04,
+  "output_csv": "results/summaries/pre_milestone4/circuit_deep_dive_annotations.csv"
+}

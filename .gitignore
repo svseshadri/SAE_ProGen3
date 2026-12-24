@@ -147,3 +147,9 @@ results/summaries/protease_feature_atlas/*
 !results/summaries/protease_feature_atlas/*.csv
 !results/summaries/protease_feature_atlas/*.json
 !results/summaries/protease_feature_atlas/*.md
+
+!results/summaries/pre_milestone4/
+results/summaries/pre_milestone4/*
+!results/summaries/pre_milestone4/*.csv
+!results/summaries/pre_milestone4/*.json
+!results/summaries/pre_milestone4/*.md

@@ -1,0 +1,55 @@
+protein,pdb_id,latent_id,group,in_curated_panel,in_tryp_chym_k8,label,s1a_median_offset_ser195,peak_z,is_active_on_protein,peak_uniprot_pos_1idx,peak_aa,seq_offset_from_ser195,mapped_to_pdb,pdb_residue,min_heavy_dist_ser195_og_A,ca_dist_ser195_og_A,min_heavy_dist_pos189_anchor_A,ca_dist_pos189_anchor_A,min_heavy_dist_asp194_cg_A,min_heavy_dist_ile16_n_A,pos189_anchor_atom
+P00760,1S0Q,14459,catalytic_triad,True,False,S1A catalytic serine nucleophile (GDSGGP),0.0,2.85779,True,200.0,S,0.0,True,A:836,0.0,2.424,10.666,11.31,4.763,,Asp189_CG
+P00766,4CHA,14459,catalytic_triad,True,False,S1A catalytic serine nucleophile (GDSGGP),0.0,1.33007,True,195.0,S,0.0,True,C:195,0.0,2.406,11.22,12.135,4.753,8.168,Ser189_OG
+P00760,1S0Q,23839,catalytic_triad,True,False,S1A catalytic histidine (VLTAAHC motif),-140.0,1.48528,True,63.0,H,-137.0,True,A:699,2.637,7.025,12.737,17.233,9.774,,Asp189_CG
+P00766,4CHA,23839,catalytic_triad,True,False,S1A catalytic histidine (VLTAAHC motif),-140.0,2.9278,True,57.0,H,-138.0,True,B:57,2.816,7.278,14.286,18.714,10.053,13.22,Ser189_OG
+P00760,1S0Q,26068,catalytic_triad,True,False,S1A catalytic triad histidine (TAAH motif),-140.0,0.77674,True,63.0,H,-137.0,True,A:699,2.637,7.025,12.737,17.233,9.774,,Asp189_CG
+P00766,4CHA,26068,catalytic_triad,True,False,S1A catalytic triad histidine (TAAH motif),-140.0,4.37132,True,57.0,H,-138.0,True,B:57,2.816,7.278,14.286,18.714,10.053,13.22,Ser189_OG
+P00760,1S0Q,23728,catalytic_triad,True,False,S1A catalytic Asp and polysemantic active-site residue,-94.0,3.25717,True,107.0,D,-93.0,True,A:743,6.899,10.317,14.002,17.0,12.679,,Asp189_CG
+P00766,4CHA,23728,catalytic_triad,True,False,S1A catalytic Asp and polysemantic active-site residue,-94.0,3.05,True,102.0,D,-93.0,True,B:102,6.64,10.137,16.137,19.371,12.734,15.994,Ser189_OG
+P00760,1S0Q,4021,s1_specificity_pocket,True,False,Aspartate preceding [S/T]C motif (S1A Asp189),-6.0,4.99585,True,194.0,D,-6.0,True,A:830,10.98,12.373,0.0,2.617,5.982,,Asp189_CG
+P00766,4CHA,4021,s1_specificity_pocket,True,False,Aspartate preceding [S/T]C motif (S1A Asp189),-6.0,0.0,False,,,,False,inactive_z0,,,,,,,Ser189_OG
+P00760,1S0Q,31870,oxyanion_hole,True,False,S1A oxyanion-hole Asp194 (CQGDSGGP motif),-1.0,2.33197,True,199.0,D,-1.0,True,A:835,4.369,5.256,7.62,10.143,0.0,,Asp189_CG
+P00766,4CHA,31870,oxyanion_hole,True,False,S1A oxyanion-hole Asp194 (CQGDSGGP motif),-1.0,2.27745,True,194.0,D,-1.0,True,C:194,4.331,5.345,7.136,10.213,0.0,2.847,Ser189_OG
+P00760,1S0Q,22583,oxyanion_hole,True,False,GxxxCxG glycine in S1A and P450 loops,-2.0,4.77984,True,198.0,G,-2.0,True,A:834,4.577,5.147,11.183,12.06,4.112,,Asp189_CG
+P00766,4CHA,22583,oxyanion_hole,True,False,GxxxCxG glycine in S1A and P450 loops,-2.0,1.02449,True,193.0,G,-2.0,True,C:193,5.377,5.986,10.62,11.528,4.075,6.707,Ser189_OG
+P00760,1S0Q,6413,s1_specificity_pocket,True,False,S1A protease S1-pocket Val213 (G[I/V]VSWG),14.0,4.91082,True,214.0,V,14.0,True,A:850,4.84,6.354,8.148,9.616,5.37,,Asp189_CG
+P00766,4CHA,6413,s1_specificity_pocket,True,False,S1A protease S1-pocket Val213 (G[I/V]VSWG),14.0,0.95163,True,213.0,V,18.0,True,C:213,4.471,5.872,9.565,11.628,5.353,8.408,Ser189_OG
+P00760,1S0Q,28803,s1_specificity_pocket,True,False,S1A substrate-binding pocket Trp215 (SWG motif),16.0,4.96859,True,216.0,W,16.0,True,A:852,6.432,6.687,6.95,8.773,10.126,,Asp189_CG
+P00766,4CHA,28803,s1_specificity_pocket,True,False,S1A substrate-binding pocket Trp215 (SWG motif),16.0,3.05568,True,215.0,W,20.0,True,C:215,5.698,5.934,9.25,10.524,9.977,12.045,Ser189_OG
+P00760,1S0Q,24707,s1_specificity_pocket,True,False,S1A C-terminal PGVYTK motif lysine,31.0,3.12213,True,231.0,K,31.0,True,A:867,13.866,15.151,15.411,16.132,16.15,,Asp189_CG
+P00766,4CHA,24707,s1_specificity_pocket,True,False,S1A C-terminal PGVYTK motif lysine,31.0,1.51626,True,230.0,R,35.0,True,C:230,13.237,14.487,18.084,18.779,16.045,18.852,Ser189_OG
+P00760,1S0Q,6761,conserved_disulfide,True,False,S1A catalytic histidine-adjacent disulfide cysteine (TAAHC),-139.0,23.21067,True,64.0,C,-136.0,True,A:700,4.774,6.673,15.667,17.909,10.183,,Asp189_CG
+P00766,4CHA,6761,conserved_disulfide,True,False,S1A catalytic histidine-adjacent disulfide cysteine (TAAHC),-139.0,26.33426,True,58.0,C,-137.0,True,B:58,5.266,6.738,16.932,18.695,10.633,14.057,Ser189_OG
+P00760,1S0Q,26019,conserved_disulfide,True,False,S1A active-site disulfide cysteine (Cys191),-4.0,6.24554,True,196.0,C,-4.0,True,A:832,5.36,7.226,5.526,6.082,3.453,,Asp189_CG
+P00766,4CHA,26019,conserved_disulfide,True,False,S1A active-site disulfide cysteine (Cys191),-4.0,0.0,False,,,,False,inactive_z0,,,,,,,Ser189_OG
+P00760,1S0Q,13078,tryp_chym_k8_circuit,True,True,S1A pre-catalytic GGKDxC loop lysine (K188),-7.0,2.42928,True,193.0,K,-7.0,True,A:829,14.781,16.037,4.042,5.732,9.963,,Asp189_CG
+P00766,4CHA,13078,tryp_chym_k8_circuit,True,True,S1A pre-catalytic GGKDxC loop lysine (K188),-7.0,0.30517,True,175.0,K,-20.0,True,C:175,14.896,16.236,16.206,18.219,19.395,21.128,Ser189_OG
+P00760,1S0Q,29608,tryp_chym_k8_circuit,True,True,S1A peptidase conserved VxGWG motif valine,-59.0,3.18773,True,141.0,I,-59.0,True,A:777,10.644,12.75,7.427,10.107,6.159,,Asp189_CG
+P00766,4CHA,29608,tryp_chym_k8_circuit,True,True,S1A peptidase conserved VxGWG motif valine,-59.0,1.02277,True,138.0,T,-57.0,True,B:138,10.166,12.481,8.718,11.311,6.186,7.179,Ser189_OG
+P00760,1S0Q,21821,tryp_chym_k8_circuit,True,True,S1A protease CAG[Y/F]LEGGKD motif leucine,-11.0,4.04805,True,189.0,L,-11.0,True,A:825,19.601,19.998,8.76,9.101,16.902,,Asp189_CG
+P00766,4CHA,21821,tryp_chym_k8_circuit,True,True,S1A protease CAG[Y/F]LEGGKD motif leucine,-11.0,0.0,False,,,,False,inactive_z0,,,,,,,Ser189_OG
+P00760,1S0Q,17315,tryp_chym_k8_circuit,True,True,S1A NMFC motif and buried hydrophobic-aromatic sites,-16.0,3.06227,True,184.0,F,-16.0,True,A:820,13.291,15.349,10.156,12.377,14.012,,Asp189_CG
+P00766,4CHA,17315,tryp_chym_k8_circuit,True,True,S1A NMFC motif and buried hydrophobic-aromatic sites,-16.0,0.98987,True,181.0,I,-14.0,True,C:181,12.399,14.455,13.303,15.591,13.644,15.658,Ser189_OG
+P00760,1S0Q,6045,tryp_vs_chym_k8,False,True,S1A N-terminal PxG loop glycine,-168.0,0.77866,True,44.0,G,-156.0,True,A:680,15.933,16.668,25.266,26.242,17.365,,Asp189_CG
+P00766,4CHA,6045,tryp_vs_chym_k8,False,True,S1A N-terminal PxG loop glycine,-168.0,0.83849,True,25.0,G,-170.0,True,B:25,21.807,22.167,22.835,23.608,16.524,16.676,Ser189_OG
+P00760,1S0Q,3653,both_tryp_chym_and_basic_hyd,False,True,Polysemantic hydrophobic/helical-core residue feature,-34.0,0.65225,True,167.0,S,-33.0,True,A:803,20.869,22.281,14.216,15.397,20.516,,Asp189_CG
+P00766,4CHA,3653,both_tryp_chym_and_basic_hyd,False,True,Polysemantic hydrophobic/helical-core residue feature,-34.0,1.5852,True,164.0,S,-31.0,True,C:164,19.975,21.152,17.102,18.423,20.471,21.373,Ser189_OG
+P00760,1S0Q,16928,tryp_vs_chym_k8,False,True,N-terminal S1A protease Pro28 (QFP[Y/F/W]),-175.0,0.32375,True,36.0,P,-164.0,True,A:672,18.936,19.719,21.389,22.424,15.254,,Asp189_CG
+P00766,4CHA,16928,tryp_vs_chym_k8,False,True,N-terminal S1A protease Pro28 (QFP[Y/F/W]),-175.0,0.55305,True,28.0,P,-167.0,True,B:28,19.107,19.919,22.211,23.226,15.58,16.81,Ser189_OG
+P00760,1S0Q,9406,tryp_vs_chym_k8,False,True,Broad globular fold and loop-boundary feature,6.0,2.04024,True,52.0,L,-148.0,True,A:688,15.639,16.904,21.248,22.71,15.004,,Asp189_CG
+P00766,4CHA,9406,tryp_vs_chym_k8,False,True,Broad globular fold and loop-boundary feature,6.0,2.24581,True,10.0,L,-185.0,True,A:10,21.687,23.767,16.003,18.393,15.261,13.98,Ser189_OG
+P00760,1S0Q,1732,basic_vs_hyd_k8,False,False,Hydrophobic-element to polar-loop boundary motif,21.0,0.83713,True,218.0,S,18.0,True,A:854,11.222,11.964,6.962,8.254,12.97,,Asp189_CG
+P00766,4CHA,1732,basic_vs_hyd_k8,False,False,Hydrophobic-element to polar-loop boundary motif,21.0,2.14779,True,217.0,S,22.0,True,C:217,9.725,11.186,6.182,7.069,10.757,11.079,Ser189_OG
+P00760,1S0Q,21223,basic_vs_hyd_k8,False,False,S1A catalytic triad histidine (TAAHC motif),-140.0,2.65396,True,63.0,H,-137.0,True,A:699,2.637,7.025,12.737,17.233,9.774,,Asp189_CG
+P00766,4CHA,21223,basic_vs_hyd_k8,False,False,S1A catalytic triad histidine (TAAHC motif),-140.0,5.1947,True,57.0,H,-138.0,True,B:57,2.816,7.278,14.286,18.714,10.053,13.22,Ser189_OG
+P00760,1S0Q,22696,basic_vs_hyd_k8,False,False,S1A 90s-loop Asn/Asp after HPxW motif,-100.0,1.33918,True,100.0,N,-100.0,True,A:736,13.003,14.994,19.42,21.732,19.576,,Asp189_CG
+P00766,4CHA,22696,basic_vs_hyd_k8,False,False,S1A 90s-loop Asn/Asp after HPxW motif,-100.0,0.92195,True,104.0,T,-91.0,True,B:104,11.995,12.736,22.396,23.439,16.583,20.116,Ser189_OG
+P00760,1S0Q,9427,basic_vs_hyd_k8,False,False,S1A oxyanion-hole glycine (CXGDSGGP) motif,-2.0,0.0,False,,,,False,inactive_z0,,,,,,,Asp189_CG
+P00766,4CHA,9427,basic_vs_hyd_k8,False,False,S1A oxyanion-hole glycine (CXGDSGGP) motif,-2.0,3.04524,True,193.0,G,-2.0,True,C:193,5.377,5.986,10.62,11.528,4.075,6.707,Ser189_OG
+P00760,1S0Q,25374,basic_vs_hyd_k8,False,False,Serine protease hydrophobic-aliphatic and proline local motif,-50.0,0.40603,True,62.0,A,-138.0,True,A:698,8.652,9.435,17.909,18.965,14.545,,Asp189_CG
+P00766,4CHA,25374,basic_vs_hyd_k8,False,False,Serine protease hydrophobic-aliphatic and proline local motif,-50.0,1.36501,True,181.0,I,-14.0,True,C:181,12.399,14.455,13.303,15.591,13.644,15.658,Ser189_OG
+P00760,1S0Q,20077,basic_vs_hyd_k8,False,False,S1A protease CAG[G/S][D/E/S/T] S1-flanking loop,-10.0,0.54485,True,194.0,D,-6.0,True,A:830,10.98,12.373,0.0,2.617,5.982,,Asp189_CG
+P00766,4CHA,20077,basic_vs_hyd_k8,False,False,S1A protease CAG[G/S][D/E/S/T] S1-flanking loop,-10.0,2.97199,True,186.0,S,-9.0,True,C:186,17.931,19.326,8.436,9.27,13.793,12.73,Ser189_OG
+P00760,1S0Q,28597,stage2_verified_s1a,False,False,S1A Cys136 disulfide motif before GWG,-38.0,3.64193,True,171.0,C,-29.0,True,A:807,16.41,18.706,11.517,12.405,17.47,,Asp189_CG
+P00766,4CHA,28597,stage2_verified_s1a,False,False,S1A Cys136 disulfide motif before GWG,-38.0,3.43474,True,136.0,C,-59.0,True,B:136,17.319,18.101,13.574,14.974,13.203,13.272,Ser189_OG

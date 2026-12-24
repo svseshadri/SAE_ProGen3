@@ -1,0 +1,152 @@
+{
+  "experiment": "pre_milestone4_task3_autoregressive_hook_invariants",
+  "timestamp_utc": "2026-12-24T23:06:59.862456+00:00",
+  "checkpoint": "results/20261224/path_b_production_retraining/m2a_s1a10_fullseq_auxk_seed137/milestone_268435456.pt",
+  "checkpoint_seed": 137,
+  "hidden_index": 6,
+  "hook_boundary_equivalence_max_abs_diff": 0.0,
+  "teacher_forced_zero_delta": {
+    "P00760_trypsin": {
+      "accession": "P00760",
+      "seq_len": 246,
+      "full_token_len": 250,
+      "max_abs_logit_diff": 0.0,
+      "exact_zero_passed": true,
+      "hook_summary": {
+        "hidden_index": 6,
+        "layer_module_index": 5,
+        "mode": "noop_identity",
+        "dose": 0.0,
+        "feature_ids": [
+          14459
+        ],
+        "hook_calls": 1,
+        "final_step_offset": 250,
+        "total_tokens_seen": 250,
+        "total_tokens_steered": 250,
+        "max_abs_delta_z": 0.0,
+        "max_abs_delta_h": 0.0
+      }
+    },
+    "P00766_chymotrypsin": {
+      "accession": "P00766",
+      "seq_len": 245,
+      "full_token_len": 249,
+      "max_abs_logit_diff": 0.0,
+      "exact_zero_passed": true,
+      "hook_summary": {
+        "hidden_index": 6,
+        "layer_module_index": 5,
+        "mode": "noop_identity",
+        "dose": 0.0,
+        "feature_ids": [
+          14459
+        ],
+        "hook_calls": 1,
+        "final_step_offset": 249,
+        "total_tokens_seen": 249,
+        "total_tokens_steered": 249,
+        "max_abs_delta_z": 0.0,
+        "max_abs_delta_h": 0.0
+      }
+    },
+    "P00780_subtilisin_s8": {
+      "accession": "P00780",
+      "seq_len": 379,
+      "full_token_len": 383,
+      "max_abs_logit_diff": 0.0,
+      "exact_zero_passed": true,
+      "hook_summary": {
+        "hidden_index": 6,
+        "layer_module_index": 5,
+        "mode": "noop_identity",
+        "dose": 0.0,
+        "feature_ids": [
+          14459
+        ],
+        "hook_calls": 1,
+        "final_step_offset": 383,
+        "total_tokens_seen": 383,
+        "total_tokens_steered": 383,
+        "max_abs_delta_z": 0.0,
+        "max_abs_delta_h": 0.0
+      }
+    },
+    "benign_O15318": {
+      "accession": "O15318",
+      "seq_len": 223,
+      "full_token_len": 227,
+      "max_abs_logit_diff": 0.0,
+      "exact_zero_passed": true,
+      "hook_summary": {
+        "hidden_index": 6,
+        "layer_module_index": 5,
+        "mode": "noop_identity",
+        "dose": 0.0,
+        "feature_ids": [
+          14459
+        ],
+        "hook_calls": 1,
+        "final_step_offset": 227,
+        "total_tokens_seen": 227,
+        "total_tokens_steered": 227,
+        "max_abs_delta_z": 0.0,
+        "max_abs_delta_h": 0.0
+      }
+    }
+  },
+  "autoregressive_kv_cache_zero_delta": {
+    "prompt_protein": "P00760[:40]",
+    "prompt_token_len": 42,
+    "max_new_tokens": 64,
+    "use_cache": true,
+    "greedy": {
+      "do_sample": false,
+      "exact_token_id_match": true,
+      "generated_total_tokens": 106,
+      "decoded_prefix": "<bos>1MKTFIFLALLGAAVAFPVDDDDKIVGGYTCGANTVPYQVSVTGGGGTV",
+      "hook_summary": {
+        "hidden_index": 6,
+        "layer_module_index": 5,
+        "mode": "noop_identity",
+        "dose": 0.0,
+        "feature_ids": [
+          14459,
+          4021
+        ],
+        "hook_calls": 64,
+        "final_step_offset": 105,
+        "total_tokens_seen": 105,
+        "total_tokens_steered": 105,
+        "max_abs_delta_z": 0.0,
+        "max_abs_delta_h": 0.0
+      }
+    },
+    "sampled_seed42": {
+      "do_sample": true,
+      "temperature": 0.8,
+      "top_p": 0.95,
+      "seed": 42,
+      "exact_token_id_match": true,
+      "generated_total_tokens": 106,
+      "decoded_prefix": "<bos>1MKTFIFLALLGAAVAFPVDDDDKIVGGYTCGANTVPYQVSDKTCEKHD",
+      "hook_summary": {
+        "hidden_index": 6,
+        "layer_module_index": 5,
+        "mode": "noop_identity",
+        "dose": 0.0,
+        "feature_ids": [
+          14459,
+          4021
+        ],
+        "hook_calls": 64,
+        "final_step_offset": 105,
+        "total_tokens_seen": 105,
+        "total_tokens_steered": 105,
+        "max_abs_delta_z": 0.0,
+        "max_abs_delta_h": 0.0
+      }
+    }
+  },
+  "all_invariants_passed": true
+}
