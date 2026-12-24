@@ -32,6 +32,13 @@ __pycache__/
 GEMINI_API_KEY.env
 
 # =========================
+# Dashboard generated caches, indexes & QA artifacts
+# =========================
+dashboard/.generated/
+dashboard/.qa_screenshots/
+dashboard/**/*.sqlite
+
+# =========================
 # Compact canonical scientific summaries (narrow exceptions only;
 # raw runtime outputs, checkpoints, activation tensors, and caches stay ignored)
 # =========================
