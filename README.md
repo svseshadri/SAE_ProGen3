@@ -2,19 +2,19 @@
 
 ## Overview
 
-We investigate sparse autoencoder (SAE) representations of frozen autoregressive protein-language-model activations (ProGen-3 112M, hidden tuple index 6), focusing on predictive behavioral fidelity, dictionary formation, cross-seed representation stability, and general-purpose behavior-preservation methodology. Successful biological causal control, feature steering, or functional protein generation has **not** been established.
+We investigate sparse autoencoder (SAE) representations of frozen autoregressive protein-language-model activations (ProGen-3 112M, primarily hidden tuple index 6), spanning predictive behavioral fidelity, dictionary formation, cross-seed stability, equalized observational interpretability benchmarks, multi-layer probing, and in-distribution protease SAE discovery. Production behavioral qualification (`Gate Q`), independent confirmation (`Gate W`), and causal control / functional protein generation (`Gate F`) have **not** yet been established.
 
 ## Main Scientific Findings
 
-### 1. Reproducible behavioral fidelity — and tail concentration
+### 1. Reproducible benign behavioral fidelity — and tail concentration
 
-Across three tested initialization seeds (`42`, `43`, `44`) trained through `268,435,456` activation tokens at fixed data-order seed `42` on the internal 256-protein validation cohort, Trial 140 reaches **5.618% mean relative NLL degradation** (sample SD `0.055 pp`) versus **6.612%** (SD `0.037 pp`) for Trial 40. Degradation is strongly right-skewed: Trial 140's mean is more than `2.2×` its median (`2.37–2.57%`), **`18.8–19.1%`** of proteins improve, and the **top 10% of proteins (`26/256`) account for `51.6–53.2%`** of all positive degradation (driven by ~`10×` larger absolute `delta_nll` on lower-native-NLL proteins). Per-protein error profiles are highly reproducible across seeds (`r = 0.974–0.987`, `ICC = 0.978–0.985`), yet all sparse models remain outside production behavioral targets (`<5%` NLL, `<=0.05` KL, `>=85%` Top-1).
+Across three tested initialization seeds (`42`, `43`, `44`) trained through `268,435,456` benign CLM activation tokens at fixed data-order seed `42` on the internal 256-protein benign validation cohort, Trial 140 reaches **5.618% mean relative NLL degradation** (sample SD `0.055 pp`) versus **6.612%** (SD `0.037 pp`) for Trial 40. Degradation is strongly right-skewed: Trial 140's mean is more than `2.2×` its median (`2.37–2.57%`), **`18.8–19.1%`** of proteins improve, and the **top 10% of proteins (`26/256`) account for `51.6–53.2%`** of all positive degradation (driven by ~`10×` larger absolute `delta_nll` on lower-native-NLL proteins). Per-protein error profiles are highly reproducible across seeds (`r = 0.974–0.987`, `ICC = 0.978–0.985`), yet all six replicated benign sparse models remain outside production behavioral targets (`<5%` NLL, `<=0.05` KL, `>=85%` Top-1).
 
 ![Reproducible behavioral convergence](figures/behavioral_fidelity/01_reproducible_behavioral_convergence.png)
 
 ### 2. Nonmonotonic dictionary recovery diverges from effective diversity
 
-All six sparse trajectories show an early decline in measured dictionary utilization through `67M` tokens followed by strong recovery through `268M` tokens (`+17.5–19.5 pp` in Trial 140; `+5.1–6.4 pp` in Trial 40). Despite rising raw slot utilization, **inverse-Simpson effective dictionary size declines `-12.9% to -18.2%`** across all six trajectories (settling near `~1,238` effective mass features in 32K Trial 140 and `~1,190` in 16K Trial 40) while top-1% activation-mass concentration rises to `35.5–36.0%` and `30.3–30.7%`.
+All six sparse benign trajectories show an early decline in measured dictionary utilization through `67M` tokens followed by strong recovery through `268M` tokens (`+17.5–19.5 pp` in Trial 140; `+5.1–6.4 pp` in Trial 40). Despite rising raw slot utilization, **inverse-Simpson effective dictionary size declines `-12.9% to -18.2%`** across all six trajectories (settling near `~1,238` effective mass features in 32K Trial 140 and `~1,190` in 16K Trial 40) while top-1% activation-mass concentration rises to `35.5–36.0%` and `30.3–30.7%`.
 
 ![Dictionary utilization vs effective diversity](figures/dictionary_quality/03_dictionary_utilization_vs_effective_diversity.png)
 
@@ -28,27 +28,47 @@ Trial 140 consistently preserves predictions better (`5.618%` vs `6.612%` NLL de
 
 In isolated synthetic non-biological benchmarks (zero ProGen-3 or protein data), high Euclidean explained variance (`~95.8%`) coexists with severe predictive KL loss (`0.719` nats), and gradient-balanced `MSE + 0.05·KL` reproduces a **`28.8%` mean KL reduction across `8/8` independent datasets** (`24/24` seeds, `p = 0.00027`). However, on an independent public benchmark (`sklearn load_digits`), unconstrained dev fallback selected an imbalanced `λ = 1.0` (`8.1×` KL-to-MSE gradient ratio) and **failed to generalize** (`2/5` splits, `p = 0.994`), demonstrating that explicit gradient-ratio bounds are required before evaluating behavior-aware objectives on ProGen-3.
 
+### 5. Out-of-distribution Trial 140 incremental interpretability (Stages 1–3)
+
+In equalized 5-fold cluster-stratified benchmarks on curation-matched (`6,170` seqs, `3,003` clusters) and convergent-triad S8 subtilisin hard-negative (`5,021` seqs, `2,357` clusters) cohorts comparing frozen benign-trained Trial 140 against 5-seed Random 32K TopK-32, corpus-matched benign PCA-384, and Native ProGen-3 (384):
+- **OOD strengths:** Trial 140 outperformed baselines on threshold-free (`z > 0`) sparse specificity at `<1%` background FPR (`+0.307` CW-F1 over Random 32K on `curation_matched`) and functional dimensionality (`~1.5×` Random 32K).
+- **OOD limitations:** Untrained 5-seed Random 32K TopK-32 **outperformed** OOD Trial 140 on exact 1-AA UniProtKB `ACT_SITE` catalytic localization (`0.759` vs `0.688` CW-AUPRC on His; `0.560` vs `0.428` on Ser), and single-direction within-S1A S1-pocket specificity (Trypsin vs. Chymotrypsin) was weak across all Layer 6 representations (`0.49–0.70` CW-AUROC).
+
+### 6. Path B: Multi-layer probing & in-distribution Layer 6 protease SAE (Stages 1–3)
+
+- **11-layer ProGen-3 scan (Stage 1):** Scanning all layers `L0–L10` showed within-S1A S1-pocket linear-probe specificity peaks at **mid-layers `L4–L6`** (`L4 = 0.807`, `L6 = 0.769` Trypsin vs. Chymotrypsin; `L6 = 0.794` Basic vs. Hydrophobic S1) rather than deeper layers (`L8–L10`), while exact 1-AA catalytic His/Ser probes saturate at `0.993` CW-AUPRC at `L6` (far above single native neurons at `0.373` / `0.167`).
+- **In-distribution mixed-corpus SAE training (Stage 2):** Training `id_mixed_s1a70_l6_32k_k32` (`L6`, `32K`, `TopK=32`, `seed=42`, `268.4M` `[2:-2]` residue tokens from `s1a70_train`) **eliminated S1A behavioral degradation** under `[2:-2]` patching (`+16.07% → -0.38%` relative ΔNLL, `KL 0.3816 → 0.0233` [`16.3×` drop], `Top-1 37.4% → 79.6%`, `EV 82.8% → 96.2%`). However, it introduced two production blockers: **benign fidelity regressed** (`+5.64% → +11.63%` ΔNLL, `KL 0.1335 → 0.1892`, val utilization `67.5%`) and **full-sequence `[0..L+3]` patching exploded** (`+33.66%` benign ΔNLL) because `[BOS, 1, 2, EOS]` tokens were excluded during training.
+- **Head-to-head H2 interpretability breakthrough (Stage 3 — `PARTIALLY SUPPORTED`):**
+  - **Exact 1-AA catalytic localization:** Single ID SAE latents (`z[5959]` for His; `z[16301]` for Ser, `5/5` folds) achieve **`0.9536` CW-AUPRC** (`96.1%` of L6 probe ceiling, `0.966` natural `z > 0` F1) and **`0.8716` CW-AUPRC** (`87.7%` of L6 probe ceiling, `0.819` natural F1), crushing dual-normalization 5-seed Random 32K by `+0.195` to `+0.310` CW-AUPRC.
+  - **Compositional S1-pocket wall circuits:** While single (`k = 1`) S1-pocket separation remains modest, an **`8`-latent ID SAE circuit reaches `0.8214` CW-AUROC** (`SW = 0.911`) on Trypsin vs. Chymotrypsin — exceeding Stage 1's full 384-D Layer 6 linear probe (`0.7685`) — driven by sharp **S1-pocket wall latents** (`z[14657]`, `98.6%` peak at `SWG216 +19`; `z[2024]`, `97.5%` peak at `PGVY228 +29`). Only `0.0–2.3%` of top-10 peaks hit `Asp189/Ser189` (`-6`), and broad 6-/12-AA PROSITE spans still favor Native/PCA.
+  - **Sparse specificity & functional dimensionality:** Dual-normalization 5-seed Random 32K revealed that most of the `<1%` BG natural `z > 0` F1 increase over Trial 140 (`0.734 → 0.951`) is normalization-driven (`Random` jumped `0.427 → 0.928`), while ID learning expanded the qualifying `<1%` BG repertoire by **`30×–870×`** (`12,201` vs `14` latents) and boosted high-specificity functional `eRank` by **`4.25×`** (`67.99` across `127` latents vs `15.99` / `17` in Trial 140).
+
+![Path B Stage 3 catalytic localization](figures/path_b_id_protease_sae/05_stage3_catalytic_localization_id_vs_ood.png)
+
 ## Current Reference Models
 
-Original seed `42` checkpoint identities remain the locked representatives; the lowest-NLL seed is never substituted.
+Original seed `42` checkpoint identities remain the locked benign representatives; the lowest-NLL seed is never substituted. The Stage 2 in-distribution checkpoint is an **exploratory single-seed (`42`) Layer 6 `[2:-2]` residue-only model** and is not yet a production replacement.
 
-| Reference Role | Trial | Width | Realized L0 | Rel. NLL Degradation | KL (nats/res) | Explained Variance | Final Utilization |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Sparse fidelity reference | 140 | 32,768 | 31.93 | 5.629% | 0.13350 | 95.68% | 91.50% |
-| Sparse balanced reference | 40 | 16,384 | 31.94 | 6.612% | 0.14047 | 95.59% | 99.11% |
-| Dense diagnostic (non-sparse) | 150 | 32,768 | 63.83 | 4.527% | 0.10578 | 96.61% | 95.06% |
+| Reference Role | Model / Trial | Width | Realized L0 | Benign Rel. ΔNLL | Benign KL | S1A Rel. ΔNLL (`[2:-2]`) | S1A KL (`[2:-2]`) | Final / Val Util. |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Frozen sparse benign reference (3-seed) | Trial 140 (seed 42) | 32,768 | 31.93 | 5.629% | 0.1335 | 16.072% | 0.3816 | 91.50% / 90.86% |
+| Frozen sparse balanced reference (3-seed) | Trial 40 (seed 42) | 16,384 | 31.94 | 6.612% | 0.1405 | — | — | 99.11% |
+| Frozen dense diagnostic (1-seed) | Trial 150 (seed 42) | 32,768 | 63.83 | 4.527% | 0.1058 | — | — | 95.06% |
+| Exploratory ID protease SAE (`[2:-2]`, 1-seed) | `id_mixed_s1a70_l6_32k_k32` | 32,768 | 32.00 | 11.630%* | 0.1892* | **-0.376%** | **0.0233** | 85.47% / 67.53% |
 
-All values use 256 internal validation proteins (256 homology clusters, 67,783 valid residue targets) at `268,435,456` tokens. Exact paths, SHA-256 hashes, and all six replicated sparse models are recorded in [`replicated_reference_manifest.json`](results/summaries/independent_replication/replicated_reference_manifest.json) and [`final_seed_metrics.csv`](results/summaries/independent_replication/final_seed_metrics.csv).
+*\*`id_mixed_s1a70_l6_32k_k32` benign metrics shown under matched `[2:-2]` residue patching; full-sequence `[0..L+3]` patching degrades benign ΔNLL to `33.66%` (`KL = 0.477`).*
+
+Exact paths, SHA-256 hashes, and manifests are recorded in [`replicated_reference_manifest.json`](results/summaries/independent_replication/replicated_reference_manifest.json), [`final_seed_metrics.csv`](results/summaries/independent_replication/final_seed_metrics.csv), and [`experiment_manifest_stage2.json`](results/summaries/path_b_id_protease_sae/experiment_manifest_stage2.json).
 
 ## Repository Navigation
 
 - [`analysis/`](analysis/): Reusable analytical library organized by function (`fidelity/`, `dictionary/`, `interpretability/`, `statistics/`, `visualization/`).
-- [`experiments/`](experiments/): Experiment orchestration pipelines organized by scientific purpose (`architecture_screening/`, `training_convergence/`, `behavioral_fidelity/`, `independent_replication/`, `standalone_benchmarks/`, `exploratory_notebooks/`).
-- [`topk_sae/`](topk_sae/): Top-K, BatchTopK, and JumpReLU SAE models, indexed activation cache, and frozen sweep runners.
-- [`scripts/`](scripts/): Standalone evaluation, reconstruction, and launcher scripts.
-- [`figures/`](figures/): 300-DPI PNG research figures organized by topic (`behavioral_fidelity/`, `dictionary_quality/`, `feature_reproducibility/`, `architecture_screening/`, `training_convergence/`, `standalone_benchmarks/`), indexed in [`figures/figure_manifest.csv`](figures/figure_manifest.csv).
+- [`experiments/`](experiments/): Experiment orchestration pipelines organized by scientific purpose (`architecture_screening/`, `training_convergence/`, `behavioral_fidelity/`, `independent_replication/`, `biological_feature_discovery/`, `incremental_interpretability/`, `path_b_id_protease_sae/`, `standalone_benchmarks/`, `exploratory_notebooks/`).
+- [`topk_sae/`](topk_sae/): Top-K, BatchTopK, and JumpReLU SAE models, in-distribution training utilities, indexed activation cache, and frozen sweep runners.
+- [`scripts/`](scripts/): Standalone evaluation, reconstruction, and launch scripts.
+- [`figures/`](figures/): `108` 300-DPI PNG-only research figures organized by topic (`behavioral_fidelity/`, `dictionary_quality/`, `feature_reproducibility/`, `architecture_screening/`, `training_convergence/`, `standalone_benchmarks/`, `biological_feature_discovery/`, `trial_140_incremental_value/`, `path_b_id_protease_sae/`), indexed in [`figures/figure_manifest.csv`](figures/figure_manifest.csv).
 - [`results/summaries/`](results/summaries/): Compact canonical CSV/JSON summaries organized by scientific topic.
-- [`tests/`](tests/): CPU regression and scientific-invariant test suite.
+- [`tests/`](tests/): CPU regression and scientific-invariant test suite (`201` tests).
 - [`project_reports/`](project_reports/): Immutable chronological research log.
 
 ## Reproducibility
@@ -56,31 +76,33 @@ All values use 256 internal validation proteins (256 homology clusters, 67,783 v
 From the repository root using the verified Python environment:
 
 ```bash
-# Run full CPU regression suite (174 tests)
+# Run full CPU regression & scientific-invariant suite (201 tests locally)
 CUDA_VISIBLE_DEVICES="" PYTHONPATH="$PWD/results/20261210/sprint4/runtime_packages" \
-    /home/svs25/.conda/envs/sae/bin/python -m pytest tests -q
+    /home/svs25/.conda/envs/sae/bin/python -m pytest tests -q -ra
 
 # Regenerate primary 300-DPI PNG figures from canonical summaries (CPU-only, no checkpoints required)
 CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.replication_figures
 CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.qualification_gaps_figure
 CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.behavioral_fidelity_figures
 CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.standalone_benchmark_figures
+CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.path_b_stage1_figures
+CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.path_b_stage2_figures
+CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.path_b_stage3_figures
 ```
 
 Model checkpoints, activation memmaps, raw per-feature arrays, and SQLite sweep databases remain local and Git-ignored. See [`docs/reproducibility.md`](docs/reproducibility.md).
 
 ## Current Limitations
 
-- **Production qualification (`Gate Q`) is BLOCKED:** `0/6` sparse references meet behavioral targets (`<5%` NLL, `<=0.05` KL, `>=85%` Top-1); Trial 140 also misses `>=95%` utilization.
-- **Independent confirmation (`Gate W`) is NOT RUN:** The reserved 368-protein cohort remains untouched.
-- **Observational biological interpretation (`Gate AA`) is PARTIAL:** Zero InterPro families reach `>=10` clusters in both selection and internal evaluation; explicit-negative and residue-coordinate contracts are not yet established.
-- **Causal promotion (`Gate F`) is BLOCKED:** No causal control or functional protein steering claims are supported.
+- **Production qualification (`Gate Q`) is BLOCKED:** `0/6` replicated benign sparse models meet behavioral targets (`<5%` NLL, `<=0.05` KL, `>=85%` Top-1), and exploratory `id_mixed_s1a70_l6_32k_k32` (`seed = 42` only) regresses benign fidelity (`+11.63%` ΔNLL) and exhibits `[BOS, 1, 2, EOS]` full-sequence patching fragility (`+33.66%` ΔNLL).
+- **Independent confirmation (`Gate W` & independent bio confirmation) is NOT RUN:** The reserved 368-protein behavioral confirmation cohort (`726` sequences) remains completely untouched, and Path B Stage 3 interpretability findings remain exploratory on non-reserved cohorts (with small EC effective cluster counts $G_{\text{eff}} = 8.8$–$9.9$).
+- **Causal promotion (`Gate F`) is BLOCKED:** No causal ablation, inference-time steering, or functional protein generation claims are yet supported.
 
 ## Detailed Documentation
 
 - [`docs/research_status.md`](docs/research_status.md) — Scientific gate statuses and chronological report index
 - [`docs/methodology.md`](docs/methodology.md) — Backbone, intervention, metric, and statistical definitions
-- [`docs/results_index.md`](docs/results_index.md) — Topic-organized figure and canonical summary index
+- [`docs/results_index.md`](docs/results_index.md) — Topic-organized figure and canonical summary index (`108` PNGs)
 - [`docs/reproducibility.md`](docs/reproducibility.md) — Environment, reproduction commands, and provenance limits
 - [`docs/repository_layout.md`](docs/repository_layout.md) — Module map, file taxonomy, and compatibility exceptions
 

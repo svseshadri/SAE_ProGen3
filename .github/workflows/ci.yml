@@ -1,0 +1,86 @@
+name: CPU Tests & Repository Hygiene
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  cpu-ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+
+      - name: Install lightweight CPU dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
+          pip install numpy scipy pandas scikit-learn matplotlib statsmodels optuna pyyaml pytest
+
+      - name: Check whitespace and git diff hygiene
+        run: |
+          git diff --check
+
+      - name: Verify PNG-only research figures and manifest integrity
+        run: |
+          python - <<'PY'
+          import csv
+          from pathlib import Path
+
+          root = Path(".")
+          pdf_svg = sorted(
+              str(p)
+              for ext in ("*.pdf", "*.svg")
+              for p in (root / "figures").rglob(ext)
+          )
+          assert not pdf_svg, f"Disallowed PDF/SVG under figures/: {pdf_svg}"
+
+          manifest = root / "figures" / "figure_manifest.csv"
+          with manifest.open(newline="") as f:
+              rows = list(csv.DictReader(f))
+          missing = [r["figure_path"] for r in rows if not (root / r["figure_path"]).exists()]
+          assert rows, "figures/figure_manifest.csv is empty"
+          assert not missing, f"Missing PNGs referenced in figure_manifest.csv: {missing}"
+          print(f"Verified {len(rows)} research PNGs in figure_manifest.csv (0 missing, 0 PDF/SVG).")
+          PY
+
+      - name: Verify Markdown relative links
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          root = Path(".").resolve()
+          md_files = [root / "README.md"] + sorted((root / "docs").glob("*.md")) + sorted((root / "results" / "summaries").glob("*/README.md"))
+          broken = []
+          for md in md_files:
+              text = md.read_text(encoding="utf-8")
+              for m in re.finditer(r"\[[^\]]+\]\(([^)]+)\)", text):
+                  target = m.group(1).strip()
+                  if not target or target.startswith(("http://", "https://", "#", "mailto:")):
+                      continue
+                  target_path = target.split("#", 1)[0]
+                  if not target_path:
+                      continue
+                  resolved = (md.parent / target_path).resolve()
+                  if not resolved.exists():
+                      broken.append((str(md.relative_to(root)), target))
+          assert not broken, f"Broken Markdown links detected: {broken}"
+          print(f"Verified Markdown relative links across {len(md_files)} files (0 broken).")
+          PY
+
+      - name: Run CPU regression and scientific-invariant tests
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+        run: |
+          python -m pytest tests -q -ra

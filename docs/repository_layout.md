@@ -6,10 +6,11 @@ This repository is organized by scientific function and experiment purpose rathe
 
 ```text
 .
+├── .github/workflows/         # Automated CPU tests, PNG-only figure, and link-integrity CI
 ├── analysis/                  # Reusable scientific analysis & visualization modules
 │   ├── fidelity/              # Behavioral metrics, error distribution, reproducibility, alignment
 │   ├── dictionary/            # Cross-seed geometry/activation, effective diversity, Pareto
-│   ├── interpretability/      # Feature atlas, enrichment, provenance, observational contracts
+│   ├── interpretability/      # Feature atlas, enrichment, OOD/ID benchmarks, multi-layer probing
 │   ├── statistics/            # Cluster bootstrap, convergence stats, causal/directionality stats
 │   └── visualization/         # Active 300-DPI PNG-only figure generators
 ├── experiments/               # Experiment-specific orchestration & standalone benchmarks
@@ -17,12 +18,15 @@ This repository is organized by scientific function and experiment purpose rathe
 │   ├── training_convergence/
 │   ├── behavioral_fidelity/
 │   ├── independent_replication/
+│   ├── biological_feature_discovery/
+│   ├── incremental_interpretability/
+│   ├── path_b_id_protease_sae/
 │   ├── standalone_benchmarks/ # Isolated non-biological benchmarks & reliability harness
 │   └── exploratory_notebooks/
-├── topk_sae/                  # SAE model architectures, indexed cache, and frozen sweep runners
+├── topk_sae/                  # SAE model architectures, ID training utils, indexed cache, frozen sweeps
 ├── scripts/                   # Standalone evaluation, reconstruction, and launch scripts
-├── tests/                     # CPU regression and scientific-invariant tests
-├── figures/                   # 300-DPI PNG figures organized by topic + canonical manifest
+├── tests/                     # CPU regression and scientific-invariant tests (201 tests)
+├── figures/                   # 108 300-DPI PNG-only figures organized by topic + figure_manifest.csv
 ├── results/summaries/         # Compact canonical CSV/JSON summaries (raw runtime artifacts ignored)
 ├── docs/                      # Active scientific navigation and methodology docs
 ├── project_reports/           # Immutable chronological research log (untouched)
