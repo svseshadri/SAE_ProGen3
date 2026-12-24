@@ -1,0 +1,195 @@
+{
+  "experiment": "path_b_milestone2b_3seed_replication_and_correspondence",
+  "timestamp_utc": "2026-12-24T11:06:01.863863+00:00",
+  "git_head": "deaddc257a59352a7f3f85de59341257bedc63c6",
+  "working_tree_clean": false,
+  "replicated_model": "m2a_s1a10_fullseq_auxk",
+  "seeds": [
+    42,
+    137,
+    256
+  ],
+  "s1a_fraction": 0.1,
+  "token_budget": 268435456,
+  "normalization_match_vs_seed42": {
+    "max_abs_mean_diff": 0.0,
+    "max_abs_std_diff": 0.0
+  },
+  "training_pools_meta": {
+    "benign_sequences": 5136,
+    "benign_clusters": 2620,
+    "benign_full_clm_tokens": 1381750,
+    "benign_residue_tokens": 1361206,
+    "s1a_sequences": 13586,
+    "s1a_clusters": 3190,
+    "s1a_full_clm_tokens": 3598224,
+    "s1a_residue_tokens": 3543880,
+    "token_scope": "full_sequence_[0..L+3]_including_BOS_1_2_EOS"
+  },
+  "test_meta": {
+    "pt_path": "data/embeddings/s1a70_test_layer6_raw.pt",
+    "csv_path": "data/processed/s1a70/s1a70_test.csv",
+    "hidden_index": 6,
+    "n_sequences": 7963,
+    "n_clusters": 3772,
+    "n_total_tokens_with_specials": 2134528,
+    "n_special_tokens_excluded": 31852,
+    "n_residue_tokens": 2102676,
+    "s1a_residue_tokens": 707189,
+    "bg_residue_tokens": 1395487,
+    "s1a_residue_fraction": 0.3363280885880659,
+    "token_slice": "[2:-2]"
+  },
+  "training_summaries_new_seeds": {
+    "seed_137": {
+      "tokens_processed": 268435456,
+      "optimizer_steps": 65536,
+      "clipped_steps": 0,
+      "loaded_from_completed_phase_a": true
+    },
+    "seed_256": {
+      "tokens_processed": 268435456,
+      "optimizer_steps": 65536,
+      "clipped_steps": 0,
+      "loaded_from_completed_phase_a": true
+    }
+  },
+  "checkpoint_provenance": {
+    "seed_42": {
+      "reused_from_milestone2a": true,
+      "checkpoint_path": "results/20261224/path_b_production_retraining/m2a_s1a10_fullseq_auxk_seed42/milestone_268435456.pt",
+      "checkpoint_sha256": "08ef87cf064af4a946c4b1b0c8277d0ca6513d6dcdf0ef228729d71ca2a25f05",
+      "norm_path": "results/20261224/path_b_production_retraining/m2a_s1a10_fullseq_auxk_seed42/normalization_m2a_s1a10_fullseq_auxk.pt",
+      "norm_sha256": "42704da051ed7b002c8b237c0d8ac311c61ff0e368e6ff31efa9ad432bcd0682"
+    },
+    "seed_137": {
+      "reused_from_milestone2a": false,
+      "checkpoint_path": "results/20261224/path_b_production_retraining/m2a_s1a10_fullseq_auxk_seed137/milestone_268435456.pt",
+      "checkpoint_sha256": "0fb1535d3accf2827c942607554b140dc884f7bd297582d64946c19b9b15f72f",
+      "norm_path": "results/20261224/path_b_production_retraining/m2a_s1a10_fullseq_auxk_seed137/normalization_m2a_s1a10_fullseq_auxk.pt",
+      "norm_sha256": "42704da051ed7b002c8b237c0d8ac311c61ff0e368e6ff31efa9ad432bcd0682"
+    },
+    "seed_256": {
+      "reused_from_milestone2a": false,
+      "checkpoint_path": "results/20261224/path_b_production_retraining/m2a_s1a10_fullseq_auxk_seed256/milestone_268435456.pt",
+      "checkpoint_sha256": "5aaef789b6ccf3bad41f3b6d781fc643785145664f6feb14862922ea279e0d70",
+      "norm_path": "results/20261224/path_b_production_retraining/m2a_s1a10_fullseq_auxk_seed256/normalization_m2a_s1a10_fullseq_auxk.pt",
+      "norm_sha256": "42704da051ed7b002c8b237c0d8ac311c61ff0e368e6ff31efa9ad432bcd0682"
+    }
+  },
+  "dictionary_wide_512_geom_correspondence": {
+    "42-137": {
+      "mean_max_cos": 0.597,
+      "median_max_cos": 0.5842,
+      "frac_ge_070": 0.3164,
+      "frac_ge_090": 0.0566,
+      "null_cos_p99": 0.1417
+    },
+    "42-256": {
+      "mean_max_cos": 0.5922,
+      "median_max_cos": 0.5806,
+      "frac_ge_070": 0.3047,
+      "frac_ge_090": 0.0352,
+      "null_cos_p99": 0.1463
+    },
+    "137-256": {
+      "mean_max_cos": 0.5945,
+      "median_max_cos": 0.5848,
+      "frac_ge_070": 0.3164,
+      "frac_ge_090": 0.0469,
+      "null_cos_p99": 0.1445
+    }
+  },
+  "scientific_invariants": {
+    "backbone_fingerprint": "88fa87ffbca6a5da6975f0dc424da661d4251733339f6b247711617437a02162",
+    "backbone_preserved": true,
+    "hook_boundary_equivalence_passed": true,
+    "identity_patch_max_abs_logit_diff": 0.0,
+    "additive_zero_delta_max_abs_hidden_diff": 0.0,
+    "additive_zero_delta_max_abs_logit_diff": 0.0
+  },
+  "anti_leakage": {
+    "reserved_368_files_opened": false,
+    "train_vs_val": {
+      "accession_overlap": 0,
+      "exact_sequence_overlap": 0,
+      "cluster_id_overlap": 0
+    },
+    "test_vs_val": {
+      "accession_overlap": 0,
+      "exact_sequence_overlap": 0,
+      "cluster_id_overlap": 0
+    },
+    "train_vs_test": {
+      "accession_overlap": 0,
+      "exact_sequence_overlap": 0,
+      "cluster_id_overlap": 0
+    },
+    "zero_reserved_overlap_guaranteed": true
+  },
+  "protected_artifacts_pre": {
+    "screening_sae_py_sha256": "a654f0ba63f80336caa9507141e4ff0a83441a9b119321c68b6ff1ee82145eec",
+    "screening_sae_py_untouched": true,
+    "trial_140_checkpoint_sha256": "abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15",
+    "trial_140_checkpoint_untouched": true,
+    "benign_normalization_sha256": "6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5",
+    "benign_normalization_untouched": true,
+    "stage2_id_sae_checkpoint_sha256": "be97a1c74b9ad2c447e98bc63799ce34f23e87a2e2dd4b844034a88cb3108a43",
+    "stage2_id_sae_checkpoint_untouched": true,
+    "stage2_id_normalization_sha256": "a3f17718cb29c4b290a692e21150d7fc0b70fdd96b59f12b5bcc7313d5a46995",
+    "stage2_id_normalization_untouched": true,
+    "m2a_s1a10_seed42_checkpoint_sha256": "08ef87cf064af4a946c4b1b0c8277d0ca6513d6dcdf0ef228729d71ca2a25f05",
+    "m2a_s1a10_seed42_checkpoint_untouched": true,
+    "m2a_s1a10_seed42_norm_sha256": "42704da051ed7b002c8b237c0d8ac311c61ff0e368e6ff31efa9ad432bcd0682",
+    "m2a_s1a10_seed42_norm_untouched": true
+  },
+  "protected_artifacts_post": {
+    "screening_sae_py_sha256": "a654f0ba63f80336caa9507141e4ff0a83441a9b119321c68b6ff1ee82145eec",
+    "screening_sae_py_untouched": true,
+    "trial_140_checkpoint_sha256": "abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15",
+    "trial_140_checkpoint_untouched": true,
+    "benign_normalization_sha256": "6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5",
+    "benign_normalization_untouched": true,
+    "stage2_id_sae_checkpoint_sha256": "be97a1c74b9ad2c447e98bc63799ce34f23e87a2e2dd4b844034a88cb3108a43",
+    "stage2_id_sae_checkpoint_untouched": true,
+    "stage2_id_normalization_sha256": "a3f17718cb29c4b290a692e21150d7fc0b70fdd96b59f12b5bcc7313d5a46995",
+    "stage2_id_normalization_untouched": true,
+    "m2a_s1a10_seed42_checkpoint_sha256": "08ef87cf064af4a946c4b1b0c8277d0ca6513d6dcdf0ef228729d71ca2a25f05",
+    "m2a_s1a10_seed42_checkpoint_untouched": true,
+    "m2a_s1a10_seed42_norm_sha256": "42704da051ed7b002c8b237c0d8ac311c61ff0e368e6ff31efa9ad432bcd0682",
+    "m2a_s1a10_seed42_norm_untouched": true
+  },
+  "reserved_368_confirmation_untouched": true,
+  "gpu_verification": {
+    "hostname": "coltrane.egr.duke.edu",
+    "requested_device": "cuda:0",
+    "cuda_visible_devices": "5",
+    "cuda_available": true,
+    "torch_device_count": 1,
+    "torch_device_name": "NVIDIA L40S",
+    "nvidia_smi_summary": "0, GPU-e7a5247a-864a-337b-1f11-33e482c61251, NVIDIA L40S, 41349 MiB, 46068 MiB, 0 %\n1, GPU-12d758f1-1450-3f1c-e472-a3c2df5db730, NVIDIA L40S, 41349 MiB, 46068 MiB, 0 %\n2, GPU-dc395a35-e747-5621-ad20-1d7110f7d6fd, NVIDIA L40S, 15623 MiB, 46068 MiB, 0 %\n3, GPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, NVIDIA L40S, 4995 MiB, 46068 MiB, 16 %\n4, GPU-b7d60129-3c7c-be12-1d8b-000380b07136, NVIDIA L40S, 0 MiB, 46068 MiB, 0 %\n5, GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615, NVIDIA L40S, 3 MiB, 46068 MiB, 0 %\n6, GPU-f0a00519-5a36-4550-2515-da48df1cf6df, NVIDIA L40S, 19083 MiB, 46068 MiB, 100 %\n7, GPU-5fbc02bc-7a1b-5150-fbef-222b4714867c, NVIDIA L40S, 9797 MiB, 46068 MiB, 83 %",
+    "active_compute_apps": "GPU-e7a5247a-864a-337b-1f11-33e482c61251, 4040349, VLLM::Worker_TP0, 41314 MiB\nGPU-12d758f1-1450-3f1c-e472-a3c2df5db730, 4040350, VLLM::Worker_TP1, 41314 MiB\nGPU-dc395a35-e747-5621-ad20-1d7110f7d6fd, 4039891, /home/jk661/.conda/envs/cope/bin/python, 15614 MiB\nGPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, 4041294, /home/jk661/.conda/envs/chai1/bin/python, 1884 MiB\nGPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, 4041620, /home/jk661/.conda/envs/devant/bin/python, 428 MiB\nGPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, 14155, /home/jk661/.conda/envs/boltz/bin/python3.11, 2694 MiB\nGPU-f0a00519-5a36-4550-2515-da48df1cf6df, 3981128, /home/jk661/.conda/envs/esmfold2/bin/python, 19074 MiB\nGPU-5fbc02bc-7a1b-5150-fbef-222b4714867c, 9200, /home/jk661/dive/envs/dive-gate0-protein-target/bin/python, 9788 MiB"
+  },
+  "software": {
+    "python": "3.10.20",
+    "torch": "2.5.1+cu124",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3"
+  },
+  "cli_invocation": "/home/svs25/SAE/experiments/path_b_id_protease_sae/run_milestone2b_replication.py --device cuda:0 --resume-phase-b2",
+  "resumed_phase_b2": true,
+  "prior_phase_a_b1_wall_seconds": 6807.0,
+  "total_wall_seconds": 745.81,
+  "combined_milestone2b_wall_seconds": 7552.81,
+  "peak_rss_mb": 13101.58,
+  "outputs": {
+    "summary_dir": "results/summaries/path_b_production_retraining",
+    "files": [
+      "m2b_3seed_fidelity_summary.csv",
+      "m2b_3seed_interpretability_summary.csv",
+      "m2b_3seed_biochemical_inspection.csv",
+      "m2b_cross_seed_correspondence.csv",
+      "experiment_manifest_m2b.json"
+    ]
+  }
+}

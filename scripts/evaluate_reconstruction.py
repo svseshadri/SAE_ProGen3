@@ -15,8 +15,26 @@ PROGEN3_SRC = REPO_ROOT / "progen3" / "src"
 if str(PROGEN3_SRC) not in sys.path:
     sys.path.insert(0, str(PROGEN3_SRC))
 
-from progen3.batch_preparer import ProGen3BatchPreparer
-from progen3.modeling import ProGen3ForCausalLM
+try:
+    from progen3.batch_preparer import ProGen3BatchPreparer
+    from progen3.modeling import ProGen3ForCausalLM
+except ImportError as _progen3_import_err:  # pragma: no cover - CPU-only CI without optional progen3 deps
+    _PROGEN3_IMPORT_ERROR = _progen3_import_err
+
+    class _UnavailableProGen3Symbol:
+        def __init__(self, *args: Any, **kwargs: Any) -> None:
+            raise ImportError(
+                "ProGen-3 runtime dependencies are unavailable in this environment."
+            ) from _PROGEN3_IMPORT_ERROR
+
+        @classmethod
+        def from_pretrained(cls, *args: Any, **kwargs: Any) -> Any:
+            raise ImportError(
+                "ProGen-3 runtime dependencies are unavailable in this environment."
+            ) from _PROGEN3_IMPORT_ERROR
+
+    ProGen3BatchPreparer = _UnavailableProGen3Symbol  # type: ignore[assignment,misc]
+    ProGen3ForCausalLM = _UnavailableProGen3Symbol  # type: ignore[assignment,misc]
 from topk_sae.models.train_topk_sae import TopKSAE
 
 
