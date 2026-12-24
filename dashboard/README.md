@@ -55,13 +55,23 @@ Open **`http://localhost:3000`** in your local browser.
 
 ### Accessing Remotely via SSH Port Forwarding
 
-Because the application binds strictly to `127.0.0.1:3000` on the compute host (`coltrane`), forward port `3000` from your laptop:
+Because the application binds strictly to `127.0.0.1:3000` on the compute host (`coltrane`), forward port `3000` from your own computer's terminal:
 
 ```bash
-ssh -L 3000:localhost:3000 svs25@coltrane
+ssh -N -L 3000:127.0.0.1:3000 svs25@coltrane.egr.duke.edu
 ```
 
 Then open **`http://localhost:3000`** on your local machine.
+
+### Running Directly on a Local Machine
+
+`scripts/prepare_data.py` uses only the Python standard library, so on a personal laptop without the `coltrane` conda path run:
+
+```bash
+npm install
+python3 scripts/prepare_data.py
+npm run build && npm run start
+```
 
 ---
 
@@ -75,7 +85,7 @@ Then open **`http://localhost:3000`** on your local machine.
 | `npm run start` | Serves the production build on `127.0.0.1:3000`. |
 | `npm run typecheck` | Runs `tsc --noEmit`. |
 | `npm run lint` | Runs ESLint across the dashboard codebase. |
-| `npm test` | Runs Vitest unit tests (`__tests__/data-and-format.test.ts`). |
+| `npm test` | Runs Vitest unit tests (`16` tests across `__tests__/data-and-format.test.ts` and `__tests__/structure-proxy.test.ts`). |
 
 ---
 
@@ -95,4 +105,4 @@ Then open **`http://localhost:3000`** on your local machine.
 
 - **Empty atlas or missing data warning:** Run `npm run data:prepare` from `dashboard/`. Confirm `dashboard/.generated/atlas_compact.json` and `dashboard/.generated/data_source_manifest.json` exist.
 - **Missing local non-reserved exemplar files:** If `results/20261224/feature_atlas_v2/` is unavailable on a fresh clone, `prepare_data.py` still builds from tracked `results/summaries/` CSVs and marks unavailable optional sources in `/methods#provenance`.
-- **3D AlphaFold viewer shows offline fallback:** Structure files fetch live from `https://alphafold.ebi.ac.uk/files/AF-<ACCESSION>-F1-model_v4.pdb`. If your browser is offline or EBI has no model for a specific accession, the viewer displays an informative fallback while residue activation heatmaps and `Ser195` offset tracks remain fully interactive.
+- **3D Structure viewer shows unavailable / fallback badge:** Structures resolve dynamically via the zero-disk server proxy `/api/structures/[accession]` (in-memory 50-entry LRU cache, zero `.pdb`/`.cif` files written to disk). The proxy queries the AlphaFold DB Prediction API first (`uniprotExactNumbering: true`, enabling per-residue `#635BFF → #F59E0B` activation overlays and peak sticks at `z ≥ 0.5 · max_z`) and falls back automatically to RCSB PDB (rendering a neutral cartoon with an unmapped-numbering badge). If offline or absent from both databases, sequence activation heatmaps and `Ser195` offset tracks remain fully interactive.
