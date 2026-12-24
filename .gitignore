@@ -125,3 +125,15 @@ results/summaries/path_b_production_retraining/*
 !results/summaries/path_b_production_retraining/*.csv
 !results/summaries/path_b_production_retraining/*.json
 !results/summaries/path_b_production_retraining/*.md
+
+!results/summaries/independent_confirmation/
+results/summaries/independent_confirmation/*
+!results/summaries/independent_confirmation/*.csv
+!results/summaries/independent_confirmation/*.json
+!results/summaries/independent_confirmation/*.md
+
+!results/summaries/protease_feature_atlas/
+results/summaries/protease_feature_atlas/*
+!results/summaries/protease_feature_atlas/*.csv
+!results/summaries/protease_feature_atlas/*.json
+!results/summaries/protease_feature_atlas/*.md

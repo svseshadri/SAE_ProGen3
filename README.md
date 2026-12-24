@@ -2,7 +2,7 @@
 
 ## Overview
 
-We investigate sparse autoencoder (SAE) representations of frozen autoregressive protein-language-model activations (ProGen-3 112M, primarily hidden tuple index 6), spanning predictive behavioral fidelity, dictionary formation, cross-seed stability, equalized observational interpretability benchmarks, multi-layer probing, and in-distribution protease SAE discovery. Production behavioral qualification (`Gate Q`), independent confirmation (`Gate W`), and causal control / functional protein generation (`Gate F`) have **not** yet been established.
+We investigate sparse autoencoder (SAE) representations of frozen autoregressive protein-language-model activations (ProGen-3 112M, primarily hidden tuple index 6), spanning predictive behavioral fidelity, dictionary formation, cross-seed stability, equalized observational interpretability benchmarks, multi-layer probing, in-distribution protease SAE discovery, and independent behavioral (`Gate W`) and prospective biological confirmation. Strict absolute production thresholds (`Gate Q`) remain unmet on benign proteins, and causal control / functional protein generation (`Gate F`) have **not** yet been executed.
 
 ## Main Scientific Findings
 
@@ -45,12 +45,17 @@ In equalized 5-fold cluster-stratified benchmarks on curation-matched (`6,170` s
 - **Production full-sequence AuxK retraining & 3-seed replication (Milestones 2A–2B — `COMPLETE`):**
   - Mixing **`10%` S1A + `90%` Trial 140 benign CLM** over full `[0..L+3]` tokens (including `[BOS, 1, 2, EOS]`) with AuxK dead-latent loss (`m2a_s1a10_fullseq_auxk`, Layer 6, `32K`, `TopK=32`, `268.4M` tokens) across **3 independent seeds (`42, 137, 256`)** eliminated both Stage 2 production blockers: full-sequence benign ΔNLL dropped to **`5.439% ± 0.139 pp`** (`3/3` seeds beating frozen Trial 140's `5.630%`, with `≤0.005 pp` special-token drift), S1A KL dropped **`13.25×`** (`0.3816 → 0.02880 ± 0.00009`, ΔNLL `-0.316% ± 0.016 pp`), and held-out `s1a70_test` utilization reached **`100.00% ± 0.00%`** (`0.00%` dead).
   - Across all 3 seeds, single latents sharpen exact 1-AA catalytic localization to **`0.9723 ± 0.0037` CW-AUPRC (His)** and **`0.9715 ± 0.0073` CW-AUPRC (Ser)** (`97.9%` / `97.8%` of L6 384-D probe ceiling), `k = 8` max-pool Trypsin vs Chymotrypsin reaches **`0.8006 ± 0.0059` CW-AUROC** (`3/3` seeds `≥ 0.78`), and cross-seed mechanistic correspondence confirms **`99.0–99.2%`** exact peak-AA agreement on catalytic Ser (`cos = 0.86–0.88`, `ρ = 0.94–0.97`), **`98.1–98.6%`** on catalytic His, and **`93.0–96.0%`** on S1-pocket `Val213 (+14)` (`cos = 0.87–0.93`, `ρ = 0.93–0.96`; random-pair `p99 ≈ 0.14`), while single-latent (`k = 1`) Tryp/Chym selection exhibits compositional degeneracy across seeds (`seed 42` vs `137/256`).
+- **Independent Behavioral (`Gate W`) & Prospective Biological Confirmation (Milestones 3A–3B — `COMPLETE`):**
+  - **One-shot `Gate W` (`368` reserved clusters / `726` sequences, `B = 2,000` cluster bootstraps):** `m2a_s1a10_fullseq_auxk` confirms **`5.954% ± 0.187 pp`** CW Rel ΔNLL (`6.007%` on `726` seqs) vs Frozen Trial 140's `6.293%` (`6.335%`), passing `3/3` pre-registered non-inferiority, `3/3` point-estimate superiority (`-0.339 pp`), `2/3` strict paired CI superiority (`seeds 42, 137`), special-token invariance (`max |full − res| = 0.0081 pp`), `99.993–100.00%` reserved utilization, and exact `0.0` identity/zero-delta invariants (strict `<5.0%` Gate Q target remains unmet).
+  - **Prospective `0%` 70%-ID overlap biological confirmation (`ZERO` feature re-selection or probe refitting):** On newly fetched reviewed Swiss-Prot proteases (`159` S1A / `92` clu, `183` S8 / `88` clu, `318` length-matched BG / `|SMD_len| = 0.031`), frozen Milestone 2B latents confirm **`0.989 ± 0.015`** (His, `99.3%` exact peak AA, `100%` given firing) and **`0.816 ± 0.012`** (Ser, `91.0%` given firing) CW-AUPRC (crushing Trial 140 `0.618/0.306` and 5-seed Random `0.563/0.387`) and **`0.930 ± 0.038`** (vs BG) / **`0.939 ± 0.034`** (vs S8) `<1%` BG natural `z>0` CW-F1 (where Trial 140 and Random collapsed to `0.494`/`0.510` vs BG). On the segregated `IPR001314`-verified UniProtKB EC panel (`0%` 70%-ID overlap, `G_eff = 190.5–197.0`), discovery-frozen `k = 8` circuits reach **`0.741 ± 0.058`** (Tryp/Chym, `seed 137 = 0.756`, `seed 256 = 0.788`) and **`0.739 ± 0.023`** (Basic/Hyd), beating Trial 140 (`0.580`/`0.549`) on `3/3` seeds (`95%` CI `> 0`).
 
-![Milestone 2B 3-seed stability](figures/path_b_production_retraining/03_m2b_3seed_stability_fidelity_and_interpretability.png)
+- **Pre-Milestone 4 Protease Feature Atlas — Stage 1 (`COMPLETE`; Stage 2 LLM Auto-Interpretation strictly gated):** Profiled all `32,768` latents of `m2a_s1a10_seed137` against `36` structured UniProtKB `Release 2026_04` `ft_*`, S1A/S8 biochemical landmark, EC, and clade concepts over `8,022` non-reserved sequences (`4,619` clusters, verified `0%` 70%-ID overlap vs Milestone 3B held-out split; `0.0000` shuffled-label null FDR across `1.18M` tests). `seed 137` recovers **`23/30`** non-clade bio concepts (`19/25` residue concepts; mean best residue CW-AUPRC **`0.4299`** vs `0.2793` Random 32K [`+53.9%`] and `0.2963` Trial 140 [`+45.1%`]), spanning the full S1A catalytic triad (`His57`, `Asp102`, `Ser195`), oxyanion hole, all 3 conserved S1A disulfides, S1-pocket landmarks (`Asp189/Ser189`, `Val213`, `SWG216`, `PGVYTKV`), and convergent S8 subtilisin triad (`Asp32`, `His64`, `Ser221`), with a bounded **`361`-latent Stage 2 queue** (`146` verified + `215` unexplained local protease; `0` trivial) and `18` provisional Tier-1 steering candidates.
+
+![Milestone 3B prospective bio confirmation](figures/independent_confirmation/02_prospective_bio_confirmation_frozen_latents.png)
 
 ## Current Reference Models
 
-Original seed `42` checkpoint identities remain the locked benign representatives; the lowest-NLL seed is never substituted. The 3-seed **`m2a_s1a10_fullseq_auxk`** suite (`seeds 42, 137, 256`) is the validated full-sequence `[0..L+3]` protease-capable Layer 6 reference awaiting `Gate W` independent confirmation (the strict `<5%` benign ΔNLL / `<=0.05` KL / `>=85%` Top-1 production gate remains unmet).
+Original seed `42` checkpoint identities remain the locked benign representatives; the lowest-NLL seed is never substituted. The 3-seed **`m2a_s1a10_fullseq_auxk`** suite (`seeds 42, 137, 256`) is the `Gate W`-confirmed full-sequence `[0..L+3]` protease-capable Layer 6 reference (the strict `<5%` benign ΔNLL / `<=0.05` KL / `>=85%` Top-1 production gate remains unmet).
 
 | Reference Role | Model / Trial | Width | Realized L0 | Benign Rel. ΔNLL (`[0..L+3]`) | Benign KL (`[0..L+3]`) | S1A Rel. ΔNLL (`[0..L+3]`) | S1A KL (`[0..L+3]`) | Held-Out / Val Util. |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -70,9 +75,9 @@ Exact paths, SHA-256 hashes, and manifests are recorded in [`replicated_referenc
 - [`experiments/`](experiments/): Experiment orchestration pipelines organized by scientific purpose (`architecture_screening/`, `training_convergence/`, `behavioral_fidelity/`, `independent_replication/`, `biological_feature_discovery/`, `incremental_interpretability/`, `path_b_id_protease_sae/`, `standalone_benchmarks/`, `exploratory_notebooks/`).
 - [`topk_sae/`](topk_sae/): Top-K, BatchTopK, and JumpReLU SAE models, in-distribution training utilities, indexed activation cache, and frozen sweep runners.
 - [`scripts/`](scripts/): Standalone evaluation, reconstruction, and launch scripts.
-- [`figures/`](figures/): `112` 300-DPI PNG-only research figures organized by topic (`behavioral_fidelity/`, `dictionary_quality/`, `feature_reproducibility/`, `architecture_screening/`, `training_convergence/`, `standalone_benchmarks/`, `biological_feature_discovery/`, `trial_140_incremental_value/`, `path_b_id_protease_sae/`, `path_b_production_retraining/`), indexed in [`figures/figure_manifest.csv`](figures/figure_manifest.csv).
+- [`figures/`](figures/): `116` 300-DPI PNG-only research figures organized by topic (`behavioral_fidelity/`, `dictionary_quality/`, `feature_reproducibility/`, `architecture_screening/`, `training_convergence/`, `standalone_benchmarks/`, `biological_feature_discovery/`, `trial_140_incremental_value/`, `path_b_id_protease_sae/`, `path_b_production_retraining/`, `independent_confirmation/`, `protease_feature_atlas/`), indexed in [`figures/figure_manifest.csv`](figures/figure_manifest.csv).
 - [`results/summaries/`](results/summaries/): Compact canonical CSV/JSON summaries organized by scientific topic.
-- [`tests/`](tests/): CPU regression and scientific-invariant test suite (`208` tests).
+- [`tests/`](tests/): CPU regression and scientific-invariant test suite (`214` tests).
 - [`project_reports/`](project_reports/): Immutable chronological research log.
 
 ## Reproducibility
@@ -80,7 +85,7 @@ Exact paths, SHA-256 hashes, and manifests are recorded in [`replicated_referenc
 From the repository root using the verified Python environment:
 
 ```bash
-# Run full CPU regression & scientific-invariant suite (208 tests locally)
+# Run full CPU regression & scientific-invariant suite (214 tests locally)
 CUDA_VISIBLE_DEVICES="" PYTHONPATH="$PWD/results/20261210/sprint4/runtime_packages" \
     /home/svs25/.conda/envs/sae/bin/python -m pytest tests -q -ra
 
@@ -94,21 +99,23 @@ CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visua
 CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.path_b_stage3_figures
 CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.path_b_milestone2a_figures
 CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.path_b_milestone2b_figures
+CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.independent_confirmation_figures
+CUDA_VISIBLE_DEVICES="" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.protease_feature_atlas_figures
 ```
 
 Model checkpoints, activation memmaps, raw per-feature arrays, and SQLite sweep databases remain local and Git-ignored. See [`docs/reproducibility.md`](docs/reproducibility.md).
 
 ## Current Limitations
 
-- **Strict production qualification (`Gate Q`) remains BLOCKED:** `0/6` replicated benign sparse references and `0/3` `m2a_s1a10_fullseq_auxk` seeds (`5.439% ± 0.139 pp` benign ΔNLL, `KL = 0.1329`, `Top-1 = 77.13%`) satisfy the original strict benign behavioral targets (`<5%` NLL, `<=0.05` KL, `>=85%` Top-1), although `m2a_s1a10_fullseq_auxk` surpasses frozen Trial 140 on `3/3` seeds and eliminates S1A degradation (`-0.316%` ΔNLL, `KL = 0.0288`).
-- **Independent confirmation (`Gate W` & prospective bio confirmation) is NOT RUN:** The reserved 368-protein behavioral confirmation cohort (`726` sequences) remains completely untouched, and Milestone 2B interpretability findings remain evaluated on non-reserved discovery splits (with small EC effective cluster counts $G_{\text{eff}} = 8.8$–$9.9$).
-- **Causal promotion (`Gate F`) is BLOCKED:** No causal ablation, inference-time steering, or functional protein generation claims are yet supported.
+- **Strict production qualification (`Gate Q`) remains BLOCKED:** `0/6` replicated benign sparse references and `0/3` `m2a_s1a10_fullseq_auxk` seeds (`5.95%` reserved `Gate W` / `5.44%` internal benign ΔNLL, `KL = 0.139` / `0.133`, `Top-1 = 76.3%` / `77.1%`) satisfy the original strict absolute benign targets (`<5%` NLL, `<=0.05` KL, `>=85%` Top-1), although `m2a_s1a10_fullseq_auxk` passes one-shot `Gate W` non-inferiority (`3/3` seeds) and superiority (`2/3` strict CI) vs Trial 140 while eliminating S1A degradation (`-0.316%` ΔNLL, `KL = 0.0288`).
+- **Prospective EC review-status caveat & loop-shifted pocket offsets:** `100%` of reviewed Swiss-Prot `EC 3.4.21.4/35/1/36` entries (`150–600` AA) fell within `>=70%` ID of `s1a70_{train,val,test}`, so the `0%`-overlap prospective EC confirmation (`G_eff = 190.5–197.0`) relies on explicitly segregated `IPR001314`-verified UniProtKB/TrEMBL entries; additionally, longer Swiss-Prot S1A enzymes (`396 AA` mean) shift `Val213`/`PGVY` peak offsets from `+14/+31` to `+15/+35` due to loop insertions.
+- **Causal promotion (`Gate F`) is NOT RUN:** No causal ablation, inference-time steering, or functional protein generation claims are yet supported.
 
 ## Detailed Documentation
 
 - [`docs/research_status.md`](docs/research_status.md) — Scientific gate statuses and chronological report index
 - [`docs/methodology.md`](docs/methodology.md) — Backbone, intervention, metric, and statistical definitions
-- [`docs/results_index.md`](docs/results_index.md) — Topic-organized figure and canonical summary index (`112` PNGs)
+- [`docs/results_index.md`](docs/results_index.md) — Topic-organized figure and canonical summary index (`116` PNGs)
 - [`docs/reproducibility.md`](docs/reproducibility.md) — Environment, reproduction commands, and provenance limits
 - [`docs/repository_layout.md`](docs/repository_layout.md) — Module map, file taxonomy, and compatibility exceptions
 

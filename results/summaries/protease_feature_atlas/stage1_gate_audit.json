@@ -1,0 +1,523 @@
+{
+  "experiment": "pre_milestone4_protease_feature_atlas_stage1",
+  "timestamp_utc": "2026-12-24T12:58:38.257111+00:00",
+  "git_head": "fb36914bf740b4b4384378f60deaf56c49c2a8d4",
+  "target_model": {
+    "name": "m2a_s1a10_fullseq_auxk_seed137",
+    "checkpoint_path": "results/20261224/path_b_production_retraining/m2a_s1a10_fullseq_auxk_seed137/milestone_268435456.pt",
+    "checkpoint_sha256": "0fb1535d3accf2827c942607554b140dc884f7bd297582d64946c19b9b15f72f",
+    "norm_path": "results/20261224/path_b_production_retraining/m2a_s1a10_fullseq_auxk_seed42/normalization_m2a_s1a10_fullseq_auxk.pt",
+    "norm_sha256": "42704da051ed7b002c8b237c0d8ac311c61ff0e368e6ff31efa9ad432bcd0682",
+    "layer_hidden_index": 6,
+    "d_sae": 32768,
+    "top_k": 32
+  },
+  "stage2_executed": false,
+  "uniprot_ft_provenance": {
+    "database": "UniProtKB REST API (accession-matched ft_* + lineage)",
+    "release": "2026_04",
+    "reused_cached_tsv": true,
+    "n_requested_accessions": 8022,
+    "output_tsv_path": "results/20261224/protease_feature_atlas/uniprot_discovery_ft_annotations.tsv",
+    "output_tsv_sha256": "53378b419adc4e52fbf360ebc0a203c8051f422b9be7b5f6d93f11b25732170e",
+    "n_returned_accessions": 7692
+  },
+  "disjointness_audit": {
+    "reserved_368_confirmation_untouched": true,
+    "reserved_files_opened": false,
+    "discovery_n_sequences_before_m3b_filter": 8132,
+    "discovery_n_excluded_for_m3b_70id_disjointness": 110,
+    "discovery_n_sequences": 8022,
+    "discovery_n_clusters": 4619,
+    "m3b_heldout_n_sequences": 660,
+    "m3b_vs_discovery_accession_overlap": 0,
+    "m3b_vs_discovery_exact_sequence_overlap": 0,
+    "m3b_vs_discovery_mmseqs_70id_hits": 0,
+    "m3b_heldout_strictly_disjoint_70id": true,
+    "s1a70_val_total_rows_reference": 8354
+  },
+  "concept_support_summary": {
+    "residue_concepts": {
+      "ft_act_site": {
+        "category": "uniprot_ft",
+        "n_pos_tokens": 10260,
+        "n_pos_sequences": 4444,
+        "n_eval_sequences": 4563,
+        "n_pos_clusters": 2084
+      },
+      "ft_binding": {
+        "category": "uniprot_ft",
+        "n_pos_tokens": 3280,
+        "n_pos_sequences": 505,
+        "n_eval_sequences": 707,
+        "n_pos_clusters": 366
+      },
+      "ft_disulfid": {
+        "category": "uniprot_ft",
+        "n_pos_tokens": 8935,
+        "n_pos_sequences": 2783,
+        "n_eval_sequences": 2913,
+        "n_pos_clusters": 719
+      },
+      "ft_signal": {
+        "category": "uniprot_ft",
+        "n_pos_tokens": 57043,
+        "n_pos_sequences": 2741,
+        "n_eval_sequences": 2890,
+        "n_pos_clusters": 1149
+      },
+      "ft_propep": {
+        "category": "uniprot_ft",
+        "n_pos_tokens": 1687,
+        "n_pos_sequences": 113,
+        "n_eval_sequences": 282,
+        "n_pos_clusters": 24
+      },
+      "ft_transmem": {
+        "category": "uniprot_ft",
+        "n_pos_tokens": 31200,
+        "n_pos_sequences": 576,
+        "n_eval_sequences": 829,
+        "n_pos_clusters": 457
+      },
+      "ft_domain": {
+        "category": "uniprot_ft",
+        "n_pos_tokens": 1241188,
+        "n_pos_sequences": 6713,
+        "n_eval_sequences": 6818,
+        "n_pos_clusters": 3820
+      },
+      "prosite_ps00134": {
+        "category": "prosite_motif",
+        "n_pos_tokens": 15966,
+        "n_pos_sequences": 2660,
+        "n_eval_sequences": 8022,
+        "n_pos_clusters": 543
+      },
+      "prosite_ps00135": {
+        "category": "prosite_motif",
+        "n_pos_tokens": 28188,
+        "n_pos_sequences": 2349,
+        "n_eval_sequences": 8022,
+        "n_pos_clusters": 450
+      },
+      "s1a_catalytic_his57": {
+        "category": "s1a_landmark",
+        "n_pos_tokens": 2498,
+        "n_pos_sequences": 2498,
+        "n_eval_sequences": 2498,
+        "n_pos_clusters": 543
+      },
+      "s1a_catalytic_asp102": {
+        "category": "s1a_landmark",
+        "n_pos_tokens": 2363,
+        "n_pos_sequences": 2363,
+        "n_eval_sequences": 2363,
+        "n_pos_clusters": 485
+      },
+      "s1a_catalytic_ser195": {
+        "category": "s1a_landmark",
+        "n_pos_tokens": 2439,
+        "n_pos_sequences": 2439,
+        "n_eval_sequences": 2439,
+        "n_pos_clusters": 520
+      },
+      "s1a_oxyanion_hole_g193_d194": {
+        "category": "s1a_landmark",
+        "n_pos_tokens": 4576,
+        "n_pos_sequences": 2288,
+        "n_eval_sequences": 2288,
+        "n_pos_clusters": 489
+      },
+      "s1a_disulfide_c42_c58": {
+        "category": "s1a_landmark",
+        "n_pos_tokens": 4892,
+        "n_pos_sequences": 2446,
+        "n_eval_sequences": 2446,
+        "n_pos_clusters": 530
+      },
+      "s1a_disulfide_c168_c182": {
+        "category": "s1a_landmark",
+        "n_pos_tokens": 564,
+        "n_pos_sequences": 282,
+        "n_eval_sequences": 282,
+        "n_pos_clusters": 95
+      },
+      "s1a_disulfide_c191_c220": {
+        "category": "s1a_landmark",
+        "n_pos_tokens": 498,
+        "n_pos_sequences": 249,
+        "n_eval_sequences": 249,
+        "n_pos_clusters": 68
+      },
+      "s1a_zymogen_activation_site": {
+        "category": "s1a_landmark",
+        "n_pos_tokens": 102,
+        "n_pos_sequences": 102,
+        "n_eval_sequences": 102,
+        "n_pos_clusters": 16
+      },
+      "s1a_pocket_asp189_ser189": {
+        "category": "s1a_landmark",
+        "n_pos_tokens": 2376,
+        "n_pos_sequences": 2376,
+        "n_eval_sequences": 2376,
+        "n_pos_clusters": 496
+      },
+      "s1a_pocket_val213": {
+        "category": "s1a_landmark",
+        "n_pos_tokens": 2096,
+        "n_pos_sequences": 2096,
+        "n_eval_sequences": 2096,
+        "n_pos_clusters": 363
+      },
+      "s1a_pocket_swg216": {
+        "category": "s1a_landmark",
+        "n_pos_tokens": 4131,
+        "n_pos_sequences": 1377,
+        "n_eval_sequences": 1377,
+        "n_pos_clusters": 202
+      },
+      "s1a_pocket_pgvy228": {
+        "category": "s1a_landmark",
+        "n_pos_tokens": 8644,
+        "n_pos_sequences": 1235,
+        "n_eval_sequences": 1235,
+        "n_pos_clusters": 173
+      },
+      "s8_catalytic_asp32": {
+        "category": "s8_landmark",
+        "n_pos_tokens": 768,
+        "n_pos_sequences": 768,
+        "n_eval_sequences": 768,
+        "n_pos_clusters": 629
+      },
+      "s8_catalytic_his64": {
+        "category": "s8_landmark",
+        "n_pos_tokens": 747,
+        "n_pos_sequences": 747,
+        "n_eval_sequences": 747,
+        "n_pos_clusters": 627
+      },
+      "s8_catalytic_ser221": {
+        "category": "s8_landmark",
+        "n_pos_tokens": 851,
+        "n_pos_sequences": 850,
+        "n_eval_sequences": 850,
+        "n_pos_clusters": 708
+      },
+      "s8_catalytic_triad_any": {
+        "category": "s8_landmark",
+        "n_pos_tokens": 2366,
+        "n_pos_sequences": 1392,
+        "n_eval_sequences": 1392,
+        "n_pos_clusters": 1175
+      }
+    },
+    "protein_concepts": {
+      "global_s1a_vs_bg": {
+        "category": "global_family",
+        "n_pos_sequences": 3059,
+        "n_neg_sequences": 3025,
+        "n_pos_clusters": 686,
+        "n_neg_clusters": 2270,
+        "is_clade_confounder": false
+      },
+      "global_s1a_vs_s8": {
+        "category": "global_family",
+        "n_pos_sequences": 3059,
+        "n_neg_sequences": 1938,
+        "n_pos_clusters": 686,
+        "n_neg_clusters": 1663,
+        "is_clade_confounder": false
+      },
+      "global_s8_vs_bg": {
+        "category": "global_family",
+        "n_pos_sequences": 1938,
+        "n_neg_sequences": 3025,
+        "n_pos_clusters": 1663,
+        "n_neg_clusters": 2270,
+        "is_clade_confounder": false
+      },
+      "global_ec_trypsin_vs_chymotrypsin": {
+        "category": "global_s1_pocket",
+        "n_pos_sequences": 1023,
+        "n_neg_sequences": 65,
+        "n_pos_clusters": 173,
+        "n_neg_clusters": 34,
+        "is_clade_confounder": false
+      },
+      "global_ec_basic_vs_hydrophobic_s1": {
+        "category": "global_s1_pocket",
+        "n_pos_sequences": 1095,
+        "n_neg_sequences": 370,
+        "n_pos_clusters": 178,
+        "n_neg_clusters": 45,
+        "is_clade_confounder": false
+      },
+      "clade_bacteria": {
+        "category": "taxonomic_clade",
+        "n_pos_sequences": 565,
+        "n_neg_sequences": 7127,
+        "n_pos_clusters": 478,
+        "n_neg_clusters": 4095,
+        "is_clade_confounder": true
+      },
+      "clade_eukaryota": {
+        "category": "taxonomic_clade",
+        "n_pos_sequences": 7111,
+        "n_neg_sequences": 581,
+        "n_pos_clusters": 4079,
+        "n_neg_clusters": 494,
+        "is_clade_confounder": true
+      },
+      "clade_metazoa": {
+        "category": "taxonomic_clade",
+        "n_pos_sequences": 5982,
+        "n_neg_sequences": 1710,
+        "n_pos_clusters": 3067,
+        "n_neg_clusters": 1506,
+        "is_clade_confounder": true
+      },
+      "clade_vertebrata": {
+        "category": "taxonomic_clade",
+        "n_pos_sequences": 4678,
+        "n_neg_sequences": 3014,
+        "n_pos_clusters": 2263,
+        "n_neg_clusters": 2312,
+        "is_clade_confounder": true
+      },
+      "clade_arthropoda": {
+        "category": "taxonomic_clade",
+        "n_pos_sequences": 1076,
+        "n_neg_sequences": 6616,
+        "n_pos_clusters": 621,
+        "n_neg_clusters": 3955,
+        "is_clade_confounder": true
+      },
+      "clade_fungi": {
+        "category": "taxonomic_clade",
+        "n_pos_sequences": 269,
+        "n_neg_sequences": 7423,
+        "n_pos_clusters": 260,
+        "n_neg_clusters": 4313,
+        "is_clade_confounder": true
+      }
+    }
+  },
+  "atlas_overview": {
+    "total_latents": 32768,
+    "n_active_on_discovery": 32768,
+    "n_trivial_aa_or_pos": 53,
+    "n_seed_universal_ge_050": 18293,
+    "n_statistically_supported_q_lt_001_f1_ge_030": 590,
+    "n_clade_confounded": 66,
+    "spatial_scope_counts": {
+      "local_1aa": 30687,
+      "local_motif": 2001,
+      "domain_span": 79,
+      "global_sequence": 1
+    },
+    "stage2_queue_counts": {
+      "excluded": 32407,
+      "stage2_tierB_unexplained_local_protease": 215,
+      "stage2_tierA_verified_landmark": 146
+    },
+    "provisional_milestone4_tier_counts": {
+      "Tier3_observational": 31865,
+      "Tier2_secondary_or_circuit": 885,
+      "Tier1_prime_steering_candidate": 18
+    }
+  },
+  "control_discovery_comparison": {
+    "m2a_s1a10_seed137": {
+      "model": "m2a_s1a10_seed137",
+      "total_concepts_tested": 36,
+      "total_nonclade_bio_concepts_tested": 30,
+      "unique_all_concepts_recovered": 28,
+      "unique_nonclade_bio_concepts_recovered": 23,
+      "unique_residue_concepts_recovered": 19,
+      "unique_protein_function_concepts_recovered": 4,
+      "n_trivial_latents_flagged": 53,
+      "shuffled_null_sig_count": 0,
+      "shuffled_null_fdr": 0.0
+    },
+    "random_32k_s1a10_norm_seed1001": {
+      "model": "random_32k_s1a10_norm_seed1001",
+      "total_concepts_tested": 36,
+      "total_nonclade_bio_concepts_tested": 30,
+      "unique_all_concepts_recovered": 25,
+      "unique_nonclade_bio_concepts_recovered": 20,
+      "unique_residue_concepts_recovered": 15,
+      "unique_protein_function_concepts_recovered": 5,
+      "n_trivial_latents_flagged": 24,
+      "shuffled_null_sig_count": 0,
+      "shuffled_null_fdr": 0.0
+    },
+    "trial_140_ood_benign": {
+      "model": "trial_140_ood_benign",
+      "total_concepts_tested": 36,
+      "total_nonclade_bio_concepts_tested": 30,
+      "unique_all_concepts_recovered": 28,
+      "unique_nonclade_bio_concepts_recovered": 22,
+      "unique_residue_concepts_recovered": 18,
+      "unique_protein_function_concepts_recovered": 4,
+      "n_trivial_latents_flagged": 46,
+      "shuffled_null_sig_count": 0,
+      "shuffled_null_fdr": 0.0
+    },
+    "learned_vs_random_bio_concept_ratio": 1.15
+  },
+  "exit_gate_criteria": {
+    "criterion_1_full_dictionary_integrity": {
+      "passed": true,
+      "n_rows": 32768,
+      "n_nan_firing_rates": 0,
+      "anchor_checks": {
+        "s1a_catalytic_ser195": {
+          "latent_id": 14459,
+          "observed_ser195_offset": 0.0,
+          "expected_ser195_offset": 0.0,
+          "offset_ok": true,
+          "concept_cw_f1": 0.869159,
+          "concept_cw_auprc": 0.960336,
+          "concept_q_value": 0.0,
+          "q_lt_0_01": true,
+          "is_trivial_aa_or_pos": false,
+          "min_cross_seed_cos": 0.8626000285148621,
+          "passed": true
+        },
+        "s1a_catalytic_his57": {
+          "latent_id": 23839,
+          "observed_ser195_offset": -140.0,
+          "expected_ser195_offset": -140.0,
+          "offset_ok": true,
+          "concept_cw_f1": 0.919083,
+          "concept_cw_auprc": 0.967755,
+          "concept_q_value": 0.0,
+          "q_lt_0_01": true,
+          "is_trivial_aa_or_pos": false,
+          "min_cross_seed_cos": 0.6996999979019165,
+          "passed": true
+        },
+        "s1a_pocket_val213": {
+          "latent_id": 6413,
+          "observed_ser195_offset": 14.0,
+          "expected_ser195_offset": 14.0,
+          "offset_ok": true,
+          "concept_cw_f1": 0.553466,
+          "concept_cw_auprc": 0.721081,
+          "concept_q_value": 8.621664345944804e-116,
+          "q_lt_0_01": true,
+          "is_trivial_aa_or_pos": false,
+          "min_cross_seed_cos": 0.8650000095367432,
+          "passed": true
+        },
+        "s1a_pocket_pgvy228": {
+          "latent_id": 24707,
+          "observed_ser195_offset": 31.0,
+          "expected_ser195_offset": 31.0,
+          "offset_ok": true,
+          "concept_cw_f1": 0.253739,
+          "concept_cw_auprc": 0.180592,
+          "concept_q_value": 1.3898761315446888e-72,
+          "q_lt_0_01": true,
+          "is_trivial_aa_or_pos": false,
+          "min_cross_seed_cos": 0.6406999826431274,
+          "passed": true
+        }
+      }
+    },
+    "criterion_2_positive_control_and_learned_over_random": {
+      "passed": true,
+      "his57_23839_ft_act_site_rank": 1,
+      "his57_23839_ft_act_site_q": 1.9777396199484802e-106,
+      "ser195_14459_ft_act_site_rank": 4,
+      "ser195_14459_ft_act_site_q": 1.172829110560683e-104,
+      "shuffled_null_sig_count": 0,
+      "shuffled_null_fdr": 0.0,
+      "seed137_unique_bio_concepts": 23,
+      "random32k_unique_bio_concepts": 20,
+      "trial140_unique_bio_concepts": 22,
+      "learned_vs_random_ratio": 1.15
+    },
+    "criterion_3_anti_triviality_funnel_discipline": {
+      "passed": true,
+      "stage2_queue_size": 361,
+      "trivial_latents_in_stage2_queue": 0,
+      "allowed_bounds": [
+        200,
+        500
+      ]
+    },
+    "criterion_4_heldout_m3b_split_disjoint": {
+      "passed": true,
+      "m3b_vs_discovery_mmseqs_70id_hits": 0
+    },
+    "all_automated_stage1_gates_passed": true,
+    "stage2_awaiting_explicit_user_approval": true
+  },
+  "protected_artifacts_pre": {
+    "screening_sae_py_sha256": "a654f0ba63f80336caa9507141e4ff0a83441a9b119321c68b6ff1ee82145eec",
+    "screening_sae_py_untouched": true,
+    "trial_140_checkpoint_sha256": "abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15",
+    "trial_140_checkpoint_untouched": true,
+    "benign_normalization_sha256": "6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5",
+    "benign_normalization_untouched": true,
+    "stage2_id_sae_checkpoint_sha256": "be97a1c74b9ad2c447e98bc63799ce34f23e87a2e2dd4b844034a88cb3108a43",
+    "stage2_id_sae_checkpoint_untouched": true,
+    "stage2_id_normalization_sha256": "a3f17718cb29c4b290a692e21150d7fc0b70fdd96b59f12b5bcc7313d5a46995",
+    "stage2_id_normalization_untouched": true,
+    "m2a_s1a10_seed42_checkpoint_sha256": "08ef87cf064af4a946c4b1b0c8277d0ca6513d6dcdf0ef228729d71ca2a25f05",
+    "m2a_s1a10_seed42_checkpoint_untouched": true,
+    "m2a_s1a10_seed137_checkpoint_sha256": "0fb1535d3accf2827c942607554b140dc884f7bd297582d64946c19b9b15f72f",
+    "m2a_s1a10_seed137_checkpoint_untouched": true,
+    "m2a_s1a10_seed256_checkpoint_sha256": "5aaef789b6ccf3bad41f3b6d781fc643785145664f6feb14862922ea279e0d70",
+    "m2a_s1a10_seed256_checkpoint_untouched": true,
+    "m2a_s1a10_shared_norm_sha256": "42704da051ed7b002c8b237c0d8ac311c61ff0e368e6ff31efa9ad432bcd0682",
+    "m2a_s1a10_shared_norm_untouched": true
+  },
+  "protected_artifacts_post": {
+    "screening_sae_py_sha256": "a654f0ba63f80336caa9507141e4ff0a83441a9b119321c68b6ff1ee82145eec",
+    "screening_sae_py_untouched": true,
+    "trial_140_checkpoint_sha256": "abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15",
+    "trial_140_checkpoint_untouched": true,
+    "benign_normalization_sha256": "6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5",
+    "benign_normalization_untouched": true,
+    "stage2_id_sae_checkpoint_sha256": "be97a1c74b9ad2c447e98bc63799ce34f23e87a2e2dd4b844034a88cb3108a43",
+    "stage2_id_sae_checkpoint_untouched": true,
+    "stage2_id_normalization_sha256": "a3f17718cb29c4b290a692e21150d7fc0b70fdd96b59f12b5bcc7313d5a46995",
+    "stage2_id_normalization_untouched": true,
+    "m2a_s1a10_seed42_checkpoint_sha256": "08ef87cf064af4a946c4b1b0c8277d0ca6513d6dcdf0ef228729d71ca2a25f05",
+    "m2a_s1a10_seed42_checkpoint_untouched": true,
+    "m2a_s1a10_seed137_checkpoint_sha256": "0fb1535d3accf2827c942607554b140dc884f7bd297582d64946c19b9b15f72f",
+    "m2a_s1a10_seed137_checkpoint_untouched": true,
+    "m2a_s1a10_seed256_checkpoint_sha256": "5aaef789b6ccf3bad41f3b6d781fc643785145664f6feb14862922ea279e0d70",
+    "m2a_s1a10_seed256_checkpoint_untouched": true,
+    "m2a_s1a10_shared_norm_sha256": "42704da051ed7b002c8b237c0d8ac311c61ff0e368e6ff31efa9ad432bcd0682",
+    "m2a_s1a10_shared_norm_untouched": true
+  },
+  "gpu_verification": {
+    "hostname": "coltrane.egr.duke.edu",
+    "requested_device": "cuda:0",
+    "cuda_visible_devices": "5",
+    "cuda_available": true,
+    "torch_device_count": 1,
+    "torch_device_name": "NVIDIA L40S",
+    "nvidia_smi_summary": "0, GPU-e7a5247a-864a-337b-1f11-33e482c61251, NVIDIA L40S, 41349 MiB, 46068 MiB, 100 %\n1, GPU-12d758f1-1450-3f1c-e472-a3c2df5db730, NVIDIA L40S, 41349 MiB, 46068 MiB, 100 %\n2, GPU-dc395a35-e747-5621-ad20-1d7110f7d6fd, NVIDIA L40S, 15527 MiB, 46068 MiB, 0 %\n3, GPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, NVIDIA L40S, 2324 MiB, 46068 MiB, 0 %\n4, GPU-b7d60129-3c7c-be12-1d8b-000380b07136, NVIDIA L40S, 0 MiB, 46068 MiB, 0 %\n5, GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615, NVIDIA L40S, 3 MiB, 46068 MiB, 0 %\n6, GPU-f0a00519-5a36-4550-2515-da48df1cf6df, NVIDIA L40S, 21001 MiB, 46068 MiB, 100 %\n7, GPU-5fbc02bc-7a1b-5150-fbef-222b4714867c, NVIDIA L40S, 19429 MiB, 46068 MiB, 100 %",
+    "active_compute_apps": "GPU-e7a5247a-864a-337b-1f11-33e482c61251, 159662, VLLM::Worker_TP0, 41314 MiB\nGPU-12d758f1-1450-3f1c-e472-a3c2df5db730, 159663, VLLM::Worker_TP1, 41314 MiB\nGPU-dc395a35-e747-5621-ad20-1d7110f7d6fd, 159111, /home/jk661/.conda/envs/cope/bin/python, 15518 MiB\nGPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, 160549, /home/jk661/.conda/envs/chai1/bin/python, 1882 MiB\nGPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, 161580, /home/jk661/.conda/envs/devant/bin/python, 428 MiB\nGPU-f0a00519-5a36-4550-2515-da48df1cf6df, 3981128, /home/jk661/.conda/envs/esmfold2/bin/python, 20992 MiB\nGPU-5fbc02bc-7a1b-5150-fbef-222b4714867c, 125982, /home/jk661/.conda/envs/esmfold2/bin/python, 19420 MiB"
+  },
+  "software": {
+    "python": "3.10.20",
+    "torch": "2.5.1+cu124",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3"
+  },
+  "total_wall_seconds": 368.25,
+  "peak_rss_mb": 9347.53,
+  "outputs": {
+    "master_atlas_csv": "results/summaries/protease_feature_atlas/seed137_32k_statistical_atlas.csv",
+    "control_discovery_csv": "results/summaries/protease_feature_atlas/stage1_learned_vs_random_concept_count.csv",
+    "highlight_candidates_csv": "results/summaries/protease_feature_atlas/protease_highlight_candidates.csv"
+  }
+}

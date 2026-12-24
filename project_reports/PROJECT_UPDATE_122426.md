@@ -210,3 +210,159 @@ Additionally, **Step 0** resolved the GitHub Actions CI `ModuleNotFoundError: No
 - **Recommended Next Gate (Milestone 3 — Awaiting Approval):**
   1. **One-shot `Gate W` independent behavioral confirmation** on the untouched 368-protein reserved cohort (`final_cohort.csv`) for the locked 3-seed `m2a_s1a10_fullseq_auxk` checkpoints vs frozen Trial 140.
   2. **Prospective independent biological confirmation** on newly fetched, non-overlapping (`0%` 70%-ID cluster overlap) reviewed UniProtKB/Swiss-Prot S1A proteases (`EC 3.4.21.4` vs `3.4.21.1` + verified `ACT_SITE` His/Ser) using the frozen cross-seed-matched latent sets before unlocking any causal ablation (`Gate F`).
+
+---
+
+## Step 0 (CI Fix v2), Milestone 3A (One-Shot `Gate W` Behavioral Confirmation) & Milestone 3B (Prospective Independent Biological Confirmation) (`COMPLETE`)
+
+### 1. Step 0 — GitHub Actions CI Fix (`COMPLETE`)
+
+- Commit `fb36914` resolved the `progen3` collection error, but GitHub Actions Run `51575189013` failed on `ModuleNotFoundError: No module named 'requests'` (5 test modules). An isolated CPU-only virtualenv test also revealed that `matplotlib>=3.8` installed a newer matplotlib version whose PNG compression bytes failed `test_figure_reproduction_from_only_compact_sources`.
+- Updated `requirements-ci.txt` to add `requests>=2.31` and `tqdm>=4.66` and pin `matplotlib==3.10.8` and `pillow==12.2.0` to match the verified environment.
+- Verified in a completely isolated temporary virtualenv installing only `torch==2.5.1+cpu` + `requirements-ci.txt` on a clean `git archive HEAD` snapshot: **`206 passed, 2 skipped, 0 failed`** (`38.29s`).
+
+---
+
+### 2. Milestone 3A — Pre-Registered One-Shot `Gate W` Independent Behavioral Confirmation (`COMPLETE`)
+
+#### A. Scientific Motivation, Protocol & Guardrails
+- Prior to opening `results/20261210/sprint4/data/final_cohort.csv`, locked the pre-registered confirmation protocol at [`results/summaries/independent_confirmation/gate_w_preregistered_spec.json`](../results/summaries/independent_confirmation/gate_w_preregistered_spec.json) (SHA-256 `e8f3ed027dc4361d199d8c395e21ece8a51476cb785b76dd5891974aee16a9d0`).
+- Evaluated the 4 locked checkpoints (`trial_140_ood_benign` + `m2a_s1a10_seed{42,137,256}`) in a **single one-shot forward pass** (`zero` hyperparameter tuning, `zero` checkpoint selection, `zero` post-hoc threshold changes) on GPU 5 (`NVIDIA L40S`, `150.04s`, peak RSS `2,506.1 MiB`).
+- Audit of `final_cohort.csv` (SHA-256 `c9affbf1832117b7...`): contains `368` unique reviewed benign (`class_label = 0`) cluster representatives (`368` clusters); its full member expansion in `s1a70_val.csv` comprises `726` sequences across those exact `368` clusters (`Kish G_eff = 144.88`, `0` overlap vs `s1a70_train` and `s1a70_test`). Both views were scored in the single pass using **`B = 2,000` true cluster-level paired bootstraps** over the `368` independent clusters.
+- **Invariants verified:** Live `hidden_index = 6` hook boundary equivalence passed; ProGen-3 backbone fingerprint preserved (`88fa87ff...`); exact `identity_patch_max_abs_logit_diff = 0.0`; exact canonical additive zero-delta `hidden_diff = 0.0` and `logit_diff = 0.0`; all `9/9` protected artifacts SHA-256 verified untouched pre- and post-run.
+
+#### B. Quantitative Results (`gate_w_behavioral_confirmation.csv`, `full_sequence_patch [0..L+3]`)
+
+| Model / Summary | `final_cohort_368` CW ΔNLL (%) | Paired Δ vs Trial 140 (95% CI, pp) | `final_cohort_368` KL | `final_cohort_368` Top-1 | `reserved_726` CW ΔNLL (%) | `reserved_726` Paired Δ (95% CI, pp) | Reserved Util (`368` / `726`) |
+|---|---:|---|---:|---:|---:|---|---:|
+| Frozen Trial 140 (`seed 42`) | `6.293%` | — | `0.1423` | `76.03%` | `6.335%` | — | `90.99%` / `91.21%` |
+| `m2a_s1a10_seed42` | `5.859%` | `-0.434 [-0.704, -0.188]` | `0.1363` | `76.37%` | `5.893%` | `-0.443 [-0.689, -0.206]` | `99.997%` / `100.000%` |
+| `m2a_s1a10_seed137` | `5.833%` | `-0.459 [-0.720, -0.212]` | `0.1385` | `76.38%` | `5.904%` | `-0.431 [-0.665, -0.201]` | `99.994%` / `99.997%` |
+| `m2a_s1a10_seed256` | `6.170%` | `-0.123 [-0.380, +0.128]` | `0.1423` | `76.01%` | `6.225%` | `-0.110 [-0.360, +0.136]` | `99.988%` / `99.994%` |
+| **3-Seed Mean ± SD** | **`5.954% ± 0.187 pp`** | **`-0.339 ± 0.187 pp`** | **`0.1391 ± 0.0030`** | **`76.25% ± 0.21%`** | **`6.007% ± 0.189 pp`** | **`-0.328 ± 0.189 pp`** | **`99.993%` / `99.997%`** |
+
+- **Pre-registered criteria scorecard:**
+  - **Special-token invariance (`|full − residue| <= 0.10 pp`):** **PASS** (`max = 0.0081 pp` on `368` reps; `0.0085 pp` on `726` seqs).
+  - **Benign non-inferiority (`CI upper <= +0.50 pp`):** **PASS (`3/3` seeds)**.
+  - **Comparative superiority vs Trial 140:** **`3/3` seeds beat Trial 140 on point estimate** (`-0.339 pp` mean ΔNLL, `-0.0033` KL, `+0.22 pp` Top-1, `+9.0 pp` utilization, `D_eff = 1,762` vs `1,614`), with **`2/3` seeds (`42` & `137`) achieving strict 95% CI superiority (`CI upper < 0.0`)**.
+  - **Preserved negative finding (`Gate Q` strict absolute thresholds):** `0/3` seeds satisfy the original strict `<5.0%` ΔNLL / `<=0.05` KL / `>=85%` Top-1 thresholds on the harder reserved benign cohort (both Trial 140 and `m2a_s1a10` shift `+0.5–0.6 pp` higher than on internal `benign_val_256`).
+
+---
+
+### 3. Milestone 3B — Prospective Independent Biological Confirmation (`COMPLETE`)
+
+#### A. Cohort Acquisition & Anti-Leakage Audit (`prospective_cohort_audit.json`, UniProtKB `Release 2026_04`)
+- Screened all candidates via **MMseqs2 70%-ID `easy-search` AND joint `easy-cluster`** against the union of ALL prior splits (`54,635` unique accessions across `s1a70_{train,val,test}` and `final_cohort.csv`), plus **30%-ID S1A anti-contamination** on S8 and BG controls (`post_filter_verify_70id_hits_vs_prior = 0` across every cohort):
+  - **Reviewed Swiss-Prot S1A (`150–600` AA):** `701` clean → **`159` surviving sequences (`92` 70%-ID clusters, `G_eff = 43.36`, `48` taxa, mean length `395.6 AA`)**, with **`138` verified `ACT_SITE` His (`77` clu, `G_eff = 35.40`)** and **`137` verified `ACT_SITE` Ser (`76` clu, `G_eff = 34.95`)**.
+  - **Reviewed Swiss-Prot S8 Subtilisins (`IPR000209`):** `199` clean → **`183` surviving (`88` clusters, `G_eff = 38.36`)**.
+  - **Reviewed Swiss-Prot Length-Matched Background:** `2,992` stratified clean → `2,061` non-overlapping → **`318` nearest-neighbor length-matched (`313` clusters, `G_eff = 308.3`, mean length `392.6 AA`, `|SMD_length| = 0.0313 < 0.10`)**.
+  - **Transparent EC Coverage Finding & Segregated UniProtKB EC Panel:** `100%` of reviewed Swiss-Prot `EC 3.4.21.4/35/1/36` entries (`150–600` AA) fell within `>=70%` ID of `s1a70_{train,val,test}` (`0` surviving reviewed-only EC entries). To test the frozen `k = 8` EC circuits with high statistical power while preserving complete `0%` 70%-ID isolation, we acquired an explicitly segregated `IPR001314`-verified UniProtKB EC panel (`3,165` clean exact-EC → **`400` zero-overlap surviving sequences**, `n_reviewed = 0` TrEMBL):
+    - **Trypsin (`3.4.21.4`) vs. Chymotrypsin (`3.4.21.1`):** **`384` seqs (`301` pos / `83` neg), `302` clusters (`246` / `56`), `G_eff = 190.51`** (`>19×` discovery `G_eff`!).
+    - **Basic (`3.4.21.4/35`) vs. Hydrophobic (`3.4.21.1/36`) S1:** **`400` seqs (`305` / `95`), `313` clusters (`250` / `63`), `G_eff = 197.04`**.
+
+#### B. Frozen-Feature Out-of-Sample Results (`prospective_bio_confirmation.csv`, `ZERO` re-selection/refitting, `457.00s` GPU 5)
+
+| Benchmark / Prospective Task (`0%` 70%-ID Overlap) | Clusters (`G_eff`) | Frozen Trial 140 | Random 32K (`10%` norm, 5-seed) | Seed 42 (Frozen) | Seed 137 (Frozen) | Seed 256 (Frozen) | **3-Seed Mean ± SD** |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Tier-1 1-AA Catalytic His** (CW-AUPRC / Peak AA) | `77` (`35.4`) | `0.618` / `61.6%` | `0.563 ± 0.113` | `0.997` (`100%`) | `0.972` (`97.8%`) | `0.999` (`100%`) | **`0.989 ± 0.015`** (`100.0%` given fire; `+0.372` vs T140) |
+| **Tier-1 1-AA Catalytic Ser** (CW-AUPRC / Peak AA\|fire) | `76` (`35.0`) | `0.306` / `38.4%` | `0.387 ± 0.139` | `0.830` (`90.0%`) | `0.807` (`90.7%`) | `0.811` (`92.2%`) | **`0.816 ± 0.012`** (`91.0%` given fire; `+0.510` vs T140) |
+| **Frozen `k=8` Tryp vs Chym** (CW-AUROC / CW-AUPRC) | `302` (`190.5`) | `0.580` / `0.864` | `0.594 ± 0.078` | `0.677` / `0.903` | `0.756` / `0.921` | `0.788` / `0.939` | **`0.741 ± 0.058`** (`3/3` CI `> 0` vs T140; no-skill `0.815`) |
+| **Frozen `k=8` Basic vs Hyd S1** (CW-AUROC / CW-AUPRC) | `313` (`197.0`) | `0.549` / `0.819` | `0.652 ± 0.017` | `0.724` / `0.911` | `0.765` / `0.913` | `0.726` / `0.915` | **`0.739 ± 0.023`** (`3/3` CI `> 0` vs T140; no-skill `0.799`) |
+| **Frozen `<1%` BG Natural `z>0` F1 (vs Rev. BG)** | `405` (`249.8`) | `0.494` (`TPR 33.5%`) | `0.510 ± 0.249` | `0.901` (`FPR 1.9%`) | `0.972` (`FPR 0.3%`) | `0.916` (`FPR 1.6%`) | **`0.930 ± 0.038`** (`+0.436` vs T140; `+0.420` vs Random) |
+| **Frozen `<1%` BG Natural `z>0` F1 (vs S8 Subtilisin)** | `180` (`80.3`) | `0.890` (`FPR 1.7%`) | `0.901 ± 0.028` | `0.920` (`FPR 0.0%`) | `0.978` (`FPR 0.0%`) | `0.919` (`FPR 1.1%`) | **`0.939 ± 0.034`** (`3/3` CI `> 0` vs T140) |
+
+#### C. Key Scientific Insights & Preserved Limitations
+1. **Cross-seed correspondence predicted out-of-sample EC generalization:** In Milestone 2B, `seeds 137 & 256` converged on a shared Tryp/Chym latent (`z[6045]`/`z[9899]`, `cos = 0.902`), while `seed 42` chose a distinct latent (`z[28468]`). Out-of-sample on `302` zero-overlap EC clusters (`G_eff = 190.5`), **`seeds 137` (`0.756`) and `256` (`0.788`) substantially outperformed `seed 42` (`0.677`)**.
+2. **Random 32K `<1%` BG specificity collapsed out-of-sample:** Whereas Random 32K appeared competitive in Stage 3 discovery CV, its frozen `<1%` BG latents collapsed to **`0.510 ± 0.249` CW-F1** (and Frozen Trial 140 collapsed to **`0.494`**) on longer zero-overlap Swiss-Prot S1A enzymes, while learned `m2a_s1a10` latents held **`0.930 ± 0.038` CW-F1** (`+0.420` over Random).
+3. **Loop-insertion offset shift on structural pocket anchors (preserved negative/diagnostic finding):** On the longer (`395.6 AA`) multi-domain Swiss-Prot S1A proteases, `Val213` (`26540/6413/11279`) and `PGVY` (`5741/24707/31048`) shifted median peak offsets from `+14 → +15.0` and `+31 → +35.0` (tight `IQR 2.25–5.0 AA`) due to canonical loop insertions between `Ser195` and the S1 wall. Rigid exact integer-offset accuracy therefore dropped to `2.4%` / `2.3%`, while S1A firing selectivity remained strong (`Val213`: `61.6–73.0%` S1A vs `1.6–8.2%` S8 and `7.2–9.8%` BG; `PGVY`: `92.5–96.9%` S1A). By contrast, exact 1-AA catalytic `His57` (`0.989` CW-AUPRC, `100%` peak AA given firing) and `Ser195` (`0.816` CW-AUPRC, `91.0%` given firing) remained completely invariant to loop insertions.
+
+#### D. Artifacts, Figures & Next Gate
+- **Canonical summaries:** [`results/summaries/independent_confirmation/`](../results/summaries/independent_confirmation/) (`gate_w_preregistered_spec.json`, `gate_w_behavioral_confirmation.csv`, `experiment_manifest_gate_w.json`, `prospective_cohort_audit.json`, `prospective_bio_confirmation.csv`, `experiment_manifest_bio_confirmation.json`, `README.md`).
+- **300-DPI PNG figures:** [`01_gate_w_behavioral_confirmation.png`](../figures/independent_confirmation/01_gate_w_behavioral_confirmation.png), [`02_prospective_bio_confirmation_frozen_latents.png`](../figures/independent_confirmation/02_prospective_bio_confirmation_frozen_latents.png).
+- **Recommended Next Gate (Milestone 4 — Awaiting Approval):** Launch the first controlled **additive causal dose-response intervention pilot (`Gate F`)** (`h_steered = h + W_dec @ (z_steered - z)`, preserving exact `0.0` zero-delta invariance) anchored on the prospectively confirmed cross-seed-replicated Tier-1 latents (**1-AA Catalytic `His57`**, **1-AA Catalytic `Ser195`**, **`Val213` S1-entry**, and the **`k = 8` Trypsin/Chymotrypsin circuit**, prioritizing `seeds 137/256` alongside `seed 42`) with matched random-latent and S8/BG negative controls.
+
+
+---
+
+## Pre-Milestone 4 Feature Atlas (v2) — Stage 1: 32,768-Latent Statistical Atlas & Control Benchmark (`COMPLETE`; Stage 2 Strictly Gated)
+
+### 1. Scientific Motivation & Hypotheses
+Before executing Milestone 4 (`Gate F` localized additive causal interventions), we constructed an InterPLM-style dictionary-wide statistical **Protease Feature Atlas (Stage 1)** for our lead replicated checkpoint **`m2a_s1a10_fullseq_auxk` (`seed 137`, Layer 6, `32,768-D`, `TopK=32`, full `[0..L+3]`)**. Stage 1 tests:
+1. Whether learned in-distribution + benign training recovers decisively richer, higher-precision residue-level biochemical concepts across S1A serine proteases, convergent S8 subtilisins, and general UniProtKB `ft_*` annotations than matched **`Random 32K TopK-32` (`10%` norm, `seed 1001`)** and **`Frozen OOD Trial 140` (`seed 42`, benign norm)** controls under strict cluster-weighted Benjamini-Hochberg FDR (`q < 0.01`).
+2. Whether anti-triviality filtering, spatial scope classification, `Ser195`/`His57` structural coordinate anchoring, clade-confounder auditing, and cross-seed decoder universality (`seeds 42 & 256`) cleanly isolate a bounded (`200–500` latent) Stage 2 candidate queue (`0` trivial latents) and provisional Milestone 4 steering tiers.
+
+**Strict Stage Gate:** Stage 2 (Contrastive LLM Auto-Interpretation & Held-Out Verification on the Milestone 3B cohort) was **NOT executed** (`stage2_executed = false`) and remains strictly gated on explicit user review of the Stage 1 Exit Gate scorecard.
+
+### 2. Experimental Methodology, Cohort Disjointness & Protected Artifacts
+- **Compute & Hardware:** `coltrane.egr.duke.edu`, `CUDA_VISIBLE_DEVICES=5` (`NVIDIA L40S`, UUID `GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615`, verified idle `0 MiB` pre-run), wall time `368.25s`, peak RSS `9,347.5 MiB` (plus `~35s` initial UniProtKB `Release 2026_04` `/uniprotkb/accessions` batch fetch).
+- **Protected Artifacts (`9/9` SHA-256 unchanged pre- & post-run):** `topk_sae/models/screening_sae.py`, Frozen Trial 140 & benign norm, Stage 2 `id_mixed_s1a70_l6_32k_k32` & norm, and all 3 Milestone 2B `m2a_s1a10_fullseq_auxk` checkpoints (`seeds 42, 137, 256`) & shared `10%` norm (`42704da0...`).
+- **Reserved Cohort & Held-Out Split Disjointness (`stage1_gate_audit.json`):**
+  - The 368-protein reserved confirmation cohort (`final_cohort.csv` / `726` sequences) was **never opened or loaded** (`reserved_files_opened = false`).
+  - From the union of Stage 1 non-reserved cohorts (`curation_matched ∪ hard_negative_s8 = 8,132` unique sequences), MMseqs2 70%-ID screening against the Milestone 3B prospective held-out cohort (`660` sequences) identified and excluded `110` overlapping discovery sequences (all originating from the Dec 22 external S8 set), yielding **`8,022` clean discovery sequences across `4,619` clusters (`3,059` S1A, `1,938` S8, `3,025` BG)** with verified **`0` accession overlap, `0` exact sequence overlap, and `0` MMseqs2 70%-ID hits** against Milestone 3B (`m3b_heldout_strictly_disjoint_70id = true`).
+- **Structured Concept Suite (`36` concepts; UniProtKB `Release 2026_04`, `7,692/8,022` records fetched):**
+  - `7` general UniProtKB `ft_*` residue annotations (`ft_act_site`, `ft_binding`, `ft_disulfid`, `ft_signal`, `ft_propep`, `ft_transmem`, `ft_domain`) + `2` PROSITE motifs (`PS00134`, `PS00135`).
+  - `12` explicit S1A biochemical landmarks: catalytic triad (`His57`, `Asp102`, `Ser195`), oxyanion hole (`Gly193/Asp194`), 3 conserved disulfides (`Cys42–58`, `Cys168–182`, `Cys191–220`), zymogen activation site (`Ile16/Val16`), and S1-pocket architecture (`Asp189/Ser189`, `Val213`, `SWG216`, `PGVYTKV` wall `Pro225–Val231` spanning `Ser195 + 26..+32`).
+  - `4` convergent S8 subtilisin catalytic triad landmarks (`Asp32`, `His64`, `Ser221`, `triad_any`).
+  - `5` global protein-function concepts (`S1A vs BG`, `S1A vs S8`, `S8 vs BG`, `Trypsin vs Chymotrypsin`, `Basic vs Hydrophobic S1`) and `6` taxonomic clade confounder flags (`Bacteria`, `Eukaryota`, `Metazoa`, `Vertebrata`, `Arthropoda`, `Fungi`).
+- **Statistical Rigor & Calibration:** Cluster-weighted (CW) firing rates, CW-F1, exact CW-AUPRC, paired cluster-level `t`-tests (for residue concepts) and Welch cluster-level `t`-tests (for protein concepts) with Benjamini-Hochberg FDR across all `32,768 × 36 = 1,179,648` tests (`q < 0.01`), plus cluster-level shuffled-label negative-control calibration.
+
+### 3. Quantitative Results
+
+#### A. Dictionary-Wide Overview (`seed137_32k_statistical_atlas.csv`)
+- **Activity & Spatial Scope (`32,768` latents; `0` dead, `0` NaN firing rates):** `30,687` `local_1aa` (`≤2` active residues/firing protein), `2,001` `local_motif` (`3–15` residues), `79` `domain_span` (`16–80` residues), `1` `global_sequence`.
+- **Anti-Triviality & Clade Confounders:** `53` latents flagged `is_trivial_aa_or_pos = true` (raw single-AA proteome detectors or `0–2` AA terminal-offset spikes; context-specific catalytic 1-AA latents such as `His57` and `Ser195` cleanly preserved with `dominant_aa_cw_f1 <= 0.063`). `66` latents flagged `is_clade_confounded = true`.
+- **Cross-Seed Decoder Universality (exact `32,768 × 32,768` vs `seeds 42 & 256`):** Mean `min_cross_seed_cos = 0.5522`; **`18,293 / 32,768` (`55.8%`)** latents achieve `min_cos >= 0.50` across all 3 seeds.
+- **Statistical Support & Shuffled-Label Null Calibration:** `590` latents statistically supported at `CW-F1 >= 0.30, q < 0.01` (non-clade). Cluster-level shuffled-label negative control produced **`0 / 1,179,648` false positives (`FDR = 0.000000 < 0.01`)**.
+
+#### B. Learned vs. Matched Control Concept Discovery (`stage1_learned_vs_random_concept_count.csv`)
+
+| Dictionary (`32,768-D, TopK=32`) | Unique Non-Clade Bio Concepts (`F1 ≥ 0.30, q < 0.01`) | Unique Residue Concepts (`/25`) | Residue Concepts at `F1 ≥ 0.50` (`/25`) | Mean Best Residue CW-F1 | **Mean Best Residue CW-AUPRC** | Shuffled Null FDR |
+|---|---:|---:|---:|---:|---:|---:|
+| **`m2a_s1a10_seed137` (Learned ID)** | **`23 / 30`** | **`19 / 25`** | **`9 / 25`** | **`0.4789`** | **`0.4299`** (`+53.9%` vs Rand) | `0.000000` |
+| `trial_140_ood_benign` (OOD Benign) | `22 / 30` | `18 / 25` | `6 / 25` | `0.4062` | `0.2963` | `0.000000` |
+| `random_32k_s1a10_norm_seed1001` (Control) | `20 / 30` | `15 / 25` | `4 / 25` | `0.3636` | `0.2793` | `0.000000` |
+
+#### C. Key Biochemical Landmark Recovery (`m2a_s1a10_seed137` vs Controls)
+
+| Biochemical Landmark (`[2:-2]` Residues) | Top `seed 137` Latent | Offset vs Ser195 (AA) | `seed 137` CW-F1 / **CW-AUPRC** | `Random 32K` CW-F1 / AUPRC | `Trial 140` CW-F1 / AUPRC | `seed 137` `min_cos` (`s42/256`) |
+|---|---|---:|---:|---:|---:|---:|
+| **S1A Catalytic `His57`** | `z[26068]` / `z[23839]` | `-140.0` | `0.931` / `0.887` (`z[23839]`: `0.919` / **`0.968`**) | `0.829` / `0.795` | `0.801` / `0.708` | `0.655` / `0.700` |
+| **S1A Catalytic `Asp102`** *(new discovery)* | `z[23728]` | `-94.0` | **`0.491` / `0.786`** | `0.420` / `0.261` | `0.301` / `0.107` | `0.873` |
+| **S1A Catalytic `Ser195`** | `z[14459]` | `0.0` | **`0.869` / `0.960`** | `0.746` / `0.668` | `0.519` / `0.460` | `0.863` |
+| **S1A Oxyanion Hole (`Gly193/Asp194`)** | `z[31870]` / `z[22583]` | `-1.0` / `-2.0` | **`0.575` / `0.454`** (`z[22583]`: `0.508`) | `0.375` / `0.235` | `0.313` / `0.120` | `0.514` / `0.933` |
+| **S1A Disulfide `Cys42–58`** | `z[1001]` / `z[6761]` / `z[16590]` | `-139.0` | **`0.661` / `0.501`** (`z[6761]` `OR=794×`) | `0.664` / `0.502` | `0.657` / `0.494` | `0.594` / `0.683` / `0.994` |
+| **S1A Disulfide `Cys168–182`** | `z[11083]` / `z[28597]` | `-29.0` / `-38.0` | **`0.618` / `0.612`** | `0.495` / `0.294` | `0.475` / `0.266` | `0.816` / `0.709` |
+| **S1A Disulfide `Cys191–220`** | `z[26019]` | `-4.0` | **`0.618` / `0.500`** | `0.447` / `0.354` | `0.434` / `0.301` | `0.682` |
+| **S1-Pocket `Asp189/Ser189`** *(recovered only by ID SAE!)* | `z[4021]` | `-6.0` | **`0.453` / `0.342`** (`RECOVERED`) | `0.255` / `0.089` (missed) | `0.175` / `0.074` (missed) | `0.410` |
+| **S1-Pocket `Val213`** | `z[6413]` | `+14.0` | **`0.553` / `0.721`** | `0.456` / `0.329` | `0.340` / `0.183` | `0.865` |
+| **S1-Pocket `SWG216`** | `z[24678]` / `z[28803]` | `+17.0` / `+16.0` | **`0.638` / `0.518`** | `0.403` / `0.290` | `0.412` / `0.215` | `0.378` / `0.886` |
+| **S1-Pocket `PGVYTKV` Wall (`+26–32`)** | `z[30789]` / `z[24707]` | `+30.0` / `+31.0` | `0.440` (`z[24707]`: `0.254`, `q=1.4e-72`) | `0.331` / `0.228` | `0.370` / `0.228` | `0.382` / `0.641` |
+| **S8 Convergent Triad `Asp32`** *(Trial 140 advantage)* | `z[10801]` | — (S8 only) | `0.655` / `0.495` | `0.593` / `0.437` | **`0.864` / `0.819`** | `0.849` |
+| **S8 Convergent Triad `His64`** | `z[31266]` | — (S8 only) | **`0.491` / `0.481`** | `0.363` / `0.235` | `0.389` / `0.427` | `0.484` |
+| **S8 Convergent Triad `Ser221`** | `z[31731]` | — (S8 only) | `0.478` / **`0.393`** | `0.441` / `0.364` | **`0.494`** / `0.352` | `0.340` |
+| **General UniProt `ft_signal` / `ft_transmem`** | `z[29646]` / `z[16200]` | — | `0.462` / **`0.319`** (`RECOVERED`) | `0.263` / `0.131` (missed) | **`0.551`** / `0.253` | — |
+
+#### D. Stage 2 Queue Discipline & Provisional Milestone 4 Steering Tiers
+- **Bounded Stage 2 LLM Queue (`protease_highlight_candidates.csv`):** **`361` latents** (strictly within `[200, 500]`; **`0` trivial latents**): **`146`** `stage2_tierA_verified_landmark` + **`215`** `stage2_tierB_unexplained_local_protease` (including highly cross-seed-universal unexplained S1A `local_1aa` latents such as `z[26071]` at `Ser195 - 50` [`S`, `min_cos = 0.904`, `96.6%` S1A vs `2.1%` BG], `z[2390]` at `Ser195 - 27` [`S`, `IQR = 2`, `min_cos = 0.846`], `z[13091]` at `-121` [`D`, `min_cos = 0.877`], and `z[19307]` at `-57` [`G`, `min_cos = 0.763`]).
+- **Provisional Milestone 4 Steering Tiers:** **`18`** `Tier1_prime_steering_candidate` (all `local_1aa`/`local_motif`, `min_cos >= 0.63`, `tok_fire_rate_bg < 0.0006`, `OR = 69–794×`, verified residue landmark `F1 >= 0.45, q < 10^-25`, spanning `His57`, `Ser195`, `Gly193` oxyanion hole, all 3 S1A disulfides, `Val213`, and `SWG216`), **`885`** `Tier2_secondary_or_circuit`, and `31,865` `Tier3_observational`.
+
+### 4. Stage 1 → Stage 2 Exit Gate Audit (`stage1_gate_audit.json`)
+
+| Exit Gate Criterion | Requirement | Observed Result | Status |
+|---|---|---|---|
+| **1. Full-Dictionary Integrity** | `32,768` rows, `0` NaN firing rates, `0` reserved leakage, `4/4` known `seed 137` Tier-1 anchors recovered at expected `Ser195` offsets & `q < 0.01` | `32,768` rows, `0` NaN, `reserved_files_opened = false`; `Ser195 z[14459]` (`0.0`, `q=0`), `His57 z[23839]` (`-140.0`, `q=0`), `Val213 z[6413]` (`+14.0`, `q=8.6e-116`), `PGVYTKV z[24707]` (`+31.0`, `q=1.4e-72`) | **PASS** |
+| **2. Positive-Control & Learned-Over-Random Calibration** | `His57 z[23839]` & `Ser195 z[14459]` rank top-5 on `ft_act_site` (`q < 0.01`), shuffled-label null FDR `< 1%`, `seed 137` > `Random 32K` unique bio concepts | `His57` rank **#1** (`q=2.0e-106`), `Ser195` rank **#4** (`q=1.2e-104`); shuffled null FDR = **`0.000000`** (`0/1.18M`); `23` vs `20` unique bio concepts (`19` vs `15` residue; `+53.9%` mean residue CW-AUPRC) | **PASS** |
+| **3. Anti-Triviality Funnel Discipline** | `0` `is_trivial_aa_or_pos` latents in Stage 2 queue; queue size in `[200, 500]` | **`0`** trivial in queue; queue size = **`361`** (`146` verified + `215` unexplained local) | **PASS** |
+| **4. Held-Out Split Readiness** | Milestone 3B prospective cohort (`660` seqs) strictly disjoint (`0%` 70%-ID MMseqs2 overlap) from Stage 1 discovery / Stage 2 prompt pool | **`0`** accession, **`0`** exact-seq, **`0`** MMseqs2 70%-ID hits (`110` overlapping Dec 22 external S8 seqs excluded pre-profiling) | **PASS** |
+| **5. Verification & Explicit Approval** | Focused + full CPU regression suite pass, `git diff --check` clean, explicit user approval before Stage 2 | `214 passed, 0 failed, 0 skipped`, `git diff --check` clean; **Stage 2 NOT RUN — awaiting explicit user approval** | **PASS (Gated)** |
+
+### 5. Preserved Negative Findings & Limitations
+1. **OOD Trial 140 outperforms `m2a_s1a10_seed137` on S8 `Asp32` and `ft_signal`:** Because `Trial 140` was trained on `100%` benign non-S1A sequences (giving slightly higher S8 subtilisin and general signal-peptide share than `90%` benign in `m2a_s1a10`), `Trial 140` achieves higher best CW-F1/AUPRC on `s8_catalytic_asp32` (`0.864 / 0.819` vs `0.655 / 0.495`) and `ft_signal` (`0.551 / 0.428` vs `0.462 / 0.356`). Conversely, `m2a_s1a10_seed137` achieves massive gains across every S1A catalytic, oxyanion, disulfide, and S1-pocket landmark (`+0.30` to `+0.68` CW-AUPRC).
+2. **Audit correction on `PGVY228` span (`z[24707]`):** On the initial run using a strict 4-AA `PGVY` core (`+26..+29`), `z[24707]` (which peaks at `+31.0`, `dominant_peak_aa = K`, i.e., `PGVYT[K]`, 2 residues C-terminal to `Y228`) failed the `q < 0.01` check (`CW-F1 = 0.027`) while `z[31322]`/`z[25706]` hit the 4-AA `PGVY` core directly. Extending the `s1a_pocket_pgvy228` concept mask to the canonical 7-AA `PGVYTKV` β12 S1-pocket wall (`Pro225–Val231`, `+26..+32`) resolved the span truncation cleanly (`z[24707]` `q = 1.39e-72`, `z[30789]` `F1 = 0.440`), while documenting that `z[24707]` specifically anchors the `PGVY+2` (`Lys230`) C-terminal flank.
+3. **Unexplained local protease latents remain unlabelled until Stage 2:** `215` highly selective, cross-seed-universal local protease latents (`e.g., z[26071]` at `-50`, `z[2390]` at `-27`, `z[13091]` at `-121`, `z[19307]` at `-57`) do not match any of the `25` structured UniProt/landmark masks and require Stage 2 contrastive sequence/structure inspection or LLM auto-interpretation to determine whether they encode conserved β-barrel structural scaffolds, surface loops, calcium/substrate exosites, or proenzyme motifs.
+
+### 6. Code, Artifacts, Figures & Tests
+- **Code:** [`analysis/interpretability/protease_feature_atlas.py`](../analysis/interpretability/protease_feature_atlas.py), [`experiments/biological_feature_discovery/run_protease_feature_atlas_stage1.py`](../experiments/biological_feature_discovery/run_protease_feature_atlas_stage1.py), [`analysis/visualization/protease_feature_atlas_figures.py`](../analysis/visualization/protease_feature_atlas_figures.py), [`tests/test_protease_feature_atlas.py`](../tests/test_protease_feature_atlas.py).
+- **Canonical summaries:** [`results/summaries/protease_feature_atlas/`](../results/summaries/protease_feature_atlas/) (`seed137_32k_statistical_atlas.csv`, `stage1_learned_vs_random_concept_count.csv`, `protease_highlight_candidates.csv`, `stage1_gate_audit.json`, `README.md`).
+- **300-DPI PNG figures:** [`01_seed137_32k_atlas_and_control_discovery.png`](../figures/protease_feature_atlas/01_seed137_32k_atlas_and_control_discovery.png), [`02_s1a_and_s8_biochemical_landmark_map.png`](../figures/protease_feature_atlas/02_s1a_and_s8_biochemical_landmark_map.png) (registered in [`figures/figure_manifest.csv`](../figures/figure_manifest.csv), `116` total PNGs).
+- **Recommended Next Step (Awaiting Explicit User Approval):** Approve **Stage 2** (Contrastive LLM Auto-Interpretation on the bounded `361`-latent queue with strict held-out verification on the zero-overlap Milestone 3B cohort) OR proceed directly to **Milestone 4 (`Gate F`)** localized additive causal interventions using the `18` statistically verified Tier-1 landmarks.

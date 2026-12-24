@@ -1,0 +1,139 @@
+{
+  "experiment": "milestone3a_gate_w_independent_behavioral_confirmation",
+  "timestamp_utc": "2026-12-24T11:45:47.202478+00:00",
+  "git_head": "fb36914bf740b4b4384378f60deaf56c49c2a8d4",
+  "preregistered_spec_path": "results/summaries/independent_confirmation/gate_w_preregistered_spec.json",
+  "preregistered_spec_sha256": "e8f3ed027dc4361d199d8c395e21ece8a51476cb785b76dd5891974aee16a9d0",
+  "one_shot_execution_confirmed": true,
+  "reserved_cohort_audit": {
+    "final_cohort_csv_path": "results/20261210/sprint4/data/final_cohort.csv",
+    "final_cohort_csv_sha256": "c9affbf1832117b72f1e712347b0b39c57b4931b8223c1b5076bea01c78123f5",
+    "final_cohort_n_sequences": 368,
+    "final_cohort_n_clusters": 368,
+    "final_cohort_class_counts": {
+      "0": 368
+    },
+    "expanded_reserved_n_sequences": 726,
+    "expanded_reserved_n_clusters": 368,
+    "expanded_reserved_class_counts": {
+      "0": 726
+    },
+    "overlap_vs_s1a70_train": {
+      "accession_overlap": 0,
+      "exact_sequence_overlap": 0,
+      "cluster_id_overlap": 0
+    },
+    "overlap_vs_s1a70_test": {
+      "accession_overlap": 0,
+      "exact_sequence_overlap": 0,
+      "cluster_id_overlap": 0
+    },
+    "zero_overlap_verified": true
+  },
+  "scientific_invariants": {
+    "backbone_fingerprint": "88fa87ffbca6a5da6975f0dc424da661d4251733339f6b247711617437a02162",
+    "backbone_preserved": true,
+    "hook_boundary_equivalence_passed": true,
+    "identity_patch_max_abs_logit_diff": 0.0,
+    "additive_zero_delta_max_abs_hidden_diff": 0.0,
+    "additive_zero_delta_max_abs_logit_diff": 0.0
+  },
+  "prespecified_scorecard": {
+    "reserved_final_cohort_368": {
+      "max_special_token_drift_pp": 0.008145,
+      "special_token_invariance_passed": true,
+      "benign_noninferiority_3of3_seeds_passed": true,
+      "benign_superiority_ci_lt0_seed_count": 2,
+      "benign_point_estimate_beats_trial140_seed_count": 3,
+      "strict_gate_q_nll_lt5pct_seed_count": 0,
+      "three_seed_mean_rel_delta_nll_cw_pct": 5.9541,
+      "three_seed_sd_rel_delta_nll_cw_pp": 0.1872,
+      "trial140_rel_delta_nll_cw_pct": 6.293,
+      "three_seed_mean_kl_cw": 0.139061,
+      "trial140_kl_cw": 0.142325,
+      "three_seed_mean_top1_cw": 0.762525,
+      "trial140_top1_cw": 0.760295,
+      "three_seed_mean_utilization": 0.999929,
+      "trial140_utilization": 0.909912
+    },
+    "reserved_clusters_726": {
+      "max_special_token_drift_pp": 0.008506,
+      "special_token_invariance_passed": true,
+      "benign_noninferiority_3of3_seeds_passed": true,
+      "benign_superiority_ci_lt0_seed_count": 2,
+      "benign_point_estimate_beats_trial140_seed_count": 3,
+      "strict_gate_q_nll_lt5pct_seed_count": 0,
+      "three_seed_mean_rel_delta_nll_cw_pct": 6.0073,
+      "three_seed_sd_rel_delta_nll_cw_pp": 0.1888,
+      "trial140_rel_delta_nll_cw_pct": 6.3354,
+      "three_seed_mean_kl_cw": 0.138515,
+      "trial140_kl_cw": 0.141728,
+      "three_seed_mean_top1_cw": 0.762433,
+      "trial140_top1_cw": 0.760083,
+      "three_seed_mean_utilization": 0.999969,
+      "trial140_utilization": 0.912109
+    }
+  },
+  "protected_artifacts_pre": {
+    "screening_sae_py_sha256": "a654f0ba63f80336caa9507141e4ff0a83441a9b119321c68b6ff1ee82145eec",
+    "screening_sae_py_untouched": true,
+    "trial_140_checkpoint_sha256": "abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15",
+    "trial_140_checkpoint_untouched": true,
+    "benign_normalization_sha256": "6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5",
+    "benign_normalization_untouched": true,
+    "stage2_id_sae_checkpoint_sha256": "be97a1c74b9ad2c447e98bc63799ce34f23e87a2e2dd4b844034a88cb3108a43",
+    "stage2_id_sae_checkpoint_untouched": true,
+    "stage2_id_normalization_sha256": "a3f17718cb29c4b290a692e21150d7fc0b70fdd96b59f12b5bcc7313d5a46995",
+    "stage2_id_normalization_untouched": true,
+    "m2a_s1a10_seed42_checkpoint_sha256": "08ef87cf064af4a946c4b1b0c8277d0ca6513d6dcdf0ef228729d71ca2a25f05",
+    "m2a_s1a10_seed42_checkpoint_untouched": true,
+    "m2a_s1a10_seed137_checkpoint_sha256": "0fb1535d3accf2827c942607554b140dc884f7bd297582d64946c19b9b15f72f",
+    "m2a_s1a10_seed137_checkpoint_untouched": true,
+    "m2a_s1a10_seed256_checkpoint_sha256": "5aaef789b6ccf3bad41f3b6d781fc643785145664f6feb14862922ea279e0d70",
+    "m2a_s1a10_seed256_checkpoint_untouched": true,
+    "m2a_s1a10_shared_norm_sha256": "42704da051ed7b002c8b237c0d8ac311c61ff0e368e6ff31efa9ad432bcd0682",
+    "m2a_s1a10_shared_norm_untouched": true
+  },
+  "protected_artifacts_post": {
+    "screening_sae_py_sha256": "a654f0ba63f80336caa9507141e4ff0a83441a9b119321c68b6ff1ee82145eec",
+    "screening_sae_py_untouched": true,
+    "trial_140_checkpoint_sha256": "abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15",
+    "trial_140_checkpoint_untouched": true,
+    "benign_normalization_sha256": "6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5",
+    "benign_normalization_untouched": true,
+    "stage2_id_sae_checkpoint_sha256": "be97a1c74b9ad2c447e98bc63799ce34f23e87a2e2dd4b844034a88cb3108a43",
+    "stage2_id_sae_checkpoint_untouched": true,
+    "stage2_id_normalization_sha256": "a3f17718cb29c4b290a692e21150d7fc0b70fdd96b59f12b5bcc7313d5a46995",
+    "stage2_id_normalization_untouched": true,
+    "m2a_s1a10_seed42_checkpoint_sha256": "08ef87cf064af4a946c4b1b0c8277d0ca6513d6dcdf0ef228729d71ca2a25f05",
+    "m2a_s1a10_seed42_checkpoint_untouched": true,
+    "m2a_s1a10_seed137_checkpoint_sha256": "0fb1535d3accf2827c942607554b140dc884f7bd297582d64946c19b9b15f72f",
+    "m2a_s1a10_seed137_checkpoint_untouched": true,
+    "m2a_s1a10_seed256_checkpoint_sha256": "5aaef789b6ccf3bad41f3b6d781fc643785145664f6feb14862922ea279e0d70",
+    "m2a_s1a10_seed256_checkpoint_untouched": true,
+    "m2a_s1a10_shared_norm_sha256": "42704da051ed7b002c8b237c0d8ac311c61ff0e368e6ff31efa9ad432bcd0682",
+    "m2a_s1a10_shared_norm_untouched": true
+  },
+  "gpu_verification": {
+    "hostname": "coltrane.egr.duke.edu",
+    "requested_device": "cuda:0",
+    "cuda_visible_devices": "5",
+    "cuda_available": true,
+    "torch_device_count": 1,
+    "torch_device_name": "NVIDIA L40S",
+    "nvidia_smi_summary": "0, GPU-e7a5247a-864a-337b-1f11-33e482c61251, NVIDIA L40S, 41349 MiB, 46068 MiB, 100 %\n1, GPU-12d758f1-1450-3f1c-e472-a3c2df5db730, NVIDIA L40S, 41349 MiB, 46068 MiB, 100 %\n2, GPU-dc395a35-e747-5621-ad20-1d7110f7d6fd, NVIDIA L40S, 15623 MiB, 46068 MiB, 0 %\n3, GPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, NVIDIA L40S, 2326 MiB, 46068 MiB, 0 %\n4, GPU-b7d60129-3c7c-be12-1d8b-000380b07136, NVIDIA L40S, 0 MiB, 46068 MiB, 0 %\n5, GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615, NVIDIA L40S, 3 MiB, 46068 MiB, 0 %\n6, GPU-f0a00519-5a36-4550-2515-da48df1cf6df, NVIDIA L40S, 19103 MiB, 46068 MiB, 94 %\n7, GPU-5fbc02bc-7a1b-5150-fbef-222b4714867c, NVIDIA L40S, 19759 MiB, 46068 MiB, 100 %",
+    "active_compute_apps": "GPU-e7a5247a-864a-337b-1f11-33e482c61251, 4040349, VLLM::Worker_TP0, 41314 MiB\nGPU-12d758f1-1450-3f1c-e472-a3c2df5db730, 4040350, VLLM::Worker_TP1, 41314 MiB\nGPU-dc395a35-e747-5621-ad20-1d7110f7d6fd, 4039891, /home/jk661/.conda/envs/cope/bin/python, 15614 MiB\nGPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, 4041294, /home/jk661/.conda/envs/chai1/bin/python, 1884 MiB\nGPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, 4041620, /home/jk661/.conda/envs/devant/bin/python, 428 MiB\nGPU-f0a00519-5a36-4550-2515-da48df1cf6df, 3981128, /home/jk661/.conda/envs/esmfold2/bin/python, 19094 MiB\nGPU-5fbc02bc-7a1b-5150-fbef-222b4714867c, 28058, /home/jk661/.conda/envs/esmfold2/bin/python, 19750 MiB"
+  },
+  "software": {
+    "python": "3.10.20",
+    "torch": "2.5.1+cu124",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3"
+  },
+  "total_wall_seconds": 150.04,
+  "peak_rss_mb": 2506.09,
+  "outputs": {
+    "summary_csv": "results/summaries/independent_confirmation/gate_w_behavioral_confirmation.csv",
+    "local_per_protein_csv": "results/20261224/independent_confirmation/gate_w_per_protein.csv"
+  }
+}

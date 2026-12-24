@@ -1,0 +1,102 @@
+{
+  "protocol_id": "gate_w_independent_behavioral_confirmation_v1",
+  "locked_utc": "2026-12-24T11:42:00+00:00",
+  "status_at_lock": "PREREGISTERED_BEFORE_OPENING_RESERVED_COHORT",
+  "reserved_cohort_opened_prior_to_lock": false,
+  "one_shot_discipline": {
+    "max_executions_on_reserved_cohort": 1,
+    "allow_hyperparameter_tuning": false,
+    "allow_checkpoint_selection": false,
+    "allow_post_hoc_threshold_adjustment": false
+  },
+  "backbone": {
+    "model_id": "Profluent-Bio/progen3-112m",
+    "revision": "006a4f9bde532c0813d7b7d52838b24f9f3adfb1",
+    "hidden_index": 6,
+    "dtype": "bfloat16"
+  },
+  "reserved_cohort_path": "results/20261210/sprint4/data/final_cohort.csv",
+  "expected_reserved_scale": {
+    "expected_clusters": 368,
+    "expected_sequences": 726
+  },
+  "locked_models": {
+    "trial_140_ood_benign": {
+      "role": "frozen_ood_reference_seed42",
+      "checkpoint_path": "results/20261211/sprint5/convergence/trial_0140/milestone_268435456.pt",
+      "checkpoint_sha256": "abe2278b734cf04f8db056e38430e27605fcdb2fe89bd3ea5ed772479c8d2c15",
+      "norm_source": "embedded_in_checkpoint_matching_benign_norm",
+      "benign_norm_path": "results/20261210/sprint4/benign_train_norm_layer6.pt",
+      "benign_norm_sha256": "6bf6d06cbb50db4d98c10e817ffb5ed2c7ff4870023abf690e64c1eccf078fc5"
+    },
+    "m2a_s1a10_seed42": {
+      "role": "replicated_fullseq_id_benign_seed42",
+      "checkpoint_path": "results/20261224/path_b_production_retraining/m2a_s1a10_fullseq_auxk_seed42/milestone_268435456.pt",
+      "checkpoint_sha256": "08ef87cf064af4a946c4b1b0c8277d0ca6513d6dcdf0ef228729d71ca2a25f05",
+      "norm_path": "results/20261224/path_b_production_retraining/m2a_s1a10_fullseq_auxk_seed42/normalization_m2a_s1a10_fullseq_auxk.pt",
+      "norm_sha256": "42704da051ed7b002c8b237c0d8ac311c61ff0e368e6ff31efa9ad432bcd0682"
+    },
+    "m2a_s1a10_seed137": {
+      "role": "replicated_fullseq_id_benign_seed137",
+      "checkpoint_path": "results/20261224/path_b_production_retraining/m2a_s1a10_fullseq_auxk_seed137/milestone_268435456.pt",
+      "checkpoint_sha256": "0fb1535d3accf2827c942607554b140dc884f7bd297582d64946c19b9b15f72f",
+      "norm_path": "results/20261224/path_b_production_retraining/m2a_s1a10_fullseq_auxk_seed137/normalization_m2a_s1a10_fullseq_auxk.pt",
+      "norm_sha256": "42704da051ed7b002c8b237c0d8ac311c61ff0e368e6ff31efa9ad432bcd0682"
+    },
+    "m2a_s1a10_seed256": {
+      "role": "replicated_fullseq_id_benign_seed256",
+      "checkpoint_path": "results/20261224/path_b_production_retraining/m2a_s1a10_fullseq_auxk_seed256/milestone_268435456.pt",
+      "checkpoint_sha256": "5aaef789b6ccf3bad41f3b6d781fc643785145664f6feb14862922ea279e0d70",
+      "norm_path": "results/20261224/path_b_production_retraining/m2a_s1a10_fullseq_auxk_seed256/normalization_m2a_s1a10_fullseq_auxk.pt",
+      "norm_sha256": "42704da051ed7b002c8b237c0d8ac311c61ff0e368e6ff31efa9ad432bcd0682"
+    }
+  },
+  "patch_policies": {
+    "primary": "full_sequence_patch",
+    "secondary_special_token_check": "residue_only_patch"
+  },
+  "statistical_inference": {
+    "resampling_unit": "70pct_identity_cluster_id",
+    "n_bootstraps": 2000,
+    "bootstrap_seed": 42,
+    "ci_level": 0.95,
+    "weighting_schemes": [
+      "cluster_weighted",
+      "sequence_weighted"
+    ],
+    "paired_comparison": "m2a_s1a10_seed{42,137,256}_minus_trial_140_ood_benign",
+    "stratification_rule": "Evaluate full reserved cohort (all_reserved) and, if both S1A and benign/non-S1A labels are present in final_cohort.csv, stratify identically by S1A vs non-S1A/benign."
+  },
+  "endpoints": [
+    "relative_delta_nll_pct",
+    "kl_base_to_patched",
+    "top1_agreement",
+    "explained_variance",
+    "nmse",
+    "reconstruction_cosine",
+    "mean_l0",
+    "heldout_dictionary_utilization",
+    "heldout_dead_fraction",
+    "heldout_inv_simpson_d_eff"
+  ],
+  "prespecified_criteria": {
+    "special_token_invariance_max_abs_delta_nll_pp": 0.1,
+    "benign_noninferiority_paired_delta_nll_ci_high_pp": 0.5,
+    "benign_superiority_paired_delta_nll_ci_high_pp": 0.0,
+    "s1a_superiority_paired_delta_kl_ci_high": -0.2,
+    "s1a_superiority_paired_delta_nll_ci_high_pp": -10.0,
+    "strict_gate_q_reference_targets": {
+      "relative_delta_nll_pct_lt": 5.0,
+      "kl_le": 0.05,
+      "top1_agreement_ge": 0.85
+    }
+  },
+  "required_scientific_invariants": {
+    "hook_boundary_equivalence_passed": true,
+    "identity_patch_max_abs_logit_diff_eq": 0.0,
+    "additive_zero_delta_max_abs_hidden_diff_eq": 0.0,
+    "additive_zero_delta_max_abs_logit_diff_eq": 0.0,
+    "backbone_fingerprint_preserved": true,
+    "protected_artifacts_sha256_unchanged_pre_post": true
+  }
+}
