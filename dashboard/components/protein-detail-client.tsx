@@ -4,7 +4,7 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink, Info, Layers, Sparkles } from "lucide-react";
 import type { ProteinDetail } from "@/lib/schemas";
-import { Mol3DViewer, type ResidueHighlight } from "@/components/mol3d-viewer";
+import { Mol3DViewer } from "@/components/mol3d-viewer";
 import { fmtConceptName, fmtFixed, fmtVerificationBadge } from "@/lib/format";
 
 const ANNOTATION_TONES: Record<string, string> = {
@@ -26,20 +26,20 @@ export function ProteinDetailClient({ protein }: { protein: ProteinDetail }) {
     return protein.activations.filter((a) => a.latent_id === selectedLatent);
   }, [protein.activations, selectedLatent]);
 
-  // Build 3D residue highlights from selected or combined recorded windows
-  const highlights: ResidueHighlight[] = useMemo(() => {
-    const byPos = new Map<number, number>();
+  // Build 3D per-residue activation map from selected or combined recorded windows
+  const activationMap = useMemo<Record<number, number>>(() => {
+    const byPos: Record<number, number> = {};
     for (const hit of activeHits) {
       for (const tok of hit.window.residues) {
         if (tok.act > 0) {
-          byPos.set(tok.pos, Math.max(byPos.get(tok.pos) ?? 0, tok.act));
+          byPos[tok.pos] = Math.max(byPos[tok.pos] ?? 0, tok.act);
         }
       }
-      if (hit.peak_pos_1idx != null && hit.peak_act != null) {
-        byPos.set(hit.peak_pos_1idx, Math.max(byPos.get(hit.peak_pos_1idx) ?? 0, hit.peak_act));
+      if (hit.peak_pos_1idx != null && hit.peak_act != null && hit.peak_act > 0) {
+        byPos[hit.peak_pos_1idx] = Math.max(byPos[hit.peak_pos_1idx] ?? 0, hit.peak_act);
       }
     }
-    return Array.from(byPos.entries()).map(([pos, act]) => ({ pos, act }));
+    return byPos;
   }, [activeHits]);
 
   // Map annotations by residue for quick tooltip context
@@ -192,8 +192,7 @@ export function ProteinDetailClient({ protein }: { protein: ProteinDetail }) {
 
           <Mol3DViewer
             accession={protein.accession}
-            pdbUrl={protein.alphafold_pdb_url}
-            highlights={highlights}
+            activations={activationMap}
             height={400}
             onHoverResidue={setHoveredRes}
           />

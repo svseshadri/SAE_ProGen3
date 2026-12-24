@@ -2,7 +2,7 @@
 
 import React, { useMemo } from "react";
 import Link from "next/link";
-import { Mol3DViewer, type ResidueHighlight } from "@/components/mol3d-viewer";
+import { Mol3DViewer } from "@/components/mol3d-viewer";
 import { ArrowUpRight } from "lucide-react";
 
 type HeroProteinProp = {
@@ -24,19 +24,24 @@ type HeroProteinProp = {
 };
 
 export function OverviewHeroViewer({ protein }: { protein: HeroProteinProp }) {
-  const highlights = useMemo<ResidueHighlight[]>(() => {
-    const out: ResidueHighlight[] = [];
+  const activations = useMemo<Record<number, number>>(() => {
+    const map: Record<number, number> = {};
     for (const act of protein.activations) {
       for (const r of act.window.residues) {
-        if (r.act > 0) out.push({ pos: r.pos, act: r.act, label: `z[${act.latent_id}]` });
+        if (r.act > 0) {
+          map[r.pos] = Math.max(map[r.pos] ?? 0, r.act);
+        }
+      }
+      if (act.peak_pos_1idx != null && act.peak_act != null && act.peak_act > 0) {
+        map[act.peak_pos_1idx] = Math.max(map[act.peak_pos_1idx] ?? 0, act.peak_act);
       }
     }
-    return out;
+    return map;
   }, [protein]);
 
   return (
     <div className="space-y-2.5">
-      <Mol3DViewer accession={protein.accession} pdbUrl={protein.alphafold_pdb_url} highlights={highlights} height={340} />
+      <Mol3DViewer accession={protein.accession} activations={activations} height={340} />
       <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
         <div className="text-[var(--text-secondary)]">
           Evaluated S1A Protease:{" "}

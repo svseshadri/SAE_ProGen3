@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, Bookmark, GitCompare, Sparkles } from "lucide-react";
 import type { AtlasFeatureCompact, FeatureRich, LatentExemplars } from "@/lib/schemas";
@@ -16,8 +16,8 @@ import {
 import { useBookmarks, useRecentFeatures } from "@/lib/client-store";
 import { GlossaryLink } from "@/components/glossary-link";
 import { Ser195OffsetTrack } from "@/components/ser195-offset-track";
-import { SequenceActivationViewer } from "@/components/sequence-activation-viewer";
-import { Mol3DViewer, type ResidueHighlight } from "@/components/mol3d-viewer";
+import { SequenceActivationViewer, type ExemplarEntry } from "@/components/sequence-activation-viewer";
+import { Mol3DViewer } from "@/components/mol3d-viewer";
 
 export function FeatureDetailClient({
   summary,
@@ -51,12 +51,36 @@ export function FeatureDetailClient({
     pushRecent(summary.id, title);
   }, [summary.id, title, pushRecent]);
 
-  // Pick top positive exemplar for optional 3D AlphaFold view if recorded exemplars exist
-  const topEx = exemplars?.heldout_m3b.positives[0] ?? exemplars?.discovery.positives[0] ?? null;
-  const molHighlights = useMemo<ResidueHighlight[]>(() => {
-    if (!topEx) return [];
-    return topEx.window.residues.filter((r) => r.act > 0).map((r) => ({ pos: r.pos, act: r.act }));
-  }, [topEx]);
+  // All top-activating exemplars (M3B held-out first, then discovery) for interactive 3D switching
+  const positiveExemplars = useMemo<ExemplarEntry[]>(() => {
+    const seen = new Set<string>();
+    const combined: ExemplarEntry[] = [];
+    for (const item of [
+      ...(exemplars?.heldout_m3b.positives ?? []),
+      ...(exemplars?.discovery.positives ?? []),
+    ]) {
+      if (!seen.has(item.accession)) {
+        seen.add(item.accession);
+        combined.push(item);
+      }
+    }
+    return combined;
+  }, [exemplars]);
+
+  const [selectedEx, setSelectedEx] = useState<ExemplarEntry | null>(positiveExemplars[0] ?? null);
+  const activeEx = selectedEx ?? positiveExemplars[0] ?? null;
+
+  const molActivations = useMemo<Record<number, number>>(() => {
+    if (!activeEx) return {};
+    const map: Record<number, number> = {};
+    for (const r of activeEx.window.residues) {
+      if (r.act > 0) map[r.pos] = Math.max(map[r.pos] ?? 0, r.act);
+    }
+    if (activeEx.peak_pos_1idx != null && activeEx.peak_act != null && activeEx.peak_act > 0) {
+      map[activeEx.peak_pos_1idx] = Math.max(map[activeEx.peak_pos_1idx] ?? 0, activeEx.peak_act);
+    }
+    return map;
+  }, [activeEx]);
 
   return (
     <div className="space-y-7">
@@ -189,7 +213,7 @@ export function FeatureDetailClient({
 
       {/* C. STRUCTURAL & OFFSET VISUALIZATION */}
       <section className="grid lg:grid-cols-12 gap-5">
-        <div className={topEx ? "lg:col-span-6" : "lg:col-span-12"}>
+        <div className={activeEx ? "lg:col-span-6" : "lg:col-span-12"}>
           <Ser195OffsetTrack
             latentId={summary.id}
             offsetSer195={summary.off_ser}
@@ -197,24 +221,41 @@ export function FeatureDetailClient({
             dominantAa={summary.aa}
           />
         </div>
-        {topEx && (
+        {activeEx && (
           <div className="lg:col-span-6 atlas-card p-5 space-y-3">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <h3 className="text-sm font-semibold">3D AlphaFold Structure (Top Recorded Exemplar)</h3>
+                <h3 className="text-sm font-semibold">3D Structure with z[{summary.id}] Activation Overlay</h3>
                 <p className="text-xs text-[var(--text-secondary)]">
-                  Mapping recorded activations from{" "}
-                  <Link href={`/proteins/${topEx.accession}`} className="font-mono text-[var(--accent)] hover:underline">
-                    {topEx.accession}
+                  Viewing{" "}
+                  <Link href={`/proteins/${activeEx.accession}`} className="font-mono text-[var(--accent)] hover:underline">
+                    {activeEx.accession}
                   </Link>{" "}
-                  (pos {topEx.window.start_1idx}–{topEx.window.end_1idx}; UniProt 1-indexed sequence coordinates).
+                  (pos {activeEx.window.start_1idx}–{activeEx.window.end_1idx}; click any top exemplar below to switch 3D structure).
                 </p>
               </div>
+              {positiveExemplars.length > 1 && (
+                <div className="flex flex-wrap items-center gap-1">
+                  {positiveExemplars.slice(0, 5).map((ex) => (
+                    <button
+                      key={ex.accession}
+                      type="button"
+                      onClick={() => setSelectedEx(ex)}
+                      className={`px-2 py-0.5 rounded-md font-mono text-[10.5px] border transition ${
+                        activeEx.accession === ex.accession
+                          ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                          : "border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      }`}
+                    >
+                      {ex.accession}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
             <Mol3DViewer
-              accession={topEx.accession}
-              pdbUrl={`https://alphafold.ebi.ac.uk/files/AF-${topEx.accession}-F1-model_v4.pdb`}
-              highlights={molHighlights}
+              accession={activeEx.accession}
+              activations={molActivations}
               height={260}
             />
           </div>
@@ -223,7 +264,12 @@ export function FeatureDetailClient({
 
       {/* D. SEQUENCE ACTIVATION VIEWER (or Honest Unavailable Explanation) */}
       {exemplars ? (
-        <SequenceActivationViewer latentId={summary.id} exemplars={exemplars} />
+        <SequenceActivationViewer
+          latentId={summary.id}
+          exemplars={exemplars}
+          selectedAccession={activeEx?.accession ?? null}
+          onSelectExemplar={(ex) => setSelectedEx(ex)}
+        />
       ) : (
         <div className="atlas-card p-5 flex items-start gap-3 text-xs text-[var(--text-secondary)]">
           <AlertTriangle className="h-4 w-4 text-[var(--warning)] shrink-0 mt-0.5" />

@@ -2,8 +2,10 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Download } from "lucide-react";
+import { Box, Download } from "lucide-react";
 import type { LatentExemplars } from "@/lib/schemas";
+
+export type ExemplarEntry = LatentExemplars["discovery"]["positives"][number];
 
 function heatBg(act: number, maxAct: number): string {
   if (act <= 0 || maxAct <= 0) return "transparent";
@@ -16,9 +18,13 @@ function heatBg(act: number, maxAct: number): string {
 export function SequenceActivationViewer({
   latentId,
   exemplars,
+  selectedAccession,
+  onSelectExemplar,
 }: {
   latentId: number;
   exemplars: LatentExemplars;
+  selectedAccession?: string | null;
+  onSelectExemplar?: (item: ExemplarEntry) => void;
 }) {
   const [split, setSplit] = useState<"discovery" | "heldout_m3b">("discovery");
   const [kind, setKind] = useState<"positives" | "negatives">("positives");
@@ -114,15 +120,24 @@ export function SequenceActivationViewer({
         </div>
       ) : (
         <div className="space-y-2.5">
-          {items.map((it, idx) => (
+          {items.map((it, idx) => {
+            const isSelected3D = selectedAccession === it.accession;
+            const canSelect3D = Boolean(onSelectExemplar && kind === "positives");
+            return (
             <div
               key={`${it.accession}-${idx}`}
-              className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 space-y-2"
+              onClick={canSelect3D ? () => onSelectExemplar?.(it) : undefined}
+              className={`rounded-xl border p-3 space-y-2 transition ${
+                isSelected3D
+                  ? "border-[var(--accent)] bg-[var(--accent-soft)]/40 ring-1 ring-[var(--accent)]/40"
+                  : "border-[var(--border)] bg-[var(--surface)]"
+              } ${canSelect3D ? "cursor-pointer hover:border-[var(--accent)]/70" : ""}`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-2 min-w-0">
                   <Link
                     href={`/proteins/${it.accession}`}
+                    onClick={(e) => e.stopPropagation()}
                     className="font-mono font-semibold text-[var(--accent)] hover:underline"
                   >
                     {it.accession}
@@ -132,11 +147,30 @@ export function SequenceActivationViewer({
                   </span>
                   <span className="text-[var(--text-secondary)] truncate">{it.context}</span>
                 </div>
-                <div className="font-mono text-[11px] text-[var(--text-secondary)] shrink-0">
-                  pos {it.peak_pos_1idx ?? "—"}/{it.seq_len ?? "—"} · max{" "}
-                  <span className="text-[var(--text-primary)] font-semibold">
-                    {it.peak_act != null ? it.peak_act.toFixed(2) : "0.00"}
-                  </span>
+                <div className="flex items-center gap-2 shrink-0">
+                  {canSelect3D && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectExemplar?.(it);
+                      }}
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10.5px] font-medium transition ${
+                        isSelected3D
+                          ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                          : "border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      }`}
+                    >
+                      <Box className="h-3 w-3" />
+                      <span>{isSelected3D ? "Loaded in 3D" : "Load in 3D"}</span>
+                    </button>
+                  )}
+                  <div className="font-mono text-[11px] text-[var(--text-secondary)]">
+                    pos {it.peak_pos_1idx ?? "—"}/{it.seq_len ?? "—"} · max{" "}
+                    <span className="text-[var(--text-primary)] font-semibold">
+                      {it.peak_act != null ? it.peak_act.toFixed(2) : "0.00"}
+                    </span>
+                  </div>
                 </div>
               </div>
 
@@ -173,7 +207,8 @@ export function SequenceActivationViewer({
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>
