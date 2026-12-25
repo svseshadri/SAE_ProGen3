@@ -31,6 +31,8 @@ def make_matched_orthogonal_direction(
 
     If input_std is provided, matches the raw-space norm ||decoder_col * input_std||_2 and ensures
     exact orthogonality <v_raw, decoder_col * input_std> == 0 in raw hidden space (d_in=384).
+    If input_std is None, decoder_col is treated as already in raw hidden space (e.g. a composite
+    multi-latent raw-space steering direction).
     Returns a 1D float32 tensor of shape [d_in] on decoder_col.device in raw hidden space.
     """
     w = decoder_col.detach().float()
@@ -151,6 +153,11 @@ def compute_additive_hidden_displacement(
         if mode == "noop_identity":
             # Explicitly compute z_steered - z == 0 through the canonical displacement equation
             pass
+        elif mode == "knockout":
+            # Explicit feature ablation z_j -> 0 (delta_z_j = -z_j strictly on masked firing tokens)
+            zero_t = torch.zeros((z.shape[0],), dtype=z.dtype, device=device)
+            for fid in feature_ids:
+                z_steered[:, int(fid)] = torch.where(flat_mask, zero_t, z[:, int(fid)])
         elif mode == "additive_shift":
             for fid in feature_ids:
                 shifted = (z[:, int(fid)] + float(dose)).clamp_min(0.0)

@@ -4,7 +4,7 @@
 
 We investigate sparse autoencoder (SAE) representations of frozen autoregressive protein-language-model activations (**ProGen-3 112M**, Layer 6, `384-D → 32,768-D`, `TopK = 32`), spanning predictive behavioral fidelity, dictionary formation, cross-seed mechanistic correspondence, equalized observational interpretability benchmarks, multi-layer probing, in-distribution protease SAE discovery, one-shot independent behavioral confirmation (`Gate W`), prospective `0%`-overlap biological confirmation (`Gate AA`), and an interactive **ProGen-3 Feature Atlas** web application ([`dashboard/`](dashboard/)).
 
-Strict absolute benign production thresholds (`Gate Q`) remain unmet, and causal control / functional protein generation (`Gate F`) have **not** yet been executed.
+Strict absolute benign production thresholds (`Gate Q`) remain unmet, and Milestone 4 additive causal interventions (`Gate F`) achieved **`PARTIAL`** (passing exact zero-delta invariants and localized teacher-forced causal specificity, while failing single-layer `±4σ` autoregressive prefix-completion motif rewriting).
 
 ---
 
@@ -19,7 +19,7 @@ Lead replicated reference: **`m2a_s1a10_fullseq_auxk`** (Layer 6, `32,768-D`, `T
 | **Prospective 1-AA Catalytic Localization** (`0%` 70%-ID overlap Swiss-Prot, frozen latents) | Single latents achieve **`0.989 ± 0.015`** (His57, `99.3%` exact peak AA) and **`0.816 ± 0.012`** (Ser195) CW-AUPRC — crushing Trial 140 (`0.618 / 0.306`) and 5-seed Random (`0.563 / 0.387`) | **`Gate AA` PASS** |
 | **Prospective S1-Pocket Specificity** (`0%` overlap EC panel, frozen `k = 8` circuit) | **`0.741 ± 0.058`** CW-AUROC on Trypsin vs. Chymotrypsin (`seed 137 = 0.756`, `seed 256 = 0.788`) and **`0.739 ± 0.023`** on Basic vs. Hydrophobic S1 (`3/3` seeds beat Trial 140 `0.580 / 0.549`) | **`Gate AA` PASS** |
 | **Multi-Scale Feature Atlas** (Stages 1, 1B & 2; `32,768` latents) | **`9,175 / 32,768` (`28.0%`)** verified features; `126/172` non-clade concepts recovered (vs. `100/172` Random 32K, `0.000000` shuffled-null FDR); `251/431` Gemini Neon held-out verified (`r = 0.4955` vs. `-0.0033` shuffled null, `MWU p = 1.54e-18`); `447` Tier-1 steering candidates | **COMPLETE** |
-| **Localized Additive Causal Steering** (`h_steered = h + W_dec Δz`) | Pre-steering menu locked; causal interventions and generative steering not yet run | **`Gate F` NOT RUN** |
+| **Localized Additive Causal Interventions** (`h_steered = h + W_dec Δz`, `16` targets) | **C1 PASS** (`0.0` TF & exact AR KV-cache zero-delta); **C2 PASS** (`14/16` targets beat random & orthogonal `95% CI > 0` at `KL_off ≤ 0.10`, `12/16` with `S8 & BG KL < S1A KL`; `Gly193 z[22583]` knockout `+0.637` Δlogit at `KL_off = 3.9e-5`); **C3 FAIL** (`0/40` AR prefix-completion shifts reach `p < 0.01` vs. base & orth despite intact fluency `|ΔFlu| ≤ 0.022`) | **`Gate F` PARTIAL** |
 
 ![S1A and S8 biochemical landmark map](figures/protease_feature_atlas/02_s1a_and_s8_biochemical_landmark_map.png)
 
@@ -105,7 +105,10 @@ In equalized 5-fold cluster-stratified benchmarks on curation-matched (`6,170` s
 - **In-distribution mixed-corpus SAE training & Stage 3 benchmark (Stages 2–3):** Training `id_mixed_s1a70_l6_32k_k32` (`[2:-2]` residues only) eliminated S1A degradation (`KL 0.3816 → 0.0233`) and unlocked single-latent 1-AA catalytic detectors (`0.9536` His, `0.8716` Ser) and an 8-latent S1-pocket wall circuit (`0.8214` CW-AUROC), but regressed benign fidelity (`+11.63%` ΔNLL) and failed full-sequence `[0..L+3]` patching (`+33.66%` ΔNLL).
 - **Production full-sequence AuxK retraining & 3-seed replication (Milestones 2A–2B — `COMPLETE`):** Mixing **`10%` S1A + `90%` Trial 140 benign CLM** over full `[0..L+3]` tokens with AuxK (`m2a_s1a10_fullseq_auxk`, `seeds 42, 137, 256`) fixed both blockers: benign ΔNLL dropped to **`5.439% ± 0.139 pp`** (`≤0.005 pp` special-token drift), S1A KL dropped **`13.25×`** (`0.0288`), held-out utilization reached **`100.00%`**, single-latent His/Ser localization sharpened to **`0.9723 / 0.9715` CW-AUPRC** (`98–99%` cross-seed peak-AA agreement, `cos = 0.86–0.88`), and `k = 8` Tryp/Chym reached **`0.8006 ± 0.0059` CW-AUROC**.
 - **Independent Behavioral (`Gate W`) & Prospective Biological Confirmation (Milestones 3A–3B — `COMPLETE`):** Confirmed **`5.954% ± 0.187 pp`** CW Rel. ΔNLL on the untouched 368-protein reserved cohort (vs. Trial 140 `6.293%`) and confirmed frozen-latent catalytic localization (**`0.989` His / `0.816` Ser**), `<1%` BG specificity (**`0.930` vs. BG / `0.939` vs. S8**), and frozen `k = 8` Tryp/Chym circuits (**`0.741`**) on `0%`-overlap prospective Swiss-Prot/UniProtKB cohorts.
-- **Pre-Milestone 4 Protease & Background Feature Atlas (Stages 1, 1B & 2 — `COMPLETE`):** Multi-scale statistical ontology (`178` concepts, 4-quantile calibration, `0.000000` shuffled-null FDR) + contrastive Gemini Neon auto-interpretation (`431` latents, `\$25.51` spend, blinded M3B simulation `r = 0.4955` vs. `-0.0033` shuffled null, `MWU p = 1.54e-18`) verified **`9,175 / 32,768` (`28.0%`)** dictionary features and produced a ranked `447`-latent `milestone4_tier1_steering_menu.csv`.
+- **Pre-Milestone 4 Feature Atlas & Mechanistic Package (COMPLETE):** Multi-scale statistical ontology (`178` concepts, 4-quantile calibration, `0.000000` shuffled-null FDR) + contrastive Gemini Neon auto-interpretation (`431` latents, `\$25.51` spend, blinded M3B simulation `r = 0.4955` vs. `-0.0033` shuffled null, `MWU p = 1.54e-18`) verified **`9,175 / 32,768` (`28.0%`)** dictionary features, followed by circuit deep-dive (`10/16` verified, `r = 0.7234`), `1S0Q`/`4CHA` 3D structural mapping, in-silico DMS + Hedstrom/Craik `D189S`/loop swap, causal-LM impulse logit-lens, and a locked `16`-latent causal panel.
+- **Milestone 4 (`Gate F` — `PARTIAL`):** Canonical additive interventions (`h_steered = h + W_dec Δz`) passed exact zero-delta invariants (`0.0` TF & bit-identical KV-cache AR) and localized teacher-forced causal specificity (`72` passing rows / `14` targets at `KL_off ≤ 0.10`; `39` rows / `12` targets with `S8 & BG KL < S1A KL`; lead `Gly193 z[22583]` knockout `+0.637` Δlogit at `KL_off = 3.9e-5`, `152×` BG selectivity; bidirectional `Tryp/Chym z[17315]` `+0.312` knockout / `+0.549` at `+6σ`), while single-layer `±4σ` autoregressive prefix-completion steering failed preregistered Criterion 3 (`0/40` hits at `p < 0.01` vs. base & orth; fluency intact `|ΔFlu| ≤ 0.022`, strongest sub-threshold shift `Gly193 -4σ` `GDSGG[PA] 84.4% → 74.0%`, `p = 0.0166` vs. base, `p = 0.111` vs. orth).
+
+![Milestone 4 Gate F teacher-forced dose-response and matched-KL specificity](figures/milestone4_gate_f/01_gate_f_dose_response_and_matched_kl_specificity.png)
 
 ![Milestone 3B prospective bio confirmation](figures/independent_confirmation/02_prospective_bio_confirmation_frozen_latents.png)
 
@@ -132,13 +135,13 @@ Exact paths, SHA-256 hashes, and manifests are recorded in [`replicated_referenc
 ## Repository Navigation
 
 - [`dashboard/`](dashboard/): Interactive **ProGen-3 Feature Atlas** web application (Next.js App Router, 3Dmol.js zero-disk structure proxy, 32K HTML5 Canvas map, ECharts, 16 Vitest unit tests).
-- [`analysis/`](analysis/): Reusable analytical library organized by function (`fidelity/`, `dictionary/`, `interpretability/`, `statistics/`, `visualization/`).
-- [`experiments/`](experiments/): Experiment orchestration pipelines organized by scientific purpose (`architecture_screening/`, `training_convergence/`, `behavioral_fidelity/`, `independent_replication/`, `biological_feature_discovery/`, `incremental_interpretability/`, `path_b_id_protease_sae/`, `standalone_benchmarks/`, `exploratory_notebooks/`).
+- [`analysis/`](analysis/): Reusable analytical library organized by function (`fidelity/`, `dictionary/`, `interpretability/`, `statistics/`, `steering/`, `visualization/`).
+- [`experiments/`](experiments/): Experiment orchestration pipelines organized by scientific purpose (`architecture_screening/`, `training_convergence/`, `behavioral_fidelity/`, `independent_replication/`, `biological_feature_discovery/`, `incremental_interpretability/`, `path_b_id_protease_sae/`, `pre_milestone4/`, `milestone4_gate_f/`, `standalone_benchmarks/`, `exploratory_notebooks/`).
 - [`topk_sae/`](topk_sae/): Top-K, BatchTopK, and JumpReLU SAE models, in-distribution training utilities, indexed activation cache, and frozen sweep runners.
 - [`scripts/`](scripts/): Standalone evaluation, reconstruction, and launch scripts.
-- [`figures/`](figures/): `118` 300-DPI PNG-only research figures organized by topic, indexed in [`figures/figure_manifest.csv`](figures/figure_manifest.csv).
+- [`figures/`](figures/): `122` 300-DPI PNG-only research figures organized by topic, indexed in [`figures/figure_manifest.csv`](figures/figure_manifest.csv).
 - [`results/summaries/`](results/summaries/): Compact canonical CSV/JSON summaries organized by scientific topic.
-- [`tests/`](tests/): CPU regression and scientific-invariant test suite (`217` tests).
+- [`tests/`](tests/): CPU regression and scientific-invariant test suite (`228` tests).
 - [`project_reports/`](project_reports/): Immutable chronological research log.
 
 ---
@@ -148,7 +151,7 @@ Exact paths, SHA-256 hashes, and manifests are recorded in [`replicated_referenc
 From the repository root using the verified Python environment:
 
 ```bash
-# Run full CPU regression & scientific-invariant suite (217 tests locally)
+# Run full CPU regression & scientific-invariant suite (228 tests locally)
 CUDA_VISIBLE_DEVICES="" PYTHONPATH="$PWD/results/20261210/sprint4/runtime_packages" \
     /home/svs25/.conda/envs/sae/bin/python -m pytest tests -q -ra
 

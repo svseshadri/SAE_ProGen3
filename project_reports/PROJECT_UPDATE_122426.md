@@ -513,3 +513,69 @@ Before executing Milestone 4 (`Gate F` localized additive causal interventions),
 - **Canonical Summaries:** [`results/summaries/pre_milestone4/`](../results/summaries/pre_milestone4/) (`circuit_deep_dive_annotations.csv`, `task1_circuit_deep_dive_manifest.json`, `milestone4_curated_causal_panel.json`/`.csv`, `autoregressive_hook_invariants.json`, `impulse_logit_lens_attribution.csv`, `insilico_dms_sensitivity.csv`, `s1a_3d_structural_mapping.csv`, `pre_milestone4_manifest.json`, `README.md`).
 - **300-DPI PNG Figures:** [`01_s1a_3d_shell_and_circuit_mapping.png`](../figures/pre_milestone4/01_s1a_3d_shell_and_circuit_mapping.png), [`02_insilico_dms_and_impulse_logit_lens.png`](../figures/pre_milestone4/02_insilico_dms_and_impulse_logit_lens.png) (`120` total PNGs in [`figures/figure_manifest.csv`](../figures/figure_manifest.csv)).
 - **Next Gate (Milestone 4 `Gate F` — Awaiting Approval):** Launch localized additive dose-response causal steering and autoregressive continuation benchmarks on the locked 16-latent panel using `ProGen3AdditiveSteeringHook`, incorporating wider calibrated doses, multi-token/autoregressive steering, and upstream motif-initiator targets (`Gly193 z[22583]`, `Asp194 z[31870]`, `Val213 z[6413]`, `Leu184 z[21821]`, `K188 z[13078]`) alongside `Ser195`/`Asp189` and their pre-paired random, orthogonal, S8, and BG controls.
+
+
+---
+
+## Milestone 4 (`Gate F`) — Localized & Autoregressive Additive Causal Interventions (`PARTIAL`: C1 `PASS`, C2 `PASS`, C3 `FAIL`)
+
+**Status:** `PARTIAL` (Execution `COMPLETE`; Criterion 1 `PASS`, Criterion 2 `PASS`, Criterion 3 `FAIL`).
+
+### 1. Scientific Motivation & Hypothesis
+Pre-Milestone 4 (`Tasks 1–6`) demonstrated that single-token `+2σ` impulses on saturated wild-type catalytic anchors (`Ser195`, `Asp189`) produce near-zero KL while upstream motif initiators (`Gly193 z[22583]`, `Asp194 z[31870]`, `Val213 z[6413]`, `Leu184 z[21821]`) shift downstream logits cleanly. Milestone 4 (`Gate F`) rigorously tests three preregistered causal regimes on the lead replicated checkpoint **`m2a_s1a10_fullseq_auxk` (`seed 137`, Layer 6, `32,768-D`, `TopK = 32`, full `[0..L+3]`)** using exclusively the canonical additive steering hook ([`analysis/steering/additive_hook.py`](../analysis/steering/additive_hook.py), `h_steered = h + W_dec @ (z_steered - z)`, zero decoder bias, zero normalization mean reinsertion):
+1. **Criterion 1 (Invariant Integrity):** Exact `0.0` teacher-forced zero-delta, `0.0` Layer-6 suffix equivalence (`layers[6:] -> norm -> lm_head`), and exact bit-identical KV-cache autoregressive (`use_cache=True`) token-ID reproduction.
+2. **Criterion 2 (Teacher-Forced Calibrated Dose-Response & Knockout Specificity):** Sweeping explicit knockout (`z_j → 0`) and calibrated doses `α ∈ {-4, -2, -1, 0, +1, +2, +4, +6} × σ_active` (localized `[t−2..t+2]` and global `[2..L+1]`) across all `16` preregistered targets on `n = 34` cluster-independent S1A proteases (`P00760`, `P00766`, and `32` Milestone 3B reviewed S1A clusters; `Kish G_eff = 34.0`), benchmarked against pre-paired matched-BG-rate random latents, matched-norm orthogonal decoder directions, and off-target S8 subtilisin (`n = 17` clusters) and benign BG (`n = 16` clusters) cohorts via `B = 1,000` paired cluster bootstraps.
+3. **Criterion 3 (Autoregressive Prefix-Completion Steering):** Truncating `12` cluster-diverse S1A proteins (`P00760`, `P00766`, `10` M3B S1A; `16` seeded completions each, `n = 192` completions/condition, `T = 0.8, top_p = 0.95, use_cache = True`) before `Gly193` (`+25 AA`, Cutpoint 1) and before pos `184` (`+40 AA`, Cutpoint 2) to test whether single-layer `±4σ` / knockout steering shifts generated `GDSGG[PA]`, `SWG`, or `D189` vs. `S/G/M/A189` rates (`Fisher's exact p < 0.01` vs. **both** unsteered baseline and matched orthogonal control) while keeping fluency intact (`|ΔFluency NLL| < 0.25`).
+
+### 2. Provenance, Guardrails & Computational Resources
+- **Hardware:** `coltrane.egr.duke.edu`, `NVIDIA L40S` (`CUDA_VISIBLE_DEVICES=5`, UUID `GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615`, `36.7 GiB` free VRAM pre-launch), total wall time **`760.7s`** (`Part 1 = 410.9s` across `53,136` `B = 1` teacher-forced evaluations; `Part 2 = 321.3s` across `40` conditions × `12` proteins × `16` completions = `7,680` generated sequences + `1,920` fluency-scored sequences).
+- **Batching Guardrail:** A pre-run smoke check confirmed that Megablocks `dMoE` routes across `(B * T)`, causing padded `B > 1` forward passes to diverge from `B = 1` (`max_abs_diff = 1.25–2.69`), whereas `B = 1` Layer-6 suffix execution (`forward_from_layer6`) matches full `ProGen3ForCausalLM` to **exact `0.0`**. Part 1 therefore executed strictly at `B = 1` with zero cross-protein leakage.
+- **Protected Assets & Reserved Cohort:** All `9/9` protected checkpoints/normalizations passed identical SHA-256 verification pre- and post-run (`protected_artifacts_verified: true`). The 368-protein reserved confirmation cohort (`final_cohort.csv`) remained completely untouched (`0` overlap).
+- **Command Executed:** `CUDA_VISIBLE_DEVICES=5 PYTHONPATH="$PWD:$PWD/progen3/src" /home/svs25/.conda/envs/sae/bin/python -u experiments/milestone4_gate_f/run_gate_f_causal_interventions.py --device cuda:0`
+
+### 3. Quantitative Results
+
+#### A. Criterion 1 — Invariant Integrity (`PASS`)
+- Hook boundary diff: **`0.0`**.
+- Teacher-forced zero-delta max abs diff: **`0.0`** on `P00760`, `P00766`, `P00780`, `O15318`.
+- Layer-6 suffix vs. full model equivalence: **`0.0`** on all `4` reference proteins.
+- Autoregressive KV-cache (`use_cache=True`) zero-delta: **exact token-ID match (`True`, `32` hook calls)** for both greedy and sampled (`seed = 42`) generation.
+
+#### B. Criterion 2 — Teacher-Forced Causal Specificity (`PASS`)
+Across `192` `(target × spatial_mode × dose)` matched-KL comparisons (`B = 1,000` paired cluster bootstraps across `34` S1A clusters):
+- **`72` rows (`14` unique targets; `65` strictly positive-effect rows across `13` unique targets)** beat **both** matched random and matched orthogonal controls (`95% CI > 0`) at `KL_off <= 0.10` (`68` rows at `KL_off <= 0.05`).
+- **`39` rows (`12` unique targets; `38` strictly positive-effect rows across `11` unique targets)** additionally satisfy **`S8 KL < S1A KL` AND `BG KL < S1A KL`**.
+
+| Latent (`seed 137`) | Role | Mode & Dose | Target Signed Δlogit | Random Ctrl | Orth Ctrl | 95% CI Lo vs. Orth | `KL_off` (S1A) | Global KL (S1A / S8 / BG) | S8 & BG `<` S1A |
+|---|---|---|---:|---:|---:|---:|---:|---|---|
+| **`z[22583]`** | Oxyanion `Gly193`* | Loc. knockout | **`+0.6367`** | `0.0000` | `+0.1095` | **`+0.4230`** | `3.9e-5` | `1.52e-4 / 8.0e-5 / 1.0e-6` | **Yes (`152×` BG)** |
+| **`z[26019]`** | Disulfide `Cys191–220` | Loc. knockout | **`+0.3243`** | `0.0000` | `+0.0346` | **`+0.2239`** | `3.6e-5` | `1.71e-4 / 9.0e-6 / 9.0e-6` | **Yes (`19×` both)** |
+| **`z[17315]`** | Tryp/Chym circuit | Loc. knockout | **`+0.3119`** | `0.0000` | `-0.0599` | **`+0.2562`** | `2.8e-5` | `1.60e-4 / 1.3e-5 / 7.0e-6` | **Yes (`12–23×`)** |
+| **`z[17315]`** | Tryp/Chym circuit | Loc. `+6σ` amp. | **`+0.5491`** | `+0.0821` | `-0.1180` | **`+0.4896`** | `1.5e-4` | `9.30e-4 / 4.98e-4 / 2.06e-4` | **Yes (bidirectional)** |
+| **`z[23839]`** | Catalytic `His57` | Loc. knockout | **`+0.1684`** | `-0.0001` | `+0.0545` | **`+0.0471`** | `1.4e-4` | `2.90e-4 / 4.0e-5 / 0.0` | **Yes** |
+| **`z[31870]`** | Oxyanion `Asp194`* | Loc. knockout | **`+0.1681`** | `0.0000` | `+0.1017` | **`+0.0300`** | `3.2e-5` | `4.2e-5 / 8.9e-5 / 7.0e-6` | No (`S8 > S1A`) |
+| **`z[23728]`** | Catalytic `Asp102` | Loc. knockout | **`+0.1243`** | `0.0000` | `-0.0426` | **`+0.1208`** | `7.7e-5` | `1.08e-4 / 6.2e-5 / 1.4e-5` | **Yes** |
+| **`z[26068]`** | Catalytic `His57` (sel.) | Loc. `+6σ` amp. | **`+0.2273`** | `-0.2927` | `-0.5472` | **`+0.5632`** | `3.4e-3` | `4.33e-3 / 3.19e-3 / 9.57e-4` | **Yes** |
+| `z[4021]` | S1-Pocket `Asp189` | Loc. knockout | `+0.0686` | `0.0000` | `+0.0798` | `-0.0437` | `3.2e-5` | `7.4e-5 / 2.1e-5 / 4.0e-6` | Yes (fails orth CI) |
+| `z[14459]` | Catalytic `Ser195` | Loc. knockout | `+0.0094` | `0.0000` | `+0.0106` | `-0.0359` | `2.9e-5` | `4.2e-5 / 4.5e-5 / 0.0` | No (saturated anchor) |
+| `z[28803]` | S1-Pocket `SWG216` W | Loc. knockout | `+0.0050` | `0.0000` | `+0.0715` | `-0.1004` | `3.1e-5` | `4.3e-5 / 5.0e-6 / 0.0` | Yes (saturated anchor) |
+
+#### C. Criterion 3 — Autoregressive Prefix-Completion Steering (`FAIL` — `0` Passing Hits)
+- **Fluency & Safety:** Across all `40` autoregressive conditions (`7,680` completions), fluency remained completely intact (`max |ΔFluency NLL| = 0.0217 << 0.25`, `max degenerate_rate = 1.04%`).
+- **Cutpoint 1 (before `Gly193`, `+25 AA`, `n = 192`/condition):** Baseline `GDSGG[PA] = 84.4% (162/192)`, downstream `SWG = 57.3% (110/192)`. The strongest sub-threshold directional shift was **`Gly193 z[22583] -4σ`**, which reduced `GDSGG[PA]` to **`74.0% (142/192)`** (`Fisher's exact p = 0.0166` vs. baseline, `p = 0.111` vs. matched orthogonal `81.2%`) and `SWG` to `45.8% (88/192)` (`p = 0.0319` vs. baseline; exploratory `+2σ` vs. `-4σ` `SWG`: `63.0%` vs. `45.8%`, `p = 0.0010`). No condition crossed the preregistered `p < 0.01` threshold against both baseline and orthogonal control.
+- **Cutpoint 2 (before pos `184`, `+40 AA`, `n = 192`/condition):** Baseline `D189 = 61.5% (118/192)`, `S/G/M/A189 = 17.2% (33/192)`, `GDSGG[PA] = 78.6%`, `SWG = 46.9%`. Every single-latent (`Asp189 z[4021]`, `K188 z[13078]`, `Leu184 z[21821]`) and composite `Tryp/Chym` circuit condition (`±2σ`, `±4σ`, knockout) remained non-significant (`all p > 0.07` vs. baseline; e.g., `Circuit +4σ Tryp` `D189 = 54.7%`, `p = 0.215`; `Circuit -4σ Chym` `D189 = 66.7%`, `p = 0.338`). Notably, even on unsteered Chymotrypsin (`P00766`, WT `S189`), ProGen-3 generated `D189` in `13/16` (`81.2%`) completions (and `16/16` on `P00760`), evidencing a dominant ~`180`-AA N-terminal evolutionary prefix prior that a single-layer `±4σ` perturbation (`|ΔFlu| <= 0.022`) is too weak to override.
+
+### 4. Negative Findings, Limitations & Scientific Conclusions
+1. **Honest Negative Result on Single-Layer `±4σ` Autoregressive Reprogramming:** While Layer 6 SAE features are **causally necessary** for local next-token motif readout (Criterion 2 `PASS` under teacher-forced knockout with up to `152×` S1A-vs-BG KL selectivity), single-layer `±4σ` steering during long-prefix autoregressive completion (`~180`-AA homologous S1A prefix) is **insufficient** to reliably rewrite `GDSGGP` or flip `D189 ↔ S189` (`Criterion 3 = FAIL`).
+2. **Saturated Anchor vs. Upstream Initiator Asymmetry Confirmed:** Teacher-forced knockout directly separated causally active upstream/structural latents (`Gly193 z[22583]`, `Cys191–220 z[26019]`, `Tryp/Chym z[17315]`, `His57 z[23839]`, `Asp102 z[23728]`) from saturated downstream anchors (`Ser195 z[14459]`, `SWG216 z[28803]`) and anomalous high-`σ` `Cys42–58 z[6761]` (`σ_active = 7.09`, reversed knockout sign `-0.213`).
+3. **Positive-Overshoot Artifact Identified:** `7/72` nominal Criterion 2 passing rows occurred at high positive dose (`+6σ`) where target Δlogit became mildly negative (`-0.12` to `-0.44`) while orthogonal/random controls collapsed much further (`-1.01` to `-2.88`); excluding these leaves **`65` strictly positive-effect rows (`13` targets)** and **`38` cohort-selective positive-effect rows (`11` targets)**.
+
+### 5. Generated Artifacts & Verification
+- **Code:** [`analysis/steering/additive_hook.py`](../analysis/steering/additive_hook.py) (`mode="knockout"` + composite raw-direction support), [`experiments/milestone4_gate_f/run_gate_f_causal_interventions.py`](../experiments/milestone4_gate_f/run_gate_f_causal_interventions.py), [`analysis/visualization/milestone4_gate_f_figures.py`](../analysis/visualization/milestone4_gate_f_figures.py), [`tests/test_milestone4_gate_f.py`](../tests/test_milestone4_gate_f.py).
+- **Canonical Summaries (`results/summaries/milestone4_gate_f/`):** `gate_f_teacher_forced_dose_response.csv`, `gate_f_matched_kl_specificity.csv`, `gate_f_autoregressive_steering.csv`, `gate_f_scorecard.json`, `experiment_manifest_gate_f.json`, `README.md`.
+- **300-DPI PNG Figures (`figures/milestone4_gate_f/`, visually inspected, registered in `figures/figure_manifest.csv` -> `122` total):**
+  - `01_gate_f_dose_response_and_matched_kl_specificity.png`
+  - `02_gate_f_autoregressive_motif_and_pocket_steering.png`
+- **Recommended Next Steps (Awaiting Review):**
+  1. **Higher-Dose / Shorter-Prefix / Multi-Token Autoregressive Sweep (`Gate F-AR2`):** Since `±4σ` stayed at `|ΔFlu| <= 0.022` (`<10%` of the `0.25` fluency budget), sweep calibrated higher doses (`±8σ`, `±12σ`, `±16σ`) and test shorter/ambiguous S1A prefixes (or unconditioned/minimal-prefix motif induction) to map the exact fluency-vs-controllability frontier of Layer 6 SAE steering.
+  2. **Multi-Layer Steering Exploration (`L4 + L6`):** If single-layer Layer 6 hits a fluency ceiling before flipping `D189 ↔ S189`, evaluate co-steering at ProGen-3's Stage 1 S1-pocket peak (`Layer 4`, `0.807` CW-AUROC) alongside Layer 6.
