@@ -152,7 +152,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="text-[10.5px] text-[var(--text-secondary)]">ProGen-3 112M · L6 · TopK 32</div>
             <div className="pt-1 flex items-center gap-1.5 text-[10px]">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--success)]" />
-              <span className="text-[var(--text-secondary)]">Gate W PASS · Gate F NOT RUN</span>
+              <span className="text-[var(--text-secondary)]">Gate W PASS · Gate F PARTIAL</span>
             </div>
           </div>
         )}

@@ -22,6 +22,7 @@ export default async function FeatureDetailPage({
       rich={detail.rich}
       partners={detail.partners}
       exemplars={detail.exemplars}
+      causal={detail.causal}
     />
   );
 }

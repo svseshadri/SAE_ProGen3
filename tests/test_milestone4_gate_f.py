@@ -182,3 +182,68 @@ def test_gate_f_figure_module_imports_cleanly_on_cpu() -> None:
 
     assert hasattr(mod, "generate_figure_1")
     assert hasattr(mod, "generate_figure_2")
+    assert hasattr(mod, "generate_figure_3")
+
+
+def test_gate_f_frontier_summaries_and_strict_directional_scorecard() -> None:
+    """Verify Dec 25 Gate F autoregressive frontier CSVs, invariants, and strict directional scorecard."""
+    sdir = Path("results/summaries/milestone4_gate_f")
+    sc_path = sdir / "gate_f_frontier_scorecard.json"
+    if not sc_path.exists():
+        pytest.skip("Milestone 4 Gate F frontier summaries not present")
+
+    sc = json.loads(sc_path.read_text())
+    dose_df = pd.read_csv(sdir / "gate_f_frontier_dose_sweep.csv")
+    pref_df = pd.read_csv(sdir / "gate_f_frontier_prefix_ablation.csv")
+    off_df = pd.read_csv(sdir / "gate_f_frontier_offtarget_fluency.csv")
+
+    assert sc["protected_artifacts_verified"] is True
+    assert sc["reserved_368_cohort_untouched"] is True
+    assert sc["strict_b1_invariants"]["all_passed"] is True
+    assert sc["strict_b1_invariants"]["strict_b1_execution"] is True
+    assert sc["strict_b1_invariants"]["greedy_nonzero_8s_hf_exact_match"] is True
+
+    # All three frontier targets present in dose sweep, prefix ablation, and off-target check
+    expected_targets = {"Gly193_z22583", "Cys191_220_z26019", "TrypChym_z17315"}
+    assert set(dose_df["target_key"].unique()) == expected_targets
+    assert set(pref_df["target_key"].unique()) == expected_targets
+    assert set(off_df["target_key"].unique()) == expected_targets
+    assert set(pref_df["prefix_regime"].unique()) == {"full_homologous", "medium_64aa", "short_24aa"}
+    assert set(off_df["cohort"].unique()) == {"s8", "bg"}
+
+    # Verify strict directional invariant on every passing condition in scorecard
+    for hit in sc["strict_directional_passing_conditions"]:
+        assert abs(hit["delta_fluency_nll"]) < 0.25
+        assert hit["fisher_p_primary_vs_base"] < 0.01
+        assert hit["fisher_p_primary_vs_orth"] < 0.01
+        if hit["dose_sigma"] < 0:
+            assert hit["primary_delta_vs_base"] < 0
+            assert hit["primary_delta_vs_orth"] < 0
+        else:
+            assert hit["primary_delta_vs_base"] > 0
+            assert hit["primary_delta_vs_orth"] > 0
+
+    # Verify CSV strict pass count matches scorecard
+    n_pass_csv = int(
+        dose_df[(dose_df["condition_type"] == "target") & (dose_df["passes_gate_f_c3"])].shape[0]
+        + pref_df[
+            (pref_df["prefix_regime"] != "full_homologous")
+            & (pref_df["condition_type"] == "target")
+            & (pref_df["passes_gate_f_c3"])
+        ].shape[0]
+    )
+    assert n_pass_csv == sc["n_strict_directional_passing_conditions"]
+
+
+def test_gate_f_frontier_figure_registered_in_manifest() -> None:
+    """Verify 300-DPI Gate F frontier figure exists and is registered in figures/figure_manifest.csv."""
+    mf = pd.read_csv("figures/figure_manifest.csv")
+    fig_path = "figures/milestone4_gate_f/03_gate_f_autoregressive_controllability_frontier.png"
+    assert Path(fig_path).exists()
+    assert fig_path in set(mf["figure_path"])
+
+
+def test_gate_f_frontier_does_not_overwrite_historical_reports() -> None:
+    """Dec 25 frontier report must exist separately while preserving Dec 24 report."""
+    assert Path("project_reports/PROJECT_UPDATE_122426.md").exists()
+    assert Path("project_reports/PROJECT_UPDATE_122526.md").exists()

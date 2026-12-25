@@ -63,6 +63,7 @@ export default function OverviewPage() {
 
   const badgeTone = (status: string) => {
     if (status === "PASS") return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25";
+    if (status === "PARTIAL") return "bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25";
     if (status === "BLOCKED") return "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25";
     return "bg-slate-500/10 text-[var(--text-secondary)] border-[var(--border)]";
   };
@@ -117,10 +118,10 @@ export default function OverviewPage() {
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-            Scientific Validation Gate Status (Reconciled Dec 24, 2026)
+            Scientific Validation Gate Status (Reconciled Dec 25, 2026)
           </h2>
-          <Link href="/fidelity" className="text-xs text-[var(--accent)] hover:underline">
-            Full Gate W & Fidelity Details →
+          <Link href="/validation#gate-f" className="text-xs text-[var(--accent)] hover:underline">
+            Gate F Causal &amp; Validation Details →
           </Link>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -149,7 +150,7 @@ export default function OverviewPage() {
             {Number(k.verified_features).toLocaleString()} <span className="text-sm text-[var(--accent)]">({k.verified_coverage_pct as number}%)</span>
           </div>
           <div className="text-[11px] text-[var(--text-secondary)] mt-1">
-            of {Number(k.dictionary_size).toLocaleString()} latents (Stat + Held-Out LLM)
+            of {Number(k.dictionary_size).toLocaleString()} latents · LLM: {k.llm_stage2_verified_count as number}/{k.llm_stage2_evaluated_count as number} Stage 2 + {k.llm_task1_verified_r_auc_count as number}/{k.llm_task1_evaluated_count as number} Task 1 ({k.llm_task1_verified_strict_f1_count as number} F1≥0.6)
           </div>
         </div>
 
@@ -226,7 +227,7 @@ export default function OverviewPage() {
             {
               n: "05",
               t: "What Remains Unresolved",
-              body: "Strict absolute benign NLL (<5% Gate Q) remains unmet (5.95% on Gate W), 72% of dictionary slots remain unannotated, and Milestone 4 causal steering (Gate F) has not been executed yet.",
+              body: "Strict absolute benign NLL (<5% Gate Q) remains unmet (5.95% on Gate W), 72% of slots stay unannotated, and Gate F is PARTIAL: teacher-forced knockout passes (13/16 targets) and Gly193 shows bipolar AR control, while D189 specificity rewriting fails.",
             },
           ].map((card) => (
             <div key={card.n} className="atlas-card-subtle p-4 space-y-2">
@@ -247,10 +248,15 @@ export default function OverviewPage() {
               Verified catalytic, S1-pocket, convergent S8 subtilisin, and non-protease background structural features.
             </p>
           </div>
-          <Link href="/atlas?preset=gemini_verified" className="text-xs text-[var(--accent)] hover:underline inline-flex items-center gap-1">
-            <Sparkles className="h-3.5 w-3.5" />
-            Browse all 251 Gemini Neon Verified features →
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href="/atlas?preset=curated_16_causal" className="text-xs text-[var(--accent)] hover:underline inline-flex items-center gap-1">
+              <span>Curated 16-Latent Causal Panel →</span>
+            </Link>
+            <Link href="/atlas?preset=gemini_verified" className="text-xs text-[var(--accent)] hover:underline inline-flex items-center gap-1">
+              <Sparkles className="h-3.5 w-3.5" />
+              Browse all {Number(k.llm_verified_count ?? 264)} Gemini Neon Verified features →
+            </Link>
+          </div>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">

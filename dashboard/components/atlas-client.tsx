@@ -33,10 +33,11 @@ import {
 } from "@/lib/format";
 import { useBookmarks } from "@/lib/client-store";
 
-type PresetId = "" | "gemini_verified" | "milestone4_tier1" | "s1a_landmarks" | "cross_seed_universal";
+type PresetId = "" | "curated_16_causal" | "gemini_verified" | "milestone4_tier1" | "s1a_landmarks" | "cross_seed_universal";
 
 const PRESETS: Array<{ id: PresetId; label: string; badge: string }> = [
-  { id: "gemini_verified", label: "Gemini Neon Verified", badge: "251" },
+  { id: "curated_16_causal", label: "Curated 16-Latent Causal Panel", badge: "16" },
+  { id: "gemini_verified", label: "Gemini Neon Verified", badge: "264" },
   { id: "milestone4_tier1", label: "Milestone 4 Steering Candidates", badge: "447" },
   { id: "s1a_landmarks", label: "S1A Protease Landmarks", badge: "S1A" },
   { id: "cross_seed_universal", label: "Cross-Seed Universal", badge: "18,293" },

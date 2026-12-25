@@ -54,9 +54,14 @@ export const AtlasFeatureCompactSchema = z.object({
   llm_r: z.number().nullable(),
   llm_auc: z.number().nullable(),
   llm_f1: z.number().nullable(),
+  llm_src: z.string().nullable().optional(),
   qgrp: z.string().nullable(),
   has_ex: z.boolean(),
   srank: z.number().int().nullable(),
+  cpanel: z.boolean().optional(),
+  crole: z.string().nullable().optional(),
+  rescued: z.boolean().optional(),
+  s8_conf: z.boolean().optional(),
 });
 
 export type AtlasFeatureCompact = z.infer<typeof AtlasFeatureCompactSchema>;
@@ -216,9 +221,67 @@ export const DataSourceManifestSchema = z.object({
       metric_definitions: z.string(),
       available: z.boolean(),
       size_bytes: z.number().int().nullable(),
+      row_count: z.number().int().nullable().optional(),
       sha256: z.string().nullable(),
     })
   ),
 });
 
 export type DataSourceManifest = z.infer<typeof DataSourceManifestSchema>;
+
+export type LatentCausalEvidence = {
+  latent_id: number;
+  in_curated_16_panel: boolean;
+  panel_rank: number | null;
+  panel_role: string | null;
+  category: string | null;
+  rescued_from_bg_filter: boolean;
+  selection_note: string | null;
+  excluded_s8_confounder: boolean;
+  excluded_reason: string | null;
+  matched_random_latent_id: number | null;
+  orthogonal_control_seed: number | null;
+  structural_3d: Array<{
+    protein: string | null;
+    pdb_id: string | null;
+    pdb_residue: string | null;
+    peak_aa: string | null;
+    peak_z: number | null;
+    is_active_on_protein: boolean | null;
+    seq_offset_from_ser195: number | null;
+    min_heavy_dist_ser195_og_A: number | null;
+    min_heavy_dist_pos189_anchor_A: number | null;
+    pos189_anchor_atom: string | null;
+  }>;
+  dms_top_sensitivities: Array<{
+    protein: string;
+    site_name: string;
+    site_group: string;
+    mean_abs_dz: number | null;
+    max_abs_dz: number | null;
+    top_mutation: string | null;
+    top_dz: number | null;
+  }>;
+  dms_n120_ctrl_mean_abs_dz: number | null;
+  impulse_logit_lens_2s: Array<{
+    protein: string | null;
+    condition: string | null;
+    wt_aa_at_t: string | null;
+    t_plus_1_wt_aa: string | null;
+    t_plus_1_wt_dlogit: number | null;
+    t_plus_1_top3: string | null;
+    kl_t_plus_1: number | null;
+  }>;
+  gate_f_teacher_forced_knockout: Record<string, unknown> | null;
+  gate_f_teacher_forced_best_amp: Record<string, unknown> | null;
+  gate_f_teacher_forced_localized_all: Array<Record<string, unknown>>;
+  gate_f_ar_frontier: {
+    target_key: string;
+    verdict: string;
+    summary: string;
+    dose_sweep: Array<Record<string, unknown>>;
+    prefix_ablation: Array<Record<string, unknown>>;
+    offtarget_fluency: Array<Record<string, unknown>>;
+  } | null;
+  gate_f_ar_part2_summary: Array<Record<string, unknown>>;
+};

@@ -2,8 +2,8 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { AlertTriangle, Bookmark, GitCompare, Sparkles } from "lucide-react";
-import type { AtlasFeatureCompact, FeatureRich, LatentExemplars } from "@/lib/schemas";
+import { AlertTriangle, Bookmark, Flame, GitCompare, Sparkles } from "lucide-react";
+import type { AtlasFeatureCompact, FeatureRich, LatentCausalEvidence, LatentExemplars } from "@/lib/schemas";
 import {
   fmtConceptName,
   fmtFixed,
@@ -24,6 +24,7 @@ export function FeatureDetailClient({
   rich,
   partners,
   exemplars,
+  causal = null,
 }: {
   summary: AtlasFeatureCompact;
   rich: FeatureRich | null;
@@ -38,6 +39,7 @@ export function FeatureDetailClient({
     top_residue_cw_f1: number | null;
   };
   exemplars: LatentExemplars | null;
+  causal?: LatentCausalEvidence | null;
 }) {
   const { isBookmarked, toggleBookmark } = useBookmarks();
   const { pushRecent } = useRecentFeatures();
@@ -102,6 +104,21 @@ export function FeatureDetailClient({
                 {m4b.label}
                 {summary.srank != null ? ` (Rank #${summary.srank})` : ""}
               </span>
+              {causal?.in_curated_16_panel && (
+                <span className="px-2 py-0.5 rounded-lg bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/25 font-semibold">
+                  Curated 16-Latent Causal Panel (#{causal.panel_rank})
+                </span>
+              )}
+              {causal?.rescued_from_bg_filter && (
+                <span className="px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+                  Rescued Landmark
+                </span>
+              )}
+              {causal?.excluded_s8_confounder && (
+                <span className="px-2 py-0.5 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25">
+                  Excluded S8 Confounder
+                </span>
+              )}
             </div>
             <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--text-secondary)] font-mono">
@@ -180,6 +197,9 @@ export function FeatureDetailClient({
             {summary.llm ? (
               <div className="space-y-1.5 text-[var(--text-secondary)] leading-relaxed">
                 <p className="text-[var(--text-primary)] font-medium">{summary.llm}</p>
+                {summary.llm_src === "pre_m4_task1" && (
+                  <p className="text-[10.5px] font-mono text-[var(--accent)]">Source: Pre-Milestone 4 Task 1 Circuit Deep-Dive</p>
+                )}
                 {rich?.biochemical_mechanism && <p>{rich.biochemical_mechanism}</p>}
                 {rich?.contrastive_distinction && (
                   <p className="text-[11px] italic">Contrastive rule: {rich.contrastive_distinction}</p>
@@ -187,13 +207,13 @@ export function FeatureDetailClient({
               </div>
             ) : (
               <p className="text-[var(--text-secondary)] leading-relaxed">
-                Not included in the 431-latent Stage 2 Gemini Neon auto-interpretation batch. Statistical evidence above remains authoritative.
+                Not included in the 447-latent Gemini Neon batches (431 Stage 2 + 16 Pre-M4 Task 1 circuit latents). Statistical evidence above remains authoritative.
               </p>
             )}
           </div>
 
           <div className="atlas-card-subtle p-4 space-y-1.5">
-            <div className="font-semibold text-[var(--text-primary)]">4. Independent Verification & Limits</div>
+            <div className="font-semibold text-[var(--text-primary)]">4. Independent Verification &amp; Causal Status</div>
             <p className="leading-relaxed text-[var(--text-secondary)]">
               Milestone 3B (0% 70%-ID overlap) statistical CW-F1:{" "}
               <span className="font-mono text-[var(--text-primary)]">{fmtFixed(summary.m3b_f1, 3)}</span>.
@@ -205,7 +225,15 @@ export function FeatureDetailClient({
                   <span className="font-mono">{fmtFixed(summary.llm_f1, 3)}</span> ({rich?.llm_val_n_windows ?? "—"} windows).
                 </>
               )}{" "}
-              <strong className="text-[var(--text-primary)]">Observational only:</strong> causal steering (Gate F) has not been executed; automated descriptions are testable hypotheses, not proven mechanisms.
+              {causal?.in_curated_16_panel ? (
+                <>
+                  <strong className="text-[var(--text-primary)]">Causal Gate F tested:</strong> evaluated under canonical additive interventions (see Pre-M4 &amp; Gate F section below).
+                </>
+              ) : (
+                <>
+                  <strong className="text-[var(--text-primary)]">Observational only:</strong> not tested in the 16-latent Milestone 4 causal panel; automated descriptions remain testable hypotheses.
+                </>
+              )}
             </p>
           </div>
         </div>
@@ -276,10 +304,215 @@ export function FeatureDetailClient({
           <div>
             <div className="font-semibold text-[var(--text-primary)]">Per-Residue Activation Windows Not Pre-Cached for z[{summary.id}]</div>
             <p className="mt-1">
-              Cached ±10 AA per-residue exemplar heatmaps were extracted for the 431 Stage 2 latents (16 positive-control landmarks, 190 unexplained local protease latents, and 225 cross-seed-universal background latents). Full 32,768 × 8,022 activation tensors stay on local GPU storage and are never fabricated.
+              Cached ±10 AA per-residue exemplar heatmaps were extracted for all 447 Gemini Neon annotated latents (431 Stage 2 + 16 Pre-Milestone 4 Task 1 circuit latents). Full 32,768 × 8,022 activation tensors stay on local GPU storage and are never fabricated.
             </p>
           </div>
         </div>
+      )}
+
+      {/* D2. CAUSAL EVIDENCE (PRE-M4 & GATE F) */}
+      {causal && (causal.in_curated_16_panel || causal.excluded_s8_confounder || causal.structural_3d.length > 0) && (
+        <section className="atlas-card p-6 space-y-5">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="text-sm font-semibold flex items-center gap-2">
+                <Flame className="h-4 w-4 text-[var(--accent)]" />
+                <span>Causal Evidence (Pre-Milestone 4 &amp; Gate F)</span>
+              </h2>
+              <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+                {causal.in_curated_16_panel
+                  ? `Curated 16-Latent Causal Panel (#${causal.panel_rank} · ${causal.panel_role ?? ""}) — canonical additive hook h_steered = h + W_dec Δz vs matched random z[${causal.matched_random_latent_id ?? "—"}] & orthogonal ctrl (seed ${causal.orthogonal_control_seed ?? "—"}).`
+                  : causal.excluded_s8_confounder
+                    ? `Explicitly excluded from Milestone 4 causal panel: ${causal.excluded_reason ?? "S8 subtilisin cross-family confounder"}.`
+                    : "Pre-Milestone 4 3D structural mapping on PDB 1S0Q (Trypsin) & 4CHA (Chymotrypsin)."}
+              </p>
+            </div>
+            {causal.gate_f_ar_frontier && (
+              <span
+                className={`text-[10.5px] font-mono font-semibold px-2.5 py-1 rounded-full border ${
+                  causal.gate_f_ar_frontier.verdict === "PASS_BIPOLAR_SUPPRESSION"
+                    ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25"
+                    : "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25"
+                }`}
+              >
+                AR Frontier: {causal.gate_f_ar_frontier.verdict === "PASS_BIPOLAR_SUPPRESSION" ? "BIPOLAR CONTROL PASS" : "CONTROL-MATCHED NEGATIVE"}
+              </span>
+            )}
+          </div>
+
+          <div className="grid lg:grid-cols-3 gap-4 text-xs">
+            {/* 1. 3D Structural Distances (PDB 1S0Q & 4CHA) */}
+            <div className="atlas-card-subtle p-4 space-y-2.5">
+              <div className="font-semibold text-[var(--text-primary)]">3D Fold Mapping (PDB 1S0Q &amp; 4CHA)</div>
+              {causal.structural_3d.length > 0 ? (
+                <div className="space-y-2 font-mono-tabular">
+                  {causal.structural_3d.map((s, idx) => (
+                    <div key={idx} className="p-2.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] space-y-1">
+                      <div className="flex items-center justify-between">
+                        <span className="font-semibold text-[var(--text-primary)]">
+                          {s.protein} ({s.pdb_id})
+                        </span>
+                        <span className="text-[11px] text-[var(--accent)]">
+                          {s.is_active_on_protein ? `${s.peak_aa ?? ""}${s.pdb_residue ? ` · ${s.pdb_residue}` : ""} (z=${fmtFixed(s.peak_z, 2)})` : "Inactive (z=0)"}
+                        </span>
+                      </div>
+                      {s.is_active_on_protein && (
+                        <div className="grid grid-cols-2 gap-2 text-[11px] text-[var(--text-secondary)]">
+                          <div>Ser195 Oγ: <strong className="text-[var(--text-primary)]">{fmtFixed(s.min_heavy_dist_ser195_og_A, 2)} Å</strong></div>
+                          <div>{s.pos189_anchor_atom ?? "Pos189"}: <strong className="text-[var(--text-primary)]">{fmtFixed(s.min_heavy_dist_pos189_anchor_A, 2)} Å</strong></div>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-[var(--text-secondary)]">Not mapped onto 1S0Q/4CHA.</p>
+              )}
+            </div>
+
+            {/* 2. Top In-Silico DMS Sensitivity */}
+            <div className="atlas-card-subtle p-4 space-y-2.5">
+              <div className="font-semibold text-[var(--text-primary)]">Top In-Silico DMS Sensitivity (|Δz|)</div>
+              {causal.dms_top_sensitivities.length > 0 ? (
+                <div className="space-y-1.5 font-mono-tabular">
+                  {causal.dms_top_sensitivities.slice(0, 4).map((d, idx) => (
+                    <div key={idx} className="flex items-center justify-between py-1 border-b border-[var(--border)]/60 last:border-0 text-[11px]">
+                      <div>
+                        <span className="font-semibold text-[var(--text-primary)]">{d.protein} {d.site_name}</span>
+                        <span className="text-[var(--text-secondary)] ml-1.5">({d.top_mutation})</span>
+                      </div>
+                      <div className="text-right">
+                        <span className="text-[var(--accent)] font-semibold">max {fmtFixed(d.max_abs_dz, 2)}</span>
+                        <span className="text-[var(--text-secondary)] ml-1.5">μ {fmtFixed(d.mean_abs_dz, 2)}</span>
+                      </div>
+                    </div>
+                  ))}
+                  {causal.dms_n120_ctrl_mean_abs_dz != null && (
+                    <div className="pt-1 text-[10.5px] text-[var(--text-secondary)]">
+                      Surface control N120 (27.3 Å): mean |Δz| = <span className="font-mono text-[var(--text-primary)]">{fmtFixed(causal.dms_n120_ctrl_mean_abs_dz, 4)}</span>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <p className="text-[var(--text-secondary)]">Not included in single-point DMS scan.</p>
+              )}
+            </div>
+
+            {/* 3. Gate F Teacher-Forced Knockout & Amplification */}
+            <div className="atlas-card-subtle p-4 space-y-2.5">
+              <div className="font-semibold text-[var(--text-primary)]">Gate F Teacher-Forced Specificity (n=34 S1A clu)</div>
+              {causal.gate_f_teacher_forced_knockout ? (
+                <div className="space-y-2 font-mono-tabular text-[11px]">
+                  {(() => {
+                    const ko = causal.gate_f_teacher_forced_knockout;
+                    const amp = causal.gate_f_teacher_forced_best_amp;
+                    const s1aKl = Number(ko.s1a_kl_global ?? 0);
+                    const bgKl = Number(ko.bg_kl_global ?? 0);
+                    const bgRatio = bgKl > 0 ? `${(s1aKl / bgKl).toFixed(1)}×` : s1aKl > 0 ? ">100×" : "—";
+                    return (
+                      <>
+                        <div className="p-2.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] space-y-1">
+                          <div className="flex items-center justify-between">
+                            <span className="font-semibold text-[var(--text-primary)]">Localized Knockout (z_j → 0)</span>
+                            <span className={ko.beats_both_controls_ci95 ? "text-emerald-600 dark:text-emerald-400 font-semibold" : "text-[var(--text-secondary)]"}>
+                              {ko.beats_both_controls_ci95 ? "CI95 > 0 PASS" : "Not sig."}
+                            </span>
+                          </div>
+                          <div>
+                            Target: <strong className="text-[var(--accent)]">{Number(ko.target_signed_dlogit ?? 0) >= 0 ? "+" : ""}{fmtFixed(Number(ko.target_signed_dlogit), 4)}</strong>{" "}
+                            · Rand: {fmtFixed(Number(ko.random_signed_dlogit), 4)} · Orth: {fmtFixed(Number(ko.orth_signed_dlogit), 4)}
+                          </div>
+                          <div className="text-[10.5px] text-[var(--text-secondary)]">
+                            KL_off: {fmtPValue(Number(ko.s1a_kl_off_target))} · S1A/BG KL: {bgRatio} ({ko.s8_and_bg_kl_below_s1a ? "S8 & BG < S1A" : "S8 ≥ S1A"})
+                          </div>
+                        </div>
+                        {amp && (
+                          <div className="p-2.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] space-y-1">
+                            <div className="flex items-center justify-between">
+                              <span className="font-semibold text-[var(--text-primary)]">Best Loc. Amp (+{String(amp.dose_label)}σ)</span>
+                              <span className={amp.beats_both_controls_ci95 ? "text-emerald-600 dark:text-emerald-400 font-semibold" : "text-[var(--text-secondary)]"}>
+                                {amp.beats_both_controls_ci95 ? "CI95 > 0 PASS" : "Not sig."}
+                              </span>
+                            </div>
+                            <div>
+                              Target: <strong className="text-[var(--accent)]">{Number(amp.target_signed_dlogit ?? 0) >= 0 ? "+" : ""}{fmtFixed(Number(amp.target_signed_dlogit), 4)}</strong>{" "}
+                              · Orth: {fmtFixed(Number(amp.orth_signed_dlogit), 4)} · KL_off: {fmtPValue(Number(amp.s1a_kl_off_target))}
+                            </div>
+                          </div>
+                        )}
+                      </>
+                    );
+                  })()}
+                </div>
+              ) : (
+                <p className="text-[var(--text-secondary)]">Not tested in Gate F teacher-forced sweep.</p>
+              )}
+            </div>
+          </div>
+
+          {/* 4. Autoregressive Frontier Table (Gly193, Cys191-220, Tryp/Chym z[17315]) */}
+          {causal.gate_f_ar_frontier && (
+            <div className="atlas-card-subtle p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="text-xs font-semibold text-[var(--text-primary)]">
+                  Autoregressive Controllability Frontier (Strict B = 1, −16σ..+16σ, n = 192 completions/dose)
+                </div>
+                <span className="font-mono text-[10.5px] text-[var(--text-secondary)]">
+                  Primary metric: {String(causal.gate_f_ar_frontier.dose_sweep[0]?.primary_metric ?? "—")}
+                </span>
+              </div>
+              <p className="text-xs leading-relaxed text-[var(--text-secondary)]">{causal.gate_f_ar_frontier.summary}</p>
+              <div className="overflow-x-auto">
+                <table className="w-full text-[11px] text-left font-mono-tabular">
+                  <thead className="border-b border-[var(--border)] text-[var(--text-secondary)]">
+                    <tr>
+                      <th className="py-1.5 pr-3">Dose</th>
+                      <th className="py-1.5 px-2">Target Rate</th>
+                      <th className="py-1.5 px-2">Matched Orth</th>
+                      <th className="py-1.5 px-2">p vs Base</th>
+                      <th className="py-1.5 px-2">p vs Orth</th>
+                      <th className="py-1.5 px-2">Full ΔFlu</th>
+                      <th className="py-1.5 px-2">Suffix ΔNLL</th>
+                      <th className="py-1.5 pl-2">Audit</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border)]/60">
+                    {causal.gate_f_ar_frontier.dose_sweep
+                      .filter((r) => r.condition_type === "target" || r.condition_type === "baseline")
+                      .map((r, i) => {
+                        const ds = Number(r.dose_sigma);
+                        const orthRow = causal.gate_f_ar_frontier?.dose_sweep.find(
+                          (o) => o.condition_type === "matched_orthogonal" && Number(o.dose_sigma) === ds
+                        );
+                        return (
+                          <tr key={i}>
+                            <td className="py-1.5 pr-3 font-semibold text-[var(--text-primary)]">{ds === 0 ? "0σ (base)" : `${ds > 0 ? "+" : ""}${ds}σ`}</td>
+                            <td className="py-1.5 px-2 text-[var(--accent)] font-semibold">{fmtPct(Number(r.primary_rate), 1)}</td>
+                            <td className="py-1.5 px-2">{orthRow ? fmtPct(Number(orthRow.primary_rate), 1) : "—"}</td>
+                            <td className="py-1.5 px-2">{ds === 0 ? "—" : fmtPValue(Number(r.fisher_p_primary_vs_base))}</td>
+                            <td className="py-1.5 px-2">{ds === 0 ? "—" : fmtPValue(Number(r.fisher_p_primary_vs_orth))}</td>
+                            <td className="py-1.5 px-2">{Number(r.delta_fluency_nll ?? 0) >= 0 ? "+" : ""}{fmtFixed(Number(r.delta_fluency_nll), 3)}</td>
+                            <td className="py-1.5 px-2">{r.delta_suffix_nll != null ? `${Number(r.delta_suffix_nll) >= 0 ? "+" : ""}${fmtFixed(Number(r.delta_suffix_nll), 3)}` : "—"}</td>
+                            <td className="py-1.5 pl-2">
+                              {r.passes_gate_f_c3 ? (
+                                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Strict PASS</span>
+                              ) : r.bipolar_protective_vs_orth ? (
+                                <span className="text-sky-600 dark:text-sky-400 font-semibold">Bipolar protect</span>
+                              ) : ds === 0 ? (
+                                <span className="text-[var(--text-secondary)]">Baseline</span>
+                              ) : (
+                                <span className="text-[var(--text-secondary)]">No directional pass</span>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </section>
       )}
 
       {/* E. STATISTICAL EVIDENCE & F. CROSS-SEED REPRODUCIBILITY */}

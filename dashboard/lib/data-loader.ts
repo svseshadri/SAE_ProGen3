@@ -4,6 +4,7 @@ import type {
   AtlasFeatureCompact,
   DataSourceManifest,
   FeatureRich,
+  LatentCausalEvidence,
   LatentExemplars,
   ProteinDetail,
   ProteinIndexRow,
@@ -16,6 +17,7 @@ let _atlasCache: AtlasFeatureCompact[] | null = null;
 let _richCache: Record<string, FeatureRich> | null = null;
 let _partnersCache: Array<[number, number | null, number, number | null, number | null, number | null, string | null, number | null]> | null = null;
 let _exemplarsCache: Record<string, LatentExemplars> | null = null;
+let _causalCache: Record<string, LatentCausalEvidence> | null = null;
 let _proteinsIndexCache: ProteinIndexRow[] | null = null;
 let _proteinsDetailCache: Record<string, ProteinDetail> | null = null;
 let _overviewCache: Record<string, unknown> | null = null;
@@ -63,6 +65,13 @@ export function getExemplarsMap(): Record<string, LatentExemplars> {
   return _exemplarsCache;
 }
 
+export function getCausalMap(): Record<string, LatentCausalEvidence> {
+  if (!_causalCache) {
+    _causalCache = readGeneratedJson<Record<string, LatentCausalEvidence>>("causal_by_latent.json", {});
+  }
+  return _causalCache;
+}
+
 export function getFeatureById(id: number): {
   summary: AtlasFeatureCompact;
   rich: FeatureRich | null;
@@ -77,6 +86,7 @@ export function getFeatureById(id: number): {
     top_residue_cw_f1: number | null;
   };
   exemplars: LatentExemplars | null;
+  causal: LatentCausalEvidence | null;
 } | null {
   const atlas = getAtlasCompact();
   if (!Number.isInteger(id) || id < 0 || id >= atlas.length) return null;
@@ -84,6 +94,7 @@ export function getFeatureById(id: number): {
   const rich = getFeaturesRich()[String(id)] ?? null;
   const p = getPartners32k()[id];
   const exemplars = getExemplarsMap()[String(id)] ?? null;
+  const causal = getCausalMap()[String(id)] ?? null;
   return {
     summary,
     rich,
@@ -109,6 +120,7 @@ export function getFeatureById(id: number): {
           top_residue_cw_f1: rich?.top_residue_cw_f1 ?? null,
         },
     exemplars,
+    causal,
   };
 }
 
@@ -187,6 +199,8 @@ export function filterAndSortFeatures(
       if (r.vstatus !== "llm_verified_heldout" && r.vstatus !== "statistically_and_llm_verified") {
         return false;
       }
+    } else if (params.preset === "curated_16_causal") {
+      if (!r.cpanel) return false;
     } else if (params.preset === "milestone4_tier1") {
       if (r.m4 !== "Tier1_prime_steering_candidate") return false;
     } else if (params.preset === "s1a_landmarks") {

@@ -19,7 +19,7 @@ Lead replicated reference: **`m2a_s1a10_fullseq_auxk`** (Layer 6, `32,768-D`, `T
 | **Prospective 1-AA Catalytic Localization** (`0%` 70%-ID overlap Swiss-Prot, frozen latents) | Single latents achieve **`0.989 ± 0.015`** (His57, `99.3%` exact peak AA) and **`0.816 ± 0.012`** (Ser195) CW-AUPRC — crushing Trial 140 (`0.618 / 0.306`) and 5-seed Random (`0.563 / 0.387`) | **`Gate AA` PASS** |
 | **Prospective S1-Pocket Specificity** (`0%` overlap EC panel, frozen `k = 8` circuit) | **`0.741 ± 0.058`** CW-AUROC on Trypsin vs. Chymotrypsin (`seed 137 = 0.756`, `seed 256 = 0.788`) and **`0.739 ± 0.023`** on Basic vs. Hydrophobic S1 (`3/3` seeds beat Trial 140 `0.580 / 0.549`) | **`Gate AA` PASS** |
 | **Multi-Scale Feature Atlas** (Stages 1, 1B & 2; `32,768` latents) | **`9,175 / 32,768` (`28.0%`)** verified features; `126/172` non-clade concepts recovered (vs. `100/172` Random 32K, `0.000000` shuffled-null FDR); `251/431` Gemini Neon held-out verified (`r = 0.4955` vs. `-0.0033` shuffled null, `MWU p = 1.54e-18`); `447` Tier-1 steering candidates | **COMPLETE** |
-| **Localized Additive Causal Interventions** (`h_steered = h + W_dec Δz`, `16` targets) | **C1 PASS** (`0.0` TF & exact AR KV-cache zero-delta); **C2 PASS** (`14/16` targets beat random & orthogonal `95% CI > 0` at `KL_off ≤ 0.10`, `12/16` with `S8 & BG KL < S1A KL`; `Gly193 z[22583]` knockout `+0.637` Δlogit at `KL_off = 3.9e-5`); **C3 FAIL** (`0/40` AR prefix-completion shifts reach `p < 0.01` vs. base & orth despite intact fluency `|ΔFlu| ≤ 0.022`) | **`Gate F` PARTIAL** |
+| **Localized Additive Causal Interventions** (`h_steered = h + W_dec Δz`, `16` targets + `±8σ..±16σ` frontier) | **C1 PASS** (`0.0` TF & strict `B = 1` KV-cache zero-delta); **C2 PASS** (`14/16` targets beat random & orthogonal `95% CI > 0` at `KL_off ≤ 0.10`, `12/16` with `S8 & BG KL < S1A KL`; `Gly193 z[22583]` knockout `+0.637` Δlogit at `KL_off = 3.9e-5`); **C3 PARTIAL** (`Gly193 -8σ/-12σ` passes strict directional `GDSGG[PA]` suppression `84.4% → 38.0% / 0.0%` vs. orth `57.8% / 9.4%` with bipolar `+8..+16σ` protection and `3.6×` BG selectivity, but suffix `ΔNLL > 0.25`, `Cys191–220` & `D189` rewriting fail, and `64/24 AA` prefixes lose fold prior) | **`Gate F` PARTIAL** |
 
 ![S1A and S8 biochemical landmark map](figures/protease_feature_atlas/02_s1a_and_s8_biochemical_landmark_map.png)
 
@@ -139,9 +139,9 @@ Exact paths, SHA-256 hashes, and manifests are recorded in [`replicated_referenc
 - [`experiments/`](experiments/): Experiment orchestration pipelines organized by scientific purpose (`architecture_screening/`, `training_convergence/`, `behavioral_fidelity/`, `independent_replication/`, `biological_feature_discovery/`, `incremental_interpretability/`, `path_b_id_protease_sae/`, `pre_milestone4/`, `milestone4_gate_f/`, `standalone_benchmarks/`, `exploratory_notebooks/`).
 - [`topk_sae/`](topk_sae/): Top-K, BatchTopK, and JumpReLU SAE models, in-distribution training utilities, indexed activation cache, and frozen sweep runners.
 - [`scripts/`](scripts/): Standalone evaluation, reconstruction, and launch scripts.
-- [`figures/`](figures/): `122` 300-DPI PNG-only research figures organized by topic, indexed in [`figures/figure_manifest.csv`](figures/figure_manifest.csv).
+- [`figures/`](figures/): `123` 300-DPI PNG-only research figures organized by topic, indexed in [`figures/figure_manifest.csv`](figures/figure_manifest.csv).
 - [`results/summaries/`](results/summaries/): Compact canonical CSV/JSON summaries organized by scientific topic.
-- [`tests/`](tests/): CPU regression and scientific-invariant test suite (`228` tests).
+- [`tests/`](tests/): CPU regression and scientific-invariant test suite (`231` tests).
 - [`project_reports/`](project_reports/): Immutable chronological research log.
 
 ---
@@ -151,7 +151,7 @@ Exact paths, SHA-256 hashes, and manifests are recorded in [`replicated_referenc
 From the repository root using the verified Python environment:
 
 ```bash
-# Run full CPU regression & scientific-invariant suite (228 tests locally)
+# Run full CPU regression & scientific-invariant suite (231 tests locally)
 CUDA_VISIBLE_DEVICES="" PYTHONPATH="$PWD/results/20261210/sprint4/runtime_packages" \
     /home/svs25/.conda/envs/sae/bin/python -m pytest tests -q -ra
 

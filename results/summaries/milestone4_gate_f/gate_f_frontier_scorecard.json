@@ -1,0 +1,146 @@
+{
+  "experiment": "milestone4_gate_f_autoregressive_controllability_frontier",
+  "timestamp_utc": "2026-12-25T17:40:36.659665+00:00",
+  "checkpoint": "results/20261224/path_b_production_retraining/m2a_s1a10_fullseq_auxk_seed137/milestone_268435456.pt",
+  "checkpoint_seed": 137,
+  "gpu_verification": {
+    "hostname": "coltrane.egr.duke.edu",
+    "requested_device": "cuda:0",
+    "cuda_visible_devices": "5",
+    "cuda_available": true,
+    "torch_device_count": 1,
+    "torch_device_name": "NVIDIA L40S",
+    "nvidia_smi_summary": "0, GPU-e7a5247a-864a-337b-1f11-33e482c61251, NVIDIA L40S, 0 MiB, 46068 MiB, 0 %\n1, GPU-12d758f1-1450-3f1c-e472-a3c2df5db730, NVIDIA L40S, 0 MiB, 46068 MiB, 0 %\n2, GPU-dc395a35-e747-5621-ad20-1d7110f7d6fd, NVIDIA L40S, 0 MiB, 46068 MiB, 0 %\n3, GPU-70d9fc48-b825-d471-5901-c1fe641ed8a9, NVIDIA L40S, 0 MiB, 46068 MiB, 0 %\n4, GPU-b7d60129-3c7c-be12-1d8b-000380b07136, NVIDIA L40S, 0 MiB, 46068 MiB, 0 %\n5, GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615, NVIDIA L40S, 3 MiB, 46068 MiB, 0 %\n6, GPU-f0a00519-5a36-4550-2515-da48df1cf6df, NVIDIA L40S, 0 MiB, 46068 MiB, 0 %\n7, GPU-5fbc02bc-7a1b-5150-fbef-222b4714867c, NVIDIA L40S, 0 MiB, 46068 MiB, 0 %",
+    "active_compute_apps": ""
+  },
+  "strict_b1_invariants": {
+    "strict_b1_execution": true,
+    "greedy_noop_exact_match": true,
+    "greedy_zero_impulse_exact_match": true,
+    "greedy_nonzero_8s_hf_exact_match": true,
+    "sampled_seed42_noop_exact_match": true,
+    "hook_calls_per_35tok_seq": 35,
+    "all_passed": true
+  },
+  "protected_artifacts_verified": true,
+  "reserved_368_cohort_untouched": true,
+  "workers_used": 6,
+  "wall_seconds": 3154.94,
+  "pareto_doses_selected": {
+    "Gly193_z22583": -12.0,
+    "Cys191_220_z26019": -16.0,
+    "TrypChym_z17315": 16.0
+  },
+  "fluency_boundary_by_target": {
+    "Gly193_z22583": {
+      "pareto_dose_sigma": -12.0,
+      "max_abs_delta_fluency_full_seq": 0.16381,
+      "max_abs_delta_fluency_suffix_35aa": 1.53514,
+      "crosses_025_full_seq_cap_in_grid": false,
+      "first_crossing_abs_dose_full_seq": null,
+      "first_crossing_abs_dose_suffix_35aa": 8.0
+    },
+    "Cys191_220_z26019": {
+      "pareto_dose_sigma": -16.0,
+      "max_abs_delta_fluency_full_seq": 0.17829,
+      "max_abs_delta_fluency_suffix_35aa": 1.67275,
+      "crosses_025_full_seq_cap_in_grid": false,
+      "first_crossing_abs_dose_full_seq": null,
+      "first_crossing_abs_dose_suffix_35aa": 8.0
+    },
+    "TrypChym_z17315": {
+      "pareto_dose_sigma": 16.0,
+      "max_abs_delta_fluency_full_seq": 0.07659,
+      "max_abs_delta_fluency_suffix_35aa": 0.64347,
+      "crosses_025_full_seq_cap_in_grid": false,
+      "first_crossing_abs_dose_full_seq": null,
+      "first_crossing_abs_dose_suffix_35aa": 12.0
+    }
+  },
+  "criterion_3_frontier_verdict": "PARTIAL_DIRECTIONAL_SUPPRESSION_ONLY",
+  "updated_gate_f_overall_status": "PARTIAL",
+  "n_strict_directional_passing_conditions": 2,
+  "n_strict_directional_passing_targets": 1,
+  "strict_directional_passing_conditions": [
+    {
+      "target_key": "Gly193_z22583",
+      "prefix_regime": "full_homologous",
+      "dose_sigma": -12.0,
+      "primary_metric": "gdsggp_rate",
+      "primary_rate": 0.0,
+      "primary_delta_vs_base": -0.8438,
+      "primary_delta_vs_orth": -0.0938,
+      "fisher_p_primary_vs_base": 1.4843975891698004e-77,
+      "fisher_p_primary_vs_orth": 5.024812481190197e-06,
+      "delta_fluency_nll": 0.15012,
+      "delta_suffix_nll": 1.41098,
+      "degenerate_rate": 0.0104
+    },
+    {
+      "target_key": "Gly193_z22583",
+      "prefix_regime": "full_homologous",
+      "dose_sigma": -8.0,
+      "primary_metric": "gdsggp_rate",
+      "primary_rate": 0.3802,
+      "primary_delta_vs_base": -0.4635,
+      "primary_delta_vs_orth": -0.1979,
+      "fisher_p_primary_vs_base": 3.503629041878947e-21,
+      "fisher_p_primary_vs_orth": 0.00015022910655926647,
+      "delta_fluency_nll": 0.07126,
+      "delta_suffix_nll": 0.6656,
+      "degenerate_rate": 0.0
+    }
+  ],
+  "n_bipolar_protective_preservation_conditions": 3,
+  "bipolar_protective_preservation_conditions": [
+    {
+      "target_key": "Gly193_z22583",
+      "prefix_regime": "full_homologous",
+      "dose_sigma": 8.0,
+      "primary_metric": "gdsggp_rate",
+      "primary_rate": 0.7083,
+      "primary_delta_vs_base": -0.1354,
+      "primary_delta_vs_orth": 0.1719,
+      "fisher_p_primary_vs_base": 0.0020984056980630937,
+      "fisher_p_primary_vs_orth": 0.0007298860649909875,
+      "delta_fluency_nll": 0.02863,
+      "delta_suffix_nll": 0.30049,
+      "degenerate_rate": 0.0208
+    },
+    {
+      "target_key": "Gly193_z22583",
+      "prefix_regime": "full_homologous",
+      "dose_sigma": 12.0,
+      "primary_metric": "gdsggp_rate",
+      "primary_rate": 0.5625,
+      "primary_delta_vs_base": -0.2812,
+      "primary_delta_vs_orth": 0.2604,
+      "fisher_p_primary_vs_base": 1.916728458248373e-09,
+      "fisher_p_primary_vs_orth": 3.831144642868389e-07,
+      "delta_fluency_nll": 0.06074,
+      "delta_suffix_nll": 0.58913,
+      "degenerate_rate": 0.0469
+    },
+    {
+      "target_key": "Gly193_z22583",
+      "prefix_regime": "full_homologous",
+      "dose_sigma": 16.0,
+      "primary_metric": "gdsggp_rate",
+      "primary_rate": 0.3177,
+      "primary_delta_vs_base": -0.526,
+      "primary_delta_vs_orth": 0.3021,
+      "fisher_p_primary_vs_base": 1.8427660518692883e-26,
+      "fisher_p_primary_vs_orth": 2.634968734037873e-17,
+      "delta_fluency_nll": 0.10762,
+      "delta_suffix_nll": 0.99373,
+      "degenerate_rate": 0.0417
+    }
+  ],
+  "audit_notes": [
+    "Strict directional Criterion 3 requires |delta_fluency_nll| < 0.25, two-sided Fisher p < 0.01 vs both baseline and matched orthogonal control, AND directional consistency (target < base & target < orth for negative suppression; target > base & target > orth for positive amplification).",
+    "Gly193 z[22583] passes strict directional suppression at -8s (GDSGG[PA] 84.4% -> 38.0% vs orth 57.8%, p_base=3.50e-21, p_orth=1.50e-4, dFlu=+0.0713) and -12s (0.0% vs orth 9.4% p_orth=5.02e-6, vs random 19.3%, dFlu=+0.1501), AND demonstrates opposite-sign protective preservation vs matched orthogonal at +8s/+12s/+16s (+17.2/+26.0/+30.2 pp, p_orth <= 7.3e-4).",
+    "Cys191-220 z[26019] negative-dose rows (-8s/-12s/-16s) are excluded from directional suppression passes because the matched orthogonal control suppressed disulfide_pair_rate MORE than the target (10.9%/1.0%/0.0% orth vs 57.3%/15.1%/6.2% target).",
+    "Tryp/Chym z[17315] fails directional S1-pocket D189 reprogramming across all doses (-16s..+16s, all p_orth > 0.14) and all prefix lengths.",
+    "Caveat: full-sequence |delta_fluency_nll| remains < 0.25 across the grid due to ~310-AA prefix dilution, whereas local 35-AA suffix NLL (delta_suffix_nll) exceeds +0.25 at |alpha| >= 8s for Gly193 and Cys191-220."
+  ]
+}

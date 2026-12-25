@@ -27,6 +27,15 @@ export type ValidationBundle = {
     verification_status_counts: Record<string, number>;
     milestone4_tier_counts: Record<string, number>;
   };
+  gate_f?: {
+    scorecard: AnyRow;
+    frontier_scorecard: AnyRow;
+    localized_knockout_16: AnyRow[];
+    frontier_dose_sweep: AnyRow[];
+    frontier_prefix_ablation: AnyRow[];
+    frontier_offtarget_fluency: AnyRow[];
+    teacher_forced_dose_rows_count: number;
+  };
 };
 
 export function ValidationClient({ data }: { data: ValidationBundle }) {
@@ -227,12 +236,72 @@ export function ValidationClient({ data }: { data: ValidationBundle }) {
     };
   }, [data.stage2_final_atlas_summary]);
 
+  // Q6A: Gate F Part 1 Localized Feature Knockout Across All 16 Curated Targets
+  const gateFKnockoutOption = useMemo<echarts.EChartsOption>(() => {
+    const rows = [...(data.gate_f?.localized_knockout_16 ?? [])].sort(
+      (a, b) => Number(a.target_signed_dlogit ?? 0) - Number(b.target_signed_dlogit ?? 0)
+    );
+    const labels = rows.map((r) => `z[${String(r.latent_id)}] ${String(r.panel_role ?? "").replace(/_/g, " ").slice(0, 18)}`);
+    return {
+      tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+      legend: { top: 0, textStyle: { fontSize: 11 } },
+      grid: { left: 165, right: 24, top: 36, bottom: 38 },
+      xAxis: { type: "value", name: "Signed suppression (−Δlogit at t+1..t+3)", nameLocation: "middle", nameGap: 24 },
+      yAxis: { type: "category", data: labels, axisLabel: { fontSize: 10 } },
+      series: [
+        {
+          name: "Target knockout (z_j → 0)",
+          type: "bar",
+          data: rows.map((r) => ({
+            value: Number(Number(r.target_signed_dlogit ?? 0).toFixed(4)),
+            itemStyle: { color: r.beats_both_controls_ci95 ? "#2563EB" : "#93C5FD", borderRadius: [0, 3, 3, 0] },
+          })),
+        },
+        {
+          name: "Matched orthogonal ctrl",
+          type: "bar",
+          data: rows.map((r) => Number(Number(r.orth_signed_dlogit ?? 0).toFixed(4))),
+          itemStyle: { color: "#F59E0B", borderRadius: [0, 3, 3, 0] },
+        },
+      ],
+    };
+  }, [data.gate_f]);
+
+  // Q6B: Gate F Part 2 Strict B=1 Autoregressive Controllability Frontier (-16s..+16s)
+  const gateFFrontierOption = useMemo<echarts.EChartsOption>(() => {
+    const rows = data.gate_f?.frontier_dose_sweep ?? [];
+    const doses = [-16, -12, -8, -4, 0, 4, 8, 12, 16];
+    const seriesFor = (tk: string, ctype: string, col: string) =>
+      doses.map((d) => {
+        const match = rows.find(
+          (r) =>
+            r.target_key === tk &&
+            Number(r.dose_sigma) === d &&
+            (d === 0 ? r.condition_type === "baseline" : r.condition_type === ctype)
+        );
+        return match ? Number((Number(match[col] ?? 0) * 100).toFixed(1)) : null;
+      });
+    return {
+      tooltip: { trigger: "axis" },
+      legend: { top: 0, textStyle: { fontSize: 10.5 } },
+      grid: { left: 48, right: 20, top: 46, bottom: 40 },
+      xAxis: { type: "category", data: doses.map((d) => `${d > 0 ? "+" : ""}${d}σ`), name: "Steering Dose α (× σ_active, strict B=1)", nameLocation: "middle", nameGap: 25 },
+      yAxis: { type: "value", min: 0, max: 100, name: "Generated Rate (%)" },
+      series: [
+        { name: "Gly193 z[22583] (GDSGG[PA])", type: "line", data: seriesFor("Gly193_z22583", "target", "gdsggp_rate"), itemStyle: { color: "#2563EB" }, lineStyle: { width: 2.5 } },
+        { name: "Gly193 Matched Orth", type: "line", data: seriesFor("Gly193_z22583", "matched_orthogonal", "gdsggp_rate"), itemStyle: { color: "#F59E0B" }, lineStyle: { width: 1.8, type: "dashed" } },
+        { name: "Tryp/Chym z[17315] (D189)", type: "line", data: seriesFor("TrypChym_z17315", "target", "d189_rate"), itemStyle: { color: "#7C3AED" }, lineStyle: { width: 2.0 } },
+        { name: "Tryp/Chym Matched Orth", type: "line", data: seriesFor("TrypChym_z17315", "matched_orthogonal", "d189_rate"), itemStyle: { color: "#94A3B8" }, lineStyle: { width: 1.5, type: "dashed" } },
+      ],
+    };
+  }, [data.gate_f]);
+
   return (
     <div className="space-y-9">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Biological Validation & Interpretability Evidence</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Biological Validation &amp; Causal Evidence</h1>
         <p className="text-xs text-[var(--text-secondary)] mt-1 max-w-3xl">
-          Every claim below is strictly <strong>observational or prospectively predictive</strong> (zero causal steering claims — Gate F has not been executed). All statistical tests are 70%-ID cluster-weighted with full-family Benjamini-Hochberg FDR control.
+          Sections Q1–Q5 present <strong>observational and prospectively confirmed</strong> evidence (70%-ID cluster-weighted, Benjamini-Hochberg FDR). Section <strong>Q6</strong> presents <strong>Milestone 4 (`Gate F`)</strong> canonical additive causal interventions (<strong>PARTIAL</strong>: C1 Invariants PASS, C2 Teacher-Forced PASS, C3 AR Frontier PARTIAL).
         </p>
       </div>
 
@@ -394,11 +463,71 @@ export function ValidationClient({ data }: { data: ValidationBundle }) {
               title="Full 32,768-Feature Dictionary Coverage Accounting"
               subtitle="9,175 features (28.0%) are statistically or held-out LLM verified; 23,417 (71.5%) remain unannotated local/tail features."
               exportName="dictionary_coverage_breakdown"
-              footer="Honest accounting: automated labels are hypotheses, not proven causal mechanisms. Causal promotion (Gate F) has not been executed."
+              footer="Honest accounting: automated labels are hypotheses; causal specificity is evaluated directly in Section Q6 (Gate F) below."
             />
           </div>
         </div>
       </section>
+
+      {/* QUESTION 6: CAUSAL INTERVENTIONS (GATE F) */}
+      {data.gate_f && (
+        <section id="gate-f" className="space-y-4">
+          <div className="atlas-card-subtle p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div>
+              <span className="font-mono font-semibold text-[var(--accent)] mr-2">Q6 · Gate F</span>
+              <strong className="text-[var(--text-primary)]">
+                Causal Interventions (Gate F): Do learned SAE latents causally control ProGen-3 predictions and generations?
+              </strong>
+            </div>
+            <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/25 font-semibold">
+              Gate F: PARTIAL (C1 PASS · C2 PASS · C3 PARTIAL)
+            </span>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-6">
+            <EChartsBox
+              option={gateFKnockoutOption}
+              height={390}
+              title="Part 1: Teacher-Forced Localized Knockout (z_j → 0, n = 34 S1A Clusters)"
+              subtitle="13/16 targets achieve strictly positive causal suppression beating both matched random & orthogonal controls (95% CI > 0, KL_off ≤ 0.10); 11/16 also keep S8 & BG KL < S1A KL."
+              exportName="gate_f_part1_localized_knockout"
+              csvRows={data.gate_f.localized_knockout_16}
+              footer="Lead winner: Gly193 z[22583] (+0.637 signed Δlogit at KL_off = 3.9e-5, 152× S1A-vs-BG KL selectivity). Saturated WT anchors Ser195 z[14459] (+0.009) and SWG216 z[28803] (+0.005) fail knockout."
+            />
+
+            <EChartsBox
+              option={gateFFrontierOption}
+              height={390}
+              title="Part 2: Strict B = 1 Autoregressive Controllability Frontier (−16σ..+16σ)"
+              subtitle="Gly193 z[22583] achieves strict directional GDSGG[PA] suppression at −8σ (38.0% vs 57.8% orth, p=1.5e-4) & −12σ (0.0% vs 9.4% orth) plus +17..+30 pp bipolar protection at +8..+16σ."
+              exportName="gate_f_part2_autoregressive_frontier"
+              csvRows={data.gate_f.frontier_dose_sweep}
+              footer="Honest negatives: Tryp/Chym z[17315] tracks matched orthogonal across all doses on D189 (all p_orth > 0.14); Cys191-220 orth over-suppressed target at −8..−16σ; 64/24 AA short prefixes collapse unsteered S1A fold priors (0.0% GDSGG[PA])."
+            />
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-3.5 text-xs">
+            <div className="atlas-card p-4 space-y-1.5">
+              <div className="font-semibold text-[var(--text-primary)]">C1 Invariant Integrity — PASS</div>
+              <p className="text-[var(--text-secondary)] leading-relaxed">
+                Exact <span className="font-mono text-[var(--text-primary)]">0.0</span> teacher-forced zero-delta, <span className="font-mono">0.0</span> Layer-6 suffix diff, and bit-identical strict <span className="font-mono">B = 1</span> KV-cache generation (greedy, sampled, and non-zero +8σ match vs <span className="font-mono">model.generate</span>).
+              </p>
+            </div>
+            <div className="atlas-card p-4 space-y-1.5">
+              <div className="font-semibold text-[var(--text-primary)]">C2 Teacher-Forced Specificity — PASS</div>
+              <p className="text-[var(--text-secondary)] leading-relaxed">
+                <span className="font-mono text-[var(--text-primary)]">65</span> strictly positive rows (<span className="font-mono">13/16</span> targets) beat random &amp; orthogonal controls at <span className="font-mono">KL_off ≤ 0.10</span>; <span className="font-mono">11/16</span> also satisfy <span className="font-mono">S8 &amp; BG KL &lt; S1A KL</span> (e.g., <span className="font-mono">Gly193</span>, <span className="font-mono">Cys191-220</span>, bidirectional <span className="font-mono">z[17315]</span>).
+              </p>
+            </div>
+            <div className="atlas-card p-4 space-y-1.5">
+              <div className="font-semibold text-[var(--text-primary)]">C3 Autoregressive Frontier — PARTIAL</div>
+              <p className="text-[var(--text-secondary)] leading-relaxed">
+                <span className="font-mono text-[var(--text-primary)]">1/3</span> frontier targets (<span className="font-mono">Gly193 z[22583]</span>) clears strict directional control with <span className="font-mono">3.6×</span> lower BG ΔFlu (<span className="font-mono">+0.041</span> vs <span className="font-mono">+0.150</span>), but local 35-AA suffix ΔNLL exceeds <span className="font-mono">+0.25</span> at <span className="font-mono">|α|≥8σ</span> and S1-pocket <span className="font-mono">D189</span> rewriting fails.
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

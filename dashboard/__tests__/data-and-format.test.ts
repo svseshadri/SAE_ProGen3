@@ -100,12 +100,34 @@ describe("Prepared dashboard data artifacts and Zod schemas", () => {
 
   it("verifies quick presets and reconciled counts", () => {
     const atlas = getAtlasCompact();
+    const curated16 = filterAndSortFeatures(atlas, { preset: "curated_16_causal" });
+    expect(curated16.length).toBe(16);
     const geminiVerified = filterAndSortFeatures(atlas, { preset: "gemini_verified" });
-    expect(geminiVerified.length).toBe(251);
+    expect(geminiVerified.length).toBe(264);
     const tier1 = filterAndSortFeatures(atlas, { preset: "milestone4_tier1" });
     expect(tier1.length).toBe(447);
     const universal = filterAndSortFeatures(atlas, { preset: "cross_seed_universal" });
     expect(universal.length).toBe(18293);
+  });
+
+  it("verifies Pre-Milestone 4 Task 1 circuit merge and Gate F causal evidence on z[17315] & z[22583]", () => {
+    const z17315 = getFeatureById(17315);
+    expect(z17315).not.toBeNull();
+    expect(z17315?.summary.llm).toContain("NMFC");
+    expect(z17315?.summary.llm_r).toBeCloseTo(0.4364, 3);
+    expect(z17315?.summary.llm_auc).toBeCloseTo(0.8333, 3);
+    expect(z17315?.summary.vstatus).toBe("statistically_and_llm_verified");
+    expect(z17315?.summary.cpanel).toBe(true);
+    expect(z17315?.exemplars?.discovery.positives.length).toBeGreaterThan(0);
+    expect(z17315?.exemplars?.heldout_m3b.positives.length).toBeGreaterThan(0);
+    expect(z17315?.causal?.in_curated_16_panel).toBe(true);
+    expect(z17315?.causal?.gate_f_ar_frontier?.verdict).toBe("FAIL_S1_REPROGRAMMING");
+
+    const z22583 = getFeatureById(22583);
+    expect(z22583).not.toBeNull();
+    expect(z22583?.causal?.in_curated_16_panel).toBe(true);
+    expect(z22583?.causal?.gate_f_teacher_forced_knockout?.beats_both_controls_ci95).toBe(true);
+    expect(z22583?.causal?.gate_f_ar_frontier?.verdict).toBe("PASS_BIPOLAR_SUPPRESSION");
   });
 
   it("validates protein index, detail schema, and missing-accession handling", () => {

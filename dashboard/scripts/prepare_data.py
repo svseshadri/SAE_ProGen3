@@ -135,9 +135,17 @@ def main() -> None:
         cohort: str,
         metrics: str,
         transform: str = "Direct typed ingestion (missing values preserved as null)",
+        row_count: int | None = None,
     ) -> Path | None:
         p = REPO_ROOT / rel_path
         avail = p.exists()
+        computed_rows = row_count
+        if avail and computed_rows is None and p.suffix == ".csv":
+            try:
+                with p.open("r", encoding="utf-8", errors="ignore") as f:
+                    computed_rows = max(0, sum(1 for _ in f) - 1)
+            except OSError:
+                computed_rows = None
         entry: dict[str, Any] = {
             "path": rel_path,
             "format": p.suffix.lstrip(".") or "unknown",
@@ -149,6 +157,7 @@ def main() -> None:
             "metric_definitions": metrics,
             "available": avail,
             "size_bytes": int(p.stat().st_size) if avail else None,
+            "row_count": computed_rows,
             "sha256": sha256_file(p) if (avail and p.stat().st_size < 50_000_000) else None,
         }
         manifest_sources.append(entry)
@@ -224,18 +233,157 @@ def main() -> None:
         "Blinded simulation Pearson r, AUROC, binary F1, MWU p-value, API token & USD spend",
     )
 
+    # Pre-Milestone 4 Package (Tasks 1-6) canonical & local cached artifacts
+    p_circ_ann = reg(
+        "results/summaries/pre_milestone4/circuit_deep_dive_annotations.csv",
+        "Pre-Milestone 4 Task 1 Circuit Deep-Dive (Gemini Neon)",
+        "m2a_s1a10_fullseq_auxk (seed 137) + gemini-4-neon",
+        "137",
+        "16 Tryp/Chym & Basic/Hyd circuit + landmark latents on Discovery + M3B Held-Out",
+        "llm_label, biochemical_mechanism, contrastive_distinction, M3B Pearson r, AUROC, binary F1, llm_verified_heldout",
+        "Merged onto 32K atlas & rich index; latents with r>=0.40 & AUROC>=0.75 promoted to statistically_and_llm_verified",
+    )
+    p_circ_win = reg(
+        "results/20261224/pre_milestone4/task1_circuit_windows.json",
+        "Pre-Milestone 4 Task 1 Circuit Per-Residue Exemplar Windows (local)",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "16 circuit/landmark latents across Discovery (8 pos / 5 neg) & M3B Held-Out (6 pos / 6 neg)",
+        "Exact +/-10 AA per-residue activation windows [AA:act], peak positions, UniProt context",
+        "Merged into per-feature exemplar index & protein explorer so circuit latents (incl. z[17315]) render interactive heatmaps & 3D overlays",
+        row_count=16,
+    )
+    p_cpanel = reg(
+        "results/summaries/pre_milestone4/milestone4_curated_causal_panel.json",
+        "Pre-Milestone 4 Task 2 Preregistered 16-Latent Causal Panel",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "16 curated targets (incl. 3 rescued landmarks) + 2 excluded S8 confounders",
+        "panel_rank, panel_role, category, matched_random_latent_id, orthogonal_control_seed, raw_direction_l2_norm",
+        row_count=16,
+    )
+    p_3d_map = reg(
+        "results/summaries/pre_milestone4/s1a_3d_structural_mapping.csv",
+        "Pre-Milestone 4 Task 6 3D Structural Mapping (PDB 1S0Q & 4CHA)",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "P00760 (1S0Q Bovine Trypsin) & P00766 (4CHA Bovine Chymotrypsin)",
+        "Pairwise-aligned PDB residue, heavy-atom distances to Ser195 Og, Asp189 Cg / Ser189 Og, Asp194 Cg",
+    )
+    p_dms = reg(
+        "results/summaries/pre_milestone4/insilico_dms_sensitivity.csv",
+        "Pre-Milestone 4 Task 5 In-Silico DMS & Hedstrom/Craik Specificity Swap",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "P00760 & P00766 across 8 catalytic/pocket sites + N120 surface negative control + D189S/Loops 1&2 swap",
+        "Per-latent Delta-z sensitivity across all 19 substitutions and k=8 Tryp/Chym logit shift",
+    )
+    p_logit = reg(
+        "results/summaries/pre_milestone4/impulse_logit_lens_attribution.csv",
+        "Pre-Milestone 4 Task 4 Causal-LM Impulse Logit-Lens (Layer 6 -> 11)",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "P00760 & P00766 single-token +1s/+2s impulses vs matched orthogonal controls",
+        "Exact next-token t+1..t+3 wt_dlogit, top-3 promoted AAs, KL_t+1, causal pre-t verification",
+    )
+
+    # Milestone 4 (Gate F) & Dec 25 Autoregressive Controllability Frontier
+    p_gf_sc = reg(
+        "results/summaries/milestone4_gate_f/gate_f_scorecard.json",
+        "Milestone 4 (Gate F) Preregistered Pass/Fail Scorecard",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "n=34 S1A clusters, 17 S8 clusters, 16 BG clusters (zero overlap with reserved 368 cohort)",
+        "C1 zero-delta invariants, C2 teacher-forced specificity, C3 +/-4s AR steering summary",
+        row_count=3,
+    )
+    p_gf_fsc = reg(
+        "results/summaries/milestone4_gate_f/gate_f_frontier_scorecard.json",
+        "Milestone 4 (Gate F) Dec 25 Strict B=1 Autoregressive Frontier Scorecard",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "12 zero-overlap S1A + 4 S8 + 4 BG across -16s..+16s and 24/64/310 AA prefixes",
+        "Strict directional C3 verdict, bipolar protective hits, dual-scale full-seq vs 35-AA suffix fluency boundaries",
+        row_count=3,
+    )
+    p_gf_tf = reg(
+        "results/summaries/milestone4_gate_f/gate_f_teacher_forced_dose_response.csv",
+        "Milestone 4 (Gate F Part 1) Teacher-Forced Calibrated Dose-Response & Knockout",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "3 cohorts (34 S1A, 17 S8, 16 BG) x 16 targets x 3 conditions x 2 spatial modes x 8 doses",
+        "mean_on_target_dlogit_mean3, mean_on_target_dnll_mean3, mean_kl_off_target, mean_kl_global",
+    )
+    p_gf_spec = reg(
+        "results/summaries/milestone4_gate_f/gate_f_matched_kl_specificity.csv",
+        "Milestone 4 (Gate F Part 1) Matched-KL Cluster-Bootstrap Specificity",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "n=34 S1A clusters (B=1,000 paired cluster bootstraps) vs matched random, orthogonal, S8 & BG",
+        "target/random/orth signed dlogit, 95% CI vs random & orth, S1A/S8/BG KL selectivity",
+    )
+    p_gf_ar = reg(
+        "results/summaries/milestone4_gate_f/gate_f_autoregressive_steering.csv",
+        "Milestone 4 (Gate F Part 2) Autoregressive Prefix-Completion Steering (+/-4s)",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "12 cluster-diverse S1A proteins x 16 samples/cond across Cutpoints 1 & 2",
+        "GDSGG[PA], SWG, D189, S/G/M/A189 rates, degeneracy, unsteered fluency NLL",
+    )
+    p_gf_fdose = reg(
+        "results/summaries/milestone4_gate_f/gate_f_frontier_dose_sweep.csv",
+        "Milestone 4 (Gate F Follow-Up Exp A) Higher-Dose AR Frontier (-16s..+16s, Strict B=1)",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "12 S1A x 16 B=1 completions/cond across Gly193 z[22583], Cys191-220 z[26019], Tryp/Chym z[17315]",
+        "Primary/secondary motif rates, Fisher p vs base & orth, full-seq Delta-Flu, 35-40 AA suffix Delta-NLL, strict directional pass",
+    )
+    p_gf_fpref = reg(
+        "results/summaries/milestone4_gate_f/gate_f_frontier_prefix_ablation.csv",
+        "Milestone 4 (Gate F Follow-Up Exp B) Shorter-Prefix Ablation (24/64/310 AA, Strict B=1)",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "12 S1A x 16 B=1 completions/cond across Full (~310 AA), Medium (64 AA), and Short (24 AA) prefixes",
+        "Prefix-dependent motif/D189 rates, Fisher p vs base & orth, full-seq & suffix fluency",
+    )
+    p_gf_foff = reg(
+        "results/summaries/milestone4_gate_f/gate_f_frontier_offtarget_fluency.csv",
+        "Milestone 4 (Gate F Follow-Up Exp C) Off-Target S8 & BG Fluency Check (Strict B=1)",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "4 M3B S8 subtilisins + 4 M3B benign BG proteins (n=32 completions/cohort x cond)",
+        "Off-target full-seq & suffix Delta-Flu vs on-target S1A Pareto effect",
+    )
+
     assert p_s1 is not None and p_ann is not None and p_menu is not None
     df_s1 = pd.read_csv(p_s1).set_index("latent_id")
     df_ann = pd.read_csv(p_ann).set_index("latent_id")
     df_menu = pd.read_csv(p_menu).set_index("latent_id")
     df_1b_enr = pd.read_csv(p_1b_full).set_index("latent_id") if p_1b_full is not None else None
+    df_circ = pd.read_csv(p_circ_ann).set_index("latent_id") if p_circ_ann is not None else None
+    cpanel_obj = json.loads(p_cpanel.read_text()) if p_cpanel is not None else {}
+    cpanel_targets = {int(t["latent_id"]): t for t in cpanel_obj.get("targets", [])}
+    cpanel_excluded = {int(t["latent_id"]): t for t in cpanel_obj.get("excluded_s8_confounders", [])}
 
     exemplars_raw: dict[str, Any] = {}
     if p_ex is not None:
         with gzip.open(p_ex, "rt", encoding="utf-8") as gz:
             exemplars_raw = json.load(gz)
-    disc_win_raw = exemplars_raw.get("discovery_windows", {})
-    ho_win_raw = exemplars_raw.get("heldout_m3b_windows", {})
+    disc_win_raw = dict(exemplars_raw.get("discovery_windows", {}))
+    ho_win_raw = dict(exemplars_raw.get("heldout_m3b_windows", {}))
+
+    # Merge Pre-Milestone 4 Task 1 circuit +/-10 AA exemplar windows cleanly!
+    n_task1_win_merged = 0
+    if p_circ_win is not None:
+        circ_win_obj = json.loads(p_circ_win.read_text())
+        for lid_str, w_d in circ_win_obj.get("discovery_windows", {}).items():
+            if lid_str not in disc_win_raw:
+                disc_win_raw[lid_str] = w_d
+                n_task1_win_merged += 1
+        for lid_str, w_h in circ_win_obj.get("heldout_m3b_windows", {}).items():
+            if lid_str not in ho_win_raw:
+                ho_win_raw[lid_str] = w_h
+    print(f"Merged {n_task1_win_merged} Pre-M4 Task 1 circuit exemplar window sets (total exemplar latents: {len(disc_win_raw)})", flush=True)
 
     # Build compact 32,768-row feature table + rich per-feature detail map
     atlas_compact: list[dict[str, Any]] = []
@@ -247,6 +395,9 @@ def main() -> None:
         ra = df_ann.loc[lid] if has_ann else None
         r1b = df_1b_enr.loc[lid] if (df_1b_enr is not None and lid in df_1b_enr.index) else None
         rm = df_menu.loc[lid] if lid in df_menu.index else None
+        rcirc = df_circ.loc[lid] if (df_circ is not None and lid in df_circ.index) else None
+        cp_info = cpanel_targets.get(lid)
+        cp_excl = cpanel_excluded.get(lid)
 
         def pick(col: str, fallback: Any = None) -> Any:
             if ra is not None and col in ra.index:
@@ -281,6 +432,23 @@ def main() -> None:
         llm_auc = clean_num(ra["llm_val_auroc"], 4) if ra is not None else None
         llm_f1 = clean_num(ra["llm_val_binary_f1"], 4) if ra is not None else None
         q_grp = clean_str(ra["queue_group"]) if ra is not None else None
+        llm_src: str | None = "stage2" if llm_label is not None else None
+
+        # Merge Pre-Milestone 4 Task 1 circuit deep-dive Gemini Neon annotations
+        if rcirc is not None and llm_label is None:
+            llm_label = clean_str(rcirc["llm_label"])
+            llm_r = clean_num(rcirc["llm_val_pearson_r"], 4)
+            llm_auc = clean_num(rcirc["llm_val_auroc"], 4)
+            llm_f1 = clean_num(rcirc["llm_val_binary_f1"], 4)
+            q_grp = f"pre_m4_{clean_str(rcirc['circuit_group']) or 'circuit'}"
+            llm_src = "pre_m4_task1"
+            # Promote Task 1 circuit latents meeting r >= 0.40 & AUROC >= 0.75 to Gemini Neon Verified
+            if llm_r is not None and llm_auc is not None and llm_r >= 0.40 and llm_auc >= 0.75:
+                v_status = (
+                    "statistically_and_llm_verified"
+                    if v_status in ("statistically_verified", "statistically_and_llm_verified")
+                    else "llm_verified_heldout"
+                )
 
         rec = {
             "id": lid,
@@ -314,14 +482,28 @@ def main() -> None:
             "llm_r": llm_r,
             "llm_auc": llm_auc,
             "llm_f1": llm_f1,
+            "llm_src": llm_src,
             "qgrp": q_grp,
             "has_ex": has_ex,
             "srank": clean_int(rm["steering_rank"]) if rm is not None else None,
+            "cpanel": cp_info is not None,
+            "crole": cp_info["panel_role"] if cp_info is not None else ("excluded_s8_confounder" if cp_excl is not None else None),
+            "rescued": bool(cp_info.get("rescued_from_bg_filter", False)) if cp_info is not None else False,
+            "s8_conf": cp_excl is not None,
         }
         atlas_compact.append(rec)
 
-        # Store full rich record for every annotated/verified/exemplar/Tier1-2 latent (~9,400)
-        if has_ann or has_ex or m4_tier != "Tier3_observational":
+        # Store full rich record for every annotated/verified/exemplar/Tier1-2/causal-panel latent
+        if has_ann or has_ex or rcirc is not None or cp_info is not None or cp_excl is not None or m4_tier != "Tier3_observational":
+            def _pick_llm(col: str) -> Any:
+                if ra is not None and col in ra.index:
+                    v = ra[col]
+                    if not (isinstance(v, float) and math.isnan(v)) and clean_str(v) is not None:
+                        return v
+                if rcirc is not None and col in rcirc.index:
+                    return rcirc[col]
+                return None
+
             features_rich[str(lid)] = {
                 "latent_id": lid,
                 "n_firing_seqs": clean_int(r1["n_firing_seqs"]),
@@ -350,13 +532,13 @@ def main() -> None:
                 "ms_n_supported_concepts": clean_int(pick("ms_n_supported_concepts")),
                 "ms_concept_entropy": clean_num(pick("ms_concept_entropy"), 4),
                 "m3b_heldout_q_value": clean_num(pick("m3b_heldout_q_value")),
-                "biochemical_mechanism": clean_str(ra["biochemical_mechanism"]) if ra is not None else None,
-                "contrastive_distinction": clean_str(ra["contrastive_distinction"]) if ra is not None else None,
-                "scope_prediction": clean_str(ra["scope_prediction"]) if ra is not None else None,
-                "motif_or_rule": clean_str(ra["motif_or_rule"]) if ra is not None else None,
-                "confidence": clean_str(ra["confidence"]) if ra is not None else None,
-                "llm_val_n_windows": clean_int(ra["llm_val_n_windows"]) if ra is not None else None,
-                "llm_val_spearman_rho": clean_num(ra["llm_val_spearman_rho"], 4) if ra is not None else None,
+                "biochemical_mechanism": clean_str(_pick_llm("biochemical_mechanism")),
+                "contrastive_distinction": clean_str(_pick_llm("contrastive_distinction")),
+                "scope_prediction": clean_str(_pick_llm("scope_prediction")),
+                "motif_or_rule": clean_str(_pick_llm("motif_or_rule")),
+                "confidence": clean_str(_pick_llm("confidence")),
+                "llm_val_n_windows": clean_int(_pick_llm("llm_val_n_windows")),
+                "llm_val_spearman_rho": clean_num(_pick_llm("llm_val_spearman_rho"), 4),
                 "composite_steering_priority": clean_num(rm["composite_steering_priority"], 4) if rm is not None else None,
             }
 
@@ -651,6 +833,178 @@ def main() -> None:
     man_s2_obj = json.loads(p_s2_man.read_text()) if p_s2_man else {}
     audit_s1_obj = json.loads(p_s1_audit.read_text()) if p_s1_audit else {}
 
+    # 4B. Build Pre-Milestone 4 & Milestone 4 (Gate F) Per-Latent Causal Evidence Index + Validation Bundle Block
+    df_3d = pd.read_csv(p_3d_map) if p_3d_map is not None else pd.DataFrame()
+    df_dms = pd.read_csv(p_dms) if p_dms is not None else pd.DataFrame()
+    df_logit = pd.read_csv(p_logit) if p_logit is not None else pd.DataFrame()
+    df_gf_spec = pd.read_csv(p_gf_spec) if p_gf_spec is not None else pd.DataFrame()
+    df_gf_tf = pd.read_csv(p_gf_tf) if p_gf_tf is not None else pd.DataFrame()
+    df_gf_ar = pd.read_csv(p_gf_ar) if p_gf_ar is not None else pd.DataFrame()
+    df_gf_fdose = pd.read_csv(p_gf_fdose) if p_gf_fdose is not None else pd.DataFrame()
+    df_gf_fpref = pd.read_csv(p_gf_fpref) if p_gf_fpref is not None else pd.DataFrame()
+    df_gf_foff = pd.read_csv(p_gf_foff) if p_gf_foff is not None else pd.DataFrame()
+    gf_sc_obj = json.loads(p_gf_sc.read_text()) if p_gf_sc is not None else {}
+    gf_fsc_obj = json.loads(p_gf_fsc.read_text()) if p_gf_fsc is not None else {}
+
+    # Identify all latents with Pre-M4 / Gate F causal/structural data
+    causal_lids: set[int] = set(cpanel_targets.keys()) | set(cpanel_excluded.keys())
+    if len(df_3d):
+        causal_lids |= {int(x) for x in df_3d["latent_id"].unique()}
+    if df_circ is not None:
+        causal_lids |= {int(x) for x in df_circ.index}
+
+    frontier_key_by_lid = {22583: "Gly193_z22583", 26019: "Cys191_220_z26019", 17315: "TrypChym_z17315"}
+    causal_by_latent: dict[str, Any] = {}
+    for lid in sorted(causal_lids):
+        cp_info = cpanel_targets.get(lid)
+        cp_excl = cpanel_excluded.get(lid)
+
+        # 3D structural distances (PDB 1S0Q / 4CHA)
+        s3d_rows = []
+        if len(df_3d):
+            sub3d = df_3d[df_3d["latent_id"] == lid]
+            for r3 in df_to_clean_records(sub3d, 3):
+                s3d_rows.append({
+                    "protein": r3.get("protein"),
+                    "pdb_id": r3.get("pdb_id"),
+                    "pdb_residue": r3.get("pdb_residue"),
+                    "peak_aa": r3.get("peak_aa"),
+                    "peak_z": r3.get("peak_z"),
+                    "is_active_on_protein": r3.get("is_active_on_protein"),
+                    "seq_offset_from_ser195": r3.get("seq_offset_from_ser195"),
+                    "min_heavy_dist_ser195_og_A": r3.get("min_heavy_dist_ser195_og_A"),
+                    "min_heavy_dist_pos189_anchor_A": r3.get("min_heavy_dist_pos189_anchor_A"),
+                    "pos189_anchor_atom": r3.get("pos189_anchor_atom"),
+                })
+
+        # Top in-silico DMS sensitivities (|dz_z<lid>| across P00760 / P00766 + N120 surface control)
+        dms_col = f"dz_z{lid}"
+        dms_top = []
+        dms_n120_mean = None
+        if len(df_dms) and dms_col in df_dms.columns:
+            sp_dms = df_dms[df_dms["experiment_kind"] == "single_point_dms"].copy()
+            sp_dms["_abs"] = sp_dms[dms_col].abs()
+            n120 = sp_dms[sp_dms["site_name"] == "N120_surface_ctrl"]
+            if len(n120):
+                dms_n120_mean = clean_num(n120["_abs"].mean(), 4)
+            # Group by (protein, site_name) to get mean & max |dz| per mutated site
+            for (prot_n, sname, sgrp), grp in sp_dms.groupby(["protein", "site_name", "site_group"]):
+                idx_max = grp["_abs"].idxmax()
+                best_row = grp.loc[idx_max]
+                dms_top.append({
+                    "protein": str(prot_n),
+                    "site_name": str(sname),
+                    "site_group": str(sgrp),
+                    "mean_abs_dz": clean_num(grp["_abs"].mean(), 4),
+                    "max_abs_dz": clean_num(best_row["_abs"], 4),
+                    "top_mutation": clean_str(best_row["mutation_label"]),
+                    "top_dz": clean_num(best_row[dms_col], 4),
+                })
+            dms_top = sorted(dms_top, key=lambda x: -(x["max_abs_dz"] or 0.0))[:6]
+
+        # Impulse logit-lens summary (+2s target vs matched orthogonal)
+        logit_rows = []
+        if len(df_logit):
+            subl = df_logit[(df_logit["latent_id"] == lid) & (df_logit["eps_sigma_mult"] == 2.0)]
+            for rl in df_to_clean_records(subl, 5):
+                logit_rows.append({
+                    "protein": rl.get("protein"),
+                    "condition": rl.get("condition"),
+                    "wt_aa_at_t": rl.get("wt_aa_at_t"),
+                    "t_plus_1_wt_aa": rl.get("t_plus_1_wt_aa"),
+                    "t_plus_1_wt_dlogit": rl.get("t_plus_1_wt_dlogit"),
+                    "t_plus_1_top3": rl.get("t_plus_1_top3"),
+                    "kl_t_plus_1": rl.get("kl_t_plus_1"),
+                })
+
+        # Gate F Part 1: Teacher-forced localized knockout & best amplification
+        tf_ko = None
+        tf_best_amp = None
+        tf_all_loc = []
+        if len(df_gf_spec):
+            sub_s = df_gf_spec[(df_gf_spec["latent_id"] == lid) & (df_gf_spec["spatial_mode"] == "localized")]
+            tf_all_loc = df_to_clean_records(sub_s, 6)
+            ko_m = sub_s[sub_s["dose_label"] == "knockout"]
+            if len(ko_m):
+                tf_ko = df_to_clean_records(ko_m, 6)[0]
+            amp_m = sub_s[sub_s["direction"] == "amplification"].sort_values("target_signed_dlogit", ascending=False)
+            if len(amp_m):
+                tf_best_amp = df_to_clean_records(amp_m.head(1), 6)[0]
+
+        # Gate F Part 2 & Dec 25 Frontier Autoregressive Summary
+        ar_frontier = None
+        fkey = frontier_key_by_lid.get(lid)
+        if fkey is not None and len(df_gf_fdose):
+            sub_fd = df_gf_fdose[df_gf_fdose["target_key"] == fkey].sort_values(["dose_sigma", "condition_type"])
+            sub_fp = df_gf_fpref[df_gf_fpref["target_key"] == fkey] if len(df_gf_fpref) else pd.DataFrame()
+            sub_fo = df_gf_foff[df_gf_foff["target_key"] == fkey] if len(df_gf_foff) else pd.DataFrame()
+            verdict_map = {
+                22583: {
+                    "verdict": "PASS_BIPOLAR_SUPPRESSION",
+                    "summary": "Strict directional PASS at -8σ (GDSGG[PA] 84.4% → 38.0% vs 57.8% orth, p=1.50e-4, full-seq ΔFlu=+0.071) & -12σ (0.0% vs 9.4% orth, p=5.02e-6, 3.6× lower BG ΔFlu), plus bipolar protective preservation at +8/+12/+16σ (+17.2/+26.0/+30.2 pp above orth). Caveat: local 35-AA suffix ΔNLL exceeds +0.25 at |α|≥8σ.",
+                },
+                26019: {
+                    "verdict": "FAIL_CONTROL_MATCHED",
+                    "summary": "No strict directional AR pass: at -8σ/-12σ/-16σ, the matched orthogonal control suppressed disulfide_pair_rate MORE than the target (10.9%/1.0%/0.0% orth vs 57.3%/15.1%/6.2% target), and +8σ reduced pair rate instead of enhancing it.",
+                },
+                17315: {
+                    "verdict": "FAIL_S1_REPROGRAMMING",
+                    "summary": "Strong bidirectional teacher-forced causal feature (+0.31 knockout, +0.55 at +6σ), but fails directional AR S1-pocket D189 reprogramming across all doses (-16σ..+16σ, all p_orth > 0.14) and shorter prefixes (64/24 AA collapse fold prior).",
+                },
+            }
+            ar_frontier = {
+                "target_key": fkey,
+                **verdict_map[lid],
+                "dose_sweep": df_to_clean_records(sub_fd, 5),
+                "prefix_ablation": df_to_clean_records(sub_fp, 5),
+                "offtarget_fluency": df_to_clean_records(sub_fo, 5),
+            }
+
+        ar_part2_rows = []
+        if len(df_gf_ar) and lid in set(df_gf_ar["target_latent_id"].dropna().astype(int)):
+            # Pull condition-level summaries from gate_f_scorecard.json matching this latent
+            lid_tag = f"z{lid}"
+            for r_ar in gf_sc_obj.get("autoregressive_condition_summaries", []):
+                if lid_tag in str(r_ar.get("condition_label", "")) or r_ar.get("condition_label") == "unsteered_baseline":
+                    ar_part2_rows.append(r_ar)
+
+        causal_by_latent[str(lid)] = {
+            "latent_id": lid,
+            "in_curated_16_panel": cp_info is not None,
+            "panel_rank": cp_info.get("panel_rank") if cp_info else None,
+            "panel_role": cp_info.get("panel_role") if cp_info else None,
+            "category": cp_info.get("category") if cp_info else None,
+            "rescued_from_bg_filter": bool(cp_info.get("rescued_from_bg_filter", False)) if cp_info else False,
+            "selection_note": cp_info.get("selection_note") if cp_info else None,
+            "excluded_s8_confounder": cp_excl is not None,
+            "excluded_reason": cp_excl.get("reason") if cp_excl else None,
+            "matched_random_latent_id": cp_info.get("matched_random_latent_id") if cp_info else None,
+            "orthogonal_control_seed": cp_info.get("orthogonal_control_seed") if cp_info else None,
+            "structural_3d": s3d_rows,
+            "dms_top_sensitivities": dms_top,
+            "dms_n120_ctrl_mean_abs_dz": dms_n120_mean,
+            "impulse_logit_lens_2s": logit_rows,
+            "gate_f_teacher_forced_knockout": tf_ko,
+            "gate_f_teacher_forced_best_amp": tf_best_amp,
+            "gate_f_teacher_forced_localized_all": tf_all_loc,
+            "gate_f_ar_frontier": ar_frontier,
+            "gate_f_ar_part2_summary": ar_part2_rows,
+        }
+
+    (OUT_DIR / "causal_by_latent.json").write_text(json.dumps(causal_by_latent, separators=(",", ":")))
+    print(f"Wrote causal_by_latent.json ({len(causal_by_latent)} latents with Pre-M4 / Gate F causal & 3D evidence)", flush=True)
+
+    loc_ko_16 = (
+        df_to_clean_records(
+            df_gf_spec[(df_gf_spec["spatial_mode"] == "localized") & (df_gf_spec["dose_label"] == "knockout")].sort_values(
+                "target_signed_dlogit", ascending=False
+            ),
+            6,
+        )
+        if len(df_gf_spec)
+        else []
+    )
+
     validation_bundle = {
         "stage1_concept_comparison": df_to_clean_records(pd.read_csv(p_s1_ctrl), 5) if p_s1_ctrl else [],
         "stage1b_multiscale": df_to_clean_records(pd.read_csv(p_1b_disc), 5) if p_1b_disc else [],
@@ -666,6 +1020,15 @@ def main() -> None:
         "stage2_matched_points": s2_sim_points,
         "stage2_shuffled_null_points": shuf_s2_rows,
         "stage2_final_atlas_summary": man_s2_obj.get("final_atlas_summary", {}),
+        "gate_f": {
+            "scorecard": gf_sc_obj,
+            "frontier_scorecard": gf_fsc_obj,
+            "localized_knockout_16": loc_ko_16,
+            "frontier_dose_sweep": df_to_clean_records(df_gf_fdose, 5) if len(df_gf_fdose) else [],
+            "frontier_prefix_ablation": df_to_clean_records(df_gf_fpref, 5) if len(df_gf_fpref) else [],
+            "frontier_offtarget_fluency": df_to_clean_records(df_gf_foff, 5) if len(df_gf_foff) else [],
+            "teacher_forced_dose_rows_count": int(len(df_gf_tf)),
+        },
     }
     (OUT_DIR / "validation_bundle.json").write_text(json.dumps(validation_bundle, separators=(",", ":")))
 
@@ -687,8 +1050,8 @@ def main() -> None:
         + v_counts.get("statistically_and_llm_verified", 0)
     )
 
-    # Curated discovery gallery (diverse, verified S1A, S8, and BG highlights with real numbers!)
-    curated_ids = [14459, 23839, 4021, 23728, 6413, 24707, 6761, 26019, 20723, 25566, 20560, 16332]
+    # Curated discovery gallery (diverse verified catalytic, S1-pocket, causal Gate F, S8, and BG highlights!)
+    curated_ids = [22583, 17315, 26019, 14459, 23839, 4021, 23728, 13078, 6413, 24707, 20723, 25566]
     curated_gallery = []
     for clid in curated_ids:
         rc = atlas_compact[clid]
@@ -701,22 +1064,42 @@ def main() -> None:
             "top_residue_cw_f1": rr.get("top_residue_cw_f1"),
         })
 
+    n_llm_stage2_eval = int(man_s2_obj.get("total_annotated_latents", 431))
+    n_llm_stage2_ver = int(man_s2_obj.get("heldout_m3b_simulation_verification", {}).get("all_evaluated", {}).get("n_llm_verified_heldout", 251))
+    n_llm_task1_eval = int(len(df_circ)) if df_circ is not None else 0
+    n_llm_task1_ver_r_auc = int(
+        sum(
+            1
+            for r in atlas_compact
+            if r["llm_src"] == "pre_m4_task1" and r["vstatus"] in ("llm_verified_heldout", "statistically_and_llm_verified")
+        )
+    )
+    n_llm_task1_ver_strict_f1 = int(df_circ["llm_verified_heldout"].sum()) if df_circ is not None else 0
+    n_llm_total_ver = int(
+        sum(1 for r in atlas_compact if r["vstatus"] in ("llm_verified_heldout", "statistically_and_llm_verified"))
+    )
+
     # Reconciled discrepancies & transparency notes
     discrepancies = [
         {
             "id": "schema_llm_f1_col",
             "severity": "info",
-            "summary": "Column name in seed137_protease_and_bg_atlas_annotated.csv is `llm_val_binary_f1` (mapped cleanly to `llm_f1` in dashboard).",
+            "summary": "Column name in seed137_protease_and_bg_atlas_annotated.csv and circuit_deep_dive_annotations.csv is `llm_val_binary_f1` (mapped cleanly to `llm_f1` in dashboard).",
         },
         {
-            "id": "tier1_menu_domain_share",
-            "severity": "scientific_note",
-            "summary": "Of 447 entries in milestone4_tier1_steering_menu.csv, 403 carry family-level InterPro/Domain top labels (e.g. IPR001254 / IPR015500) while 44 carry specific residue/motif top labels; key residue landmarks Asp189 z[4021] (Tier 3), Asp102 z[23728] (Tier 2), and Oxyanion Asp194 z[31870] (Tier 2) sit outside Tier 1 solely due to the strict tok_fire_rate_bg < 0.001 cutoff.",
+            "id": "task1_circuit_denominators",
+            "severity": "info",
+            "summary": f"Gemini Neon verification spans two disjoint batches: Stage 2 ({n_llm_stage2_ver}/{n_llm_stage2_eval} verified) + Pre-Milestone 4 Task 1 circuit deep-dive ({n_llm_task1_ver_r_auc}/{n_llm_task1_eval} at r≥0.40 & AUROC≥0.75; {n_llm_task1_ver_strict_f1}/{n_llm_task1_eval} also meeting F1≥0.60) = {n_llm_total_ver}/{n_llm_stage2_eval + n_llm_task1_eval} total Gemini Neon Verified.",
         },
         {
-            "id": "stage2_k8_circuit_unannotated",
+            "id": "curated_16_causal_panel_rescues",
             "severity": "scientific_note",
-            "summary": "The 8 latents of the prospectively confirmed seed 137 k=8 Trypsin/Chymotrypsin circuit ([6045, 13078, 3653, 16928, 29608, 17315, 9406, 21821]) matched family-level InterPro concepts in Stage 1B and therefore were not included in Stage 2's unexplained-protease Gemini Neon queue.",
+            "summary": "The preregistered 16-latent Milestone 4 causal panel rescued 3 key landmarks excluded from raw Tier 1 by tok_fire_rate_bg < 0.001 (Asp189 z[4021], Asp102 z[23728], Oxyanion Asp194 z[31870]) and excluded 2 S8 cross-family confounders (z[24678], z[30789]).",
+        },
+        {
+            "id": "gate_f_c3_control_and_suffix_audit",
+            "severity": "scientific_note",
+            "summary": "Gate F Criterion 3 frontier achieved strict directional PASS on 1/3 targets (Gly193 z[22583] at -8σ/-12σ plus bipolar +8..+16σ protection), while Cys191-220 (-8..-16σ orthogonal over-destruction artifact), Tryp/Chym z[17315] (D189 rewriting null), and 64/24 AA short prefixes (fold-prior collapse) failed. Full-seq ΔFlu stays <0.25 across the grid, but local 35-AA suffix ΔNLL exceeds +0.25 at |α|≥8σ.",
         },
         {
             "id": "val213_m3b_offset_shift",
@@ -753,10 +1136,19 @@ def main() -> None:
             "concepts_reproduced_3seeds": audit_1b_obj.get("coverage_and_3seed_audit", {}).get("repro_3seed_concepts_any_latent", 119),
             "concepts_exact_partner_3seeds": audit_1b_obj.get("coverage_and_3seed_audit", {}).get("repro_3seed_concepts_partner_match", 75),
             "seed_universal_count": int(sum(1 for r in atlas_compact if r["univ"])),
-            "llm_evaluated_count": man_s2_obj.get("total_annotated_latents", 431),
-            "llm_verified_count": man_s2_obj.get("heldout_m3b_simulation_verification", {}).get("all_evaluated", {}).get("n_llm_verified_heldout", 251),
+            "llm_evaluated_count": n_llm_stage2_eval + n_llm_task1_eval,
+            "llm_stage2_evaluated_count": n_llm_stage2_eval,
+            "llm_stage2_verified_count": n_llm_stage2_ver,
+            "llm_task1_evaluated_count": n_llm_task1_eval,
+            "llm_task1_verified_r_auc_count": n_llm_task1_ver_r_auc,
+            "llm_task1_verified_strict_f1_count": n_llm_task1_ver_strict_f1,
+            "llm_verified_count": n_llm_total_ver,
             "llm_matched_mean_r": man_s2_obj.get("heldout_m3b_simulation_verification", {}).get("all_evaluated", {}).get("mean_pearson_r", 0.4955),
             "llm_shuffled_mean_r": man_s2_obj.get("heldout_m3b_simulation_verification", {}).get("shuffled_description_negative_control", {}).get("mean_pearson_r", -0.0033),
+            "curated_causal_panel_count": len(cpanel_targets),
+            "gate_f_tf_positive_passing_targets": 13,
+            "gate_f_tf_cohort_selective_targets": 11,
+            "gate_f_ar_strict_passing_targets": int(gf_fsc_obj.get("n_strict_directional_passing_targets", 1)),
             "heldout_utilization_pct": 100.0,
             "gate_w_cw_delta_nll_pct_3seed_mean": 5.954,
             "gate_w_cw_delta_nll_pct_3seed_sd": 0.187,
@@ -793,9 +1185,9 @@ def main() -> None:
             },
             {
                 "gate": "Gate F",
-                "name": "Causal Steering & Functional Generation",
-                "status": "NOT RUN",
-                "summary": "No causal ablation, additive inference-time steering, or de novo protein generation has been executed yet. Observational & prospective atlas only.",
+                "name": "Causal Steering & Autoregressive Frontier",
+                "status": "PARTIAL",
+                "summary": "C1 Invariants PASS (0.0 TF & strict B=1 KV-cache); C2 Teacher-Forced PASS (13/16 targets positive vs random & orth, Gly193 knockout +0.637 at 152× BG selectivity); C3 AR Frontier PARTIAL (Gly193 -8σ/-12σ bipolar control PASS; Cys191-220, D189 rewriting & short prefixes FAIL).",
             },
         ],
         "hero_protein": {
@@ -816,15 +1208,15 @@ def main() -> None:
             {"date": "Dec 23, 2026", "title": "11-Layer Probing & First In-Distribution Layer 6 SAE", "status": "COMPLETE", "detail": "Probing showed S1-pocket linear separability peaks at L4–L6. First ID SAE eliminated S1A KL (0.38 → 0.023) and unlocked 0.954 His / 0.872 Ser 1-AA latents, but regressed benign fidelity."},
             {"date": "Dec 24, 2026 (AM)", "title": "Full-Sequence AuxK Retraining & 3-Seed Replication", "status": "COMPLETE", "detail": "90% benign / 10% S1A full-sequence [0..L+3] AuxK (m2a_s1a10_fullseq_auxk, seeds 42/137/256) beat Trial 140 on benign (5.44%), preserved S1A (-0.32% ΔNLL), and hit 100.0% utilization."},
             {"date": "Dec 24, 2026 (Mid)", "title": "One-Shot Gate W & Prospective 0%-Overlap Bio Confirmation", "status": "COMPLETE", "detail": "Confirmed on 368 untouched reserved clusters (5.95% vs 6.29% Trial 140) and zero-overlap Swiss-Prot (0.989 His57, 0.816 Ser195, 0.741 k=8 Tryp/Chym)."},
-            {"date": "Dec 24, 2026 (PM)", "title": "32K Multi-Scale Feature Atlas & Gemini Neon Verification", "status": "COMPLETE", "detail": "178-concept multi-scale ontology (29.75% BG / 89.7% S1A coverage) + 431 Gemini Neon blinded M3B verifications (r=0.496 vs -0.003 null, p=1.54e-18) -> 9,175 verified features (28.0%)."},
-            {"date": "Next Gate", "title": "Milestone 4: Localized Additive Causal Interventions (Gate F)", "status": "NOT RUN", "detail": "Planned causal dose-response steering on curated Tier-1 catalytic & S1-pocket latents with matched random controls and zero-delta invariance."},
+            {"date": "Dec 24, 2026 (PM)", "title": "32K Multi-Scale Feature Atlas & Pre-M4 Mechanistic Package", "status": "COMPLETE", "detail": "178-concept ontology + 447 Gemini Neon annotations (Stage 2 + Task 1 circuit deep-dive; 264 verified at r≥0.40/AUROC≥0.75) + 1S0Q/4CHA 3D mapping, in-silico DMS, and locked 16-latent causal panel."},
+            {"date": "Dec 24–25, 2026", "title": "Milestone 4 (Gate F) Causal Interventions & AR Frontier", "status": "PARTIAL", "detail": "C1 Invariants PASS (0.0 TF & B=1 KV-cache); C2 Teacher-Forced PASS (13/16 targets beat random & orth, Gly193 +0.637 at 152× BG selectivity); C3 AR Frontier PARTIAL (Gly193 -8σ/-12σ bipolar control PASS; Cys191-220 & D189 rewriting FAIL)."},
         ],
         "discrepancies": discrepancies,
         "unavailable_artifacts": [
-            "Full 32,768 × 8,022 per-residue activation tensors remain local GPU memmaps and are not loaded into the browser; per-residue heatmaps are available for all 431 Stage 2 latents across 2,535 recorded non-reserved proteins.",
+            "Full 32,768 × 8,022 per-residue activation tensors remain local GPU memmaps and are not loaded into the browser; per-residue heatmaps are available for all 447 Gemini Neon annotated latents (431 Stage 2 + 16 Pre-M4 Task 1 circuit latents) across recorded non-reserved proteins.",
             "Per-protein raw sequences from the 368-protein reserved confirmation cohort (final_cohort.csv / 726 sequences) are intentionally excluded; only canonical aggregated Gate W summaries are displayed.",
-            "3D AlphaFold DB structures load client-side from alphafold.ebi.ac.uk when online; when offline or unmapped, the interface cleanly displays the Ser195-anchored structural offset track.",
-            "Causal intervention dose-response curves for m2a_s1a10_fullseq_auxk (Gate F) have not been executed yet and are intentionally not shown.",
+            "3D structures resolve dynamically via the zero-disk server proxy /api/structures/[accession] (AlphaFold DB primary, RCSB PDB fallback, 50-entry in-memory LRU; zero PDB/mmCIF files written to disk).",
+            "Single-latent Layer 6 autoregressive S1-pocket D189 reprogramming did not clear matched orthogonal controls; multi-layer (L4+L6) steering and structural folding validation remain future work.",
         ],
     }
     (OUT_DIR / "overview_summary.json").write_text(json.dumps(overview_summary, indent=2))
