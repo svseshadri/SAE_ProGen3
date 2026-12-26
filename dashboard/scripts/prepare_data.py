@@ -330,6 +330,32 @@ def main() -> None:
         "12 cluster-diverse S1A proteins x 16 samples/cond across Cutpoints 1 & 2",
         "GDSGG[PA], SWG, D189, S/G/M/A189 rates, degeneracy, unsteered fluency NLL",
     )
+    # Milestone 5 — AlphaFold 3 Structural Geometry Benchmark (Gly193 z[22583])
+    p_m5_seqs = reg(
+        "results/summaries/milestone5_gly193_af3/milestone5_gly193_sequences.csv",
+        "Milestone 5 Gly193 z[22583] Assembled Full-Length Sequences",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "4 backbones (P00760, P00766, O19045, P25155) x 5 conditions x 4 seeds + 4 WT refs (84 total)",
+        "Full-length assembled sequences (prefix + 35-AA window + WT C-term tail), catalytic indices, motif flags, fluency NLL",
+    )
+    p_m5_metrics = reg(
+        "results/summaries/milestone5_gly193_af3/gly193_af3_structural_metrics.csv",
+        "Milestone 5 Gly193 z[22583] AlphaFold 3 Structural Geometry Metrics",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "84 identical MSA-only AF3 folds (templates=[], modelSeeds=[1]) vs WT AF3 & PDB 1S0Q/4CHA",
+        "global/local pLDDT, pTM, scaffold/local C-alpha RMSD, 193 N - 195 N, res193 (phi, psi), His57-Ser195 & Asp102-His57",
+    )
+    p_m5_sc = reg(
+        "results/summaries/milestone5_gly193_af3/gly193_af3_scorecard.json",
+        "Milestone 5 Gly193 z[22583] AF3 Structural Scorecard & Paired Statistics",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "Condition-level medians/IQRs and 10,000-permutation paired sign-flip + Mann-Whitney U tests",
+        "Target +/-8s vs Orthogonal +/-8s & alpha=0 paired permutation and MWU p-values across structural metrics",
+        row_count=6,
+    )
     p_gf_fdose = reg(
         "results/summaries/milestone4_gate_f/gate_f_frontier_dose_sweep.csv",
         "Milestone 4 (Gate F Follow-Up Exp A) Higher-Dose AR Frontier (-16s..+16s, Strict B=1)",
@@ -1106,7 +1132,165 @@ def main() -> None:
             "severity": "scientific_note",
             "summary": "On longer reviewed Swiss-Prot S1A enzymes (396 AA mean) in Milestone 3B, Val213 z[6413] and PGVY z[24707] shift median Ser195 offsets from +14/+31 to +15/+35 due to loop insertions, lowering rigid integer-offset F1 (0.759 -> 0.047) while preserving S1A firing selectivity.",
         },
+        {
+            "id": "milestone5_multidomain_hinge_and_plus8_nuance",
+            "severity": "scientific_note",
+            "summary": "In Milestone 5 (84 AF3 folds), multi-domain M3B backbones O19045 (490 AA) and P25155 (475 AA) exhibit 8–15 Å whole-scaffold RMSD even at α=0 due to flexible N-terminal non-catalytic domains, whereas single-domain P00766 stays at 0.42–1.17 Å across all 5 conditions while its 35-AA oxyanion loop jumps 2.02 → 10.33 Å under Target -8σ. On the +8σ arm, Orthogonal +8σ keeps 193 N–195 N at 4.24 Å (p=0.979 vs Target +8σ), so Target +8σ advantage is primarily protective preservation of Ser195 (100% vs 37.5%) and pTM (0.745 vs 0.735, p=0.0439).",
+        },
     ]
+
+    # ------------------------------------------------------------------
+    # 7. Milestone 5 — Gly193 z[22583] AlphaFold 3 Structural Validation
+    # ------------------------------------------------------------------
+    m5_payload: dict[str, Any] | None = None
+    m5_oxy_p_orth: float | None = None
+    if p_m5_seqs.exists() and p_m5_metrics.exists() and p_m5_sc.exists():
+        m5_seq_df = pd.read_csv(p_m5_seqs)
+        m5_met_df = pd.read_csv(p_m5_metrics)
+        m5_sc_obj = json.loads(p_m5_sc.read_text())
+        m5_seq_map = {str(r["seq_id"]): r for _, r in m5_seq_df.iterrows()}
+
+        m5_backbones_meta = [
+            {
+                "accession": "P00766",
+                "label": "Bovine Chymotrypsinogen A (P00766)",
+                "short_label": "P00766 · Chymotrypsin (245 AA)",
+                "backbone_group": "canonical",
+                "domain_note": "Single-domain S1A protease (clean scaffold RMSD 0.42–1.17 Å)",
+                "pdb_ref_id": "4CHA",
+                "full_len_aa": 245,
+            },
+            {
+                "accession": "P00760",
+                "label": "Bovine Cationic Trypsin (P00760)",
+                "short_label": "P00760 · Trypsin (246 AA)",
+                "backbone_group": "canonical",
+                "domain_note": "Single-domain S1A protease + 15-AA flexible N-term signal peptide",
+                "pdb_ref_id": "1S0Q",
+                "full_len_aa": 246,
+            },
+            {
+                "accession": "O19045",
+                "label": "M3B S1A Coagulation Factor (O19045)",
+                "short_label": "O19045 · M3B S1A (490 AA)",
+                "backbone_group": "m3b_reviewed",
+                "domain_note": "Multi-domain reviewed M3B S1A (flexible N-term domains → higher whole-scaffold RMSD)",
+                "pdb_ref_id": None,
+                "full_len_aa": 490,
+            },
+            {
+                "accession": "P25155",
+                "label": "M3B S1A Serine Protease (P25155)",
+                "short_label": "P25155 · M3B S1A (475 AA)",
+                "backbone_group": "m3b_reviewed",
+                "domain_note": "Multi-domain reviewed M3B S1A (flexible N-term domains → higher whole-scaffold RMSD)",
+                "pdb_ref_id": None,
+                "full_len_aa": 475,
+            },
+        ]
+
+        m5_structures: list[dict[str, Any]] = []
+        for _, r in m5_met_df.iterrows():
+            sid = str(r["seq_id"])
+            sr = m5_seq_map.get(sid)
+            if sr is None:
+                continue
+            cut_u0 = int(sr["cut_idx_u0"])
+            h57_u0 = int(sr["wt_his57_u0"])
+            d102_u0 = int(sr["wt_asp102_u0"])
+            g193_u0 = int(sr["wt_gly193_u0"])
+            s195_u0 = int(sr["wt_ser195_u0"])
+            s1_189_u0 = s195_u0 - 6
+            full_seq = str(sr["full_sequence"])
+            res189_aa = full_seq[s1_189_u0] if 0 <= s1_189_u0 < len(full_seq) else ""
+            cif_rel = f"results/20261225/milestone5_gly193_af3/af3_outputs/{sid}/{sid}_model.cif"
+            cif_abs = REPO_ROOT / cif_rel
+
+            m5_structures.append({
+                "structure_id": sid,
+                "accession": str(r["accession"]),
+                "backbone_group": str(r["backbone_group"]),
+                "condition": str(r["condition"]),
+                "condition_type": str(r["condition_type"]),
+                "dose_sigma": clean_num(r["dose_sigma"]),
+                "seed_idx": int(r["seed_idx"]),
+                "sample_seed": int(r["sample_seed"]),
+                "full_len_aa": int(r["full_len_aa"]),
+                "has_gdsggp": bool(int(r["has_gdsggp"])),
+                "has_ps00135_core": bool(int(r["has_ps00135_core"])),
+                "has_swg": bool(int(r["has_swg"])),
+                "completion_35aa": str(sr["completion_35aa"]),
+                "full_sequence_nll": clean_num(r["full_sequence_nll"]),
+                "suffix_nll": clean_num(r["suffix_nll"]),
+                "ranking_score": clean_num(r["ranking_score"]),
+                "ptm": clean_num(r["ptm"]),
+                "global_plddt": clean_num(r["global_plddt"]),
+                "local_window_plddt": clean_num(r["local_window_plddt"]),
+                "scaffold_ca_rmsd_vs_wt": clean_num(r["scaffold_ca_rmsd_vs_wt"]),
+                "local_window_ca_rmsd_vs_wt": clean_num(r["local_window_ca_rmsd_vs_wt"]),
+                "scaffold_aligned_local_rmsd_vs_wt": clean_num(r["scaffold_aligned_local_rmsd_vs_wt"]),
+                "scaffold_ca_rmsd_vs_pdb": clean_num(r["scaffold_ca_rmsd_vs_pdb"]),
+                "local_window_ca_rmsd_vs_pdb": clean_num(r["local_window_ca_rmsd_vs_pdb"]),
+                "oxyanion_n193_n195_dist_a": clean_num(r["oxyanion_n193_n195_dist_a"]),
+                "oxyanion_n193_n195_abs_dev_from_wt_a": clean_num(r["oxyanion_n193_n195_abs_dev_from_wt_a"]),
+                "res193_phi_deg": clean_num(r["res193_phi_deg"]),
+                "res193_psi_deg": clean_num(r["res193_psi_deg"]),
+                "his57_ne2_ser195_og_dist_a": clean_num(r["his57_ne2_ser195_og_dist_a"]),
+                "asp102_od_his57_nd1_dist_a": clean_num(r["asp102_od_his57_nd1_dist_a"]),
+                "res57_aa": str(r["res57_aa"]) if pd.notna(r["res57_aa"]) else "",
+                "res102_aa": str(r["res102_aa"]) if pd.notna(r["res102_aa"]) else "",
+                "res189_aa": res189_aa,
+                "res193_aa": str(r["res193_aa"]) if pd.notna(r["res193_aa"]) else "",
+                "res195_aa": str(r["res195_aa"]) if pd.notna(r["res195_aa"]) else "",
+                "his57_1idx": h57_u0 + 1,
+                "asp102_1idx": d102_u0 + 1,
+                "s1_189_1idx": s1_189_u0 + 1,
+                "gly193_1idx": g193_u0 + 1,
+                "ser195_1idx": s195_u0 + 1,
+                "window_start_1idx": cut_u0 + 1,
+                "window_end_1idx": cut_u0 + 35,
+                "cif_rel_path": cif_rel,
+                "cif_available": bool(cif_abs.exists()),
+            })
+
+        key_stat_pairs = {
+            ("target_minus8s", "orth_minus8s"),
+            ("target_minus8s", "alpha_0"),
+            ("target_minus8s", "target_plus8s"),
+            ("target_plus8s", "orth_plus8s"),
+            ("target_plus8s", "alpha_0"),
+        }
+        m5_stats_filtered = [
+            s for s in m5_sc_obj.get("statistical_comparisons", [])
+            if (s.get("cond_a"), s.get("cond_b")) in key_stat_pairs
+        ]
+        for s in m5_stats_filtered:
+            if (
+                s.get("metric") == "oxyanion_n193_n195_dist_a"
+                and s.get("cond_a") == "target_minus8s"
+                and s.get("cond_b") == "orth_minus8s"
+            ):
+                m5_oxy_p_orth = clean_num(s.get("paired_perm_p"))
+
+        m5_payload = {
+            "milestone": m5_sc_obj.get("milestone"),
+            "target_latent": m5_sc_obj.get("target_latent"),
+            "target_latent_id": 22583,
+            "af3_configuration": m5_sc_obj.get("af3_configuration"),
+            "design": m5_sc_obj.get("design"),
+            "experimental_pdb_references": m5_sc_obj.get("experimental_pdb_references"),
+            "timing_summary": m5_sc_obj.get("timing_summary"),
+            "backbones": m5_backbones_meta,
+            "condition_summary": m5_sc_obj.get("condition_summary"),
+            "statistical_comparisons": m5_stats_filtered,
+            "structures": m5_structures,
+        }
+        (OUT_DIR / "milestone5_gly193.json").write_text(json.dumps(m5_payload, indent=2))
+        print(
+            f"  [M5] Wrote dashboard/.generated/milestone5_gly193.json "
+            f"({len(m5_structures)} folds, {sum(1 for x in m5_structures if x['cif_available'])} local .cif available)",
+            flush=True,
+        )
 
     overview_summary = {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
@@ -1157,6 +1341,20 @@ def main() -> None:
             "m3b_ser195_cw_auprc_3seed_mean": 0.816,
             "m3b_tryp_chym_k8_cw_auroc_3seed_mean": 0.741,
             "proteins_indexed": len(proteins_index),
+            "m5_total_af3_folds": int(m5_payload["design"]["n_total_af3_structures"]) if m5_payload else 0,
+            "m5_oxyanion_target_minus8s_med_a": (
+                m5_payload["condition_summary"]["target_minus8s"]["oxyanion_n193_n195_dist_a"]["median"]
+                if m5_payload else None
+            ),
+            "m5_oxyanion_orth_minus8s_med_a": (
+                m5_payload["condition_summary"]["orth_minus8s"]["oxyanion_n193_n195_dist_a"]["median"]
+                if m5_payload else None
+            ),
+            "m5_oxyanion_perm_p_vs_orth": m5_oxy_p_orth,
+            "m5_local_plddt_target_minus8s_med": (
+                m5_payload["condition_summary"]["target_minus8s"]["local_window_plddt"]["median"]
+                if m5_payload else None
+            ),
         },
         "gates": [
             {
@@ -1189,6 +1387,12 @@ def main() -> None:
                 "status": "PARTIAL",
                 "summary": "C1 Invariants PASS (0.0 TF & strict B=1 KV-cache); C2 Teacher-Forced PASS (13/16 targets positive vs random & orth, Gly193 knockout +0.637 at 152× BG selectivity); C3 AR Frontier PARTIAL (Gly193 -8σ/-12σ bipolar control PASS; Cys191-220, D189 rewriting & short prefixes FAIL).",
             },
+            {
+                "gate": "Milestone 5",
+                "name": "AF3 3D Structural Geometry (Gly193)",
+                "status": "COMPLETE",
+                "summary": "84 MSA-only AF3 folds confirm Target -8σ expands 193 N–195 N oxyanion hole to 6.10 Å vs 4.23 Å orth (perm p=0.0014) and drops local 35-AA pLDDT (45.4 vs 71.9, p=0.0008) while preserving global S1A scaffold (all RMSD p≥0.14).",
+            },
         ],
         "hero_protein": {
             "accession": hero_acc,
@@ -1210,13 +1414,14 @@ def main() -> None:
             {"date": "Dec 24, 2026 (Mid)", "title": "One-Shot Gate W & Prospective 0%-Overlap Bio Confirmation", "status": "COMPLETE", "detail": "Confirmed on 368 untouched reserved clusters (5.95% vs 6.29% Trial 140) and zero-overlap Swiss-Prot (0.989 His57, 0.816 Ser195, 0.741 k=8 Tryp/Chym)."},
             {"date": "Dec 24, 2026 (PM)", "title": "32K Multi-Scale Feature Atlas & Pre-M4 Mechanistic Package", "status": "COMPLETE", "detail": "178-concept ontology + 447 Gemini Neon annotations (Stage 2 + Task 1 circuit deep-dive; 264 verified at r≥0.40/AUROC≥0.75) + 1S0Q/4CHA 3D mapping, in-silico DMS, and locked 16-latent causal panel."},
             {"date": "Dec 24–25, 2026", "title": "Milestone 4 (Gate F) Causal Interventions & AR Frontier", "status": "PARTIAL", "detail": "C1 Invariants PASS (0.0 TF & B=1 KV-cache); C2 Teacher-Forced PASS (13/16 targets beat random & orth, Gly193 +0.637 at 152× BG selectivity); C3 AR Frontier PARTIAL (Gly193 -8σ/-12σ bipolar control PASS; Cys191-220 & D189 rewriting FAIL)."},
+            {"date": "Dec 25, 2026 (PM)", "title": "Milestone 5 — AF3 3D Structural Geometry Validation (Gly193)", "status": "COMPLETE", "detail": "84 MSA-only AlphaFold 3 folds across P00760, P00766, O19045, P25155 confirm selective oxyanion-hole disruption under Target -8σ (193 N–195 N 6.10 Å vs 4.23 Å orth, perm p=0.0014; local pLDDT 45.4 vs 71.9) with preserved global S1A scaffold fold.", "href": "/features/22583#structural-validation"},
         ],
         "discrepancies": discrepancies,
         "unavailable_artifacts": [
             "Full 32,768 × 8,022 per-residue activation tensors remain local GPU memmaps and are not loaded into the browser; per-residue heatmaps are available for all 447 Gemini Neon annotated latents (431 Stage 2 + 16 Pre-M4 Task 1 circuit latents) across recorded non-reserved proteins.",
             "Per-protein raw sequences from the 368-protein reserved confirmation cohort (final_cohort.csv / 726 sequences) are intentionally excluded; only canonical aggregated Gate W summaries are displayed.",
-            "3D structures resolve dynamically via the zero-disk server proxy /api/structures/[accession] (AlphaFold DB primary, RCSB PDB fallback, 50-entry in-memory LRU; zero PDB/mmCIF files written to disk).",
-            "Single-latent Layer 6 autoregressive S1-pocket D189 reprogramming did not clear matched orthogonal controls; multi-layer (L4+L6) steering and structural folding validation remain future work.",
+            "3D structures resolve dynamically via zero-disk server APIs: /api/structures/[accession] (AlphaFold DB / RCSB PDB) and /api/milestone5/structures/[structureId] (read-only allowlisted local AF3 .cif files under results/20261225/milestone5_gly193_af3/; zero .cif/.pdb files written inside dashboard/).",
+            "Single-latent Layer 6 autoregressive S1-pocket D189 reprogramming did not clear matched orthogonal controls; multi-layer (L4+L6) compositional steering remains future work.",
         ],
     }
     (OUT_DIR / "overview_summary.json").write_text(json.dumps(overview_summary, indent=2))

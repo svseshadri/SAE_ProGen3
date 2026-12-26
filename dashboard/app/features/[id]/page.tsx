@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getFeatureById } from "@/lib/data-loader";
+import { getFeatureById, getMilestone5Gly193 } from "@/lib/data-loader";
 import { FeatureDetailClient } from "@/components/feature-detail-client";
 
 export default async function FeatureDetailPage({
@@ -16,6 +16,7 @@ export default async function FeatureDetailPage({
   if (!detail) {
     notFound();
   }
+  const milestone5 = numId === 22583 ? getMilestone5Gly193() : null;
   return (
     <FeatureDetailClient
       summary={detail.summary}
@@ -23,6 +24,7 @@ export default async function FeatureDetailPage({
       partners={detail.partners}
       exemplars={detail.exemplars}
       causal={detail.causal}
+      milestone5={milestone5}
     />
   );
 }

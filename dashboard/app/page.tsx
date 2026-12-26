@@ -53,7 +53,7 @@ type OverviewData = {
     s1a: number | null;
     bg: number | null;
   }>;
-  timeline: Array<{ date: string; title: string; status: string; detail: string }>;
+  timeline: Array<{ date: string; title: string; status: string; detail: string; href?: string }>;
   discrepancies: Array<{ id: string; severity: string; summary: string }>;
 };
 
@@ -62,7 +62,7 @@ export default function OverviewPage() {
   const k = data.kpis;
 
   const badgeTone = (status: string) => {
-    if (status === "PASS") return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25";
+    if (status === "PASS" || status === "COMPLETE") return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25";
     if (status === "PARTIAL") return "bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25";
     if (status === "BLOCKED") return "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25";
     return "bg-slate-500/10 text-[var(--text-secondary)] border-[var(--border)]";
@@ -124,7 +124,7 @@ export default function OverviewPage() {
             Gate F Causal &amp; Validation Details →
           </Link>
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
           {data.gates.map((g) => (
             <div key={g.gate} className="atlas-card p-3.5 flex flex-col justify-between gap-2">
               <div className="flex items-center justify-between gap-2">
@@ -141,7 +141,7 @@ export default function OverviewPage() {
       </section>
 
       {/* Reconciled Canonical Metrics Strip */}
-      <section className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+      <section className="grid grid-cols-2 md:grid-cols-5 gap-3.5">
         <div className="atlas-card p-4">
           <div className="text-xs text-[var(--text-secondary)]">
             <GlossaryLink termId="feature-dictionary">Verified Dictionary Coverage</GlossaryLink>
@@ -189,6 +189,25 @@ export default function OverviewPage() {
             His57 / Ser195 CW-AUPRC · Gate W ΔNLL {k.gate_w_cw_delta_nll_pct_3seed_mean as number}%
           </div>
         </div>
+
+        <Link
+          href="/features/22583#structural-validation"
+          className="atlas-card p-4 hover:border-[var(--accent)] transition-colors group"
+        >
+          <div className="text-xs text-[var(--text-secondary)] flex items-center justify-between gap-1">
+            <span>Milestone 5 · AF3 3D</span>
+            <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">COMPLETE</span>
+          </div>
+          <div className="mt-1.5 text-2xl font-semibold font-mono-tabular text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+            {fmtFixed(k.m5_oxyanion_target_minus8s_med_a as number, 2)} Å{" "}
+            <span className="text-xs font-normal text-[var(--text-secondary)]">
+              vs {fmtFixed(k.m5_oxyanion_orth_minus8s_med_a as number, 2)} Å
+            </span>
+          </div>
+          <div className="text-[11px] text-[var(--text-secondary)] mt-1">
+            {Number(k.m5_total_af3_folds ?? 84)} AF3 folds · Gly193 −8σ vs orth (p=0.0014) →
+          </div>
+        </Link>
       </section>
 
       {/* Interactive SAE Architecture Diagram */}
@@ -330,7 +349,17 @@ export default function OverviewPage() {
                     {step.status}
                   </span>
                 </div>
-                <p className="text-xs text-[var(--text-secondary)] mt-0.5 leading-relaxed">{step.detail}</p>
+                <p className="text-xs text-[var(--text-secondary)] mt-0.5 leading-relaxed">
+                  {step.detail}
+                  {step.href && (
+                    <>
+                      {" "}
+                      <Link href={step.href} className="font-mono text-[11px] text-[var(--accent)] hover:underline">
+                        Open 3D Comparator →
+                      </Link>
+                    </>
+                  )}
+                </p>
               </li>
             ))}
           </ol>

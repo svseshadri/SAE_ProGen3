@@ -1,0 +1,38 @@
+{
+  "milestone": "Milestone 5B \u2014 Stage 1: Val213 z[6413] Prefix-Completion Frontier",
+  "target_latent": "Val213 z[6413] (m2a_s1a10_fullseq_auxk, seed 137, Layer 6)",
+  "sigma_active": 0.75467,
+  "orthogonal_control_seed": 56413,
+  "cutpoint": "before_val213 (+25 AA, strict B=1 KV-cache)",
+  "n_proteins": 12,
+  "n_samples_per_condition": 192,
+  "wall_seconds": 312.88,
+  "b1_kv_cache_invariants": {
+    "strict_b1_execution": true,
+    "greedy_noop_exact_match": true,
+    "greedy_zero_impulse_exact_match": true,
+    "greedy_nonzero_8s_hf_exact_match": true,
+    "sampled_seed42_noop_exact_match": true,
+    "hook_calls_per_35tok_seq": 35,
+    "all_passed": true
+  },
+  "automatic_stage1_gate": {
+    "gate_passed": true,
+    "selected_pareto_alpha": 8.0,
+    "passing_doses": [
+      -12.0,
+      -8.0,
+      12.0
+    ],
+    "observed_polarity": "inverted_bipolar (-alpha enhances SWG above base & orth; +alpha suppresses SWG below base & orth; matches Gate F Part 1 global +6s dlogit=-0.834)",
+    "verdict": "STAGE1_GATE_PASSED_PROCEED_TO_AF3",
+    "reason": "Strict directional SWG separation cleared at doses [-12.0, -8.0, 12.0]; selected Pareto dose |alpha*| = 8s (both +-8s arms stay within local suffix fluency |delta_suffix_nll| < 0.25)."
+  },
+  "baseline_rates": {
+    "swg_rate": 0.6094,
+    "trp215_rate": 0.6094,
+    "cys220_rate": 0.9427,
+    "mean_fluency_nll": 2.28649,
+    "mean_suffix_nll": 1.16328
+  }
+}

@@ -3,7 +3,13 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, Bookmark, Flame, GitCompare, Sparkles } from "lucide-react";
-import type { AtlasFeatureCompact, FeatureRich, LatentCausalEvidence, LatentExemplars } from "@/lib/schemas";
+import type {
+  AtlasFeatureCompact,
+  FeatureRich,
+  LatentCausalEvidence,
+  LatentExemplars,
+  Milestone5Gly193Data,
+} from "@/lib/schemas";
 import {
   fmtConceptName,
   fmtFixed,
@@ -18,6 +24,8 @@ import { GlossaryLink } from "@/components/glossary-link";
 import { Ser195OffsetTrack } from "@/components/ser195-offset-track";
 import { SequenceActivationViewer, type ExemplarEntry } from "@/components/sequence-activation-viewer";
 import { Mol3DViewer } from "@/components/mol3d-viewer";
+import { Gly193PocketComparator } from "@/components/gly193-pocket-comparator";
+import { Milestone5ConditionCharts } from "@/components/milestone5-condition-charts";
 
 export function FeatureDetailClient({
   summary,
@@ -25,6 +33,7 @@ export function FeatureDetailClient({
   partners,
   exemplars,
   causal = null,
+  milestone5 = null,
 }: {
   summary: AtlasFeatureCompact;
   rich: FeatureRich | null;
@@ -40,6 +49,7 @@ export function FeatureDetailClient({
   };
   exemplars: LatentExemplars | null;
   causal?: LatentCausalEvidence | null;
+  milestone5?: Milestone5Gly193Data | null;
 }) {
   const { isBookmarked, toggleBookmark } = useBookmarks();
   const { pushRecent } = useRecentFeatures();
@@ -597,6 +607,29 @@ export function FeatureDetailClient({
           </div>
         </div>
       </section>
+
+      {/* Milestone 5 — AlphaFold 3 Structural Validation (Gly193 z[22583]) */}
+      {milestone5 && (
+        <section id="structural-validation" className="space-y-5 scroll-mt-20">
+          <div className="atlas-card-subtle p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div>
+              <span className="font-mono font-semibold text-[var(--accent)] mr-2">Milestone 5 · AF3</span>
+              <strong className="text-[var(--text-primary)]">
+                Milestone 5 — AlphaFold 3 Structural Validation (84 Folds)
+              </strong>
+              <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
+                Identical MSA-only AlphaFold 3 predictions (<span className="font-mono">templates=[]</span>) across 4 S1A backbones × 5 conditions × 4 seeds + 4 WT references confirm selective oxyanion-hole disruption under Target −8σ with preserved global scaffold fold.
+              </p>
+            </div>
+            <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 font-semibold">
+              COMPLETE · 84/84 AF3 Folds
+            </span>
+          </div>
+
+          <Gly193PocketComparator data={milestone5} />
+          <Milestone5ConditionCharts data={milestone5} />
+        </section>
+      )}
     </div>
   );
 }

@@ -165,3 +165,9 @@ results/summaries/milestone5_gly193_af3/*
 !results/summaries/milestone5_gly193_af3/*.csv
 !results/summaries/milestone5_gly193_af3/*.json
 !results/summaries/milestone5_gly193_af3/*.md
+
+!results/summaries/milestone5b_val213_af3/
+results/summaries/milestone5b_val213_af3/*
+!results/summaries/milestone5b_val213_af3/*.csv
+!results/summaries/milestone5b_val213_af3/*.json
+!results/summaries/milestone5b_val213_af3/*.md

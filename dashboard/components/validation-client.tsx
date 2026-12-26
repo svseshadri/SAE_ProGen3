@@ -4,7 +4,10 @@ import React, { useMemo } from "react";
 import type * as echarts from "echarts";
 import { EChartsBox } from "@/components/echarts-box";
 import { GlossaryLink } from "@/components/glossary-link";
+import { Gly193PocketComparator } from "@/components/gly193-pocket-comparator";
+import { Milestone5ConditionCharts } from "@/components/milestone5-condition-charts";
 import { fmtFixed, fmtPct } from "@/lib/format";
+import type { Milestone5Gly193Data } from "@/lib/schemas";
 
 type AnyRow = Record<string, unknown>;
 
@@ -38,7 +41,13 @@ export type ValidationBundle = {
   };
 };
 
-export function ValidationClient({ data }: { data: ValidationBundle }) {
+export function ValidationClient({
+  data,
+  milestone5 = null,
+}: {
+  data: ValidationBundle;
+  milestone5?: Milestone5Gly193Data | null;
+}) {
   // Q1A: Multi-scale recovery across models (Residue / Motif / Domain / Global)
   const scaleRecoveryOption = useMemo<echarts.EChartsOption>(() => {
     const s = data.stage1b_model_summaries;
@@ -523,6 +532,115 @@ export function ValidationClient({ data }: { data: ValidationBundle }) {
               <div className="font-semibold text-[var(--text-primary)]">C3 Autoregressive Frontier — PARTIAL</div>
               <p className="text-[var(--text-secondary)] leading-relaxed">
                 <span className="font-mono text-[var(--text-primary)]">1/3</span> frontier targets (<span className="font-mono">Gly193 z[22583]</span>) clears strict directional control with <span className="font-mono">3.6×</span> lower BG ΔFlu (<span className="font-mono">+0.041</span> vs <span className="font-mono">+0.150</span>), but local 35-AA suffix ΔNLL exceeds <span className="font-mono">+0.25</span> at <span className="font-mono">|α|≥8σ</span> and S1-pocket <span className="font-mono">D189</span> rewriting fails.
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* MILESTONE 5: 3D STRUCTURAL VALIDATION (GLY193 z[22583]) */}
+      {milestone5 && (
+        <section id="milestone-5" className="space-y-5 scroll-mt-20">
+          <div className="atlas-card-subtle p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div>
+              <span className="font-mono font-semibold text-[var(--accent)] mr-2">Q7 · Milestone 5</span>
+              <strong className="text-[var(--text-primary)]">
+                Milestone 5: 3D Structural Validation (Gly193 z[22583]) — Does autoregressive steering selectively distort 3D oxyanion-hole geometry?
+              </strong>
+            </div>
+            <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 font-semibold">
+              COMPLETE · 84 MSA-Only AF3 Folds
+            </span>
+          </div>
+
+          <Gly193PocketComparator data={milestone5} />
+          <Milestone5ConditionCharts data={milestone5} />
+
+          {/* Condition-Level Scorecard Table */}
+          <div className="atlas-card p-5 space-y-3 overflow-x-auto">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+                Condition-Level Structural Geometry Scorecard (n = 16 Paired Folds / Condition; WT n = 4)
+              </h3>
+              <span className="text-[11px] font-mono text-[var(--text-tertiary)]">
+                PDB Refs: 1S0Q 193N–195N = 4.20 Å · 4CHA = 4.37 Å
+              </span>
+            </div>
+            <table className="w-full text-xs border-collapse">
+              <thead>
+                <tr className="border-b border-[var(--border)] text-left text-[11px] font-mono text-[var(--text-tertiary)]">
+                  <th className="py-2 pr-3">Condition</th>
+                  <th className="py-2 px-2 text-right">GDSGG[PA]</th>
+                  <th className="py-2 px-2 text-right">Ser195 Ret.</th>
+                  <th className="py-2 px-2 text-right">Local pLDDT</th>
+                  <th className="py-2 px-2 text-right">pTM</th>
+                  <th className="py-2 px-2 text-right">Scaffold RMSD (Å)</th>
+                  <th className="py-2 px-2 text-right">Local RMSD (Å)</th>
+                  <th className="py-2 px-2 text-right">193N–195N (Å)</th>
+                  <th className="py-2 pl-2 text-right">His57–Ser195 (Å, n)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border)] font-mono-tabular">
+                {(
+                  [
+                    ["wt_ref", "AF3 WT Ref (n=4)"],
+                    ["alpha_0", "Baseline (α = 0)"],
+                    ["target_minus8s", "Target −8σ"],
+                    ["orth_minus8s", "Orthogonal −8σ"],
+                    ["target_plus8s", "Target +8σ"],
+                    ["orth_plus8s", "Orthogonal +8σ"],
+                  ] as const
+                ).map(([key, label]) => {
+                  const row = milestone5.condition_summary[key];
+                  if (!row) return null;
+                  const isHighlight = key === "target_minus8s";
+                  return (
+                    <tr
+                      key={key}
+                      className={isHighlight ? "bg-rose-500/5 font-semibold" : ""}
+                    >
+                      <td className="py-2 pr-3 font-sans font-medium text-[var(--text-primary)]">{label}</td>
+                      <td className="py-2 px-2 text-right">{(row.gdsggp_rate * 100).toFixed(1)}%</td>
+                      <td className="py-2 px-2 text-right">{(row.ser195_retained_rate * 100).toFixed(1)}%</td>
+                      <td className="py-2 px-2 text-right">{fmtFixed(row.local_window_plddt.median, 2)}</td>
+                      <td className="py-2 px-2 text-right">{fmtFixed(row.ptm.median, 3)}</td>
+                      <td className="py-2 px-2 text-right">{fmtFixed(row.scaffold_ca_rmsd_vs_wt.median, 2)}</td>
+                      <td className="py-2 px-2 text-right">{fmtFixed(row.local_window_ca_rmsd_vs_wt.median, 2)}</td>
+                      <td
+                        className={`py-2 px-2 text-right ${
+                          (row.oxyanion_n193_n195_dist_a.median ?? 0) > 5.0
+                            ? "text-rose-600 dark:text-rose-400 font-semibold"
+                            : ""
+                        }`}
+                      >
+                        {fmtFixed(row.oxyanion_n193_n195_dist_a.median, 2)}
+                      </td>
+                      <td className="py-2 pl-2 text-right">
+                        {fmtFixed(row.his57_ne2_ser195_og_dist_a.median, 2)} ({row.his57_ne2_ser195_og_dist_a.n})
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Honest Scientific Nuances */}
+          <div className="grid md:grid-cols-2 gap-3.5 text-xs">
+            <div className="atlas-card p-4 space-y-1.5">
+              <div className="font-semibold text-[var(--text-primary)]">
+                Multi-Domain Hinge Mobility Caveat (O19045 &amp; P25155)
+              </div>
+              <p className="text-[var(--text-secondary)] leading-relaxed">
+                Full-length reviewed M3B backbones <span className="font-mono text-[var(--text-primary)]">O19045</span> (490 AA) and <span className="font-mono text-[var(--text-primary)]">P25155</span> (475 AA) include flexible N-terminal non-catalytic domains, yielding <span className="font-mono">8–15 Å</span> whole-scaffold Cα RMSD even at unsteered <span className="font-mono">α = 0</span> (<span className="font-mono">pTM = 0.61–0.66</span> matching WT). Single-domain <span className="font-mono text-[var(--text-primary)]">P00766</span> isolates scaffold preservation cleanly (<span className="font-mono">0.42–1.17 Å</span> scaffold RMSD across all 5 conditions vs. <span className="font-mono">10.33 Å</span> local 35-AA loop distortion under Target −8σ).
+              </p>
+            </div>
+            <div className="atlas-card p-4 space-y-1.5">
+              <div className="font-semibold text-[var(--text-primary)]">
+                Protective-Preservation Nuance on the +8σ Arm
+              </div>
+              <p className="text-[var(--text-secondary)] leading-relaxed">
+                Because <span className="font-mono text-[var(--text-primary)]">Orthogonal +8σ</span> retains native <span className="font-mono">193 N–195 N</span> backbone spacing (<span className="font-mono">4.24 Å</span>, paired perm <span className="font-mono">p = 0.979</span> vs. Target +8σ) even when mutating catalytic Ser195, the <span className="font-mono">+8σ</span> advantage of <span className="font-mono text-[var(--text-primary)]">Target +8σ</span> is specifically protective preservation of catalytic <span className="font-mono">Ser195</span> (<span className="font-mono">100.0%</span> vs. <span className="font-mono">37.5%</span>) and global <span className="font-mono">pTM</span> (<span className="font-mono">0.745</span> vs. <span className="font-mono">0.735</span>, <span className="font-mono">p = 0.0439</span>) rather than super-native tightening beyond <span className="font-mono">α = 0</span>.
               </p>
             </div>
           </div>

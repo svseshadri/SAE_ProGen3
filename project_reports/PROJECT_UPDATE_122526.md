@@ -151,3 +151,66 @@ In the Milestone 4 (`Gate F`) Autoregressive Controllability Frontier above, `Gl
 - **300-DPI PNG Figure (`figures/milestone5_gly193_af3/`, visually inspected, registered in `figures/figure_manifest.csv` -> `124` total):**
   - `01_gly193_af3_bipolar_structural_validation.png`
 - **Local Git-Ignored Raw AF3 Outputs:** `results/20261225/milestone5_gly193_af3/` (`84` top-ranked `.cif` + `summary_confidences.json`; `0` tracked `.cif`/`.pdb` files).
+
+
+---
+
+## Milestone 5B — `Val213 z[6413]` Gated Prefix-Completion Frontier & AlphaFold 3 Structural Geometry Benchmark
+
+**Status:** `COMPLETE` (Stage 1 Prefix-Completion Frontier: **`PASS` — strong inverted-sign bipolar `[S/T]WG` control**; Stage 2 AlphaFold 3 Geometry Benchmark [`84` folds at `±8σ`]: **`COMPLETE` — modest sub-Ångström `SWG216` β-strand modulation with preserved β-barrel scaffold & `Cys191–Cys220` disulfide**).
+
+---
+
+### 1. Scientific Motivation & Hypothesis
+Milestone 5 verified that `Gly193 z[22583]` (`-8σ`) selectively disrupts the 3D S1A oxyanion-hole backbone (`193 N – 195 N` `6.10 Å` vs. `4.23 Å` orth, `p = 0.0014`) while preserving the global scaffold. Milestone 5B tested whether this gated sequence-to-structure controllability replicates on a second, independent S1A structural module: **`Val213 z[6413]`** (`m2a_s1a10_fullseq_auxk`, `seed 137`, Layer 6, `σ_active = 0.75467`), positioned immediately upstream of the `Ser214–Trp215–Gly216` (`SWG216`) substrate-binding β-strand and downstream `Cys191–Cys220` disulfide.
+
+---
+
+### 2. Experimental Methodology, Controls & Resources
+- **Stage 1 (Strict `B = 1` Prefix-Completion Frontier, GPU 5):** Reused the exact `12` zero-overlap S1A backbones (`P00760`, `P00766`, + `10` M3B S1A) truncated immediately before aligned `Val213` (`+25 AA`, `n = 16`/protein = `192`/condition, `T = 0.8, top_p = 0.95`, `use_cache=True`, strict `B = 1` across `6` workers; startup `delta_z == 0` bit-exact KV-cache invariants verified `all_passed = True`). Swept `α ∈ {-12, -8, -4, 0, +4, +8, +12} × σ_active` vs. pre-paired matched-norm orthogonal control (`seed 56413`). Wall time: `312.9s` on `NVIDIA L40S` (`CUDA_VISIBLE_DEVICES=5`, UUID `GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615`).
+- **Stage 2 (Gated Local AlphaFold 3 Benchmark, `84` Folds at `±8σ`):** Because Stage 1 cleared the automatic gate at `{-12, -8, +12}σ` with `±8σ` clearing `p_orth < 0.01` on both arms while remaining within local fluency `|ΔNLL_suffix| < 0.25`, selected Pareto dose `|α*| = 8σ`. Assembled `84` full-length domains (`P00760`, `P00766`, `O19045`, `P25155` × `5` conditions × `4` seeds + `4` WT refs; splicing untouched WT C-terminal tails after the `25-AA` window). Executed local AlphaFold 3 (`templates = []`, `modelSeeds = [1]`, `--num_diffusion_samples=1`, `--buckets=256,512`, `--nouse_mmseqs_gpu` CPU MMseqs2 MSA + GPU 5 inference to avoid a transient `libmarv` GPU prefilter error; `84/84` folds succeeded in `1h 23m 1s`). Raw `.cif`/JSON outputs stored strictly in Git-ignored `results/20261225/milestone5b_val213_af3/`; `final_cohort.csv` untouched.
+
+---
+
+### 3. Quantitative Results
+
+#### A. Stage 1 — `Val213 z[6413]` Prefix-Completion Frontier (`n = 192` / condition)
+
+| Condition | Dose (`α`) | `[S/T]WG` Rate | `Trp215` | `Cys220` | `Δ` vs Base | `Δ` vs Orth | `p_base` | `p_orth` | `ΔFlu` | `ΔNLL_suffix` | Degen. |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Baseline | `0σ` | `60.9%` | `60.9%` | `94.3%` | `0.0 pp` | — | `1.00` | — | `0.000` | `0.000` | `0.0%` |
+| **Target** | **`-12σ`** | **`74.0%`** | `75.0%` | `85.4%` | **`+13.0 pp`** | **`+45.8 pp`** | **`8.82e-3`** | **`1.51e-19`** | `+0.018` | `+0.242` | `0.0%` |
+| **Target** | **`-8σ`** | **`75.5%`** | `76.6%` | `92.2%` | **`+14.6 pp`** | **`+32.3 pp`** | **`3.00e-3`** | **`1.52e-10`** | **`-0.0003`** | **`+0.006`** | `0.0%` |
+| Target | `-4σ` | `68.8%` | `68.8%` | `93.8%` | `+7.8 pp` | `+14.6 pp` | `0.134` | `4.56e-3` | `-0.003` | `-0.024` | `0.0%` |
+| Target | `+4σ` | `53.1%` | `53.6%` | `93.2%` | `-7.8 pp` | `-12.5 pp` | `0.149` | `1.67e-2` | `+0.005` | `+0.063` | `0.5%` |
+| **Target** | **`+8σ`** | **`49.5%`** | `50.5%` | `88.5%` | `-11.5 pp` | **`-22.9 pp`** | `0.031` | **`6.16e-6`** | `+0.015` | `+0.205` | `0.0%` |
+| **Target** | **`+12σ`** | **`39.6%`** | `41.1%` | `79.7%` | **`-21.4 pp`** | **`-22.4 pp`** | **`4.19e-5`** | **`1.68e-5`** | `+0.032` | `+0.414` | `0.5%` |
+| Orth (ref) | `-8 / +8σ` | `43.2% / 72.4%` | `43.8% / 72.9%` | `93.2% / 88.0%` | `-17.7 / +11.5 pp` | — | `7.3e-4 / 0.023` | — | `+0.005 / +0.013` | `+0.083 / +0.185` | `0.0%` |
+
+*Polarity note:* `Val213 z[6413]` exhibits monotonic **inverted-sign bipolar polarity** (`-α` enhances `SWG`, `+α` suppresses `SWG`), matching its Gate F Part 1 global amplification sign (`+6σ Δlogit = -0.834` vs. `+0.017` orth).
+
+#### B. Stage 2 — AlphaFold 3 Structural Geometry (`84` Folds at `±8σ`, `n = 16`/condition)
+
+| Condition (`n`) | `SWG` Rate | `Cys220` Ret. | Local `25-AA` `pLDDT` (med / mean) | `pTM` (med) | Scaffold RMSD (Å, med) | Local `25-AA` RMSD (Å, med) | `SWG216` (`213–217`) RMSD (Å, med / mean) | `Ser214–Gly216` Cα (Å, med) | `Cys191–Cys220` Sγ (Å, med, `n`) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `PDB 1S0Q / 4CHA` | `100%` | `100%` | — | — | — | — | — | `7.34 / 7.17` | `2.04 / 2.09` |
+| `AF3 WT Ref` (`4`) | `100%` | `100%` | `88.5 / 90.1` | `0.755` | `0.00` | `0.00` | `0.00 / 0.00` | `7.36` | `1.97 (4)` |
+| `Baseline (α = 0)` (`16`) | `68.8%` | `81.2%` | `84.4 / 84.7` | `0.750` | `5.32` | `0.33` | `0.12 / 0.13` | `7.33` | `1.94 (13)` |
+| **`Target −8σ`** (`16`) | **`100.0%`** | `68.8%` | `84.8 / 82.8` | `0.740` | `5.73` | `0.42` | **`0.12 / 0.13`** | `7.33` | `1.94 (11)` |
+| `Orthogonal −8σ` (`16`) | `43.8%` | `68.8%` | `84.1 / 80.8` | `0.745` | `5.07` | `0.46` | `0.19 / 0.28` | `7.32` | `1.95 (11)` |
+| **`Target +8σ`** (`16`) | **`56.2%`** | `68.8%` | `84.0 / 79.1` | `0.745` | `4.48` | `1.24` | **`0.17 / 0.31`** | `7.30` | `1.95 (11)` |
+| `Orthogonal +8σ` (`16`) | `87.5%` | `62.5%` | `84.2 / 84.8` | `0.750` | `4.98` | `0.41` | `0.13 / 0.14` | `7.33` | `1.93 (10)` |
+
+---
+
+### 4. Statistical Interpretation, Contrast with `Gly193` & Limitations
+1. **Bipolar Sequence Control Replicates Cleanly on a Second S1A Module (`Val213 z[6413]`):** `Val213 z[6413]` becomes the **second** independently verified Layer 6 SAE latent with strict bipolar autoregressive motif control (`26.0 pp` swing at `±8σ`, `34.4 pp` at `±12σ`), achieving `+14.6 pp` `SWG` enhancement over baseline (`+32.3 pp` over orth, `p = 1.52e-10`) at `-8σ` with essentially zero local fluency penalty (`ΔNLL_suffix = +0.0058`).
+2. **Modest / Sub-Ångström 3D Backbone Modulation (Important Negative/Nuanced Contrast vs. `Gly193`):** While `Target −8σ` (`100%` `SWG`) significantly tightens `SWG216` strand Cα RMSD vs. `Orth −8σ` (`0.120` vs. `0.187 Å`, `paired perm p = 0.0288`, `MWU p = 0.0438`) and `Target +8σ` slightly elevates strand RMSD vs. `α = 0` (`0.167` vs. `0.119 Å`, `perm p = 0.0472`) with a borderline mean local `pLDDT` dip (`79.1` vs. `84.8` `Orth +8σ`, `perm p = 0.0656`), **no large-scale backbone distortion occurs** (`Ser214–Gly216` Cα span stays `7.30–7.33 Å`, global scaffold `all p >= 0.62`, intact `Cys191–Cys220` disulfide `1.94–1.95 Å`). Unlike the strained left-handed `Gly193` oxyanion-hole loop (which breaks by `+1.85 Å` when ablated), the rigid `SWG216` β-barrel strand absorbs fluent (`ΔNLL_suffix = +0.205`) side-chain substitutions without backbone collapse.
+
+---
+
+### 5. Generated Artifacts & Verification
+- **Code:** [`analysis/structural/val213_geometry.py`](../analysis/structural/val213_geometry.py), [`experiments/milestone5b_val213_af3/run_milestone5b_val213_af3.py`](../experiments/milestone5b_val213_af3/run_milestone5b_val213_af3.py), [`analysis/visualization/milestone5b_val213_af3_figures.py`](../analysis/visualization/milestone5b_val213_af3_figures.py), [`tests/test_milestone5b_val213_af3.py`](../tests/test_milestone5b_val213_af3.py).
+- **Canonical Summaries (`results/summaries/milestone5b_val213_af3/`):** `val213_frontier_dose_sweep.csv`, `val213_frontier_scorecard.json`, `milestone5b_val213_sequences.csv`, `val213_af3_structural_metrics.csv`, `val213_af3_scorecard.json`, `README.md`.
+- **300-DPI PNG Figure (`figures/milestone5b_val213_af3/`, visually inspected, registered in `figures/figure_manifest.csv` -> `125` total):** `01_val213_frontier_and_af3_validation.png`.
+- **Local Git-Ignored Raw AF3 Outputs:** `results/20261225/milestone5b_val213_af3/` (`84` `.cif` + `summary_confidences.json`; `0` tracked `.cif`/`.pdb` files).
