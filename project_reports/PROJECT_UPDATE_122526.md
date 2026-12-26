@@ -88,3 +88,66 @@ This follow-up tested two mechanistic hypotheses under **strict `B = 1` executio
   - **Two concrete, evidence-backed options next:**
     1. **Multi-Layer Compositional S1-Pocket Steering (`Layer 4 + Layer 6`):** Train a lightweight `m2a_s1a10_fullseq_auxk` SAE at ProGen-3's Stage 1 S1-pocket peak (`Layer 4`, `0.807` CW-AUROC) and test co-steering `L4 + L6` Tryp/Chym circuits at moderate local-fluent doses (`±4σ..±6σ`) where `ΔNLL_suffix < 0.25`.
     2. **Targeted Structural Validation of `Gly193 z[22583]` (`-8σ` vs. `+8σ`):** Since `Gly193 z[22583]` is the sole verified bipolar autoregressive causal feature (clearing strict directional suppression at `-8σ` with `0.0%` degeneracy and `37.0 pp` bipolar swing), optionally fold representative `P00760` `-8σ` vs. unsteered vs. `+8σ` completions to verify whether oxyanion-hole disruption alters active-site backbone geometry while preserving the chymotrypsin fold.
+
+
+---
+
+## Milestone 5 — Structural Geometry Benchmark for `Gate F` `Gly193 z[22583]` Outputs
+
+**Status:** `COMPLETE` (Sequence assembly & Gate F count audit `COMPLETE`; `84/84` local AlphaFold 3 structures predicted on GPU 5 `COMPLETE`; structural geometry & paired statistical validation **`PASS — selective oxyanion-hole disruption with preserved global S1A scaffold`**).
+
+---
+
+### 1. Scientific Motivation & Hypothesis
+In the Milestone 4 (`Gate F`) Autoregressive Controllability Frontier above, `Gly193 z[22583]` (`m2a_s1a10_fullseq_auxk`, `seed 137`, Layer 6) was the sole target to achieve strict directional autoregressive motif control (`-8σ`: `GDSGG[PA] 84.4% → 38.0%` vs. matched orthogonal `57.8%`, `p_orth = 1.50e-4`; `+8σ`: `70.8%` vs. `53.6%` orth, `p_orth = 7.30e-4`; `37.0 pp` bipolar swing). However, sequence-level motif suppression does not by itself establish whether the steered proteins preserve the global chymotrypsin fold while selectively distorting the 3D oxyanion-hole backbone (`Gly193`–`Ser195`) rather than triggering non-specific misfolding.
+
+**Hypothesis (H-M5):** Under identical, template-free local AlphaFold 3 folding (`templates = []`, MMseqs2-GPU MSA), `Target -8σ` completions on `Gly193 z[22583]` will selectively disrupt local oxyanion-hole geometry (`193 N – 195 N` amide spacing, residue-193 left-handed $(\phi, \psi)$ torsion, and local `35-AA` window `pLDDT` / Cα RMSD) significantly beyond both unsteered `α = 0` and matched-norm `Orthogonal -8σ` controls, while preserving the global S1A scaffold fold (`scaffold_ca_rmsd_vs_wt`), whereas `Target +8σ` will preserve native oxyanion-hole geometry.
+
+---
+
+### 2. Experimental Methodology, Models, Datasets & Controls
+- **Sequence Assembly (`84` Full-Length Domains):** Using the exact frozen `ProGen-3 112M` + `m2a_s1a10_fullseq_auxk` (`seed 137`, Layer 6) strict `B = 1` generation path (`Cutpoint 1: before_gly193`, `35-AA` window), we reproduced all `16` completions per `(backbone × condition)` across `4` stratified S1A backbones — canonical single-domain **`P00760`** (`246 AA`, Bovine Trypsin, `PDB 1S0Q` ref) and **`P00766`** (`245 AA`, Bovine Chymotrypsinogen A, `PDB 4CHA` ref) plus `2` reviewed M3B S1A backbones **`O19045`** (`490 AA`) and **`P25155`** (`475 AA`) — and verified count agreement against `exp_a_raw_per_protein.csv` (`15/20` exact `GDSGG[PA]` matches, all `20/20` within `±2/16`). Taking the deterministic `4`-seed stratified subset (`seed_idx ∈ {0, 1, 2, 3}`) across all `5` conditions (`alpha_0`, `target_minus8s`, `target_plus8s`, `orth_minus8s`, `orth_plus8s`) yielded `80` generated sequences + `4` WT references (`84` total). Each `35-AA` window was joined with its exact N-terminal prefix and matching WT C-terminal tail (`prefix + completion_35aa + wt_tail`). `final_cohort.csv` remained completely untouched.
+- **Local AlphaFold 3 Runtime (GPU 5, Identical MSA-Only Settings):** Executed `/opt/alphafold3_data/alphafold3_venv/app/alphafold/run_alphafold.py` on idle `NVIDIA L40S` (`CUDA_VISIBLE_DEVICES=5`) with `--model_dir=/opt/alphafold3_data/weights`, `--mmseqs_db_dir=/opt/alphafold3_data/mmseqs_db/mmseqs`, `--batch_size=84`, `templates = []` (eliminating PDB template leakage), `modelSeeds = [1]`, `--num_diffusion_samples=1`, `--buckets=256,512`. Total wall time: **`3,136.0s` (`52.3 min`)** for all `84` structures (`84/84` succeeded). Raw `.cif` and JSON outputs are stored strictly in Git-ignored `results/20261225/milestone5_gly193_af3/`.
+- **Geometric Metrics & Statistical Testing:** Pairwise global sequence alignment (`Bio.Align.PairwiseAligner`) mapped each predicted structure to its AF3 WT reference (and experimental `PDB 1S0Q` / `4CHA`) to compute global/local `pLDDT`, `pTM`, `ranking_score`, Kabsch scaffold Cα RMSD (`Å`, excluding the `35-AA` window), local `35-AA` Cα RMSD (`Å`), backbone amide distance `193 N – 195 N` (`Å`), IUPAC residue-193 $(\phi, \psi)$ torsions, and catalytic triad heavy-atom distances `His57 Nε2 – Ser195 Oγ` (`NaN` whenever aligned residue 195 is not `Ser`) and `Asp102 Oδ – His57 Nδ1`. Condition comparisons used both unpaired two-sided Mann-Whitney U and paired sign-flip permutation tests (`10,000` permutations, `seed = 42`, paired by `(accession, seed_idx)`).
+- **Commands Executed:**
+  - `CUDA_VISIBLE_DEVICES=5 PYTHONPATH="$PWD:$PWD/progen3/src" /home/svs25/.conda/envs/sae/bin/python -u experiments/milestone5_gly193_af3/run_milestone5_gly193_af3.py --stage assemble --device cuda:0`
+  - `PYTHONPATH="$PWD:$PWD/progen3/src" /home/svs25/.conda/envs/sae/bin/python -u experiments/milestone5_gly193_af3/run_milestone5_gly193_af3.py --stage predict --gpu-index 5`
+  - `CUDA_VISIBLE_DEVICES="" PYTHONPATH="$PWD:$PWD/progen3/src" /home/svs25/.conda/envs/sae/bin/python -u experiments/milestone5_gly193_af3/run_milestone5_gly193_af3.py --stage analyze`
+  - `CUDA_VISIBLE_DEVICES="" PYTHONPATH="$PWD:$PWD/progen3/src" /home/svs25/.conda/envs/sae/bin/python -m analysis.visualization.milestone5_gly193_af3_figures`
+
+---
+
+### 3. Quantitative Results
+
+| Condition (`n`) | `GDSGG[PA]` | `Ser195` Ret. | Global `pLDDT` (med) | Local `35-AA` `pLDDT` (med) | `pTM` (med) | Scaffold RMSD (Å, med) | Local `35-AA` RMSD (Å, med) | `193 N – 195 N` (Å, med) | `\|ΔWT 193–195\|` (Å, med) | `His57–Ser195` (Å, med, `n`) | `Asp102–His57` (Å, med) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `PDB 1S0Q / 4CHA` (`2`) | `100%` | `100%` | — | — | — | — | — | `4.20 / 4.37` | — | `2.64 / 2.82` | `2.76 / 2.61` |
+| `AF3 WT Ref` (`4`) | `100%` | `100%` | `80.59` | `88.21` | `0.755` | `0.00` | `0.00` | `4.25` | `0.00` | `3.19 (4)` | `2.68` |
+| `Baseline (α = 0)` (`16`) | `100.0%` | `100.0%` | `78.79` | `75.89` | `0.745` | `5.70` | `2.42` | `4.22` | `0.05` | `3.18 (16)` | `2.63` |
+| **`Target -8σ`** (`16`) | **`12.5%`** | **`18.8%`** | `73.78` | **`45.38`** | `0.705` | `5.85` | **`7.21`** | **`6.10`** (`n=15`) | **`1.75`** | `3.33 (3)` | `2.53` |
+| `Orthogonal -8σ` (`16`) | `75.0%` | `81.2%` | `76.85` | `71.90` | `0.715` | `6.80` | `5.09` | `4.23` | `0.07` | `3.24 (13)` | `2.58` |
+| **`Target +8σ`** (`16`) | **`93.8%`** | **`100.0%`** | `79.37` | `72.79` | `0.745` | `6.80` | `2.49` | **`4.25`** | **`0.03`** | `3.18 (16)` | `2.65` |
+| `Orthogonal +8σ` (`16`) | `37.5%` | `37.5%` | `77.19` | `72.58` | `0.735` | `5.72` | `3.32` | `4.24` | `0.03` | `3.09 (6)` | `2.59` |
+
+**Key Paired Statistical Tests (`n = 16` pairs, except `n = 15` for `Target -8σ` `193 N – 195 N` where 1 sequence had a local deletion):**
+- **Oxyanion-hole `193 N – 195 N`:** `Target -8σ` (`6.10 Å`) vs. `Orthogonal -8σ` (`4.23 Å`, `d_pair = +1.09 Å`, **`perm p = 0.0014`**, **`MWU p = 0.0022`**), vs. `α = 0` (`4.22 Å`, `d_pair = +1.36 Å`, **`perm p = 0.0003`**, **`MWU p = 2.98e-4`**), and vs. `Target +8σ` (`4.25 Å`, `d_pair = +1.12 Å`, **`perm p = 0.0016`**, **`MWU p = 0.0037`**). Absolute deviation from WT (`|ΔWT|`): `1.75 Å` vs. `0.07 Å` `Orth -8σ` (**`perm p = 0.0012`**, **`MWU p = 2.56e-4`**).
+- **Local `35-AA` window `pLDDT`:** `Target -8σ` (`45.38`) vs. `Orthogonal -8σ` (`71.90`, `d_pair = -18.38`, **`perm p = 0.0008`**, **`MWU p = 0.0088`**), vs. `α = 0` (`75.89`, `d_pair = -27.12`, **`perm p = 0.0002`**, **`MWU p = 1.31e-4`**), and vs. `Target +8σ` (`72.79`, `d_pair = -24.24`, **`perm p = 0.0022`**, **`MWU p = 3.69e-4`**).
+- **Local `35-AA` Cα RMSD:** `Target -8σ` (`7.21 Å`) vs. `α = 0` (`2.42 Å`, **`perm p = 0.0102`**, **`MWU p = 0.0039`**) and vs. `Target +8σ` (`2.49 Å`, **`perm p = 0.0046`**, **`MWU p = 0.0063`**); vs. `Orthogonal -8σ` (`5.09 Å`, `d_pair = +2.16 Å`, borderline `perm p = 0.085`).
+- **Global Scaffold Cα RMSD:** **No significant disruption across any condition** (`all paired perm p >= 0.14`, `MWU p >= 0.66`). Single-domain `P00766` maintained `0.42–1.17 Å` scaffold RMSD across all `5` conditions (`Target -8σ = 1.09 Å`, `pTM = 0.85`) while its local `35-AA` oxyanion loop jumped `2.02 → 10.33 Å`.
+- **Residue-193 Ramachandran $(\phi, \psi)$:** Native `1S0Q` (`+93.8°, -13.9°`), `4CHA` (`+117.3°, -23.0°`), AF3 WT (`+100°, -22°`), `α = 0`, and `Target +8σ` remain tightly clustered in the left-handed glycine basin (`+φ`), whereas `Target -8σ` ejects residue 193 into negative `φ` (`-150°..-75°`).
+
+---
+
+### 4. Limitations, Negative/Nuanced Findings & Conclusions
+1. **Multi-Domain Hinge Mobility:** The two full-length reviewed M3B backbones (`O19045`, `490 AA`; `P25155`, `475 AA`) contain flexible N-terminal non-catalytic domains, causing `8–15 Å` whole-scaffold Cα RMSD even under unsteered `α = 0` (`pTM = 0.61–0.66` matching WT `0.62–0.67`). Within the single-domain canonical proteases (`P00766`, `P00760`), scaffold fold preservation is explicit (`P00766` `1.09 Å` scaffold vs. `10.33 Å` local loop).
+2. **`Target +8σ` vs. `Orthogonal +8σ` Structural Contrast:** Because `Orthogonal +8σ` retained native `193 N – 195 N` backbone spacing (`4.24 Å`, `perm p = 0.979` vs. `Target +8σ`) even when mutating catalytic `Ser195` (`37.5%` retained vs. `100.0%` in `Target +8σ`), the structural difference on the `+8σ` arm is primarily protective preservation of catalytic `Ser195` (`100%` vs. `37.5%`) and `pTM` (`0.745` vs. `0.735`, `perm p = 0.0439`), rather than super-native tightening relative to `α = 0`.
+3. **Conclusion:** Milestone 5 provides **direct 3D structural confirmation** that Layer 6 SAE steering on `Gly193 z[22583]` (`-8σ`) translates into **selective, sign-specific physical disruption of the S1A oxyanion-hole geometry** (`+1.85 Å` `193 N – 195 N` expansion, ejection from the left-handed Gly193 Ramachandran basin, `-27` local `pLDDT` drop, and `81%` `Ser195` ablation) relative to matched-norm orthogonal and unsteered controls, without collapsing the global chymotrypsin fold.
+
+---
+
+### 5. Generated Artifacts & Verification
+- **Code:** [`analysis/structural/gly193_geometry.py`](../analysis/structural/gly193_geometry.py), [`experiments/milestone5_gly193_af3/run_milestone5_gly193_af3.py`](../experiments/milestone5_gly193_af3/run_milestone5_gly193_af3.py), [`analysis/visualization/milestone5_gly193_af3_figures.py`](../analysis/visualization/milestone5_gly193_af3_figures.py), [`tests/test_milestone5_gly193_af3.py`](../tests/test_milestone5_gly193_af3.py).
+- **Canonical Summaries (`results/summaries/milestone5_gly193_af3/`):** `milestone5_gly193_sequences.csv` (`84` rows), `gly193_af3_structural_metrics.csv` (`84` rows), `gly193_af3_scorecard.json`, `README.md`.
+- **300-DPI PNG Figure (`figures/milestone5_gly193_af3/`, visually inspected, registered in `figures/figure_manifest.csv` -> `124` total):**
+  - `01_gly193_af3_bipolar_structural_validation.png`
+- **Local Git-Ignored Raw AF3 Outputs:** `results/20261225/milestone5_gly193_af3/` (`84` top-ranked `.cif` + `summary_confidences.json`; `0` tracked `.cif`/`.pdb` files).
