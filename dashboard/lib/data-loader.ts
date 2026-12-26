@@ -7,6 +7,7 @@ import type {
   LatentCausalEvidence,
   LatentExemplars,
   Milestone5Gly193Data,
+  Milestone5bVal213Data,
   ProteinDetail,
   ProteinIndexRow,
 } from "./schemas";
@@ -25,6 +26,7 @@ let _overviewCache: Record<string, unknown> | null = null;
 let _fidelityCache: Record<string, unknown> | null = null;
 let _validationCache: Record<string, unknown> | null = null;
 let _milestone5Cache: Milestone5Gly193Data | null = null;
+let _milestone5bCache: Milestone5bVal213Data | null = null;
 let _manifestCache: DataSourceManifest | null = null;
 
 function readGeneratedJson<T>(filename: string, fallback: T): T {
@@ -166,6 +168,13 @@ export function getMilestone5Gly193(): Milestone5Gly193Data | null {
     _milestone5Cache = readGeneratedJson<Milestone5Gly193Data | null>("milestone5_gly193.json", null);
   }
   return _milestone5Cache;
+}
+
+export function getMilestone5bVal213(): Milestone5bVal213Data | null {
+  if (!_milestone5bCache) {
+    _milestone5bCache = readGeneratedJson<Milestone5bVal213Data | null>("milestone5b_val213.json", null);
+  }
+  return _milestone5bCache;
 }
 
 export function getDataSourceManifest(): DataSourceManifest | null {

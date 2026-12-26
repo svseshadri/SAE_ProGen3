@@ -9,6 +9,7 @@ import type {
   LatentCausalEvidence,
   LatentExemplars,
   Milestone5Gly193Data,
+  Milestone5bVal213Data,
 } from "@/lib/schemas";
 import {
   fmtConceptName,
@@ -26,6 +27,8 @@ import { SequenceActivationViewer, type ExemplarEntry } from "@/components/seque
 import { Mol3DViewer } from "@/components/mol3d-viewer";
 import { Gly193PocketComparator } from "@/components/gly193-pocket-comparator";
 import { Milestone5ConditionCharts } from "@/components/milestone5-condition-charts";
+import { Val213StrandComparator } from "@/components/val213-strand-comparator";
+import { Milestone5bCharts } from "@/components/milestone5b-charts";
 
 export function FeatureDetailClient({
   summary,
@@ -34,6 +37,7 @@ export function FeatureDetailClient({
   exemplars,
   causal = null,
   milestone5 = null,
+  milestone5b = null,
 }: {
   summary: AtlasFeatureCompact;
   rich: FeatureRich | null;
@@ -50,6 +54,7 @@ export function FeatureDetailClient({
   exemplars: LatentExemplars | null;
   causal?: LatentCausalEvidence | null;
   milestone5?: Milestone5Gly193Data | null;
+  milestone5b?: Milestone5bVal213Data | null;
 }) {
   const { isBookmarked, toggleBookmark } = useBookmarks();
   const { pushRecent } = useRecentFeatures();
@@ -628,6 +633,80 @@ export function FeatureDetailClient({
 
           <Gly193PocketComparator data={milestone5} />
           <Milestone5ConditionCharts data={milestone5} />
+        </section>
+      )}
+
+      {/* Milestone 5B — Val213 z[6413] Frontier & AlphaFold 3 Validation */}
+      {milestone5b && (
+        <section id="structural-validation" className="space-y-5 scroll-mt-20">
+          <div className="atlas-card-subtle p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div>
+              <span className="font-mono font-semibold text-[var(--accent)] mr-2">Milestone 5B · AF3</span>
+              <strong className="text-[var(--text-primary)]">
+                Milestone 5B — Val213 z[6413] Frontier &amp; AlphaFold 3 Validation (84 Folds)
+              </strong>
+              <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
+                Stage 1 cleared the automatic gate with inverted bipolar <span className="font-mono">[S/T]WG</span> control (<span className="font-mono">−8σ</span> +14.6 pp above baseline at <span className="font-mono">ΔNLL_suffix=+0.0058</span>); Stage 2 (84 identical MSA-only AF3 folds at <span className="font-mono">±8σ</span>) shows sub-Ångström <span className="font-mono">SWG216</span> strand tightening (<span className="font-mono">0.120 vs 0.187 Å, p=0.0288</span>) with preserved β-barrel &amp; <span className="font-mono">Cys191–Cys220</span> disulfide.
+              </p>
+            </div>
+            <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 font-semibold">
+              COMPLETE · 84/84 AF3 Folds
+            </span>
+          </div>
+
+          <Milestone5bCharts data={milestone5b} />
+          <Val213StrandComparator data={milestone5b} />
+
+          <div className="atlas-card p-5 space-y-3 overflow-x-auto">
+            <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+              Stage 2 Condition-Level Structural Summary (n = 16 Paired Folds / Condition; WT n = 4)
+            </h3>
+            <table className="w-full text-xs border-collapse">
+              <thead>
+                <tr className="border-b border-[var(--border)] text-left text-[11px] font-mono text-[var(--text-tertiary)]">
+                  <th className="py-2 pr-3">Condition</th>
+                  <th className="py-2 px-2 text-right">[S/T]WG</th>
+                  <th className="py-2 px-2 text-right">Cys220</th>
+                  <th className="py-2 px-2 text-right">Local pLDDT (med/mean)</th>
+                  <th className="py-2 px-2 text-right">pTM</th>
+                  <th className="py-2 px-2 text-right">Scaffold RMSD</th>
+                  <th className="py-2 px-2 text-right">SWG216 RMSD</th>
+                  <th className="py-2 pl-2 text-right">C191–C220 S–S</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border)] font-mono-tabular">
+                {(
+                  [
+                    ["wt_ref", "AF3 WT Ref (n=4)"],
+                    ["alpha_0", "Baseline (α = 0)"],
+                    ["target_minus8s", "Target −8σ (SWG+)"],
+                    ["orth_minus8s", "Orthogonal −8σ"],
+                    ["target_plus8s", "Target +8σ (SWG−)"],
+                    ["orth_plus8s", "Orthogonal +8σ"],
+                  ] as const
+                ).map(([key, label]) => {
+                  const row = milestone5b.condition_summary[key];
+                  if (!row) return null;
+                  return (
+                    <tr key={key} className={key === "target_minus8s" ? "bg-indigo-500/5 font-semibold" : ""}>
+                      <td className="py-2 pr-3 font-sans font-medium text-[var(--text-primary)]">{label}</td>
+                      <td className="py-2 px-2 text-right">{(row.swg_rate * 100).toFixed(1)}%</td>
+                      <td className="py-2 px-2 text-right">{(row.cys220_retained_rate * 100).toFixed(1)}%</td>
+                      <td className="py-2 px-2 text-right">
+                        {fmtFixed(row.local_window_plddt.median, 1)} / {fmtFixed(row.local_window_plddt.mean, 1)}
+                      </td>
+                      <td className="py-2 px-2 text-right">{fmtFixed(row.ptm.median, 3)}</td>
+                      <td className="py-2 px-2 text-right">{fmtFixed(row.scaffold_ca_rmsd_vs_wt.median, 2)} Å</td>
+                      <td className="py-2 px-2 text-right">{fmtFixed(row.swg213_217_ca_rmsd_vs_wt.median, 3)} Å</td>
+                      <td className="py-2 pl-2 text-right">
+                        {fmtFixed(row.cys191_sg_cys220_sg_dist_a.median, 2)} Å ({row.cys191_sg_cys220_sg_dist_a.n})
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </section>
       )}
     </div>

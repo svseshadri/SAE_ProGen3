@@ -6,8 +6,10 @@ import { EChartsBox } from "@/components/echarts-box";
 import { GlossaryLink } from "@/components/glossary-link";
 import { Gly193PocketComparator } from "@/components/gly193-pocket-comparator";
 import { Milestone5ConditionCharts } from "@/components/milestone5-condition-charts";
+import { Val213StrandComparator } from "@/components/val213-strand-comparator";
+import { Milestone5bCharts } from "@/components/milestone5b-charts";
 import { fmtFixed, fmtPct } from "@/lib/format";
-import type { Milestone5Gly193Data } from "@/lib/schemas";
+import type { Milestone5Gly193Data, Milestone5bVal213Data } from "@/lib/schemas";
 
 type AnyRow = Record<string, unknown>;
 
@@ -44,9 +46,11 @@ export type ValidationBundle = {
 export function ValidationClient({
   data,
   milestone5 = null,
+  milestone5b = null,
 }: {
   data: ValidationBundle;
   milestone5?: Milestone5Gly193Data | null;
+  milestone5b?: Milestone5bVal213Data | null;
 }) {
   // Q1A: Multi-scale recovery across models (Residue / Motif / Domain / Global)
   const scaleRecoveryOption = useMemo<echarts.EChartsOption>(() => {
@@ -643,6 +647,36 @@ export function ValidationClient({
                 Because <span className="font-mono text-[var(--text-primary)]">Orthogonal +8σ</span> retains native <span className="font-mono">193 N–195 N</span> backbone spacing (<span className="font-mono">4.24 Å</span>, paired perm <span className="font-mono">p = 0.979</span> vs. Target +8σ) even when mutating catalytic Ser195, the <span className="font-mono">+8σ</span> advantage of <span className="font-mono text-[var(--text-primary)]">Target +8σ</span> is specifically protective preservation of catalytic <span className="font-mono">Ser195</span> (<span className="font-mono">100.0%</span> vs. <span className="font-mono">37.5%</span>) and global <span className="font-mono">pTM</span> (<span className="font-mono">0.745</span> vs. <span className="font-mono">0.735</span>, <span className="font-mono">p = 0.0439</span>) rather than super-native tightening beyond <span className="font-mono">α = 0</span>.
               </p>
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* MILESTONE 5B: VAL213 z[6413] STRUCTURAL REPLICATION (84 FOLDS) */}
+      {milestone5b && (
+        <section id="milestone-5b" className="space-y-5 scroll-mt-20">
+          <div className="atlas-card-subtle p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div>
+              <span className="font-mono font-semibold text-[var(--accent)] mr-2">Q8 · Milestone 5B</span>
+              <strong className="text-[var(--text-primary)]">
+                Milestone 5B: Val213 z[6413] Structural Replication (84 Folds) — Does end-to-end steering replicate on a second S1A module?
+              </strong>
+            </div>
+            <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 font-semibold">
+              COMPLETE · Stage 1 PASS · 84 AF3 Folds
+            </span>
+          </div>
+
+          <Milestone5bCharts data={milestone5b} />
+          <Val213StrandComparator data={milestone5b} />
+
+          {/* Biophysical Contrast Callout: Gly193 vs Val213/SWG216 */}
+          <div className="atlas-card p-4 border-l-4 border-l-[var(--accent)] space-y-1.5 text-xs">
+            <div className="font-semibold text-[var(--text-primary)]">
+              Biophysical Contrast — Strained Oxyanion Hole (Gly193) vs. Disulfide-Pinned β-Strand (SWG216)
+            </div>
+            <p className="text-[var(--text-secondary)] leading-relaxed">
+              Together, Milestone 5 and Milestone 5B span <span className="font-mono text-[var(--text-primary)]">168</span> identical MSA-only AlphaFold 3 folds across two independent Layer 6 latents and reveal why local structural geometry governs steering outcomes: ablating the strained left-handed <span className="font-mono text-[var(--text-primary)]">Gly193 z[22583]</span> oxyanion hole (<span className="font-mono">φ ≈ +100°, ψ ≈ −22°</span>) triggers a large <span className="font-mono text-rose-600 dark:text-rose-400">+1.85 Å</span> backbone expansion (<span className="font-mono">6.10 vs 4.23 Å</span> orth, <span className="font-mono">p = 0.0014</span>) and <span className="font-mono">−27</span> local pLDDT collapse, whereas fluent <span className="font-mono">±8σ</span> steering on <span className="font-mono text-[var(--text-primary)]">Val213 z[6413]</span> drives strong inverted bipolar <span className="font-mono">[S/T]WG</span> sequence control (<span className="font-mono">75.5%</span> vs <span className="font-mono">43.2%</span> orth, <span className="font-mono">p = 1.52e-10</span>; <span className="font-mono">ΔNLL_suffix = +0.0058</span>) while the rigid, <span className="font-mono">Cys191–Cys220</span> disulfide-pinned β-strand absorbs side-chain changes with only sub-Ångström backbone modulation (<span className="font-mono">0.120 vs 0.187 Å</span>, <span className="font-mono">p = 0.0288</span>; intact <span className="font-mono">1.95 Å</span> S–S bridge).
+            </p>
           </div>
         </section>
       )}

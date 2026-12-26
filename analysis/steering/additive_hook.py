@@ -59,6 +59,57 @@ def make_matched_orthogonal_direction(
     return (orth / orth_norm) * target_norm
 
 
+def make_composite_subspace_vectors(
+    w_dec: torch.Tensor,
+    feature_ids: list[int],
+    signs: list[float],
+    weights: list[float] | None = None,
+    input_std: torch.Tensor | None = None,
+    orth_seed: int = 91827,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Build norm-budgeted composite decoder vector and full-subspace orthogonal control.
+
+    Forms u_norm = normalize(sum_i signs[i] * weights[i] * W_dec[:, feature_ids[i]]),
+    decodes to raw hidden space via input_std (no decoder bias, no input_mean), and
+    scales to the mean single-latent raw-space L2 norm across feature_ids.
+    Constructs v_orth strictly orthogonal to the entire span({W_dec[:, i] * input_std})
+    via QR projection, scaled to the exact same L2 norm.
+    """
+    if len(feature_ids) == 0 or len(feature_ids) != len(signs):
+        raise ValueError("feature_ids and signs must be non-empty and equal length.")
+    w_list = [1.0] * len(feature_ids) if weights is None else list(weights)
+    if len(w_list) != len(feature_ids):
+        raise ValueError("weights must match feature_ids length.")
+
+    w_mat = w_dec.detach().float()
+    std_vec = input_std.detach().float().to(w_mat.device) if input_std is not None else None
+
+    raw_cols = []
+    comb_norm = torch.zeros(w_mat.shape[0], dtype=torch.float32, device=w_mat.device)
+    for fid, sgn, wt in zip(feature_ids, signs, w_list):
+        col = w_mat[:, int(fid)]
+        comb_norm = comb_norm + (float(sgn) * float(wt)) * col
+        raw_cols.append(col * std_vec if std_vec is not None else col)
+
+    raw_basis = torch.stack(raw_cols, dim=1)  # [d_in, k]
+    target_norm = torch.stack([c.norm() for c in raw_cols]).mean()
+
+    comb_unit = comb_norm / comb_norm.norm().clamp_min(1e-12)
+    v_comp_raw = comb_unit * std_vec if std_vec is not None else comb_unit
+    v_comp_raw = (v_comp_raw / v_comp_raw.norm().clamp_min(1e-12)) * target_norm
+
+    # Orthonormal basis Q for the full k-latent raw subspace
+    q_mat, _ = torch.linalg.qr(raw_basis, mode="reduced")  # [d_in, k]
+    gen = torch.Generator(device="cpu").manual_seed(int(orth_seed))
+    rand = torch.randn(w_mat.shape[0], generator=gen, dtype=torch.float32).to(w_mat.device)
+    orth = rand - q_mat @ (q_mat.T @ rand)
+    orth_norm = orth.norm()
+    if float(orth_norm) < 1e-8:
+        raise RuntimeError("Degenerate orthogonal projection for composite subspace.")
+    v_orth_raw = (orth / orth_norm) * target_norm
+    return v_comp_raw, v_orth_raw
+
+
 def compute_additive_hidden_displacement(
     hidden_state: torch.Tensor,
     sae: nn.Module,
@@ -69,6 +120,7 @@ def compute_additive_hidden_displacement(
     input_std: torch.Tensor | None = None,
     token_mask: torch.Tensor | None = None,
     custom_raw_direction: torch.Tensor | None = None,
+    token_scales: torch.Tensor | None = None,
 ) -> tuple[torch.Tensor, dict[str, float]]:
     """Compute canonical additive steering output h_steered = h + delta_h.
 
@@ -127,12 +179,19 @@ def compute_additive_hidden_displacement(
                 raise ValueError("orthogonal_direction requires custom_raw_direction.")
             raw_dir = custom_raw_direction.detach().float().to(device)
         delta_h_flat = torch.zeros_like(flat_h)
-        delta_h_flat[flat_mask] = float(dose) * raw_dir.unsqueeze(0)
+        if token_scales is not None:
+            flat_scales = token_scales.detach().float().reshape(-1).to(device)
+            eff_doses = float(dose) * flat_scales[flat_mask]
+            delta_h_flat[flat_mask] = eff_doses.unsqueeze(-1) * raw_dir.unsqueeze(0)
+            max_eff_dz = float(eff_doses.abs().max().item())
+        else:
+            delta_h_flat[flat_mask] = float(dose) * raw_dir.unsqueeze(0)
+            max_eff_dz = abs(float(dose))
         delta_h = delta_h_flat.reshape_as(hidden_state)
         max_dh = float(delta_h.abs().max().item())
         h_steered = (hidden_state.float() + delta_h).to(orig_dtype)
         return h_steered, {
-            "max_abs_delta_z": abs(float(dose)),
+            "max_abs_delta_z": max_eff_dz,
             "max_abs_delta_h": max_dh,
             "n_steered_tokens": n_steered,
         }
@@ -205,6 +264,10 @@ class AdditiveSteeringConfig:
     target_positions: set[int] | None = None
     skip_leading_specials: int = 0
     custom_raw_direction: torch.Tensor | None = None
+    # Optional token-wise exponential decay schedule: alpha(pos) = dose * exp(-(pos - start) / tau)
+    # for pos >= decay_start_position (1.0 before decay_start_position). None = constant schedule.
+    decay_tau: float | None = None
+    decay_start_position: int | None = None
 
 
 class ProGen3AdditiveSteeringHook:
@@ -275,6 +338,13 @@ class ProGen3AdditiveSteeringHook:
             raise ValueError(f"Expected 3D hidden state [B, T, D], got {tuple(h.shape)}")
         bsz, seq_len, _ = h.shape
         mask = self._build_token_mask(bsz, seq_len, h.device)
+        token_scales: torch.Tensor | None = None
+        if self.config.decay_tau is not None and float(self.config.decay_tau) > 0.0:
+            start_pos = int(self.config.decay_start_position or 0)
+            abs_pos = torch.arange(self.step_offset, self.step_offset + seq_len, device=h.device, dtype=torch.float32)
+            rel_t = (abs_pos - float(start_pos)).clamp_min(0.0)
+            pos_scales = torch.exp(-rel_t / float(self.config.decay_tau))
+            token_scales = pos_scales.unsqueeze(0).expand(bsz, seq_len)
 
         h_steered, stats = compute_additive_hidden_displacement(
             hidden_state=h,
@@ -286,6 +356,7 @@ class ProGen3AdditiveSteeringHook:
             input_std=self.input_std,
             token_mask=mask,
             custom_raw_direction=self.config.custom_raw_direction,
+            token_scales=token_scales,
         )
 
         self.call_count += 1

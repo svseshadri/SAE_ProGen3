@@ -411,3 +411,93 @@ export const Milestone5Gly193DataSchema = z.object({
 });
 
 export type Milestone5Gly193Data = z.infer<typeof Milestone5Gly193DataSchema>;
+
+export const Milestone5bConditionSummarySchema = z.object({
+  n_total: z.number().int(),
+  swg_rate: z.number(),
+  trp215_rate: z.number(),
+  cys220_retained_rate: z.number(),
+  global_plddt: Milestone5MetricSummarySchema,
+  local_window_plddt: Milestone5MetricSummarySchema,
+  ptm: Milestone5MetricSummarySchema,
+  ranking_score: Milestone5MetricSummarySchema,
+  scaffold_ca_rmsd_vs_wt: Milestone5MetricSummarySchema,
+  local_window_ca_rmsd_vs_wt: Milestone5MetricSummarySchema,
+  scaffold_aligned_local_rmsd_vs_wt: Milestone5MetricSummarySchema,
+  swg213_217_ca_rmsd_vs_wt: Milestone5MetricSummarySchema,
+  ser214_ca_gly216_ca_dist_a: Milestone5MetricSummarySchema,
+  cys191_sg_cys220_sg_dist_a: Milestone5MetricSummarySchema,
+});
+
+export const Milestone5bStructureRecordSchema = z.object({
+  structure_id: z.string(),
+  accession: z.string(),
+  backbone_group: z.string(),
+  condition: z.string(),
+  condition_type: z.string(),
+  dose_sigma: z.number().nullable(),
+  seed_idx: z.number().int(),
+  sample_seed: z.number().int(),
+  full_len_aa: z.number().int(),
+  has_swg: z.boolean(),
+  has_trp215: z.boolean(),
+  has_cys220: z.boolean(),
+  completion_25aa: z.string(),
+  full_sequence_nll: z.number().nullable(),
+  suffix_nll: z.number().nullable(),
+  ranking_score: z.number().nullable(),
+  ptm: z.number().nullable(),
+  global_plddt: z.number().nullable(),
+  local_window_plddt: z.number().nullable(),
+  scaffold_ca_rmsd_vs_wt: z.number().nullable(),
+  local_window_ca_rmsd_vs_wt: z.number().nullable(),
+  scaffold_aligned_local_rmsd_vs_wt: z.number().nullable(),
+  swg213_217_ca_rmsd_vs_wt: z.number().nullable(),
+  scaffold_ca_rmsd_vs_pdb: z.number().nullable(),
+  local_window_ca_rmsd_vs_pdb: z.number().nullable(),
+  ser214_ca_gly216_ca_dist_a: z.number().nullable(),
+  trp215_phi_deg: z.number().nullable(),
+  trp215_psi_deg: z.number().nullable(),
+  cys191_sg_cys220_sg_dist_a: z.number().nullable(),
+  res191_aa: z.string(),
+  res213_aa: z.string(),
+  res214_aa: z.string(),
+  res215_aa: z.string(),
+  res216_aa: z.string(),
+  res220_aa: z.string(),
+  cys191_1idx: z.number().int(),
+  val213_1idx: z.number().int(),
+  ser214_1idx: z.number().int(),
+  trp215_1idx: z.number().int(),
+  gly216_1idx: z.number().int(),
+  cys220_1idx: z.number().int(),
+  window_start_1idx: z.number().int(),
+  window_end_1idx: z.number().int(),
+  cif_rel_path: z.string(),
+  cif_available: z.boolean(),
+});
+
+export type Milestone5bStructureRecord = z.infer<typeof Milestone5bStructureRecordSchema>;
+
+export const Milestone5bVal213DataSchema = z.object({
+  milestone: z.string(),
+  target_latent: z.string(),
+  target_latent_id: z.number().int(),
+  selected_pareto_alpha: z.number(),
+  stage1_gate: z.record(z.string(), z.unknown()),
+  stage1_frontier: z.array(z.record(z.string(), z.unknown())),
+  design: z.object({
+    backbones: z.array(z.string()),
+    conditions: z.array(z.string()),
+    n_generated_sequences: z.number().int(),
+    n_wt_references: z.number().int(),
+    n_total_af3_structures: z.number().int(),
+  }),
+  experimental_pdb_references: z.record(z.string(), z.record(z.string(), z.unknown())),
+  backbones: z.array(Milestone5BackboneMetaSchema),
+  condition_summary: z.record(z.string(), Milestone5bConditionSummarySchema),
+  statistical_comparisons: z.array(Milestone5StatComparisonSchema),
+  structures: z.array(Milestone5bStructureRecordSchema),
+});
+
+export type Milestone5bVal213Data = z.infer<typeof Milestone5bVal213DataSchema>;

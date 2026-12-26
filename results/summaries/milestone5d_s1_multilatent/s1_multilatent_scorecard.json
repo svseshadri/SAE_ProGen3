@@ -1,0 +1,43 @@
+{
+  "milestone": "Milestone 5D \u2014 Norm-Budgeted Decaying Multi-Latent Layer 6 S1-Pocket Diagnostic",
+  "cluster_latents": [
+    4021,
+    13078,
+    21821,
+    17315
+  ],
+  "cluster_signs_tryp_positive": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "sigma_ref_median": 0.54606,
+  "orthogonal_control_seed": 94021,
+  "decay_tau": 8.0,
+  "cutpoint": "before_pos184 (+40 AA, strict B=1 KV-cache)",
+  "cohort": {
+    "n_proteins": 12,
+    "n_wt_d189_proteins": 9,
+    "n_wt_non_d189_proteins": 3,
+    "n_samples_per_condition": 192,
+    "reserved_368_cohort_untouched": true
+  },
+  "wall_seconds": 646.5,
+  "b1_kv_cache_invariants": {
+    "strict_b1_execution": true,
+    "greedy_noop_exact_match": true,
+    "greedy_zero_impulse_exact_match": true,
+    "greedy_nonzero_8s_hf_exact_match": true,
+    "sampled_seed42_noop_exact_match": true,
+    "hook_calls_per_35tok_seq": 35,
+    "all_passed": true
+  },
+  "preconfirmation_gate": {
+    "gate_passed": false,
+    "verdict": "FAIL_CLOSE_SINGLE_LAYER_L6_S1_POCKET",
+    "n_passing_conditions": 0,
+    "passing_conditions": [],
+    "recommendation": "Close single-layer Layer 6 S1-pocket D189/Chym189 testing; proceed to final_cohort.csv confirmation with Gly193 z[22583] and Val213 z[6413]."
+  }
+}

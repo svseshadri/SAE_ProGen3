@@ -190,24 +190,28 @@ export default function OverviewPage() {
           </div>
         </div>
 
-        <Link
-          href="/features/22583#structural-validation"
-          className="atlas-card p-4 hover:border-[var(--accent)] transition-colors group"
-        >
-          <div className="text-xs text-[var(--text-secondary)] flex items-center justify-between gap-1">
-            <span>Milestone 5 · AF3 3D</span>
-            <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">COMPLETE</span>
+        <div className="atlas-card p-4 flex flex-col justify-between">
+          <div>
+            <div className="text-xs text-[var(--text-secondary)] flex items-center justify-between gap-1">
+              <span>Milestone 5 / 5B · AF3 3D</span>
+              <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">COMPLETE</span>
+            </div>
+            <div className="mt-1.5 text-2xl font-semibold font-mono-tabular text-[var(--text-primary)]">
+              {Number(k.m5_combined_af3_folds ?? 168)}{" "}
+              <span className="text-xs font-normal text-[var(--text-secondary)]">
+                AF3 folds ({Number(k.m5_validated_latents_count ?? 2)} latents)
+              </span>
+            </div>
           </div>
-          <div className="mt-1.5 text-2xl font-semibold font-mono-tabular text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
-            {fmtFixed(k.m5_oxyanion_target_minus8s_med_a as number, 2)} Å{" "}
-            <span className="text-xs font-normal text-[var(--text-secondary)]">
-              vs {fmtFixed(k.m5_oxyanion_orth_minus8s_med_a as number, 2)} Å
-            </span>
+          <div className="text-[11px] text-[var(--text-secondary)] mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <Link href="/features/22583#structural-validation" className="text-[var(--accent)] hover:underline font-mono">
+              Gly193 ({fmtFixed(k.m5_oxyanion_target_minus8s_med_a as number, 2)} Å) →
+            </Link>
+            <Link href="/features/6413#structural-validation" className="text-[var(--accent)] hover:underline font-mono">
+              Val213 ({fmtFixed(k.m5b_swg_rmsd_target_minus8s_med_a as number, 3)} Å) →
+            </Link>
           </div>
-          <div className="text-[11px] text-[var(--text-secondary)] mt-1">
-            {Number(k.m5_total_af3_folds ?? 84)} AF3 folds · Gly193 −8σ vs orth (p=0.0014) →
-          </div>
-        </Link>
+        </div>
       </section>
 
       {/* Interactive SAE Architecture Diagram */}

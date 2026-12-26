@@ -356,6 +356,49 @@ def main() -> None:
         "Target +/-8s vs Orthogonal +/-8s & alpha=0 paired permutation and MWU p-values across structural metrics",
         row_count=6,
     )
+    # Milestone 5B — Val213 z[6413] Gated Frontier & AF3 Replication
+    p_m5b_sweep = reg(
+        "results/summaries/milestone5b_val213_af3/val213_frontier_dose_sweep.csv",
+        "Milestone 5B Stage 1 Val213 z[6413] Prefix-Completion Frontier",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "12 zero-overlap S1A backbones x 16 samples = 192/cond across -12s..+12s (cutpoint before Val213, +25 AA)",
+        "Aligned [S/T]WG, Trp215, Cys220 rates, Fisher p vs base & orth, Delta-Flu, Delta-NLL_suffix, degeneracy",
+    )
+    p_m5b_fsc = reg(
+        "results/summaries/milestone5b_val213_af3/val213_frontier_scorecard.json",
+        "Milestone 5B Stage 1 Val213 z[6413] Automatic Gate Scorecard",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "Stage 1 automatic gate decision, strict B=1 KV-cache invariants, inverted bipolar polarity audit",
+        "gate_passed, selected_pareto_alpha (8s), passing_doses [-12, -8, +12]",
+        row_count=1,
+    )
+    p_m5b_seqs = reg(
+        "results/summaries/milestone5b_val213_af3/milestone5b_val213_sequences.csv",
+        "Milestone 5B Stage 2 Val213 z[6413] Assembled Full-Length Sequences",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "4 backbones (P00760, P00766, O19045, P25155) x 5 conditions (+/-8s) x 4 seeds + 4 WT refs (84 total)",
+        "Full-length assembled sequences (prefix + 25-AA window + WT C-term tail), Val213/SWG216/Cys191/Cys220 indices",
+    )
+    p_m5b_metrics = reg(
+        "results/summaries/milestone5b_val213_af3/val213_af3_structural_metrics.csv",
+        "Milestone 5B Stage 2 Val213 z[6413] AlphaFold 3 Structural Geometry Metrics",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "84 identical MSA-only AF3 folds (templates=[], modelSeeds=[1]) vs WT AF3 & PDB 1S0Q/4CHA",
+        "global/local pLDDT, pTM, scaffold/local/SWG216 (213-217) RMSD, Ser214-Gly216 CA, Trp215 (phi, psi), Cys191-Cys220 SG",
+    )
+    p_m5b_sc = reg(
+        "results/summaries/milestone5b_val213_af3/val213_af3_scorecard.json",
+        "Milestone 5B Stage 2 Val213 z[6413] AF3 Structural Scorecard & Paired Statistics",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "Condition-level medians/IQRs and 10,000-permutation paired sign-flip + Mann-Whitney U tests",
+        "Target +/-8s vs Orthogonal +/-8s & alpha=0 paired permutation and MWU p-values across SWG216 & disulfide metrics",
+        row_count=6,
+    )
     p_gf_fdose = reg(
         "results/summaries/milestone4_gate_f/gate_f_frontier_dose_sweep.csv",
         "Milestone 4 (Gate F Follow-Up Exp A) Higher-Dose AR Frontier (-16s..+16s, Strict B=1)",
@@ -1292,6 +1335,126 @@ def main() -> None:
             flush=True,
         )
 
+    # ------------------------------------------------------------------
+    # 7B. Milestone 5B — Val213 z[6413] Frontier & AF3 Replication
+    # ------------------------------------------------------------------
+    m5b_payload: dict[str, Any] | None = None
+    m5b_swg_rmsd_p_orth: float | None = None
+    if (
+        p_m5b_sweep.exists()
+        and p_m5b_fsc.exists()
+        and p_m5b_seqs.exists()
+        and p_m5b_metrics.exists()
+        and p_m5b_sc.exists()
+    ):
+        m5b_sweep_df = pd.read_csv(p_m5b_sweep)
+        m5b_fsc_obj = json.loads(p_m5b_fsc.read_text())
+        m5b_seq_df = pd.read_csv(p_m5b_seqs)
+        m5b_met_df = pd.read_csv(p_m5b_metrics)
+        m5b_sc_obj = json.loads(p_m5b_sc.read_text())
+        m5b_seq_map = {str(r["seq_id"]): r for _, r in m5b_seq_df.iterrows()}
+
+        m5b_structures: list[dict[str, Any]] = []
+        for _, r in m5b_met_df.iterrows():
+            sid = str(r["seq_id"])
+            sr = m5b_seq_map.get(sid)
+            if sr is None:
+                continue
+            cut_u0 = int(sr["cut_idx_u0"])
+            c191_u0 = int(sr["wt_cys191_u0"])
+            v213_u0 = int(sr["wt_val213_u0"])
+            c220_u0 = int(sr["wt_cys220_u0"])
+            cif_rel = f"results/20261225/milestone5b_val213_af3/af3_outputs/{sid}/{sid}_model.cif"
+            cif_abs = REPO_ROOT / cif_rel
+
+            m5b_structures.append({
+                "structure_id": sid,
+                "accession": str(r["accession"]),
+                "backbone_group": str(r["backbone_group"]),
+                "condition": str(r["condition"]),
+                "condition_type": str(r["condition_type"]),
+                "dose_sigma": clean_num(r["dose_sigma"]),
+                "seed_idx": int(r["seed_idx"]),
+                "sample_seed": int(r["sample_seed"]),
+                "full_len_aa": int(r["full_len_aa"]),
+                "has_swg": bool(int(r["has_swg"])),
+                "has_trp215": bool(int(r["has_trp215"])),
+                "has_cys220": bool(int(r["has_cys220"])),
+                "completion_25aa": str(sr["completion_25aa"]),
+                "full_sequence_nll": clean_num(r["full_sequence_nll"]),
+                "suffix_nll": clean_num(r["suffix_nll"]),
+                "ranking_score": clean_num(r["ranking_score"]),
+                "ptm": clean_num(r["ptm"]),
+                "global_plddt": clean_num(r["global_plddt"]),
+                "local_window_plddt": clean_num(r["local_window_plddt"]),
+                "scaffold_ca_rmsd_vs_wt": clean_num(r["scaffold_ca_rmsd_vs_wt"]),
+                "local_window_ca_rmsd_vs_wt": clean_num(r["local_window_ca_rmsd_vs_wt"]),
+                "scaffold_aligned_local_rmsd_vs_wt": clean_num(r["scaffold_aligned_local_rmsd_vs_wt"]),
+                "swg213_217_ca_rmsd_vs_wt": clean_num(r["swg213_217_ca_rmsd_vs_wt"]),
+                "scaffold_ca_rmsd_vs_pdb": clean_num(r["scaffold_ca_rmsd_vs_pdb"]),
+                "local_window_ca_rmsd_vs_pdb": clean_num(r["local_window_ca_rmsd_vs_pdb"]),
+                "ser214_ca_gly216_ca_dist_a": clean_num(r["ser214_ca_gly216_ca_dist_a"]),
+                "trp215_phi_deg": clean_num(r["trp215_phi_deg"]),
+                "trp215_psi_deg": clean_num(r["trp215_psi_deg"]),
+                "cys191_sg_cys220_sg_dist_a": clean_num(r["cys191_sg_cys220_sg_dist_a"]),
+                "res191_aa": str(r["res191_aa"]) if pd.notna(r["res191_aa"]) else "",
+                "res213_aa": str(r["res213_aa"]) if pd.notna(r["res213_aa"]) else "",
+                "res214_aa": str(r["res214_aa"]) if pd.notna(r["res214_aa"]) else "",
+                "res215_aa": str(r["res215_aa"]) if pd.notna(r["res215_aa"]) else "",
+                "res216_aa": str(r["res216_aa"]) if pd.notna(r["res216_aa"]) else "",
+                "res220_aa": str(r["res220_aa"]) if pd.notna(r["res220_aa"]) else "",
+                "cys191_1idx": c191_u0 + 1,
+                "val213_1idx": v213_u0 + 1,
+                "ser214_1idx": v213_u0 + 2,
+                "trp215_1idx": v213_u0 + 3,
+                "gly216_1idx": v213_u0 + 4,
+                "cys220_1idx": c220_u0 + 1,
+                "window_start_1idx": cut_u0 + 1,
+                "window_end_1idx": cut_u0 + 25,
+                "cif_rel_path": cif_rel,
+                "cif_available": bool(cif_abs.exists()),
+            })
+
+        m5b_key_pairs = {
+            ("target_minus8s", "orth_minus8s"),
+            ("target_minus8s", "alpha_0"),
+            ("target_minus8s", "target_plus8s"),
+            ("target_plus8s", "orth_plus8s"),
+            ("target_plus8s", "alpha_0"),
+        }
+        m5b_stats_filtered = [
+            s for s in m5b_sc_obj.get("statistical_comparisons", [])
+            if (s.get("cond_a"), s.get("cond_b")) in m5b_key_pairs
+        ]
+        for s in m5b_stats_filtered:
+            if (
+                s.get("metric") == "swg213_217_ca_rmsd_vs_wt"
+                and s.get("cond_a") == "target_minus8s"
+                and s.get("cond_b") == "orth_minus8s"
+            ):
+                m5b_swg_rmsd_p_orth = clean_num(s.get("paired_perm_p"))
+
+        m5b_payload = {
+            "milestone": m5b_sc_obj.get("milestone"),
+            "target_latent": m5b_sc_obj.get("target_latent"),
+            "target_latent_id": 6413,
+            "selected_pareto_alpha": m5b_sc_obj.get("selected_pareto_alpha", 8.0),
+            "stage1_gate": m5b_fsc_obj.get("automatic_stage1_gate"),
+            "stage1_frontier": df_to_clean_records(m5b_sweep_df, round_digits=6),
+            "design": m5b_sc_obj.get("design"),
+            "experimental_pdb_references": m5b_sc_obj.get("experimental_pdb_references"),
+            "backbones": m5_backbones_meta if m5_payload else [],
+            "condition_summary": m5b_sc_obj.get("condition_summary"),
+            "statistical_comparisons": m5b_stats_filtered,
+            "structures": m5b_structures,
+        }
+        (OUT_DIR / "milestone5b_val213.json").write_text(json.dumps(m5b_payload, indent=2))
+        print(
+            f"  [M5B] Wrote dashboard/.generated/milestone5b_val213.json "
+            f"({len(m5b_structures)} folds, {sum(1 for x in m5b_structures if x['cif_available'])} local .cif available)",
+            flush=True,
+        )
+
     overview_summary = {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "primary_model": {
@@ -1342,6 +1505,12 @@ def main() -> None:
             "m3b_tryp_chym_k8_cw_auroc_3seed_mean": 0.741,
             "proteins_indexed": len(proteins_index),
             "m5_total_af3_folds": int(m5_payload["design"]["n_total_af3_structures"]) if m5_payload else 0,
+            "m5b_total_af3_folds": int(m5b_payload["design"]["n_total_af3_structures"]) if m5b_payload else 0,
+            "m5_combined_af3_folds": (
+                (int(m5_payload["design"]["n_total_af3_structures"]) if m5_payload else 0)
+                + (int(m5b_payload["design"]["n_total_af3_structures"]) if m5b_payload else 0)
+            ),
+            "m5_validated_latents_count": (1 if m5_payload else 0) + (1 if m5b_payload else 0),
             "m5_oxyanion_target_minus8s_med_a": (
                 m5_payload["condition_summary"]["target_minus8s"]["oxyanion_n193_n195_dist_a"]["median"]
                 if m5_payload else None
@@ -1355,6 +1524,15 @@ def main() -> None:
                 m5_payload["condition_summary"]["target_minus8s"]["local_window_plddt"]["median"]
                 if m5_payload else None
             ),
+            "m5b_swg_rmsd_target_minus8s_med_a": (
+                m5b_payload["condition_summary"]["target_minus8s"]["swg213_217_ca_rmsd_vs_wt"]["median"]
+                if m5b_payload else None
+            ),
+            "m5b_swg_rmsd_orth_minus8s_med_a": (
+                m5b_payload["condition_summary"]["orth_minus8s"]["swg213_217_ca_rmsd_vs_wt"]["median"]
+                if m5b_payload else None
+            ),
+            "m5b_swg_rmsd_perm_p_vs_orth": m5b_swg_rmsd_p_orth,
         },
         "gates": [
             {
@@ -1388,10 +1566,10 @@ def main() -> None:
                 "summary": "C1 Invariants PASS (0.0 TF & strict B=1 KV-cache); C2 Teacher-Forced PASS (13/16 targets positive vs random & orth, Gly193 knockout +0.637 at 152× BG selectivity); C3 AR Frontier PARTIAL (Gly193 -8σ/-12σ bipolar control PASS; Cys191-220, D189 rewriting & short prefixes FAIL).",
             },
             {
-                "gate": "Milestone 5",
-                "name": "AF3 3D Structural Geometry (Gly193)",
+                "gate": "Milestone 5 / 5B",
+                "name": "AF3 3D Validation (Gly193 + Val213)",
                 "status": "COMPLETE",
-                "summary": "84 MSA-only AF3 folds confirm Target -8σ expands 193 N–195 N oxyanion hole to 6.10 Å vs 4.23 Å orth (perm p=0.0014) and drops local 35-AA pLDDT (45.4 vs 71.9, p=0.0008) while preserving global S1A scaffold (all RMSD p≥0.14).",
+                "summary": "168 MSA-only AF3 folds across 2 independent latents: Gly193 z[22583] -8σ expands oxyanion 193N–195N (6.10 vs 4.23 Å, p=0.0014); Val213 z[6413] achieves inverted bipolar SWG control (-8σ 75.5% vs 43.2% orth, p=1.5e-10; ΔNLL_suffix=+0.006) with sub-Ångström SWG216 strand tightening (0.120 vs 0.187 Å, p=0.0288).",
             },
         ],
         "hero_protein": {
@@ -1415,6 +1593,7 @@ def main() -> None:
             {"date": "Dec 24, 2026 (PM)", "title": "32K Multi-Scale Feature Atlas & Pre-M4 Mechanistic Package", "status": "COMPLETE", "detail": "178-concept ontology + 447 Gemini Neon annotations (Stage 2 + Task 1 circuit deep-dive; 264 verified at r≥0.40/AUROC≥0.75) + 1S0Q/4CHA 3D mapping, in-silico DMS, and locked 16-latent causal panel."},
             {"date": "Dec 24–25, 2026", "title": "Milestone 4 (Gate F) Causal Interventions & AR Frontier", "status": "PARTIAL", "detail": "C1 Invariants PASS (0.0 TF & B=1 KV-cache); C2 Teacher-Forced PASS (13/16 targets beat random & orth, Gly193 +0.637 at 152× BG selectivity); C3 AR Frontier PARTIAL (Gly193 -8σ/-12σ bipolar control PASS; Cys191-220 & D189 rewriting FAIL)."},
             {"date": "Dec 25, 2026 (PM)", "title": "Milestone 5 — AF3 3D Structural Geometry Validation (Gly193)", "status": "COMPLETE", "detail": "84 MSA-only AlphaFold 3 folds across P00760, P00766, O19045, P25155 confirm selective oxyanion-hole disruption under Target -8σ (193 N–195 N 6.10 Å vs 4.23 Å orth, perm p=0.0014; local pLDDT 45.4 vs 71.9) with preserved global S1A scaffold fold.", "href": "/features/22583#structural-validation"},
+            {"date": "Dec 25–26, 2026", "title": "Milestone 5B — Val213 z[6413] Gated Frontier & AF3 Replication", "status": "COMPLETE", "detail": "Stage 1 PASS with inverted bipolar SWG control (Target -8σ 75.5% vs 43.2% orth, p=1.52e-10, ΔNLL_suffix=+0.006; +12σ 39.6% vs 62.0%, p=1.68e-5); Stage 2 (84 AF3 folds at ±8σ) shows sub-Ångström SWG216 strand tightening (0.120 vs 0.187 Å, p=0.0288) with preserved β-barrel & Cys191–Cys220 disulfide.", "href": "/features/6413#structural-validation"},
         ],
         "discrepancies": discrepancies,
         "unavailable_artifacts": [

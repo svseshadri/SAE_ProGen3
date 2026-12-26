@@ -1,0 +1,32 @@
+{
+  "milestone": "Milestone 5C \u2014 Stage 1: PGVYTK z[24707] Prefix-Completion Frontier",
+  "target_latent": "PGVYTK z[24707] (m2a_s1a10_fullseq_auxk, seed 137, Layer 6)",
+  "sigma_active": 0.7399,
+  "orthogonal_control_seed": 74707,
+  "cutpoint": "before_pro225 (+25 AA allowing <EOS>, strict B=1 KV-cache)",
+  "n_proteins": 12,
+  "n_samples_per_condition": 192,
+  "wall_seconds": 288.89,
+  "b1_kv_cache_invariants": {
+    "strict_b1_execution": true,
+    "greedy_noop_exact_match": true,
+    "greedy_zero_impulse_exact_match": true,
+    "greedy_nonzero_8s_hf_exact_match": true,
+    "sampled_seed42_noop_exact_match": true,
+    "hook_calls_per_35tok_seq": 35,
+    "all_passed": true
+  },
+  "automatic_stage1_gate": {
+    "gate_passed": false,
+    "selected_pareto_alpha": null,
+    "passing_doses": [],
+    "verdict": "STAGE1_GATE_FAILED_NO_DIRECTIONAL_PASS",
+    "reason": "No target dose in {+-8s, +-12s} achieved strict directional PGVYTK separation vs both alpha=0 and matched orthogonal (p < 0.01, degen < 5%)."
+  },
+  "baseline_rates": {
+    "pgvytk_rate": 0.7448,
+    "eos_rate": 0.4427,
+    "mean_fluency_nll": 2.28974,
+    "mean_suffix_nll": 1.54139
+  }
+}

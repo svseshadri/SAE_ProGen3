@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getFeatureById, getMilestone5Gly193 } from "@/lib/data-loader";
+import { getFeatureById, getMilestone5Gly193, getMilestone5bVal213 } from "@/lib/data-loader";
 import { FeatureDetailClient } from "@/components/feature-detail-client";
 
 export default async function FeatureDetailPage({
@@ -17,6 +17,7 @@ export default async function FeatureDetailPage({
     notFound();
   }
   const milestone5 = numId === 22583 ? getMilestone5Gly193() : null;
+  const milestone5b = numId === 6413 ? getMilestone5bVal213() : null;
   return (
     <FeatureDetailClient
       summary={detail.summary}
@@ -25,6 +26,7 @@ export default async function FeatureDetailPage({
       exemplars={detail.exemplars}
       causal={detail.causal}
       milestone5={milestone5}
+      milestone5b={milestone5b}
     />
   );
 }
