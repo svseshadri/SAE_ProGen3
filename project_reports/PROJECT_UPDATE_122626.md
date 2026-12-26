@@ -157,3 +157,90 @@ In Gate F (`±4σ..±16σ`), single-latent Layer 6 steering on `Tryp/Chym z[1731
 - **Local Git-Ignored Artifacts (`results/20261226/phase2a_l4_sae/`):** `pools/l4_{benign_train,s1a_train,val_monitor}*.f16.bin`, `l4_s1a10_fullseq_auxk_seed137/milestone_268435456.pt` (SHA-256 `45c3ae8fc5784381d314c8e7d36ce6ba4175e0bcc672c7336105d75bf1e99a4e`), `l4_norm_stats.pt`, `l4_latent_sigma_active.pt`, `l4_m3b_screen_arrays.npz`.
 - **300-DPI PNG Figure (`figures/phase2a_l4_sae/`, visually inspected, registered in `figures/figure_manifest.csv` -> `128` total):** `01_l4_sae_training_and_m3b_screen.png`.
 - **Next Gate:** Pause for review of the Layer 4 fidelity scorecard and top M3B S1A candidates before launching Phase 2B (`L4 → L6` multi-layer circuit mapping).
+
+
+---
+
+## Phase 2B — Balanced `L4 → L6` Causal Attribution & Dual-Layer (`L4 + L6`) Cutpoint 2 Synergy Sweep (`PASS_L4_L6_ELIGIBLE_FOR_FINAL_COHORT`)
+
+### 1. Scientific Motivation & Hypothesis
+- **Motivation:** Milestone 5D showed that single-layer Layer 6 multi-latent S1-pocket steering fails to separate aligned `D189` vs. `S/G/M/A189` from its full-subspace orthogonal control (`0/8` pass, `all p_orth >= 0.106`), whereas Path B Stage 1 probing showed S1-pocket linear separability peaks earlier at Layer 4 (`0.807` vs. `0.769`).
+- **Hypothesis:** Mapping upstream Layer 4 drivers of the Layer 6 S1-pocket cluster (`z[4021]`, `z[13078]`, `z[21821]`, `z[17315]`) via balanced teacher-forced attribution and applying simultaneous, geometrically aligned `L4 + L6` decaying interventions (`decay_tau = 8`) will overcome the single-layer `L6` bottleneck.
+
+### 2. Experimental Methodology, Models & Guardrails
+- **Hardware & Environment:** `coltrane.egr.duke.edu`, GPU 5 (`NVIDIA L40S`, UUID `GPU-b8bcb506-c6d1-9603-63db-3bcb0757e615`, `CUDA_VISIBLE_DEVICES=5`), `/home/svs25/.conda/envs/sae/bin/python` (`torch 2.5.1+cu124`).
+- **Dual-Layer Hook Harness:** Extended `analysis/steering/additive_hook.py` with `ProGen3MultiLayerSteeringHooks` for simultaneous `hidden_index = 4` (`model.model.layers[3]`) and `hidden_index = 6` (`model.model.layers[5]`) hooks under strict `B = 1` KV-cache execution.
+- **Scientific Invariants:** Live hook boundary equivalence `0.0` at both `L4` and `L6`; simultaneous dual-layer zero-delta (`delta_z_L4 == 0, delta_z_L6 == 0`) verified **bit-exact** against unhooked `model.generate` (`max_abs_delta_z == 0.0`, `max_abs_delta_h == 0.0`); `reserved_cohort_opened = false` (`final_cohort.csv` untouched); all protected Layer 4 and Layer 6 artifacts SHA-256 unchanged pre- and post-run.
+
+### 3. Actual Quantitative Results
+
+#### Stage 1 — Balanced `L4 → L6` Causal Attribution (`12` `D189` vs. `12` `S/G/M/A189`, `40` L4 candidates, `41.6s`)
+- Top `k = 4` sign-consistent upstream Layer 4 drivers of the Layer 6 S1-pocket cluster (`z[4021, 13078, 21821, 17315]`):
+  1. **`L4 z[16476]`** (`S1A AUROC = 0.960`, antisym transfer `-0.0825`, `sign = -1`, `σ_active = 1.104`)
+  2. **`L4 z[5251]`** (`D189 r = +0.382`, `q = 0.0022`, antisym transfer `-0.0824`, `sign = -1`, `σ_active = 1.789`)
+  3. **`L4 z[12607]`** (`D189 r = +0.385`, `q = 0.0020`, antisym transfer `-0.0625`, `sign = -1`, `σ_active = 1.075`)
+  4. **`L4 z[16557]`** (`S1A AUROC = 0.854`, `D189 r = +0.331`, `q = 0.023`, antisym transfer `+0.0495`, `sign = +1`, `σ_active = 1.187`)
+- Median `σ_L4_ref = 1.1454`, `σ_L6_ref = 0.5461`; full-subspace QR orthogonal controls constructed independently at each layer (`v_orth_L4`, `v_orth_L6`).
+
+#### Stage 2 — `2 × 2` Dual-Layer (`L4 + L6`) Synergy Sweep (`12` M3B S1A × `16` seeds = `192`/cond, `decay_tau = 8`, `20.5 min`)
+
+| Condition (`n = 192` each) | `D189` Rate | `Chym189` (`S/G/M/A`) | `D189` `p_base` / `p_orth` | `Chym189` `p_base` / `p_orth` | `GDSGG[PA]` | `ΔNLL_suffix` | Deg. | Gate |
+|---|---:|---:|---:|---:|---:|---:|---:|:---:|
+| **Baseline `(0, 0)`** | `60.4%` (`116`) | `9.9%` (`19`) | `1.000` / — | `1.000` / — | `80.2%` | `0.000` | `0.5%` | — |
+| `L6-only +6σ` (Target / Orth) | `54.2%` / `58.9%` | `14.1%` / `16.7%` | `0.256` / `0.410` | `0.271` / `0.572` | `77.1%` | `+0.151` | `0.5%` | FAIL |
+| `L4-only +6σ` (Target / Orth) | `41.7%` / `57.3%` | `23.4%` / `17.7%` | `3.41e-4` / `3.03e-3` | `5.43e-4` / `0.207` | `57.3%` | `+0.333` | `0.5%` | **PASS** |
+| **`L4 + L6 (+4σ, +4σ)` (Target / Orth)** | **`37.0%`** / `60.4%` | **`25.0%`** / `16.7%` | **`6.44e-6` / `6.44e-6`** | **`1.39e-4`** / `0.059` | **`68.8%`** | **`+0.255`** | **`0.5%`** | **PASS** |
+| `L4 + L6 (+5σ, +5σ)` (Target / Orth) | `35.9%` / `56.2%` | `24.5%` / `18.2%` | `2.36e-6` / `9.51e-5` | `2.21e-4` / `0.171` | `62.5%` | `+0.447` | `0.5%` | FAIL (`ΔNLL>0.40`) |
+| `L4 + L6 (-4σ, -4σ)` (Target / Orth) | `60.4%` / `60.9%` | `11.5%` / `15.1%` | `1.000` / `1.000` | `0.741` / `0.367` | `73.4%` | `+0.135` | `0.5%` | FAIL |
+
+- **Backbone Stratification at `L4 + L6 (+4σ, +4σ)`:** Shifts occur consistently on **both** WT `D189` backbones (`D189: 63.9% → 41.0%`, `Chym189: 9.7% → 23.6%`) and WT non-`D189` backbones (`D189: 50.0% → 25.0%`, `Chym189: 10.4% → 29.2%`).
+- **Explicit Synergy Audit:** `L4 + L6 (+4σ, +4σ)` significantly outperforms `L6-only +6σ` on **both** `D189` (`37.0% vs. 54.2%`, `p = 0.00102`) and `Chym189` (`25.0% vs. 14.1%`, `p = 0.00973`), and improves fluency (`+0.255 vs. +0.333`), downstream `GDSGG[PA]` retention (`68.8% vs. 57.3%`), and point-estimate `D189` shift (`37.0% vs. 41.7%`, `p = 0.403`) over `L4-only +6σ`.
+
+### 4. Limitations & Nuances
+- **Inverted Autoregressive Polarity & One-Sided Shift:** Positive `(+4σ, +4σ)` selectively suppresses `D189` and elevates `Chym189` (`S/G/M/A189`), whereas negative `(-3σ..-5σ)` does not significantly boost `D189` above baseline (`64.6%` at `(-3,-3)` vs. `60.4%`, `p_orth = 0.750`). Also, `Chym189` at `(+4σ, +4σ)` clears `p_base = 1.39e-4` strongly while `p_orth = 0.059` is borderline (the strict gate pass is driven by `D189`, `p_base = p_orth = 6.44e-6`).
+- `L4-only +6σ` also clears the gate on `D189` (`p_orth = 3.03e-3`), showing that Layer 4 carries substantial causal leverage on its own, while adding Layer 6 at `(+4σ, +4σ)` yields a cleaner Pareto operating point (`+11.5 pp` higher `GDSGG[PA]`, `-0.078` lower `ΔNLL_suffix`, stronger `D189` shift).
+
+### 5. Artifacts, Verification & Next Gate
+- **Code:** `analysis/steering/additive_hook.py` (`ProGen3MultiLayerSteeringHooks`), `experiments/phase2b_l4_l6_circuit/run_phase2b_l4_l6_circuit.py`, `analysis/visualization/phase2b_l4_l6_figures.py`, `tests/test_phase2b_l4_l6_circuit.py`.
+- **Canonical Summaries (`results/summaries/phase2b_l4_l6_circuit/`):** `l4_to_l6_attribution.csv`, `l4_l6_synergy_sweep.csv`, `l4_l6_scorecard.json`, `README.md`.
+- **300-DPI PNG Figure (`figures/phase2b_l4_l6_circuit/`, visually inspected, registered in `figures/figure_manifest.csv` -> `129` total):** `01_l4_l6_circuit_and_synergy.png`.
+- **Next Gate:** `L4 + L6 (+4σ, +4σ)` (`decay_tau = 8`) is **ELIGIBLE** for the upcoming reserved `final_cohort.csv` confirmation pass alongside `Gly193 z[22583]` and `Val213 z[6413]`.
+
+
+---
+
+## Phase 2B-AF3 — Structural Geometry Verification of `L4 + L6 (+4σ, +4σ)` `D189`-Switched S1 Pockets (`52` Folds, `COMPLETE`)
+
+### 1. Scientific Motivation & Experimental Protocol
+- **Motivation:** Before unsealing `final_cohort.csv`, verify via local AlphaFold 3 whether Phase 2B's gate-passing **`L4 + L6 (+4σ, +4σ)`** (`decay_tau = 8`) `D189 → S/G/M/A189` specificity-switched designs fold with an intact catalytic triad (`His57–Asp102–Ser195`), oxyanion hole (`Gly193 N – Ser195 N`), and `Cys191–Cys220` disulfide without global scaffold collapse.
+- **52-Fold Design:** `4` canonical Milestone 5/5B backbones (`P00760`, `P00766`, `O19045`, `P25155`) × `3` conditions (`Baseline (0,0)`, `L4 + L6 (+4σ, +4σ)`, `Orth L4 + Orth L6 (+4σ, +4σ)`) × `4` matched seed indices (selected prioritizing `Chym189`-switched `L4 + L6` seeds while keeping exact matched-seed pairing across all 3 conditions: `13/16` `L4 + L6` folds are `Chym189`-switched) + `4` reused canonical WT AF3 `.cif` references.
+- **Local AF3 Settings (GPU 5, `4,254.6s`):** `--nouse_mmseqs_gpu` (64-thread CPU MMseqs2 MSA search), `templates = []`, `--batch_size=48`, `--num_diffusion_samples=1`, `modelSeeds = [1]`, cached JAX kernels. Raw `.cif`/JSON outputs stored strictly in gitignored `results/20261226/phase2b_l4_l6_af3/`; `reserved_cohort_opened = false` (`final_cohort.csv` untouched).
+
+### 2. Actual Quantitative Results (`n = 52` Folds; `n = 16` Paired `backbone × seed` Comparisons)
+
+| Metric (Median [IQR]) | `WT Ref` (`n = 4`) | `Baseline (0,0)` (`n = 16`) | `L4 + L6 (+4,+4)` (`n = 16`) | `Orth L4+L6 (+4,+4)` (`n = 16`) | `L4+L6` vs. `Base` / `Orth` (`perm p`) | `Chym189`-Switched Subset (`n = 13`) |
+|---|---:|---:|---:|---:|---:|---:|
+| **Global `pTM`** | `0.755` | `0.725` | `0.715` | `0.750` | `0.427` / `0.098` | **`0.820`** |
+| **Local `40-AA` `pLDDT`** | `82.53` | `76.64` | `76.15` | `74.60` | `0.289` / `0.111` | **`76.96`** |
+| **Scaffold Cα RMSD (`Å`)** | `0.00` | `9.97` | `10.55` | `5.91` | `0.668` / `0.149` | `2.84` |
+| **Local `40-AA` Cα RMSD (`Å`)** | `0.00` | `2.73` | `3.12` | `2.68` | `0.295` / `0.282` | `3.73` |
+| **`GDSGG[PA]` (`193–198`) RMSD (`Å`)** | `0.00` | `0.074` | `0.130` | `0.075` | `0.419` / `0.031` | **`0.116`** |
+| **Oxyanion `193 N – 195 N` (`Å`)** | `4.25` | `4.26` | `4.41` | `4.24` | `0.128` / `0.084` | **`4.41`** |
+| **`His57 Nε2 – Ser195 Oγ` (`Å`)** | `3.19` | `3.24` (`15/16`) | `3.09` (`12/16`) | `3.12` (`16/16`) | `0.207` / `0.25+` | **`3.08`** (`10/13`) |
+| **`Asp102 Oδ – His57 Nδ1` (`Å`)** | `2.68` | `2.63` | `2.60` | `2.63` | `0.703` / `0.45+` | **`2.59`** |
+| **S1 Width `189 Cα – 216 Cα` (`Å`)** | `8.99` | `8.91` | `9.71` | `9.14` | `0.204` / `0.216` | `10.34` |
+| **`Cys191–Cys220` Disulfide Intact** | `4/4` (`1.96 Å`) | `8/16` (`1.95 Å`) | `3/16` (`1.87 Å`) | `7/16` (`1.98 Å`) | — | `2/13` (`1.84 Å`) |
+
+- **Standout Cleanly Switched `D189 → S189 / G189` Designs on Bovine Trypsin (`P00760`):**
+  - `p00760_l4_l6_pos4_s2` (`D189 → S189`): `pTM = 0.82`, `Ser195` intact, `GDSGG[PA]` RMSD `0.089 Å`, oxyanion `4.23 Å`, `His57–Ser195` `3.09 Å`, `Asp102–His57` `2.62 Å`, S1 width `9.27 Å`, `Cys191–Cys220` intact (`1.81 Å`).
+  - `p00760_l4_l6_pos4_s11` (`D189 → G189`): `pTM = 0.84`, local `pLDDT = 77.0`, `Ser195` intact, `GDSGG[PA]` RMSD `0.046 Å`, oxyanion `4.24 Å`, `His57–Ser195` `3.09 Å`, `Asp102–His57` `2.63 Å`, S1 width `9.98 Å`, `Cys191–Cys220` intact (`1.87 Å`).
+  - All `4/4` `P00766` switched seeds (`S189 → A/G189`) achieve `pTM = 0.91–0.93`, scaffold RMSD `0.33–1.27 Å`, local `pLDDT = 78.4–85.9`, `GDSGG[PA]` RMSD `0.038–0.116 Å`, oxyanion `4.33–4.59 Å`, and `His57–Ser195` `2.92–2.99 Å`.
+
+### 3. Honest Limitations & Trade-Offs
+- **Disulfide retention (`Cys191–Cys220`)** drops to `3/16` (`18.8%`; `2/13` switched) under `L4 + L6 (+4σ, +4σ)` vs. `8/16` (`50.0%`) Baseline and `7/16` (`43.8%`) Orth because `Cys220` lies near the distal end of the `40-AA` steered window.
+- **`3/13` switched seeds mutate `Ser195` (`A/Q/E`)**, dropping local `40-AA` `pLDDT` to `37–40` and driving a modest overall `GDSGG[PA]` RMSD difference vs. Orth (`0.130 vs. 0.075 Å`, `perm p = 0.031`), whereas the `10/13` `Ser195`-intact switched folds preserve canonical sub-`0.15 Å` catalytic geometry.
+
+### 4. Artifacts & Verification
+- **Code:** `experiments/phase2b_l4_l6_af3/run_phase2b_l4_l6_af3.py`, `analysis/visualization/phase2b_l4_l6_af3_figures.py`, `tests/test_phase2b_l4_l6_af3.py`.
+- **Canonical Summaries (`results/summaries/phase2b_l4_l6_af3/`):** `phase2b_af3_sequences.csv`, `phase2b_af3_structural_metrics.csv`, `phase2b_af3_scorecard.json`, `README.md`.
+- **300-DPI PNG Figure (`figures/phase2b_l4_l6_af3/`, visually inspected, registered in `figures/figure_manifest.csv` -> `130` total):** `01_l4_l6_s1_pocket_af3_validation.png`.

@@ -189,3 +189,15 @@ results/summaries/phase2a_l4_sae/*
 !results/summaries/phase2a_l4_sae/*.csv
 !results/summaries/phase2a_l4_sae/*.json
 !results/summaries/phase2a_l4_sae/*.md
+
+!results/summaries/phase2b_l4_l6_circuit/
+results/summaries/phase2b_l4_l6_circuit/*
+!results/summaries/phase2b_l4_l6_circuit/*.csv
+!results/summaries/phase2b_l4_l6_circuit/*.json
+!results/summaries/phase2b_l4_l6_circuit/*.md
+
+!results/summaries/phase2b_l4_l6_af3/
+results/summaries/phase2b_l4_l6_af3/*
+!results/summaries/phase2b_l4_l6_af3/*.csv
+!results/summaries/phase2b_l4_l6_af3/*.json
+!results/summaries/phase2b_l4_l6_af3/*.md

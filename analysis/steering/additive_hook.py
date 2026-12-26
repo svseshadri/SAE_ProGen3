@@ -397,6 +397,61 @@ class ProGen3AdditiveSteeringHook:
         }
 
 
+class ProGen3MultiLayerSteeringHooks:
+    """Context manager attaching simultaneous canonical additive steering hooks at distinct layers.
+
+    Designed for multi-layer (e.g., L4 hidden_index=4 + L6 hidden_index=6) teacher-forced
+    and strict B=1 KV-cache autoregressive generation. Enforces distinct hidden indices and
+    synchronized step_offset tracking across all attached hooks.
+    """
+
+    def __init__(self, hooks: list[ProGen3AdditiveSteeringHook]) -> None:
+        if not hooks:
+            raise ValueError("ProGen3MultiLayerSteeringHooks requires at least one hook.")
+        seen_layers: set[int] = set()
+        for h in hooks:
+            if h.config.hidden_index in seen_layers:
+                raise ValueError(
+                    f"Duplicate hidden_index={h.config.hidden_index} in multi-layer hook stack."
+                )
+            seen_layers.add(h.config.hidden_index)
+        self.hooks = list(hooks)
+
+    def reset_state(self) -> None:
+        for h in self.hooks:
+            h.reset_state()
+
+    def set_step_offset(self, offset: int) -> None:
+        for h in self.hooks:
+            h.step_offset = int(offset)
+
+    def __enter__(self) -> "ProGen3MultiLayerSteeringHooks":
+        entered: list[ProGen3AdditiveSteeringHook] = []
+        try:
+            for h in self.hooks:
+                h.__enter__()
+                entered.append(h)
+        except Exception:
+            for h in reversed(entered):
+                h.__exit__(None, None, None)
+            raise
+        return self
+
+    def __exit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
+        for h in reversed(self.hooks):
+            h.__exit__(exc_type, exc_val, exc_tb)
+
+    def summary(self) -> dict[str, Any]:
+        per_layer = [h.summary() for h in self.hooks]
+        return {
+            "n_layers": len(per_layer),
+            "hidden_indices": [p["hidden_index"] for p in per_layer],
+            "max_abs_delta_z": max((p["max_abs_delta_z"] for p in per_layer), default=0.0),
+            "max_abs_delta_h": max((p["max_abs_delta_h"] for p in per_layer), default=0.0),
+            "layers": per_layer,
+        }
+
+
 @torch.inference_mode()
 def verify_hook_boundary_equivalence(
     model: nn.Module,
