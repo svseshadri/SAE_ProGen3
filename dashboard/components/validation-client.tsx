@@ -8,8 +8,16 @@ import { Gly193PocketComparator } from "@/components/gly193-pocket-comparator";
 import { Milestone5ConditionCharts } from "@/components/milestone5-condition-charts";
 import { Val213StrandComparator } from "@/components/val213-strand-comparator";
 import { Milestone5bCharts } from "@/components/milestone5b-charts";
+import { Phase2ValidationSections } from "@/components/phase2-validation-sections";
 import { fmtFixed, fmtPct } from "@/lib/format";
-import type { Milestone5Gly193Data, Milestone5bVal213Data } from "@/lib/schemas";
+import type {
+  Milestone5Gly193Data,
+  Milestone5bVal213Data,
+  Milestone5cPgvytkData,
+  Milestone5dS1MultilatentData,
+  Phase2aL4SaeData,
+  Phase2bL4L6Data,
+} from "@/lib/schemas";
 
 type AnyRow = Record<string, unknown>;
 
@@ -47,10 +55,18 @@ export function ValidationClient({
   data,
   milestone5 = null,
   milestone5b = null,
+  milestone5c = null,
+  milestone5d = null,
+  phase2a = null,
+  phase2b = null,
 }: {
   data: ValidationBundle;
   milestone5?: Milestone5Gly193Data | null;
   milestone5b?: Milestone5bVal213Data | null;
+  milestone5c?: Milestone5cPgvytkData | null;
+  milestone5d?: Milestone5dS1MultilatentData | null;
+  phase2a?: Phase2aL4SaeData | null;
+  phase2b?: Phase2bL4L6Data | null;
 }) {
   // Q1A: Multi-scale recovery across models (Residue / Motif / Domain / Global)
   const scaleRecoveryOption = useMemo<echarts.EChartsOption>(() => {
@@ -680,6 +696,14 @@ export function ValidationClient({
           </div>
         </section>
       )}
+
+      {/* MILESTONES 5C/5D + PHASE 2A/2B/2B-AF3 */}
+      <Phase2ValidationSections
+        milestone5c={milestone5c}
+        milestone5d={milestone5d}
+        phase2a={phase2a}
+        phase2b={phase2b}
+      />
     </div>
   );
 }

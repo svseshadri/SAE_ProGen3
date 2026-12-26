@@ -373,6 +373,9 @@ export const Milestone5StructureRecordSchema = z.object({
   ser195_1idx: z.number().int(),
   window_start_1idx: z.number().int(),
   window_end_1idx: z.number().int(),
+  window_start: z.number().int(),
+  window_end: z.number().int(),
+  window_sequence: z.string(),
   cif_rel_path: z.string(),
   cif_available: z.boolean(),
 });
@@ -473,6 +476,9 @@ export const Milestone5bStructureRecordSchema = z.object({
   cys220_1idx: z.number().int(),
   window_start_1idx: z.number().int(),
   window_end_1idx: z.number().int(),
+  window_start: z.number().int(),
+  window_end: z.number().int(),
+  window_sequence: z.string(),
   cif_rel_path: z.string(),
   cif_available: z.boolean(),
 });
@@ -501,3 +507,101 @@ export const Milestone5bVal213DataSchema = z.object({
 });
 
 export type Milestone5bVal213Data = z.infer<typeof Milestone5bVal213DataSchema>;
+
+export const Milestone5cPgvytkDataSchema = z.object({
+  milestone: z.string(),
+  target_latent_id: z.number().int(),
+  target_latent: z.string(),
+  observational_m3b_r: z.number(),
+  scorecard: z.record(z.string(), z.unknown()),
+  dose_sweep: z.array(z.record(z.string(), z.unknown())),
+});
+export type Milestone5cPgvytkData = z.infer<typeof Milestone5cPgvytkDataSchema>;
+
+export const Milestone5dS1MultilatentDataSchema = z.object({
+  milestone: z.string(),
+  cluster_latent_ids: z.array(z.number().int()),
+  scorecard: z.record(z.string(), z.unknown()),
+  dose_schedule_sweep: z.array(z.record(z.string(), z.unknown())),
+});
+export type Milestone5dS1MultilatentData = z.infer<typeof Milestone5dS1MultilatentDataSchema>;
+
+export const Phase2aL4SaeDataSchema = z.object({
+  milestone: z.string(),
+  hidden_index: z.number().int(),
+  scorecard: z.record(z.string(), z.unknown()),
+  training_metrics: z.array(z.record(z.string(), z.unknown())),
+  top_candidates: z.array(z.record(z.string(), z.unknown())),
+});
+export type Phase2aL4SaeData = z.infer<typeof Phase2aL4SaeDataSchema>;
+
+export const Phase2bStructureRecordSchema = z.object({
+  structure_id: z.string(),
+  accession: z.string(),
+  condition: z.string(),
+  seed_idx: z.number().int(),
+  pair_slot: z.number().int(),
+  wt_aa189: z.string(),
+  completion_aa189: z.string(),
+  aligned_res189_aa: z.string(),
+  pos189_class: z.string(),
+  is_d189_to_chym189_switch: z.boolean(),
+  has_gdsggp: z.boolean(),
+  has_swg: z.boolean(),
+  res57_aa: z.string(),
+  res102_aa: z.string(),
+  res193_aa: z.string(),
+  res195_aa: z.string(),
+  aligned_res191_aa: z.string(),
+  aligned_res216_aa: z.string(),
+  aligned_res220_aa: z.string(),
+  cys191_c220_intact: z.boolean(),
+  ptm: z.number().nullable(),
+  ranking_score: z.number().nullable(),
+  global_plddt: z.number().nullable(),
+  local_40aa_plddt: z.number().nullable(),
+  scaffold_ca_rmsd_wt_a: z.number().nullable(),
+  local_40aa_ca_rmsd_wt_a: z.number().nullable(),
+  gdsggp_193_198_ca_rmsd_wt_a: z.number().nullable(),
+  oxyanion_n193_n195_dist_a: z.number().nullable(),
+  his57_ne2_ser195_og_dist_a: z.number().nullable(),
+  asp102_od_his57_nd1_dist_a: z.number().nullable(),
+  s1_width_189ca_216ca_a: z.number().nullable(),
+  disulfide_c191_c220_sg_a: z.number().nullable(),
+  his57_1idx: z.number().int(),
+  asp102_1idx: z.number().int(),
+  pos189_1idx: z.number().int(),
+  cys191_1idx: z.number().int(),
+  gly193_1idx: z.number().int(),
+  ser195_1idx: z.number().int(),
+  gly216_1idx: z.number().int(),
+  cys220_1idx: z.number().int(),
+  window_start_1idx: z.number().int(),
+  window_end_1idx: z.number().int(),
+  window_start: z.number().int(),
+  window_end: z.number().int(),
+  window_sequence: z.string(),
+  completion_40aa: z.string(),
+  cif_rel_path: z.string(),
+  cif_available: z.boolean(),
+});
+export type Phase2bStructureRecord = z.infer<typeof Phase2bStructureRecordSchema>;
+
+export const Phase2bBackboneMetaSchema = z.object({
+  accession: z.string(),
+  label: z.string(),
+  short_label: z.string(),
+  wt_aa189: z.string(),
+  domain_note: z.string(),
+});
+
+export const Phase2bL4L6DataSchema = z.object({
+  milestone: z.string(),
+  circuit_scorecard: z.record(z.string(), z.unknown()),
+  attribution: z.array(z.record(z.string(), z.unknown())),
+  synergy_sweep: z.array(z.record(z.string(), z.unknown())),
+  af3_scorecard: z.record(z.string(), z.unknown()),
+  backbones: z.array(Phase2bBackboneMetaSchema),
+  structures: z.array(Phase2bStructureRecordSchema),
+});
+export type Phase2bL4L6Data = z.infer<typeof Phase2bL4L6DataSchema>;

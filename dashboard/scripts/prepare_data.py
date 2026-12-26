@@ -399,6 +399,119 @@ def main() -> None:
         "Target +/-8s vs Orthogonal +/-8s & alpha=0 paired permutation and MWU p-values across SWG216 & disulfide metrics",
         row_count=6,
     )
+    # Milestone 5C — PGVYTK z[24707] Gated Frontier (Negative Control)
+    p_m5c_sweep = reg(
+        "results/summaries/milestone5c_pgvytk_af3/pgvytk_frontier_dose_sweep.csv",
+        "Milestone 5C Stage 1 PGVYTK z[24707] C-Terminal Frontier",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "12 zero-overlap S1A backbones x 16 samples = 192/cond across -12s..+12s (cutpoint before Pro225, +25 AA)",
+        "PGVYTK consensus rate, EOS rate, Fisher p vs base & orth, Delta-Flu, Delta-NLL_suffix, degeneracy",
+    )
+    p_m5c_sc = reg(
+        "results/summaries/milestone5c_pgvytk_af3/pgvytk_frontier_scorecard.json",
+        "Milestone 5C Stage 1 PGVYTK z[24707] Automatic Gate Scorecard",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "Preregistered Stage 1 gate failed (+12s p_orth=0.0341 > 0.01); Stage 2 AF3 cleanly skipped",
+        "gate_passed=false, verdict=STAGE1_GATE_FAILED_NO_DIRECTIONAL_PASS",
+        row_count=1,
+    )
+    # Milestone 5D — Multi-Latent Layer 6 S1-Pocket Diagnostic
+    p_m5d_sweep = reg(
+        "results/summaries/milestone5d_s1_multilatent/s1_multilatent_dose_schedule_sweep.csv",
+        "Milestone 5D Multi-Latent Layer 6 S1-Pocket Decay vs Constant Sweep",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "12 zero-overlap S1A backbones x 16 samples = 192/cond across decay_tau=8 vs constant (z[4021,13078,21821,17315])",
+        "Aligned D189 & Chym189 rates, GDSGG[PA], SWG, Delta-NLL_suffix, Fisher p vs base & orth",
+    )
+    p_m5d_sc = reg(
+        "results/summaries/milestone5d_s1_multilatent/s1_multilatent_scorecard.json",
+        "Milestone 5D Multi-Latent Layer 6 S1-Pocket Scorecard",
+        "m2a_s1a10_fullseq_auxk",
+        "137",
+        "0/8 passed (all D189 p_orth >= 0.307); closes single-layer L6 S1-pocket specificity steering",
+        "verdict=FAIL_CLOSE_SINGLE_LAYER_L6_S1_POCKET, decay_tau=8 fluency validation",
+        row_count=1,
+    )
+    # Phase 2A — Matched Layer 4 seed 137 TopKSAE
+    p_p2a_metrics = reg(
+        "results/summaries/phase2a_l4_sae/l4_sae_training_metrics.csv",
+        "Phase 2A Layer 4 TopKSAE (seed 137) Training & Validation Trajectory",
+        "l4_s1a10_fullseq_auxk_seed137",
+        "137",
+        "0..268.4M full-sequence [0..L+3] tokens (90% benign / 10% S1A), strict B=1 extraction",
+        "normalized_reconstruction_mse, auxk_loss, dead_latent_fraction_auxk, val_fvu, val_r2, utilization",
+    )
+    p_p2a_sc = reg(
+        "results/summaries/phase2a_l4_sae/l4_sae_fidelity_scorecard.json",
+        "Phase 2A Layer 4 TopKSAE Fidelity & Zero-Ablation CE Recovery Scorecard",
+        "l4_s1a10_fullseq_auxk_seed137",
+        "137",
+        "benign_val_256 & s1a_val_256 vs Layer 6 seed 137 reference + fast M3B screen summary",
+        "R2, cosine, CE loss recovered, KL, Top-1, utilization, exact 0.0 invariants, reserved_cohort_opened=false",
+        row_count=1,
+    )
+    p_p2a_cands = reg(
+        "results/summaries/phase2a_l4_sae/l4_m3b_s1a_top_candidates.csv",
+        "Phase 2A Layer 4 Top 50 M3B S1A & Tryp-vs-Chym Candidates",
+        "l4_s1a10_fullseq_auxk_seed137",
+        "137",
+        "Top 25 S1A-selective + top 25 Cutpoint 2 (pos 184-195) D189 vs S/G/M/A189 candidates on M3B",
+        "s1a_auroc, d189_vs_sgma189_r, d189_vs_sgma189_q_bh, modal_peak_chym_pos_184_195, val512_sigma_active",
+    )
+    # Phase 2B & 2B-AF3 — L4 -> L6 Attribution, Dual-Layer Synergy & 52-Fold AF3 Verification
+    p_p2b_attr = reg(
+        "results/summaries/phase2b_l4_l6_circuit/l4_to_l6_attribution.csv",
+        "Phase 2B Stage 1 Balanced L4 -> L6 Teacher-Forced Causal Attribution",
+        "l4_s1a10_fullseq_auxk_seed137 + m2a_s1a10_fullseq_auxk (seed 137)",
+        "137",
+        "Class-balanced 12 D189 vs 12 Chym189 M3B panel across 40 Layer 4 candidates (+/-4s Cutpoint 2)",
+        "Antisymmetric L4->L6 transfer onto z[4021,13078,21821,17315], sign consistency, top-4 L4 drivers",
+    )
+    p_p2b_sweep = reg(
+        "results/summaries/phase2b_l4_l6_circuit/l4_l6_synergy_sweep.csv",
+        "Phase 2B Stage 2 Dual-Layer (L4 + L6) 2x2 Cutpoint 2 Synergy Sweep",
+        "l4_s1a10_fullseq_auxk_seed137 + m2a_s1a10_fullseq_auxk (seed 137)",
+        "137",
+        "25 conditions x 192 strict B=1 completions (decay_tau=8) across Baseline, L4-only, L6-only, L4+L6 & Orth",
+        "Aligned D189 & Chym189 rates, GDSGG[PA], SWG, Delta-NLL_suffix, Fisher p vs base & orth",
+    )
+    p_p2b_sc = reg(
+        "results/summaries/phase2b_l4_l6_circuit/l4_l6_scorecard.json",
+        "Phase 2B Dual-Layer (L4 + L6) Decision Gate & Synergy Scorecard",
+        "l4_s1a10_fullseq_auxk_seed137 + m2a_s1a10_fullseq_auxk (seed 137)",
+        "137",
+        "PASS_L4_L6_ELIGIBLE_FOR_FINAL_COHORT at (+4s, +4s) (D189 60.4% -> 37.0%, p=6.44e-6)",
+        "dual_layer_gate_passed, synergy_checks, dual_layer_zero_delta invariants",
+        row_count=1,
+    )
+    p_p2b_af3_seqs = reg(
+        "results/summaries/phase2b_l4_l6_af3/phase2b_af3_sequences.csv",
+        "Phase 2B-AF3 52-Fold Full-Length Assembled S1-Pocket Sequences",
+        "l4_s1a10_fullseq_auxk_seed137 + m2a_s1a10_fullseq_auxk (seed 137)",
+        "137",
+        "4 backbones (P00760, P00766, O19045, P25155) x 3 conditions x 4 matched seeds + 4 WT refs (52 total)",
+        "Full-length spliced sequences (40-AA Cutpoint 2 window), pos189_class, Chym189-switch flag",
+    )
+    p_p2b_af3_metrics = reg(
+        "results/summaries/phase2b_l4_l6_af3/phase2b_af3_structural_metrics.csv",
+        "Phase 2B-AF3 52-Fold AlphaFold 3 Structural Geometry Metrics",
+        "l4_s1a10_fullseq_auxk_seed137 + m2a_s1a10_fullseq_auxk (seed 137)",
+        "137",
+        "52 MSA-only AF3 folds (48 new + 4 reused WT refs, templates=[])",
+        "pTM, global/local 40-AA pLDDT, scaffold/local/GDSGG[PA] RMSD, triad, oxyanion, S1 width, Cys191-Cys220",
+    )
+    p_p2b_af3_sc = reg(
+        "results/summaries/phase2b_l4_l6_af3/phase2b_af3_scorecard.json",
+        "Phase 2B-AF3 Structural Verification Scorecard & Switched-Subset Table",
+        "l4_s1a10_fullseq_auxk_seed137 + m2a_s1a10_fullseq_auxk (seed 137)",
+        "137",
+        "Condition medians/IQRs, n=16 paired permutation/MWU tests, 13-fold Chym189-switched sub-table",
+        "Intact fold/triad on 10/13 clean switches, Cys191-Cys220 disulfide retention trade-off",
+        row_count=1,
+    )
     p_gf_fdose = reg(
         "results/summaries/milestone4_gate_f/gate_f_frontier_dose_sweep.csv",
         "Milestone 4 (Gate F Follow-Up Exp A) Higher-Dose AR Frontier (-16s..+16s, Strict B=1)",
@@ -1292,6 +1405,9 @@ def main() -> None:
                 "ser195_1idx": s195_u0 + 1,
                 "window_start_1idx": cut_u0 + 1,
                 "window_end_1idx": cut_u0 + 35,
+                "window_start": cut_u0 + 1,
+                "window_end": cut_u0 + 35,
+                "window_sequence": str(sr["completion_35aa"]),
                 "cif_rel_path": cif_rel,
                 "cif_available": bool(cif_abs.exists()),
             })
@@ -1411,6 +1527,9 @@ def main() -> None:
                 "cys220_1idx": c220_u0 + 1,
                 "window_start_1idx": cut_u0 + 1,
                 "window_end_1idx": cut_u0 + 25,
+                "window_start": cut_u0 + 1,
+                "window_end": cut_u0 + 25,
+                "window_sequence": str(sr["completion_25aa"]),
                 "cif_rel_path": cif_rel,
                 "cif_available": bool(cif_abs.exists()),
             })
@@ -1452,6 +1571,210 @@ def main() -> None:
         print(
             f"  [M5B] Wrote dashboard/.generated/milestone5b_val213.json "
             f"({len(m5b_structures)} folds, {sum(1 for x in m5b_structures if x['cif_available'])} local .cif available)",
+            flush=True,
+        )
+
+    # ------------------------------------------------------------------
+    # 9. Milestone 5C — PGVYTK z[24707] Frontier Gate (Negative Control)
+    # ------------------------------------------------------------------
+    m5c_payload: dict[str, Any] | None = None
+    if p_m5c_sweep.exists() and p_m5c_sc.exists():
+        m5c_df = pd.read_csv(p_m5c_sweep)
+        m5c_sc_obj = json.loads(p_m5c_sc.read_text())
+        m5c_payload = {
+            "milestone": "Milestone 5C — PGVYTK z[24707] Gated C-Terminal Frontier",
+            "target_latent_id": 24707,
+            "target_latent": "PGVYTK z[24707] (Layer 6, seed 137)",
+            "observational_m3b_r": 0.9571,
+            "scorecard": m5c_sc_obj,
+            "dose_sweep": df_to_clean_records(m5c_df, 5),
+        }
+        (OUT_DIR / "milestone5c_pgvytk.json").write_text(json.dumps(m5c_payload, indent=2))
+        print(f"  [M5C] Wrote dashboard/.generated/milestone5c_pgvytk.json ({len(m5c_df)} dose rows)", flush=True)
+
+    # ------------------------------------------------------------------
+    # 10. Milestone 5D — Multi-Latent Layer 6 S1-Pocket Diagnostic
+    # ------------------------------------------------------------------
+    m5d_payload: dict[str, Any] | None = None
+    if p_m5d_sweep.exists() and p_m5d_sc.exists():
+        m5d_df = pd.read_csv(p_m5d_sweep)
+        m5d_sc_obj = json.loads(p_m5d_sc.read_text())
+        m5d_payload = {
+            "milestone": "Milestone 5D — Multi-Latent Layer 6 S1-Pocket Decay vs. Constant Diagnostic",
+            "cluster_latent_ids": [4021, 13078, 21821, 17315],
+            "scorecard": m5d_sc_obj,
+            "dose_schedule_sweep": df_to_clean_records(m5d_df, 5),
+        }
+        (OUT_DIR / "milestone5d_s1_multilatent.json").write_text(json.dumps(m5d_payload, indent=2))
+        print(f"  [M5D] Wrote dashboard/.generated/milestone5d_s1_multilatent.json ({len(m5d_df)} rows)", flush=True)
+
+    # ------------------------------------------------------------------
+    # 11. Phase 2A — Matched Layer 4 seed 137 TopKSAE
+    # ------------------------------------------------------------------
+    p2a_payload: dict[str, Any] | None = None
+    if p_p2a_metrics.exists() and p_p2a_sc.exists() and p_p2a_cands.exists():
+        p2a_mdf = pd.read_csv(p_p2a_metrics)
+        p2a_sc_obj = json.loads(p_p2a_sc.read_text())
+        p2a_cdf = pd.read_csv(p_p2a_cands)
+        p2a_payload = {
+            "milestone": "Phase 2A — ProGen-3 Layer 4 TopKSAE (seed 137, 32K-D, TopK=32, AuxK)",
+            "hidden_index": 4,
+            "scorecard": p2a_sc_obj,
+            "training_metrics": df_to_clean_records(p2a_mdf, 5),
+            "top_candidates": df_to_clean_records(p2a_cdf, 5),
+        }
+        (OUT_DIR / "phase2a_l4_sae.json").write_text(json.dumps(p2a_payload, indent=2))
+        print(
+            f"  [P2A] Wrote dashboard/.generated/phase2a_l4_sae.json "
+            f"({len(p2a_mdf)} trajectory rows, {len(p2a_cdf)} M3B candidates)",
+            flush=True,
+        )
+
+    # ------------------------------------------------------------------
+    # 12. Phase 2B & 2B-AF3 — L4 + L6 Circuit Synergy & 52-Fold AF3
+    # ------------------------------------------------------------------
+    p2b_payload: dict[str, Any] | None = None
+    if (
+        p_p2b_attr.exists()
+        and p_p2b_sweep.exists()
+        and p_p2b_sc.exists()
+        and p_p2b_af3_seqs.exists()
+        and p_p2b_af3_metrics.exists()
+        and p_p2b_af3_sc.exists()
+    ):
+        p2b_attr_df = pd.read_csv(p_p2b_attr)
+        p2b_sweep_df = pd.read_csv(p_p2b_sweep)
+        p2b_sc_obj = json.loads(p_p2b_sc.read_text())
+        p2b_af3_seq_df = pd.read_csv(p_p2b_af3_seqs)
+        p2b_af3_met_df = pd.read_csv(p_p2b_af3_metrics)
+        p2b_af3_sc_obj = json.loads(p_p2b_af3_sc.read_text())
+
+        p2b_seq_map = {str(r["seq_id"]): r for _, r in p2b_af3_seq_df.iterrows()}
+
+        # Exact 1-indexed catalytic & S1-pocket anchors per backbone (consistent with M5/M5B)
+        p2b_anchor_map: dict[str, dict[str, int]] = {
+            "P00760": {"his57": 41, "asp102": 85, "pos184": 166, "pos189": 171, "cys191": 173, "gly193": 175, "ser195": 177, "gly216": 195, "cys220": 199},
+            "P00766": {"his57": 57, "asp102": 102, "pos184": 184, "pos189": 189, "cys191": 191, "gly193": 193, "ser195": 195, "gly216": 216, "cys220": 220},
+            "O19045": {"his57": 291, "asp102": 337, "pos184": 421, "pos189": 426, "cys191": 428, "gly193": 430, "ser195": 432, "gly216": 452, "cys220": 456},
+            "P25155": {"his57": 274, "asp102": 321, "pos184": 405, "pos189": 410, "cys191": 412, "gly193": 414, "ser195": 416, "gly216": 436, "cys220": 440},
+        }
+        p2b_backbones_meta = [
+            {
+                "accession": "P00760",
+                "label": "Bovine Cationic Trypsinogen (P00760)",
+                "short_label": "P00760 · Trypsin (WT D189)",
+                "wt_aa189": "D",
+                "domain_note": "Single-domain Trypsin (PDB 1S0Q); standout D189→S189 (s2) and D189→G189 (s11) designs retain intact triad, oxyanion hole, and Cys191–Cys220 disulfide.",
+            },
+            {
+                "accession": "P00766",
+                "label": "Bovine Chymotrypsinogen A (P00766)",
+                "short_label": "P00766 · Chymotrypsin (WT S189)",
+                "wt_aa189": "S",
+                "domain_note": "Single-domain Chymotrypsin (PDB 4CHA); all 4/4 L4+L6 seeds achieve pTM 0.91–0.93 and scaffold RMSD 0.33–1.27 Å.",
+            },
+            {
+                "accession": "O19045",
+                "label": "Porcine Acrosin-Like S1A (O19045)",
+                "short_label": "O19045 · M3B S1A (WT D189)",
+                "wt_aa189": "D",
+                "domain_note": "Multi-domain M3B S1A (490 AA); flexible N-terminal domain drives hinge RMSD even at baseline.",
+            },
+            {
+                "accession": "P25155",
+                "label": "Reviewed M3B S1A Protease (P25155)",
+                "short_label": "P25155 · M3B S1A (WT D189)",
+                "wt_aa189": "D",
+                "domain_note": "Multi-domain M3B S1A (475 AA); flexible N-terminal domain drives hinge RMSD even at baseline.",
+            },
+        ]
+
+        p2b_structures: list[dict[str, Any]] = []
+        for _, mrow in p2b_af3_met_df.iterrows():
+            sid = str(mrow["seq_id"])
+            srow = p2b_seq_map.get(sid)
+            acc = str(mrow["accession"])
+            cut_u0 = int(srow["cut_idx_u0"]) if srow is not None else p2b_anchor_map[acc]["pos184"] - 1
+            win_start_1 = cut_u0 + 1
+            win_end_1 = cut_u0 + 40
+            anc = p2b_anchor_map[acc]
+            cif_rel = str(srow["cif_source"]) if srow is not None else ""
+            cif_abs = REPO_ROOT / cif_rel if cif_rel else None
+            p2b_structures.append(
+                {
+                    "structure_id": sid,
+                    "accession": acc,
+                    "condition": str(mrow["condition"]),
+                    "seed_idx": int(mrow["seed_idx"]),
+                    "pair_slot": int(srow["pair_slot"]) if (srow is not None and pd.notna(srow.get("pair_slot"))) else -1,
+                    "wt_aa189": str(mrow["wt_aa189"]),
+                    "completion_aa189": clean_str(mrow.get("completion_aa189")) or "",
+                    "aligned_res189_aa": clean_str(mrow.get("aligned_res189_aa")) or "",
+                    "pos189_class": str(mrow["pos189_class"]),
+                    "is_d189_to_chym189_switch": bool(mrow["is_d189_to_chym189_switch"]),
+                    "has_gdsggp": bool(mrow["has_gdsggp"]),
+                    "has_swg": bool(mrow["has_swg"]),
+                    "res57_aa": clean_str(mrow.get("res57_aa")) or "",
+                    "res102_aa": clean_str(mrow.get("res102_aa")) or "",
+                    "res193_aa": clean_str(mrow.get("res193_aa")) or "",
+                    "res195_aa": clean_str(mrow.get("res195_aa")) or "",
+                    "aligned_res191_aa": clean_str(mrow.get("aligned_res191_aa")) or "",
+                    "aligned_res216_aa": clean_str(mrow.get("aligned_res216_aa")) or "",
+                    "aligned_res220_aa": clean_str(mrow.get("aligned_res220_aa")) or "",
+                    "cys191_c220_intact": bool(mrow["cys191_c220_intact"]),
+                    "ptm": clean_num(mrow.get("ptm"), 4),
+                    "ranking_score": clean_num(mrow.get("ranking_score"), 4),
+                    "global_plddt": clean_num(mrow.get("global_plddt"), 2),
+                    "local_40aa_plddt": clean_num(mrow.get("local_40aa_plddt"), 2),
+                    "scaffold_ca_rmsd_wt_a": clean_num(mrow.get("scaffold_ca_rmsd_wt_a"), 3),
+                    "local_40aa_ca_rmsd_wt_a": clean_num(mrow.get("local_40aa_ca_rmsd_wt_a"), 3),
+                    "gdsggp_193_198_ca_rmsd_wt_a": clean_num(mrow.get("gdsggp_193_198_ca_rmsd_wt_a"), 4),
+                    "oxyanion_n193_n195_dist_a": clean_num(mrow.get("oxyanion_n193_n195_dist_a"), 3),
+                    "his57_ne2_ser195_og_dist_a": clean_num(mrow.get("his57_ne2_ser195_og_dist_a"), 3),
+                    "asp102_od_his57_nd1_dist_a": clean_num(mrow.get("asp102_od_his57_nd1_dist_a"), 3),
+                    "s1_width_189ca_216ca_a": clean_num(mrow.get("s1_width_189ca_216ca_a"), 3),
+                    "disulfide_c191_c220_sg_a": clean_num(mrow.get("disulfide_c191_c220_sg_a"), 3),
+                    "his57_1idx": anc["his57"],
+                    "asp102_1idx": anc["asp102"],
+                    "pos189_1idx": anc["pos189"],
+                    "cys191_1idx": anc["cys191"],
+                    "gly193_1idx": anc["gly193"],
+                    "ser195_1idx": anc["ser195"],
+                    "gly216_1idx": anc["gly216"],
+                    "cys220_1idx": anc["cys220"],
+                    "window_start_1idx": win_start_1,
+                    "window_end_1idx": win_end_1,
+                    "window_start": win_start_1,
+                    "window_end": win_end_1,
+                    "window_sequence": clean_str(srow["completion_40aa"]) if srow is not None else "",
+                    "completion_40aa": clean_str(srow["completion_40aa"]) if srow is not None else "",
+                    "cif_rel_path": cif_rel,
+                    "cif_available": bool(cif_abs is not None and cif_abs.exists()),
+                }
+            )
+
+        def _sanitize_json(obj: Any) -> Any:
+            if isinstance(obj, float):
+                return obj if math.isfinite(obj) else None
+            if isinstance(obj, dict):
+                return {k: _sanitize_json(v) for k, v in obj.items()}
+            if isinstance(obj, list):
+                return [_sanitize_json(v) for v in obj]
+            return obj
+
+        p2b_payload = _sanitize_json({
+            "milestone": "Phase 2B & 2B-AF3 — L4 + L6 Circuit Synergy & 52-Fold Structural Verification",
+            "circuit_scorecard": p2b_sc_obj,
+            "attribution": df_to_clean_records(p2b_attr_df, 5),
+            "synergy_sweep": df_to_clean_records(p2b_sweep_df, 5),
+            "af3_scorecard": p2b_af3_sc_obj,
+            "backbones": p2b_backbones_meta,
+            "structures": p2b_structures,
+        })
+        (OUT_DIR / "phase2b_l4_l6.json").write_text(json.dumps(p2b_payload, indent=2, allow_nan=False))
+        print(
+            f"  [P2B] Wrote dashboard/.generated/phase2b_l4_l6.json "
+            f"({len(p2b_structures)} folds, {sum(1 for x in p2b_structures if x['cif_available'])} local .cif available)",
             flush=True,
         )
 
@@ -1506,11 +1829,28 @@ def main() -> None:
             "proteins_indexed": len(proteins_index),
             "m5_total_af3_folds": int(m5_payload["design"]["n_total_af3_structures"]) if m5_payload else 0,
             "m5b_total_af3_folds": int(m5b_payload["design"]["n_total_af3_structures"]) if m5b_payload else 0,
+            "phase2b_total_af3_folds": len(p2b_payload["structures"]) if p2b_payload else 0,
             "m5_combined_af3_folds": (
                 (int(m5_payload["design"]["n_total_af3_structures"]) if m5_payload else 0)
                 + (int(m5b_payload["design"]["n_total_af3_structures"]) if m5b_payload else 0)
+                + (len(p2b_payload["structures"]) if p2b_payload else 0)
             ),
-            "m5_validated_latents_count": (1 if m5_payload else 0) + (1 if m5b_payload else 0),
+            "m5_validated_latents_count": (1 if m5_payload else 0) + (1 if m5b_payload else 0) + (1 if p2b_payload else 0),
+            "phase2a_l4_s1a_r2": (
+                p2a_payload["scorecard"]["cohorts"]["s1a_val_256"]["full_sequence_patch"]["explained_variance_mean"]
+                if p2a_payload else None
+            ),
+            "phase2a_l4_ce_recovered_pct": (
+                round(100.0 * p2a_payload["scorecard"]["cohorts"]["s1a_val_256"]["full_sequence_patch"]["ce_loss_recovered_corpus"], 2)
+                if p2a_payload else None
+            ),
+            "phase2a_l4_dead_pct": (
+                round(100.0 * p2a_payload["scorecard"]["dictionary_health"]["val512_dead_fraction"], 3)
+                if p2a_payload else None
+            ),
+            "phase2b_d189_target_pct": 37.0,
+            "phase2b_d189_base_pct": 60.4,
+            "phase2b_d189_p_orth": 6.44e-6,
             "m5_oxyanion_target_minus8s_med_a": (
                 m5_payload["condition_summary"]["target_minus8s"]["oxyanion_n193_n195_dist_a"]["median"]
                 if m5_payload else None
@@ -1571,6 +1911,12 @@ def main() -> None:
                 "status": "COMPLETE",
                 "summary": "168 MSA-only AF3 folds across 2 independent latents: Gly193 z[22583] -8σ expands oxyanion 193N–195N (6.10 vs 4.23 Å, p=0.0014); Val213 z[6413] achieves inverted bipolar SWG control (-8σ 75.5% vs 43.2% orth, p=1.5e-10; ΔNLL_suffix=+0.006) with sub-Ångström SWG216 strand tightening (0.120 vs 0.187 Å, p=0.0288).",
             },
+            {
+                "gate": "Phase 2A–2B",
+                "name": "Layer 4 SAE & L4+L6 Circuit Synergy",
+                "status": "PASS",
+                "summary": "Matched Layer 4 TopKSAE (R²=0.968, 100.3% CE rec, 0.043% dead) + L4+L6 (+4σ,+4σ) dual-layer steering overcomes L6 bottleneck (D189 60.4%→37.0%, p=6.44e-6); 52 AF3 folds confirm intact fold/triad on 10/13 switched designs (220 total AF3 folds; ready for reserved final_cohort.csv).",
+            },
         ],
         "hero_protein": {
             "accession": hero_acc,
@@ -1594,6 +1940,8 @@ def main() -> None:
             {"date": "Dec 24–25, 2026", "title": "Milestone 4 (Gate F) Causal Interventions & AR Frontier", "status": "PARTIAL", "detail": "C1 Invariants PASS (0.0 TF & B=1 KV-cache); C2 Teacher-Forced PASS (13/16 targets beat random & orth, Gly193 +0.637 at 152× BG selectivity); C3 AR Frontier PARTIAL (Gly193 -8σ/-12σ bipolar control PASS; Cys191-220 & D189 rewriting FAIL)."},
             {"date": "Dec 25, 2026 (PM)", "title": "Milestone 5 — AF3 3D Structural Geometry Validation (Gly193)", "status": "COMPLETE", "detail": "84 MSA-only AlphaFold 3 folds across P00760, P00766, O19045, P25155 confirm selective oxyanion-hole disruption under Target -8σ (193 N–195 N 6.10 Å vs 4.23 Å orth, perm p=0.0014; local pLDDT 45.4 vs 71.9) with preserved global S1A scaffold fold.", "href": "/features/22583#structural-validation"},
             {"date": "Dec 25–26, 2026", "title": "Milestone 5B — Val213 z[6413] Gated Frontier & AF3 Replication", "status": "COMPLETE", "detail": "Stage 1 PASS with inverted bipolar SWG control (Target -8σ 75.5% vs 43.2% orth, p=1.52e-10, ΔNLL_suffix=+0.006; +12σ 39.6% vs 62.0%, p=1.68e-5); Stage 2 (84 AF3 folds at ±8σ) shows sub-Ångström SWG216 strand tightening (0.120 vs 0.187 Å, p=0.0288) with preserved β-barrel & Cys191–Cys220 disulfide.", "href": "/features/6413#structural-validation"},
+            {"date": "Dec 26, 2026 (AM)", "title": "Milestones 5C & 5D — Single-Layer L6 Causal Boundaries", "status": "COMPLETE", "detail": "PGVYTK z[24707] failed strict orthogonal gate (+12σ p_orth=0.0341; AF3 skipped); 4-latent L6 S1-pocket diagnostic (0/8 passed, all D189 p_orth ≥ 0.307) validated decay_tau=8 fluency gains while closing single-layer L6 S1-pocket specificity steering.", "href": "/features/24707#milestone5c-frontier"},
+            {"date": "Dec 26, 2026 (PM)", "title": "Phase 2A–2B-AF3 — Layer 4 TopKSAE & L4 + L6 Circuit Synergy (52 Folds)", "status": "PASS", "detail": "Matched Layer 4 TopKSAE (R²=0.9681, 100.26% CE recovered, 0.043% dead) + balanced L4→L6 attribution unlocked L4+L6 (+4σ,+4σ) dual-layer steering (D189 60.4%→37.0% vs Orth 60.4%, p=6.44e-6; Chym189 9.9%→25.0%). 52 AF3 folds (220 total) confirm intact triad/oxyanion hole on 10/13 clean switches; ready for final_cohort.csv.", "href": "/validation#phase2b-synergy"},
         ],
         "discrepancies": discrepancies,
         "unavailable_artifacts": [

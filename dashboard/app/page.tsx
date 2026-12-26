@@ -118,13 +118,13 @@ export default function OverviewPage() {
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-            Scientific Validation Gate Status (Reconciled Dec 25, 2026)
+            Scientific Validation Gate Status (Reconciled Dec 26, 2026)
           </h2>
-          <Link href="/validation#gate-f" className="text-xs text-[var(--accent)] hover:underline">
-            Gate F Causal &amp; Validation Details →
+          <Link href="/validation#phase2b-synergy" className="text-xs text-[var(--accent)] hover:underline">
+            Phase 2B L4+L6 &amp; Validation Details →
           </Link>
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3">
           {data.gates.map((g) => (
             <div key={g.gate} className="atlas-card p-3.5 flex flex-col justify-between gap-2">
               <div className="flex items-center justify-between gap-2">
@@ -193,22 +193,25 @@ export default function OverviewPage() {
         <div className="atlas-card p-4 flex flex-col justify-between">
           <div>
             <div className="text-xs text-[var(--text-secondary)] flex items-center justify-between gap-1">
-              <span>Milestone 5 / 5B · AF3 3D</span>
-              <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">COMPLETE</span>
+              <span>AF3 3D &amp; L4+L6 Circuit</span>
+              <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">READY</span>
             </div>
             <div className="mt-1.5 text-2xl font-semibold font-mono-tabular text-[var(--text-primary)]">
-              {Number(k.m5_combined_af3_folds ?? 168)}{" "}
+              {Number(k.m5_combined_af3_folds ?? 220)}{" "}
               <span className="text-xs font-normal text-[var(--text-secondary)]">
-                AF3 folds ({Number(k.m5_validated_latents_count ?? 2)} latents)
+                AF3 folds (84+84+52)
               </span>
             </div>
           </div>
           <div className="text-[11px] text-[var(--text-secondary)] mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
             <Link href="/features/22583#structural-validation" className="text-[var(--accent)] hover:underline font-mono">
-              Gly193 ({fmtFixed(k.m5_oxyanion_target_minus8s_med_a as number, 2)} Å) →
+              Gly193 →
             </Link>
             <Link href="/features/6413#structural-validation" className="text-[var(--accent)] hover:underline font-mono">
-              Val213 ({fmtFixed(k.m5b_swg_rmsd_target_minus8s_med_a as number, 3)} Å) →
+              Val213 →
+            </Link>
+            <Link href="/validation#phase2b-synergy" className="text-emerald-600 dark:text-emerald-400 hover:underline font-mono font-semibold">
+              L4+L6 (p=6.4e-6) →
             </Link>
           </div>
         </div>

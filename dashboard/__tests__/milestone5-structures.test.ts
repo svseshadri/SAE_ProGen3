@@ -1,7 +1,26 @@
 import { describe, expect, it } from "vitest";
-import { getDataSourceManifest, getMilestone5Gly193, getMilestone5bVal213 } from "../lib/data-loader";
-import { resolveMilestone5Structure, resolveMilestone5bStructure } from "../lib/milestone5-structures";
-import { Milestone5Gly193DataSchema, Milestone5bVal213DataSchema } from "../lib/schemas";
+import {
+  getDataSourceManifest,
+  getMilestone5Gly193,
+  getMilestone5bVal213,
+  getMilestone5cPgvytk,
+  getMilestone5dS1Multilatent,
+  getPhase2aL4Sae,
+  getPhase2bL4L6,
+} from "../lib/data-loader";
+import {
+  resolveMilestone5Structure,
+  resolveMilestone5bStructure,
+  resolvePhase2bStructure,
+} from "../lib/milestone5-structures";
+import {
+  Milestone5Gly193DataSchema,
+  Milestone5bVal213DataSchema,
+  Milestone5cPgvytkDataSchema,
+  Milestone5dS1MultilatentDataSchema,
+  Phase2aL4SaeDataSchema,
+  Phase2bL4L6DataSchema,
+} from "../lib/schemas";
 
 describe("Milestone 5 Gly193 AF3 Data & Allowlisted Structure API", () => {
   it("validates milestone5_gly193.json schema and 84-fold completeness", () => {
@@ -133,6 +152,75 @@ describe("Milestone 5B Val213 z[6413] Data & Allowlisted Structure API", () => {
 
     for (const bad of ["../etc/passwd", "p00766_wt_ref/../../secret", "P00766_WT_REF", ""]) {
       const badRes = resolveMilestone5bStructure(bad);
+      expect(badRes.ok).toBe(false);
+      if (!badRes.ok) expect(badRes.status).toBe(400);
+    }
+  });
+});
+
+describe("Milestones 5C/5D & Phase 2A–2B-AF3 Data & Allowlisted Structure API", () => {
+  it("validates milestone5c_pgvytk.json, milestone5d_s1_multilatent.json, phase2a_l4_sae.json, and phase2b_l4_l6.json schemas", () => {
+    const m5c = Milestone5cPgvytkDataSchema.parse(getMilestone5cPgvytk());
+    expect(m5c.target_latent_id).toBe(24707);
+    expect(m5c.dose_sweep).toHaveLength(13);
+
+    const m5d = Milestone5dS1MultilatentDataSchema.parse(getMilestone5dS1Multilatent());
+    expect(m5d.cluster_latent_ids).toEqual([4021, 13078, 21821, 17315]);
+    expect(m5d.dose_schedule_sweep).toHaveLength(17);
+
+    const p2a = Phase2aL4SaeDataSchema.parse(getPhase2aL4Sae());
+    expect(p2a.hidden_index).toBe(4);
+    expect(p2a.top_candidates).toHaveLength(50);
+
+    const p2b = Phase2bL4L6DataSchema.parse(getPhase2bL4L6());
+    expect(p2b.attribution).toHaveLength(40);
+    expect(p2b.synergy_sweep).toHaveLength(25);
+    expect(p2b.structures).toHaveLength(52);
+    for (const s of p2b.structures) {
+      expect(s.window_end_1idx - s.window_start_1idx).toBe(39);
+      expect(s.cif_rel_path.endsWith(".cif")).toBe(true);
+      expect(s.cif_available).toBe(true);
+    }
+  });
+
+  it("logs M5C, M5D, Phase 2A, and Phase 2B summaries in data_source_manifest.json with reserved_cohort_opened=false", () => {
+    const manifest = getDataSourceManifest();
+    expect(manifest).not.toBeNull();
+    expect(manifest?.reserved_cohort_opened).toBe(false);
+    const paths = new Set((manifest?.sources ?? []).map((s) => s.path));
+    for (const reqPath of [
+      "results/summaries/milestone5c_pgvytk_af3/pgvytk_frontier_dose_sweep.csv",
+      "results/summaries/milestone5d_s1_multilatent/s1_multilatent_dose_schedule_sweep.csv",
+      "results/summaries/phase2a_l4_sae/l4_sae_fidelity_scorecard.json",
+      "results/summaries/phase2b_l4_l6_circuit/l4_l6_scorecard.json",
+      "results/summaries/phase2b_l4_l6_af3/phase2b_af3_scorecard.json",
+    ]) {
+      expect(paths.has(reqPath)).toBe(true);
+    }
+  });
+
+  it("serves allowlisted Phase 2B-AF3 .cif files (new + WT ref) and rejects traversal/unknown IDs", () => {
+    const okNew = resolvePhase2bStructure("p00760_l4_l6_pos4_s2");
+    expect(okNew.ok).toBe(true);
+    if (okNew.ok) {
+      expect(okNew.record.accession).toBe("P00760");
+      expect(okNew.record.is_d189_to_chym189_switch).toBe(true);
+      expect(okNew.cifData).toContain("data_");
+    }
+
+    const okWt = resolvePhase2bStructure("p00760_wt_ref");
+    expect(okWt.ok).toBe(true);
+    if (okWt.ok) {
+      expect(okWt.record.condition).toBe("wt_ref");
+      expect(okWt.cifData).toContain("data_");
+    }
+
+    const notFound = resolvePhase2bStructure("p99999_unknown_s0");
+    expect(notFound.ok).toBe(false);
+    if (!notFound.ok) expect(notFound.status).toBe(404);
+
+    for (const bad of ["../etc/passwd", "p00760_wt_ref/../../secret", "P00760_WT_REF", ""]) {
+      const badRes = resolvePhase2bStructure(bad);
       expect(badRes.ok).toBe(false);
       if (!badRes.ok) expect(badRes.status).toBe(400);
     }

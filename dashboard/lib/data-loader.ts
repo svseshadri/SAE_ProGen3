@@ -8,6 +8,10 @@ import type {
   LatentExemplars,
   Milestone5Gly193Data,
   Milestone5bVal213Data,
+  Milestone5cPgvytkData,
+  Milestone5dS1MultilatentData,
+  Phase2aL4SaeData,
+  Phase2bL4L6Data,
   ProteinDetail,
   ProteinIndexRow,
 } from "./schemas";
@@ -27,6 +31,10 @@ let _fidelityCache: Record<string, unknown> | null = null;
 let _validationCache: Record<string, unknown> | null = null;
 let _milestone5Cache: Milestone5Gly193Data | null = null;
 let _milestone5bCache: Milestone5bVal213Data | null = null;
+let _milestone5cCache: Milestone5cPgvytkData | null = null;
+let _milestone5dCache: Milestone5dS1MultilatentData | null = null;
+let _phase2aCache: Phase2aL4SaeData | null = null;
+let _phase2bCache: Phase2bL4L6Data | null = null;
 let _manifestCache: DataSourceManifest | null = null;
 
 function readGeneratedJson<T>(filename: string, fallback: T): T {
@@ -175,6 +183,34 @@ export function getMilestone5bVal213(): Milestone5bVal213Data | null {
     _milestone5bCache = readGeneratedJson<Milestone5bVal213Data | null>("milestone5b_val213.json", null);
   }
   return _milestone5bCache;
+}
+
+export function getMilestone5cPgvytk(): Milestone5cPgvytkData | null {
+  if (!_milestone5cCache) {
+    _milestone5cCache = readGeneratedJson<Milestone5cPgvytkData | null>("milestone5c_pgvytk.json", null);
+  }
+  return _milestone5cCache;
+}
+
+export function getMilestone5dS1Multilatent(): Milestone5dS1MultilatentData | null {
+  if (!_milestone5dCache) {
+    _milestone5dCache = readGeneratedJson<Milestone5dS1MultilatentData | null>("milestone5d_s1_multilatent.json", null);
+  }
+  return _milestone5dCache;
+}
+
+export function getPhase2aL4Sae(): Phase2aL4SaeData | null {
+  if (!_phase2aCache) {
+    _phase2aCache = readGeneratedJson<Phase2aL4SaeData | null>("phase2a_l4_sae.json", null);
+  }
+  return _phase2aCache;
+}
+
+export function getPhase2bL4L6(): Phase2bL4L6Data | null {
+  if (!_phase2bCache) {
+    _phase2bCache = readGeneratedJson<Phase2bL4L6Data | null>("phase2b_l4_l6.json", null);
+  }
+  return _phase2bCache;
 }
 
 export function getDataSourceManifest(): DataSourceManifest | null {

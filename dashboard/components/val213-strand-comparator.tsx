@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AlertCircle, Eye, Layers, RotateCcw, Sparkles } from "lucide-react";
 import type { Milestone5bStructureRecord, Milestone5bVal213Data } from "@/lib/schemas";
+import { SequenceAlignmentDiff } from "@/components/sequence-alignment-diff";
 
 type LeftCondition = "alpha_0" | "wt_ref";
 type RightCondition = "target_minus8s" | "orth_minus8s" | "target_plus8s" | "orth_plus8s";
@@ -694,6 +695,61 @@ export function Val213StrandComparator({
             ))}
           </div>
         </div>
+      )}
+
+      {leftRecord && rightRecord && (
+        <SequenceAlignmentDiff
+          refLabel={COND_META[leftRecord.condition]?.shortLabel ?? leftRecord.condition}
+          steeredLabel={COND_META[rightRecord.condition]?.shortLabel ?? rightRecord.condition}
+          refSeq={leftRecord.window_sequence || leftRecord.completion_25aa}
+          steeredSeq={rightRecord.window_sequence || rightRecord.completion_25aa}
+          windowStart={leftRecord.window_start}
+          windowEnd={leftRecord.window_end}
+          landmarks={[
+            {
+              pos1Idx: leftRecord.val213_1idx,
+              shortLabel: "V213",
+              fullName: "Target Val213",
+              chymPos: "213",
+              role: "target",
+            },
+            {
+              pos1Idx: leftRecord.ser214_1idx,
+              shortLabel: "S214",
+              fullName: "SWG216 Ser214",
+              chymPos: "214",
+              role: "motif",
+            },
+            {
+              pos1Idx: leftRecord.trp215_1idx,
+              shortLabel: "W215",
+              fullName: "SWG216 Trp215",
+              chymPos: "215",
+              role: "target",
+            },
+            {
+              pos1Idx: leftRecord.gly216_1idx,
+              shortLabel: "G216",
+              fullName: "SWG216 Gly216",
+              chymPos: "216",
+              role: "motif",
+            },
+            {
+              pos1Idx: leftRecord.cys220_1idx,
+              shortLabel: "C220",
+              fullName: "Disulfide Cys220",
+              chymPos: "220",
+              role: "collateral",
+            },
+          ]}
+          motifSpans={[
+            {
+              label: "SWG216",
+              start1Idx: leftRecord.ser214_1idx,
+              end1Idx: leftRecord.gly216_1idx,
+            },
+          ]}
+        />
       )}
     </div>
   );

@@ -10,6 +10,7 @@ import type {
   LatentExemplars,
   Milestone5Gly193Data,
   Milestone5bVal213Data,
+  Milestone5cPgvytkData,
 } from "@/lib/schemas";
 import {
   fmtConceptName,
@@ -29,6 +30,7 @@ import { Gly193PocketComparator } from "@/components/gly193-pocket-comparator";
 import { Milestone5ConditionCharts } from "@/components/milestone5-condition-charts";
 import { Val213StrandComparator } from "@/components/val213-strand-comparator";
 import { Milestone5bCharts } from "@/components/milestone5b-charts";
+import { Milestone5cFrontierSection } from "@/components/milestone5c-frontier-section";
 
 export function FeatureDetailClient({
   summary,
@@ -38,6 +40,7 @@ export function FeatureDetailClient({
   causal = null,
   milestone5 = null,
   milestone5b = null,
+  milestone5c = null,
 }: {
   summary: AtlasFeatureCompact;
   rich: FeatureRich | null;
@@ -55,6 +58,7 @@ export function FeatureDetailClient({
   causal?: LatentCausalEvidence | null;
   milestone5?: Milestone5Gly193Data | null;
   milestone5b?: Milestone5bVal213Data | null;
+  milestone5c?: Milestone5cPgvytkData | null;
 }) {
   const { isBookmarked, toggleBookmark } = useBookmarks();
   const { pushRecent } = useRecentFeatures();
@@ -709,6 +713,8 @@ export function FeatureDetailClient({
           </div>
         </section>
       )}
+
+      {milestone5c && <Milestone5cFrontierSection data={milestone5c} />}
     </div>
   );
 }

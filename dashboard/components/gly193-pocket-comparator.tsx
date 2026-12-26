@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AlertCircle, Eye, Layers, RotateCcw, Sparkles } from "lucide-react";
 import type { Milestone5Gly193Data, Milestone5StructureRecord } from "@/lib/schemas";
+import { SequenceAlignmentDiff } from "@/components/sequence-alignment-diff";
 
 type LeftCondition = "alpha_0" | "wt_ref";
 type RightCondition = "target_minus8s" | "orth_minus8s" | "target_plus8s" | "orth_plus8s";
@@ -769,6 +770,40 @@ export function Gly193PocketComparator({
             ))}
           </div>
         </div>
+      )}
+
+      {leftRecord && rightRecord && (
+        <SequenceAlignmentDiff
+          refLabel={CONDITION_META[leftRecord.condition]?.shortLabel ?? leftRecord.condition}
+          steeredLabel={CONDITION_META[rightRecord.condition]?.shortLabel ?? rightRecord.condition}
+          refSeq={leftRecord.window_sequence || leftRecord.completion_35aa}
+          steeredSeq={rightRecord.window_sequence || rightRecord.completion_35aa}
+          windowStart={leftRecord.window_start}
+          windowEnd={leftRecord.window_end}
+          landmarks={[
+            {
+              pos1Idx: leftRecord.gly193_1idx,
+              shortLabel: "G193",
+              fullName: "Oxyanion Gly193",
+              chymPos: "193",
+              role: "target",
+            },
+            {
+              pos1Idx: leftRecord.ser195_1idx,
+              shortLabel: "S195",
+              fullName: "Catalytic Ser195",
+              chymPos: "195",
+              role: "collateral",
+            },
+          ]}
+          motifSpans={[
+            {
+              label: "GDSGG[PA]",
+              start1Idx: leftRecord.gly193_1idx,
+              end1Idx: leftRecord.gly193_1idx + 5,
+            },
+          ]}
+        />
       )}
     </div>
   );
